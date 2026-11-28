@@ -1,0 +1,15 @@
+{
+ "slug": "data-physical",
+ "recipe": {
+  "bpm": 100,
+  "key": "D",
+  "prog": "bright",
+  "lead": "marimba",
+  "rain": 0,
+  "step": "wood",
+  "chime": "glock",
+  "drums": 0,
+  "pad": 0.7,
+  "family": "explainer"
+ }
+}

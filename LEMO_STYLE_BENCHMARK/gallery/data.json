@@ -1778,18 +1778,18 @@
    "name": "Data Physicalization",
    "category": "Data & Maps",
    "series": 2,
-   "status": "queued",
-   "note": "",
+   "status": "done",
+   "note": "The run as a physical data object: one stack of plates per footfall (1 plate = 1 m of run, every 10th plate brass) on a walnut slab; footfal",
    "adaptation": true,
    "engine": [
     "Canvas 2D",
     "three.js 3D (WebGL)"
    ],
-   "video": null,
-   "native": null,
-   "preview": null,
-   "thumb": null,
-   "report": null
+   "video": "styles/096_data-physical/final.mp4",
+   "native": "styles/096_data-physical/final_native.mp4",
+   "preview": "styles/096_data-physical/preview.mp4",
+   "thumb": "styles/096_data-physical/thumbnail.png",
+   "report": "styles/096_data-physical/qa_report.md"
   },
   {
    "id": "097",
