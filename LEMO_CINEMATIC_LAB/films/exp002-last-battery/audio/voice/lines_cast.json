@@ -1,0 +1,41 @@
+[
+ {
+  "id": "rob_bf_emma__L1",
+  "character": "rob_bf_emma",
+  "text": "Hey... can you hear me?",
+  "takes": 3
+ },
+ {
+  "id": "rob_bf_emma__L2",
+  "character": "rob_bf_emma",
+  "text": "[sigh] It's okay... you can have mine.",
+  "asr": "It's okay, you can have mine.",
+  "takes": 3
+ },
+ {
+  "id": "rob_af_nicole__L1",
+  "character": "rob_af_nicole",
+  "text": "Hey... can you hear me?",
+  "takes": 3
+ },
+ {
+  "id": "rob_af_nicole__L2",
+  "character": "rob_af_nicole",
+  "text": "[sigh] It's okay... you can have mine.",
+  "asr": "It's okay, you can have mine.",
+  "takes": 3
+ },
+ {
+  "id": "rob_am_puck__L1",
+  "character": "rob_am_puck",
+  "text": "Hey... can you hear me?",
+  "takes": 3
+ },
+ {
+  "id": "rob_am_puck__L2",
+  "character": "rob_am_puck",
+  "text": "[sigh] It's okay... you can have mine.",
+  "asr": "It's okay, you can have mine.",
+  "takes": 3
+ }
+]

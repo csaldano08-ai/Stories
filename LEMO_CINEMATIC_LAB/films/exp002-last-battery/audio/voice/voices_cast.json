@@ -1,0 +1,41 @@
+{
+ "rob_bf_emma": {
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_bf_emma.wav",
+  "f0_range": [
+   100,
+   480
+  ],
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "rob_af_nicole": {
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_af_nicole.wav",
+  "f0_range": [
+   100,
+   480
+  ],
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "rob_am_puck": {
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_am_puck.wav",
+  "f0_range": [
+   100,
+   480
+  ],
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ }
+}

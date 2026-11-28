@@ -120,6 +120,7 @@ export function drawToon(p, spec) {
   const Bp = (x, y) => { const X = x * sx - lean * y * sy, Y = y * sy - pivY; return [X * cb - Y * sb, X * sb + Y * cb + pivY - hop]; };
   const bodyMatrix = () => { translate(0, pivY - hop); rotate(bend); translate(0, -pivY); T.transform(sx, 0, -lean * sy, sy, 0, 0); };
   push(); translate(p.x || 0, p.y || 0); scale(p.k || 1);
+  if (p.rot) { const pv = p.pivot || [0, 0]; translate(pv[0], pv[1]); rotate(p.rot); translate(-pv[0], -pv[1]); }   // whole-body rotation (dives, flips)
   const facing = Math.abs(p.yaw || 0) < 12 ? 0 : Math.sign(p.yaw);
 
   // —— torso geometry ——
@@ -245,6 +246,7 @@ export function drawToon(p, spec) {
 
   push(); translate(hc[0], hc[1]); rotate((p.head?.tilt || 0) + bend); scale(p.head?.sx || 1, p.head?.sy || 1);
   drawHead(p, spec, ch, shh, hTh);
+  if (p.onHead) p.onHead(spec.head);
   pop();
   for (const s of order) if (p[s < 0 ? 'armL' : 'armR']?.front) drawArm(s);
   if (p.front) p.front();

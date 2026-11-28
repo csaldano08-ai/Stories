@@ -1,0 +1,58 @@
+[
+ {
+  "id": "mag_bm_lewis__L1",
+  "character": "mag_bm_lewis",
+  "text": "[dramatic] Ladies and gentlemen... prepare to be amazed!",
+  "asr": "Ladies and gentlemen, prepare to be amazed!",
+  "takes": 3
+ },
+ {
+  "id": "mag_bm_lewis__L2",
+  "character": "mag_bm_lewis",
+  "text": "[fear] Wait! Don't touch that!",
+  "asr": "Wait! Don't touch that!",
+  "takes": 3
+ },
+ {
+  "id": "mag_bm_george__L1",
+  "character": "mag_bm_george",
+  "text": "[dramatic] Ladies and gentlemen... prepare to be amazed!",
+  "asr": "Ladies and gentlemen, prepare to be amazed!",
+  "takes": 3
+ },
+ {
+  "id": "mag_bm_george__L2",
+  "character": "mag_bm_george",
+  "text": "[fear] Wait! Don't touch that!",
+  "asr": "Wait! Don't touch that!",
+  "takes": 3
+ },
+ {
+  "id": "mag_am_fenrir__L1",
+  "character": "mag_am_fenrir",
+  "text": "[dramatic] Ladies and gentlemen... prepare to be amazed!",
+  "asr": "Ladies and gentlemen, prepare to be amazed!",
+  "takes": 3
+ },
+ {
+  "id": "mag_am_fenrir__L2",
+  "character": "mag_am_fenrir",
+  "text": "[fear] Wait! Don't touch that!",
+  "asr": "Wait! Don't touch that!",
+  "takes": 3
+ },
+ {
+  "id": "rab_am_puck__L3",
+  "character": "rab_am_puck",
+  "text": "[happy] Thank you!",
+  "asr": "Thank you!",
+  "takes": 3
+ },
+ {
+  "id": "rab_af_bella__L3",
+  "character": "rab_af_bella",
+  "text": "[happy] Thank you!",
+  "asr": "Thank you!",
+  "takes": 3
+ }
+]

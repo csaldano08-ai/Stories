@@ -1,0 +1,9 @@
+THE LAST BATTERY — third-party material
+
+- Brick geometry and plastic materials: adapted from the Lemo-Opuscar library's brick-toy demo (src/bricks.js), see the library's LICENSE.
+- Post-processing (GTAO, physical depth of field, bloom, grade): the library's core/three/post.js.
+- HDRI: photo_studio_loft_hall_2k.hdr — Poly Haven, CC0 (https://polyhaven.com/a/photo_studio_loft_hall).
+- Wood: american_walnut_veneer (diffuse, normal, roughness) — Poly Haven, CC0 (https://polyhaven.com/a/american_walnut_veneer).
+- Font: Fredoka (SIL Open Font License 1.1), from the library's core/fonts.
+- three.js (MIT).
+Characters, rigs, city, story: original to this film.

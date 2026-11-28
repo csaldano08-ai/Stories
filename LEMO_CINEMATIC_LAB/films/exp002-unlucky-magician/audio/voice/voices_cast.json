@@ -1,0 +1,67 @@
+{
+ "mag_bm_lewis": {
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_bm_lewis.wav",
+  "f0_range": [
+   60,
+   320
+  ],
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "mag_bm_george": {
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_bm_george.wav",
+  "f0_range": [
+   60,
+   320
+  ],
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "mag_am_fenrir": {
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_am_fenrir.wav",
+  "f0_range": [
+   60,
+   320
+  ],
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "rab_am_puck": {
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_am_puck.wav",
+  "f0_range": [
+   80,
+   480
+  ],
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "rab_af_bella": {
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_af_bella.wav",
+  "f0_range": [
+   80,
+   480
+  ],
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ }
+}
