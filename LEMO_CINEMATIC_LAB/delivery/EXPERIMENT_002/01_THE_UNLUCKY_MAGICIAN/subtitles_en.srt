@@ -1,0 +1,11 @@
+1
+00:00:05,800 --> 00:00:09,800
+Ladies and gentlemen... prepare to be amazed!
+
+2
+00:00:16,350 --> 00:00:18,850
+Wait! Don't touch that!
+
+3
+00:00:26,400 --> 00:00:28,400
+Thank you!

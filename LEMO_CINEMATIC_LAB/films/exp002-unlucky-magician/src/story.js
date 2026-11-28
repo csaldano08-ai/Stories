@@ -8,7 +8,7 @@ export const SHOTS = [   // [t0, t1, id]
 export const shotAt = t => SHOTS.find(s => t >= s[0] && t < s[1]) || SHOTS[SHOTS.length - 1];
 // voice lines: when each starts (the take's length comes from voices/dur.json)
 export const LINES = [
-  { id: 'mag_L1', who: 'MAGICIAN', t: 6.0, text: 'Ladies and gentlemen... prepare to be amazed!' },
+  { id: 'mag_L1', who: 'MAGICIAN', t: 5.85, text: 'Ladies and gentlemen... prepare to be amazed!' },
   { id: 'mag_L2', who: 'MAGICIAN', t: 16.4, text: "Wait! Don't touch that!" },
   { id: 'rab_L3', who: 'RABBIT', t: 26.5, text: 'Thank you!' },
 ];
@@ -25,7 +25,7 @@ export const K = {
 export const STOPS = [[11.0, 11.2], [22.0, 22.8]];
 // subtitle cards [t0, t1, text] — held ≥ max(1.8 s, speech + 0.6 s)
 export const SUBS = [
-  [6.0, 9.15, 'Ladies and gentlemen... prepare to be amazed!'],
-  [16.35, 18.4, "Wait! Don't touch that!"],
+  [5.8, 9.8, 'Ladies and gentlemen... prepare to be amazed!'],
+  [16.35, 18.85, "Wait! Don't touch that!"],
   [26.4, 28.4, 'Thank you!'],
 ];

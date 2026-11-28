@@ -1,0 +1,1063 @@
+{
+ "rob_bf_emma__L1": {
+  "character": "rob_bf_emma",
+  "text": "Hey... can you hear me?",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_bf_emma.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 2,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/rob_bf_emma__L1_s1.wav",
+    "gen_s": 1.86,
+    "rtf": 2.16,
+    "asr": "Hey.",
+    "asr_logprob": -0.776,
+    "word_match": 0.2,
+    "sim": 0.556,
+    "pass": false,
+    "score": 1.282,
+    "words": [
+     [
+      " Hey.",
+      0.0,
+      0.36
+     ]
+    ],
+    "dur": 0.86,
+    "peak_db": -18.927,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -30.362,
+    "pause_floor_db": -81.927,
+    "pause_hf_ratio": 0.016,
+    "speech_t0": 0.1,
+    "speech_t1": 0.52,
+    "tail_db": -96.702,
+    "truncated": false,
+    "f0_median": 160.006,
+    "f0_spread_st": 3.123
+   },
+   {
+    "seed": 2,
+    "file": "takes/rob_bf_emma__L1_s2.wav",
+    "gen_s": 4.42,
+    "rtf": 2.43,
+    "asr": "Hey, can you hear me?",
+    "asr_logprob": -0.332,
+    "word_match": 1.0,
+    "sim": 0.705,
+    "pass": false,
+    "score": 12.745,
+    "words": [
+     [
+      " Hey,",
+      0.0,
+      0.42
+     ],
+     [
+      " can",
+      0.8,
+      0.98
+     ],
+     [
+      " you",
+      0.98,
+      1.1
+     ],
+     [
+      " hear",
+      1.1,
+      1.28
+     ],
+     [
+      " me?",
+      1.28,
+      1.48
+     ]
+    ],
+    "dur": 1.82,
+    "peak_db": -14.148,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -26.862,
+    "pause_floor_db": -83.381,
+    "pause_hf_ratio": 0.008,
+    "speech_t0": 0.14,
+    "speech_t1": 1.52,
+    "tail_db": -101.177,
+    "truncated": false,
+    "f0_median": 174.008,
+    "f0_spread_st": 7.681
+   },
+   {
+    "seed": 3,
+    "file": "takes/rob_bf_emma__L1_s3.wav",
+    "gen_s": 3.08,
+    "rtf": 1.62,
+    "asr": "Hey, can you hear me?",
+    "asr_logprob": -0.346,
+    "word_match": 1.0,
+    "sim": 0.682,
+    "pass": false,
+    "score": 12.698,
+    "words": [
+     [
+      " Hey,",
+      0.0,
+      0.38
+     ],
+     [
+      " can",
+      0.78,
+      0.94
+     ],
+     [
+      " you",
+      0.94,
+      1.08
+     ],
+     [
+      " hear",
+      1.08,
+      1.28
+     ],
+     [
+      " me?",
+      1.28,
+      1.5
+     ]
+    ],
+    "dur": 1.9,
+    "peak_db": -13.612,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -24.383,
+    "pause_floor_db": -84.142,
+    "pause_hf_ratio": 0.007,
+    "speech_t0": 0.11,
+    "speech_t1": 1.57,
+    "tail_db": -98.448,
+    "truncated": false,
+    "f0_median": 225.929,
+    "f0_spread_st": 13.352
+   }
+  ]
+ },
+ "rob_bf_emma__L2": {
+  "character": "rob_bf_emma",
+  "text": "[sigh] It's okay... you can have mine.",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_bf_emma.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/rob_bf_emma__L2_s1.wav",
+    "gen_s": 8.45,
+    "rtf": 3.04,
+    "asr": "It's okay, you can have mine.",
+    "asr_logprob": -0.389,
+    "word_match": 1.0,
+    "sim": 0.83,
+    "pass": true,
+    "score": 13.102,
+    "words": [
+     [
+      " It's",
+      0.0,
+      0.84
+     ],
+     [
+      " okay,",
+      0.84,
+      1.2
+     ],
+     [
+      " you",
+      1.52,
+      1.68
+     ],
+     [
+      " can",
+      1.68,
+      1.8
+     ],
+     [
+      " have",
+      1.8,
+      2.02
+     ],
+     [
+      " mine.",
+      2.02,
+      2.36
+     ]
+    ],
+    "dur": 2.78,
+    "peak_db": -8.808,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -21.265,
+    "pause_floor_db": -74.486,
+    "pause_hf_ratio": 0.004,
+    "speech_t0": 0.13,
+    "speech_t1": 2.53,
+    "tail_db": -84.678,
+    "truncated": false,
+    "f0_median": 232.852,
+    "f0_spread_st": 8.024
+   },
+   {
+    "seed": 2,
+    "file": "takes/rob_bf_emma__L2_s2.wav",
+    "gen_s": 3.71,
+    "rtf": 1.53,
+    "asr": "It's okay, you can have mine.",
+    "asr_logprob": -0.385,
+    "word_match": 1.0,
+    "sim": 0.865,
+    "pass": true,
+    "score": 12.814,
+    "words": [
+     [
+      " It's",
+      0.0,
+      0.74
+     ],
+     [
+      " okay,",
+      0.74,
+      1.08
+     ],
+     [
+      " you",
+      1.4,
+      1.56
+     ],
+     [
+      " can",
+      1.56,
+      1.68
+     ],
+     [
+      " have",
+      1.68,
+      1.84
+     ],
+     [
+      " mine.",
+      1.84,
+      2.14
+     ]
+    ],
+    "dur": 2.42,
+    "peak_db": -8.794,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -25.235,
+    "pause_floor_db": -80.435,
+    "pause_hf_ratio": 0.008,
+    "speech_t0": 0.12,
+    "speech_t1": 2.24,
+    "tail_db": -81.432,
+    "truncated": false,
+    "f0_median": 170.446,
+    "f0_spread_st": 4.828
+   },
+   {
+    "seed": 3,
+    "file": "takes/rob_bf_emma__L2_s3.wav",
+    "gen_s": 3.87,
+    "rtf": 1.41,
+    "asr": "Ugh, it's okay. You can have mine.",
+    "asr_logprob": -0.282,
+    "word_match": 0.833,
+    "sim": 0.84,
+    "pass": false,
+    "score": 3.124,
+    "words": [
+     [
+      " Ugh,",
+      0.0,
+      0.42
+     ],
+     [
+      " it's",
+      0.54,
+      0.8
+     ],
+     [
+      " okay.",
+      0.8,
+      1.14
+     ],
+     [
+      " You",
+      1.58,
+      1.7
+     ],
+     [
+      " can",
+      1.7,
+      1.8
+     ],
+     [
+      " have",
+      1.8,
+      2.0
+     ],
+     [
+      " mine.",
+      2.0,
+      2.32
+     ]
+    ],
+    "dur": 2.74,
+    "peak_db": -7.962,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -24.605,
+    "pause_floor_db": -81.828,
+    "pause_hf_ratio": 0.005,
+    "speech_t0": 0.1,
+    "speech_t1": 2.51,
+    "tail_db": -93.742,
+    "truncated": false,
+    "f0_median": 188.477,
+    "f0_spread_st": 7.091
+   }
+  ]
+ },
+ "rob_af_nicole__L1": {
+  "character": "rob_af_nicole",
+  "text": "Hey... can you hear me?",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_af_nicole.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 3,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/rob_af_nicole__L1_s1.wav",
+    "gen_s": 2.99,
+    "rtf": 1.78,
+    "asr": "Hey, can you hear me?",
+    "asr_logprob": -0.376,
+    "word_match": 1.0,
+    "sim": 0.754,
+    "pass": false,
+    "score": 12.502,
+    "words": [
+     [
+      " Hey,",
+      0.0,
+      0.36
+     ],
+     [
+      " can",
+      0.68,
+      0.74
+     ],
+     [
+      " you",
+      0.74,
+      0.9
+     ],
+     [
+      " hear",
+      0.9,
+      1.08
+     ],
+     [
+      " me?",
+      1.08,
+      1.3
+     ]
+    ],
+    "dur": 1.68,
+    "peak_db": -5.689,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.559,
+    "pause_floor_db": -81.097,
+    "pause_hf_ratio": 0.005,
+    "speech_t0": 0.1,
+    "speech_t1": 1.37,
+    "tail_db": -81.294,
+    "truncated": false,
+    "f0_median": 170.085,
+    "f0_spread_st": 4.928
+   },
+   {
+    "seed": 2,
+    "file": "takes/rob_af_nicole__L1_s2.wav",
+    "gen_s": 3.33,
+    "rtf": 1.73,
+    "asr": "Hey, can you hear me?",
+    "asr_logprob": -0.332,
+    "word_match": 1.0,
+    "sim": 0.789,
+    "pass": false,
+    "score": 13.014,
+    "words": [
+     [
+      " Hey,",
+      0.0,
+      0.36
+     ],
+     [
+      " can",
+      0.7,
+      0.92
+     ],
+     [
+      " you",
+      0.92,
+      1.12
+     ],
+     [
+      " hear",
+      1.12,
+      1.32
+     ],
+     [
+      " me?",
+      1.32,
+      1.54
+     ]
+    ],
+    "dur": 1.92,
+    "peak_db": -0.771,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -11.901,
+    "pause_floor_db": -81.3,
+    "pause_hf_ratio": 0.005,
+    "speech_t0": 0.12,
+    "speech_t1": 1.59,
+    "tail_db": -83.925,
+    "truncated": false,
+    "f0_median": 177.981,
+    "f0_spread_st": 7.838
+   },
+   {
+    "seed": 3,
+    "file": "takes/rob_af_nicole__L1_s3.wav",
+    "gen_s": 3.66,
+    "rtf": 1.76,
+    "asr": "Hey! Can you hear me?",
+    "asr_logprob": -0.285,
+    "word_match": 1.0,
+    "sim": 0.826,
+    "pass": true,
+    "score": 13.192,
+    "words": [
+     [
+      " Hey!",
+      0.0,
+      0.4
+     ],
+     [
+      " Can",
+      0.88,
+      1.12
+     ],
+     [
+      " you",
+      1.12,
+      1.28
+     ],
+     [
+      " hear",
+      1.28,
+      1.48
+     ],
+     [
+      " me?",
+      1.48,
+      1.7
+     ]
+    ],
+    "dur": 2.08,
+    "peak_db": -5.561,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -13.766,
+    "pause_floor_db": -81.11,
+    "pause_hf_ratio": 0.003,
+    "speech_t0": 0.12,
+    "speech_t1": 1.7,
+    "tail_db": -81.804,
+    "truncated": false,
+    "f0_median": 195.187,
+    "f0_spread_st": 11.829
+   }
+  ]
+ },
+ "rob_af_nicole__L2": {
+  "character": "rob_af_nicole",
+  "text": "[sigh] It's okay... you can have mine.",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_af_nicole.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/rob_af_nicole__L2_s1.wav",
+    "gen_s": 4.67,
+    "rtf": 1.52,
+    "asr": "It's okay. You can have mine.",
+    "asr_logprob": -0.354,
+    "word_match": 1.0,
+    "sim": 0.872,
+    "pass": true,
+    "score": 12.701,
+    "words": [
+     [
+      " It's",
+      0.0,
+      0.88
+     ],
+     [
+      " okay.",
+      0.88,
+      1.26
+     ],
+     [
+      " You",
+      1.74,
+      1.9
+     ],
+     [
+      " can",
+      1.9,
+      2.02
+     ],
+     [
+      " have",
+      2.02,
+      2.26
+     ],
+     [
+      " mine.",
+      2.26,
+      2.6
+     ]
+    ],
+    "dur": 3.08,
+    "peak_db": -6.698,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -20.316,
+    "pause_floor_db": -82.113,
+    "pause_hf_ratio": 0.01,
+    "speech_t0": 0.13,
+    "speech_t1": 2.73,
+    "tail_db": -81.108,
+    "truncated": false,
+    "f0_median": 151.572,
+    "f0_spread_st": 3.508
+   },
+   {
+    "seed": 2,
+    "file": "takes/rob_af_nicole__L2_s2.wav",
+    "gen_s": 5.08,
+    "rtf": 1.44,
+    "asr": "It's okay. You can have mine.",
+    "asr_logprob": -0.44,
+    "word_match": 1.0,
+    "sim": 0.931,
+    "pass": true,
+    "score": 13.252,
+    "words": [
+     [
+      " It's",
+      0.0,
+      1.04
+     ],
+     [
+      " okay.",
+      1.04,
+      1.4
+     ],
+     [
+      " You",
+      2.2,
+      2.44
+     ],
+     [
+      " can",
+      2.44,
+      2.56
+     ],
+     [
+      " have",
+      2.56,
+      2.72
+     ],
+     [
+      " mine.",
+      2.72,
+      3.04
+     ]
+    ],
+    "dur": 3.52,
+    "peak_db": -5.356,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -18.033,
+    "pause_floor_db": -81.626,
+    "pause_hf_ratio": 0.008,
+    "speech_t0": 0.17,
+    "speech_t1": 3.2,
+    "tail_db": -96.805,
+    "truncated": false,
+    "f0_median": 151.701,
+    "f0_spread_st": 7.18
+   },
+   {
+    "seed": 3,
+    "file": "takes/rob_af_nicole__L2_s3.wav",
+    "gen_s": 5.21,
+    "rtf": 1.51,
+    "asr": "Ah, it's okay. You can have mine.",
+    "asr_logprob": -0.443,
+    "word_match": 0.833,
+    "sim": 0.873,
+    "pass": false,
+    "score": 3.175,
+    "words": [
+     [
+      " Ah,",
+      0.0,
+      0.42
+     ],
+     [
+      " it's",
+      0.8,
+      1.1
+     ],
+     [
+      " okay.",
+      1.1,
+      1.44
+     ],
+     [
+      " You",
+      2.02,
+      2.2
+     ],
+     [
+      " can",
+      2.2,
+      2.3
+     ],
+     [
+      " have",
+      2.3,
+      2.5
+     ],
+     [
+      " mine.",
+      2.5,
+      2.88
+     ]
+    ],
+    "dur": 3.44,
+    "peak_db": 0.25,
+    "clip_samples": 1,
+    "dc": -0.0,
+    "speech_db": -18.151,
+    "pause_floor_db": -78.767,
+    "pause_hf_ratio": 0.003,
+    "speech_t0": 0.15,
+    "speech_t1": 2.96,
+    "tail_db": -80.561,
+    "truncated": false,
+    "f0_median": 169.042,
+    "f0_spread_st": 20.66
+   }
+  ]
+ },
+ "rob_am_puck__L1": {
+  "character": "rob_am_puck",
+  "text": "Hey... can you hear me?",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_am_puck.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/rob_am_puck__L1_s1.wav",
+    "gen_s": 2.84,
+    "rtf": 1.76,
+    "asr": "Hey, can you hear me?",
+    "asr_logprob": -0.287,
+    "word_match": 1.0,
+    "sim": 0.721,
+    "pass": false,
+    "score": 12.874,
+    "words": [
+     [
+      " Hey,",
+      0.0,
+      0.26
+     ],
+     [
+      " can",
+      0.6,
+      0.68
+     ],
+     [
+      " you",
+      0.68,
+      0.84
+     ],
+     [
+      " hear",
+      0.84,
+      1.04
+     ],
+     [
+      " me?",
+      1.04,
+      1.24
+     ]
+    ],
+    "dur": 1.62,
+    "peak_db": -12.893,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -24.802,
+    "pause_floor_db": -76.031,
+    "pause_hf_ratio": 0.006,
+    "speech_t0": 0.03,
+    "speech_t1": 1.28,
+    "tail_db": -104.824,
+    "truncated": false,
+    "f0_median": 108.285,
+    "f0_spread_st": 10.218
+   },
+   {
+    "seed": 2,
+    "file": "takes/rob_am_puck__L1_s2.wav",
+    "gen_s": 2.77,
+    "rtf": 1.71,
+    "asr": "Hey, can you hear me?",
+    "asr_logprob": -0.354,
+    "word_match": 1.0,
+    "sim": 0.672,
+    "pass": false,
+    "score": 12.662,
+    "words": [
+     [
+      " Hey,",
+      0.0,
+      0.28
+     ],
+     [
+      " can",
+      0.7,
+      0.86
+     ],
+     [
+      " you",
+      0.86,
+      0.98
+     ],
+     [
+      " hear",
+      0.98,
+      1.12
+     ],
+     [
+      " me?",
+      1.12,
+      1.28
+     ]
+    ],
+    "dur": 1.62,
+    "peak_db": -10.926,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -26.566,
+    "pause_floor_db": -65.235,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.1,
+    "speech_t1": 1.45,
+    "tail_db": -104.141,
+    "truncated": false,
+    "f0_median": 154.146,
+    "f0_spread_st": 9.767
+   },
+   {
+    "seed": 3,
+    "file": "takes/rob_am_puck__L1_s3.wav",
+    "gen_s": 2.98,
+    "rtf": 1.64,
+    "asr": "Hey, can you hear me?",
+    "asr_logprob": -0.386,
+    "word_match": 1.0,
+    "sim": 0.729,
+    "pass": false,
+    "score": 12.801,
+    "words": [
+     [
+      " Hey,",
+      0.0,
+      0.34
+     ],
+     [
+      " can",
+      0.76,
+      0.92
+     ],
+     [
+      " you",
+      0.92,
+      1.06
+     ],
+     [
+      " hear",
+      1.06,
+      1.22
+     ],
+     [
+      " me?",
+      1.22,
+      1.4
+     ]
+    ],
+    "dur": 1.82,
+    "peak_db": -12.011,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.705,
+    "pause_floor_db": -64.293,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.11,
+    "speech_t1": 1.48,
+    "tail_db": -101.349,
+    "truncated": false,
+    "f0_median": 141.469,
+    "f0_spread_st": 10.687
+   }
+  ]
+ },
+ "rob_am_puck__L2": {
+  "character": "rob_am_puck",
+  "text": "[sigh] It's okay... you can have mine.",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_am_puck.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 3,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/rob_am_puck__L2_s1.wav",
+    "gen_s": 3.73,
+    "rtf": 1.47,
+    "asr": "It's okay, you can have mine.",
+    "asr_logprob": -0.423,
+    "word_match": 1.0,
+    "sim": 0.86,
+    "pass": true,
+    "score": 12.922,
+    "words": [
+     [
+      " It's",
+      0.0,
+      0.8
+     ],
+     [
+      " okay,",
+      0.8,
+      1.14
+     ],
+     [
+      " you",
+      1.42,
+      1.6
+     ],
+     [
+      " can",
+      1.6,
+      1.72
+     ],
+     [
+      " have",
+      1.72,
+      1.9
+     ],
+     [
+      " mine.",
+      1.9,
+      2.16
+     ]
+    ],
+    "dur": 2.54,
+    "peak_db": -9.17,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.127,
+    "pause_floor_db": -63.168,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.12,
+    "speech_t1": 2.23,
+    "tail_db": -104.649,
+    "truncated": false,
+    "f0_median": 105.386,
+    "f0_spread_st": 6.13
+   },
+   {
+    "seed": 2,
+    "file": "takes/rob_am_puck__L2_s2.wav",
+    "gen_s": 4.23,
+    "rtf": 1.44,
+    "asr": "It's okay, you can have mine.",
+    "asr_logprob": -0.43,
+    "word_match": 1.0,
+    "sim": 0.891,
+    "pass": true,
+    "score": 12.759,
+    "words": [
+     [
+      " It's",
+      0.0,
+      1.02
+     ],
+     [
+      " okay,",
+      1.02,
+      1.36
+     ],
+     [
+      " you",
+      1.68,
+      1.86
+     ],
+     [
+      " can",
+      1.86,
+      1.98
+     ],
+     [
+      " have",
+      1.98,
+      2.2
+     ],
+     [
+      " mine.",
+      2.2,
+      2.5
+     ]
+    ],
+    "dur": 2.94,
+    "peak_db": -9.111,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.044,
+    "pause_floor_db": -62.43,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.25,
+    "speech_t1": 2.63,
+    "tail_db": -99.444,
+    "truncated": false,
+    "f0_median": 115.691,
+    "f0_spread_st": 4.13
+   },
+   {
+    "seed": 3,
+    "file": "takes/rob_am_puck__L2_s3.wav",
+    "gen_s": 3.6,
+    "rtf": 1.42,
+    "asr": "It's okay, you can have mine.",
+    "asr_logprob": -0.409,
+    "word_match": 1.0,
+    "sim": 0.859,
+    "pass": true,
+    "score": 13.169,
+    "words": [
+     [
+      " It's",
+      0.0,
+      0.74
+     ],
+     [
+      " okay,",
+      0.74,
+      1.1
+     ],
+     [
+      " you",
+      1.28,
+      1.5
+     ],
+     [
+      " can",
+      1.5,
+      1.62
+     ],
+     [
+      " have",
+      1.62,
+      1.82
+     ],
+     [
+      " mine.",
+      1.82,
+      2.12
+     ]
+    ],
+    "dur": 2.54,
+    "peak_db": -11.421,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -25.749,
+    "pause_floor_db": -64.173,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.52,
+    "speech_t1": 2.22,
+    "tail_db": -87.507,
+    "truncated": false,
+    "f0_median": 102.941,
+    "f0_spread_st": 9.688
+   }
+  ]
+ }
+}

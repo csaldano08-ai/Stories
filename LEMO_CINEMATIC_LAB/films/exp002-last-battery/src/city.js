@@ -101,8 +101,8 @@ export async function buildCity(scene, { quality = 1 } = {}) {
   // —— brick plants: bushes in planters, a small tree by the lamppost, moss along the kerb ——
   const leaves = [], trunks = [];
   const bush = (x, z, n = 9, h = 1) => { for (let i = 0; i < n; i++) leaves.push([x + (R() - .5) * 2.4, .7 + h * R() * 1.4, z + (R() - .5) * 1.6, R() * 3, .9 + R() * .5]); };
-  for (const x of [-26, -19, 7, 22]) { const pl = part(brickGeo(4, 2, BRICK), plastic('#6b5e52')); pl.position.set(x, .32, -9.5); scene.add(pl); bush(x, -9.5, 12, 1.4); }
-  { const tx = 5.2, tz = -9.3; for (let i = 0; i < 6; i++) trunks.push([tx, .72 + i * 1.2, tz]); for (let i = 0; i < 40; i++) { const a = R() * Math.PI * 2, r = R() * 3.2; leaves.push([tx + Math.cos(a) * r, 7.2 + R() * 3 - r * .3, tz + Math.sin(a) * r * .8, R() * 3, 1 + R() * .6]); } }
+  for (const x of [-26, -19, 14, 24]) { const pl = part(brickGeo(4, 2, BRICK), plastic('#6b5e52')); pl.position.set(x, .32, -9.5); scene.add(pl); bush(x, -9.5, 12, 1.4); }
+  { const tx = -12.5, tz = -9.6; for (let i = 0; i < 6; i++) trunks.push([tx, .72 + i * 1.2, tz]); for (let i = 0; i < 40; i++) { const a = R() * Math.PI * 2, r = R() * 3.2; leaves.push([tx + Math.cos(a) * r, 7.2 + R() * 3 - r * .3, tz + Math.sin(a) * r * .8, R() * 3, 1 + R() * .6]); } }
   scene.add(instanced(roundPlateGeo(.5, PLATE * 1.5, false), plastic('#3c8a3f'), leaves));
   scene.add(instanced(cylGeo(.45, 1.2, 14), plastic('#6b4a32'), trunks));
   const moss = []; for (let x = -70; x < 70; x += .9) if (R() < .35) moss.push([x, .72, -5.6 + (R() - .5) * .6, R() * 3, .7 + R() * .5]); scene.add(instanced(roundPlateGeo(.5, .3, false), plastic('#4a7d3c'), moss));

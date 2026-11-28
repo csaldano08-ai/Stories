@@ -14,15 +14,19 @@ DUR = 30.0; N = int(DUR * SR); rng = np.random.default_rng(3)
 def buf(): return np.zeros((N, 2), np.float32)
 ev = json.load(open(os.path.join(ROOT, 'events.json')))['ev']
 F = buf(); Am = buf()
+def mixs(*xs):   # sum sounds of different lengths
+    L = max(len(x) for x in xs); o = np.zeros(L, np.float32)
+    for x in xs: o[:len(x)] += x
+    return o
 def put(B, x, t, g=1., pan=0.): X.add(B, np.asarray(x, np.float32), t, g, pan)
 def brick_click(v=1.):   # short transient + resonances near 2.9 and 4.6 kHz
     d = .09; tt = X.t_(d); x = (np.sin(2 * np.pi * 2900 * tt) * .6 + np.sin(2 * np.pi * 4600 * tt) * .4) * np.exp(-tt * 70) + X.noise(d) * np.exp(-tt * 400) * .5
     return x * v * .5
-def step(v=1.): return X.bp(X.noise(.05), 900, 6000) * np.exp(-X.t_(.05) * 90) * .5 * v + brick_click(.25 * v)
+def step(v=1.): return mixs(X.bp(X.noise(.05), 900, 6000) * np.exp(-X.t_(.05) * 90) * .5 * v, brick_click(.25 * v))
 def servo(d=.3, f0=320, f1=520, v=1.):
     tt = X.t_(d); f = f0 + (f1 - f0) * tt / d; x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .3 + np.sin(2 * np.pi * np.cumsum(f * 2) / SR) * .2
     return X.bp(x, 250, 4000) * np.minimum(1, tt / .03) * np.minimum(1, (d - tt) / .05) * .25 * v
-def hinge(v=1.): return X.creak(.6) * .25 * v + brick_click(.5 * v)
+def hinge(v=1.): return mixs(X.creak(.6) * .25 * v, brick_click(.5 * v))
 def blip(v=1.): tt = X.t_(.07); return np.sin(2 * np.pi * 1900 * tt) * np.exp(-tt * 50) * .07 * v
 def sweep(d, f0, f1, v=.2):
     tt = X.t_(d); f = f0 * (f1 / f0) ** (tt / d); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, tt / .05) * np.minimum(1, (d - tt) / .2) * v
@@ -55,7 +59,7 @@ for e in ev:
 # ambience: drips (bright plinks + a tiny splash), a soft wind; a bird when the sun comes out
 for i in range(70):
     t = rng.uniform(0, DUR); tt = X.t_(.12); f = rng.uniform(1400, 3200)
-    d = np.sin(2 * np.pi * f * (1 + 2.5 * tt) * tt) * np.exp(-tt * 45) * .1 + X.bp(X.noise(.12), 2000, 8000) * np.exp(-tt * 60) * .03
+    d = mixs(np.sin(2 * np.pi * f * (1 + 2.5 * tt) * tt) * np.exp(-tt * 45) * .1, X.bp(X.noise(.12), 2000, 8000) * np.exp(-tt * 60) * .03)
     put(Am, d, t, rng.uniform(.3, .8), rng.uniform(-.7, .7))
 wind = X.lp(X.brown(DUR), 380) * .05; Am[:, 0] += wind[:N]; Am[:, 1] += np.roll(wind, 5000)[:N]
 for t0 in [28.0, 28.9]:

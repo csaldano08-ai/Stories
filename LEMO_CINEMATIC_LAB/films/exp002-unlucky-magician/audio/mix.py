@@ -19,8 +19,12 @@ rng = np.random.default_rng(5)
 
 # ———————— foley (synthesised by material) ————————
 F = buf()
+def mixs(*xs):   # sum sounds of different lengths
+    L = max(len(x) for x in xs); o = np.zeros(L, np.float32)
+    for x in xs: o[:len(x)] += x
+    return o
 def put(x, t, g=1., pan=0.): X.add(F, x.astype(np.float32), t, g, pan)
-def shoe(): return X.click(.55, .9) * .7 + X.thump(.5, 140) * .5          # a big rubber shoe on boards
+def shoe(): return mixs(X.click(.55, .9) * .7, X.thump(.5, 140) * .5)          # a big rubber shoe on boards
 def woodblock(p=1.0): return S.hit('woodblock', None, .7)
 def boing(f0=180, d=.6):
     tt = X.t_(d); f = f0 * (1 + .5 * np.exp(-tt * 8) * np.sin(2 * np.pi * 9 * tt)); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 4.5) * .6
@@ -50,7 +54,7 @@ for e in ev:
     elif k == 'hat_lift' or k == 'hat_on': put(X.bp(X.noise(.15), 300, 3000) * np.exp(-X.t_(.15) * 20), t, .5, .1)
     elif k == 'whoosh': put(X.whoosh(.3, .8), t, .55, .1)
     elif k == 'tap': put(woodblock(), t, .8, .15)
-    elif k == 'hat_down': put(X.thump(.6, 160) * .7 + X.click(.8, .5) * .3, t, .7, .2)
+    elif k == 'hat_down': put(mixs(X.thump(.6, 160) * .7, X.click(.8, .5) * .3), t, .7, .2)
     elif k == 'twirl': put(swish(), t, .3, .15)
     elif k == 'ding': pass   # in the score (glockenspiel)
     elif k == 'rustle': put(X.bp(X.noise(.4), 500, 5000) * np.exp(-X.t_(.4) * 6) * .4, t, .6, .2)
@@ -59,7 +63,7 @@ for e in ev:
     elif k == 'flutter': put(flutter(), t, .5, .1)
     elif k in ('pop', 'pop_small'): put(X.pop(.9 if k == 'pop' else .6), t, .8, .1)
     elif k == 'land': put(shoe() * 1.3, t, .7, -.1)
-    elif k == 'snatch': put(X.whoosh(.15, .9) + 0, t, .5, .2); put(boing(320, .3) * .5, t + .05, .4, .2)
+    elif k == 'snatch': put(X.whoosh(.15, .9), t, .5, .2); put(boing(320, .3) * .5, t + .05, .4, .2)
     elif k == 'swish': put(swish(.22), t, .45, .25)
     elif k == 'take': put(boing(120, .4), t, .4, -.1)
     elif k == 'zap': put(zapf(), t, .7, 0)
@@ -68,7 +72,7 @@ for e in ev:
     elif k == 'tick': pass   # woodblock ticks are in the foley below (the paws)
     elif k == 'hop': put(boing(260, .35) * .6, t, .5, .3)
     elif k == 'bow_small': put(X.creak(.4) * .3, t, .4, .3)
-    elif k == 'stomp': put(X.thump(1.0, 110) + X.click(.6, .6) * .4, t, .85, -.1)
+    elif k == 'stomp': put(mixs(X.thump(1.0, 110), X.click(.6, .6) * .4), t, .85, -.1)
 for t in [22.6, 23.0, 23.8, 24.15, 24.45, 24.6]: put(woodblock(), t, .55, -.1)   # each look at the paws: a tick
 # hard stops: everything holds its breath (no foley, no ambience inside the stop except the woodblock-free silence)
 for a, b in STOPS: A[int(a * SR):int(b * SR)] = 0
@@ -78,7 +82,7 @@ Mu = sf.read(os.path.join(HERE, 'stems', 'music.wav'), dtype='float32')[0][:N]
 if len(Mu) < N: Mu = np.pad(Mu, ((0, N - len(Mu)), (0, 0)))
 
 # ———————— voices ————————
-Dg = buf(); LINES = [('mag_L1', 6.0), ('mag_L2', 16.4), ('rab_L3', 26.5)]
+Dg = buf(); LINES = [('mag_L1', 5.85), ('mag_L2', 16.4), ('rab_L3', 26.5)]
 vdir = os.path.join(ROOT, 'voices'); duck = np.ones(N, np.float32)
 for vid, t in LINES:
     p = os.path.join(vdir, vid + '.wav')
@@ -95,7 +99,8 @@ k = int(.08 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same').astype(np.fl
 Mu = Mu * duck[:, None]
 # period band-limit on music + foley (no noise added)
 Mu = band(Mu, 90, 9000); F = band(F, 70, 10000)
-for a, b in STOPS: Mu[int(a * SR):int(b * SR)] = 0; F[int(a * SR):int(b * SR)] = 0
+for a, b in STOPS: Mu[int(a * SR):int(b * SR)] = 0
+F[int(STOPS[0][0] * SR):int(STOPS[0][1] * SR)] = 0   # the second stop keeps only the woodblock ticks of the paw looks
 os.makedirs(os.path.join(HERE, 'stems'), exist_ok=True)
 for name, x in [('dialogue', Dg), ('music_mixed', Mu), ('foley', F), ('ambience', A)]: sf.write(os.path.join(HERE, 'stems', name + '.wav'), x, SR, subtype='FLOAT')
 mix = Dg * 1.0 + Mu * .62 + F * .75 + A * .8

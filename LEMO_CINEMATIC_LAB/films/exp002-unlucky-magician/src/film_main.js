@@ -36,9 +36,9 @@ function camAt(t) {
   if (sh === 'S4a') return { x: 1360, y: 610, z: 1.75 };
   if (sh === 'S4b') return { x: 1200, y: 452, z: lerp(2.55, 2.75, seg(t, 16, 18)) };
   if (sh === 'S4c') return { x: 1290, y: 600, z: 1.1 };
-  if (sh === 'S5') return { x: 1270, y: 620, z: lerp(1.2, 1.32, E.io(seg(t, 22, 25))) };
-  const u = E.io(seg(t, 25.2, 27.4));
-  return { x: lerp(1290, 1200, u), y: lerp(640, 590, u), z: lerp(1.32, .66, u) };
+  if (sh === 'S5') return { x: lerp(1280, 1250, E.io(seg(t, 22, 25))), y: lerp(640, 700, E.io(seg(t, 22, 25))), z: lerp(1.3, 1.62, E.io(seg(t, 22, 25))) };
+  const u = E.io(seg(t, 25.2, 27.2));   // pull back to a packed medium-full (faces must still read), the audience heads in the foreground
+  return { x: lerp(1300, 1320, u), y: lerp(660, 690, u), z: lerp(1.45, .88, u) };
 }
 const camM = c => [c.z, 0, 0, c.z, 960 - c.x * c.z, 540 - c.y * c.z];
 

@@ -1,0 +1,1330 @@
+{
+ "mag_bm_lewis__L1": {
+  "character": "mag_bm_lewis",
+  "text": "[dramatic] Ladies and gentlemen... prepare to be amazed!",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/mag_bm_lewis__L1_s1.wav",
+    "gen_s": 120.63,
+    "rtf": 35.9,
+    "asr": "Ladies and gentlemen, prepare to be amazed.",
+    "asr_logprob": -0.373,
+    "word_match": 1.0,
+    "sim": 0.899,
+    "pass": true,
+    "score": 13.324,
+    "words": [
+     [
+      " Ladies",
+      0.0,
+      0.54
+     ],
+     [
+      " and",
+      0.54,
+      0.78
+     ],
+     [
+      " gentlemen,",
+      0.78,
+      1.3
+     ],
+     [
+      " prepare",
+      1.72,
+      1.98
+     ],
+     [
+      " to",
+      1.98,
+      2.22
+     ],
+     [
+      " be",
+      2.22,
+      2.34
+     ],
+     [
+      " amazed.",
+      2.34,
+      2.82
+     ]
+    ],
+    "dur": 3.36,
+    "peak_db": -7.142,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -20.979,
+    "pause_floor_db": -80.849,
+    "pause_hf_ratio": 0.008,
+    "speech_t0": 0.15,
+    "speech_t1": 3.01,
+    "tail_db": -104.74,
+    "truncated": false,
+    "f0_median": 113.152,
+    "f0_spread_st": 9.439
+   },
+   {
+    "seed": 2,
+    "file": "takes/mag_bm_lewis__L1_s2.wav",
+    "gen_s": 5.94,
+    "rtf": 1.83,
+    "asr": "Ladies and gentlemen prepare to be amazed",
+    "asr_logprob": -0.342,
+    "word_match": 1.0,
+    "sim": 0.894,
+    "pass": true,
+    "score": 13.339,
+    "words": [
+     [
+      " Ladies",
+      0.0,
+      0.5
+     ],
+     [
+      " and",
+      0.5,
+      0.8
+     ],
+     [
+      " gentlemen",
+      0.8,
+      1.22
+     ],
+     [
+      " prepare",
+      1.22,
+      1.94
+     ],
+     [
+      " to",
+      1.94,
+      2.14
+     ],
+     [
+      " be",
+      2.14,
+      2.28
+     ],
+     [
+      " amazed",
+      2.28,
+      2.66
+     ]
+    ],
+    "dur": 3.24,
+    "peak_db": -8.598,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.475,
+    "pause_floor_db": -102.501,
+    "pause_hf_ratio": 0.004,
+    "speech_t0": 0.12,
+    "speech_t1": 2.88,
+    "tail_db": -104.829,
+    "truncated": false,
+    "f0_median": 111.634,
+    "f0_spread_st": 8.672
+   },
+   {
+    "seed": 3,
+    "file": "takes/mag_bm_lewis__L1_s3.wav",
+    "gen_s": 6.18,
+    "rtf": 1.8,
+    "asr": "Ladies and gentlemen, prepare to be amazed.",
+    "asr_logprob": -0.381,
+    "word_match": 1.0,
+    "sim": 0.882,
+    "pass": true,
+    "score": 13.266,
+    "words": [
+     [
+      " Ladies",
+      0.0,
+      0.58
+     ],
+     [
+      " and",
+      0.58,
+      0.82
+     ],
+     [
+      " gentlemen,",
+      0.82,
+      1.24
+     ],
+     [
+      " prepare",
+      1.72,
+      2.0
+     ],
+     [
+      " to",
+      2.0,
+      2.38
+     ],
+     [
+      " be",
+      2.38,
+      2.5
+     ],
+     [
+      " amazed.",
+      2.5,
+      2.96
+     ]
+    ],
+    "dur": 3.44,
+    "peak_db": -4.362,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -19.586,
+    "pause_floor_db": -82.169,
+    "pause_hf_ratio": 0.004,
+    "speech_t0": 0.24,
+    "speech_t1": 3.11,
+    "tail_db": -104.747,
+    "truncated": false,
+    "f0_median": 123.14,
+    "f0_spread_st": 9.676
+   }
+  ]
+ },
+ "mag_bm_lewis__L2": {
+  "character": "mag_bm_lewis",
+  "text": "[fear] Wait! Don't touch that!",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/mag_bm_lewis__L2_s1.wav",
+    "gen_s": 3.86,
+    "rtf": 2.3,
+    "asr": "Wait, don't touch that.",
+    "asr_logprob": -0.54,
+    "word_match": 1.0,
+    "sim": 0.838,
+    "pass": true,
+    "score": 12.599,
+    "words": [
+     [
+      " Wait,",
+      0.0,
+      0.3
+     ],
+     [
+      " don't",
+      0.6,
+      0.82
+     ],
+     [
+      " touch",
+      0.82,
+      0.98
+     ],
+     [
+      " that.",
+      0.98,
+      1.24
+     ]
+    ],
+    "dur": 1.68,
+    "peak_db": -11.475,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -26.075,
+    "pause_floor_db": -78.432,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.11,
+    "speech_t1": 1.24,
+    "tail_db": -104.82,
+    "truncated": false,
+    "f0_median": 98.562,
+    "f0_spread_st": 4.99
+   },
+   {
+    "seed": 2,
+    "file": "takes/mag_bm_lewis__L2_s2.wav",
+    "gen_s": 4.49,
+    "rtf": 2.39,
+    "asr": "Wait, don't touch that.",
+    "asr_logprob": -0.446,
+    "word_match": 1.0,
+    "sim": 0.867,
+    "pass": true,
+    "score": 12.805,
+    "words": [
+     [
+      " Wait,",
+      0.0,
+      0.34
+     ],
+     [
+      " don't",
+      0.7,
+      1.0
+     ],
+     [
+      " touch",
+      1.0,
+      1.16
+     ],
+     [
+      " that.",
+      1.16,
+      1.48
+     ]
+    ],
+    "dur": 1.88,
+    "peak_db": -10.13,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -25.522,
+    "pause_floor_db": -101.201,
+    "pause_hf_ratio": 0.006,
+    "speech_t0": 0.11,
+    "speech_t1": 1.53,
+    "tail_db": -104.826,
+    "truncated": false,
+    "f0_median": 88.372,
+    "f0_spread_st": 5.203
+   },
+   {
+    "seed": 3,
+    "file": "takes/mag_bm_lewis__L2_s3.wav",
+    "gen_s": 4.0,
+    "rtf": 2.13,
+    "asr": "Wait, don't touch that.",
+    "asr_logprob": -0.451,
+    "word_match": 1.0,
+    "sim": 0.773,
+    "pass": false,
+    "score": 12.868,
+    "words": [
+     [
+      " Wait,",
+      0.0,
+      0.32
+     ],
+     [
+      " don't",
+      0.68,
+      1.04
+     ],
+     [
+      " touch",
+      1.04,
+      1.2
+     ],
+     [
+      " that.",
+      1.2,
+      1.48
+     ]
+    ],
+    "dur": 1.88,
+    "peak_db": -10.737,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -25.057,
+    "pause_floor_db": -79.642,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.11,
+    "speech_t1": 1.54,
+    "tail_db": -104.807,
+    "truncated": false,
+    "f0_median": 110.521,
+    "f0_spread_st": 9.823
+   }
+  ]
+ },
+ "mag_bm_george__L1": {
+  "character": "mag_bm_george",
+  "text": "[dramatic] Ladies and gentlemen... prepare to be amazed!",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_bm_george.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/mag_bm_george__L1_s1.wav",
+    "gen_s": 6.21,
+    "rtf": 1.81,
+    "asr": "Ladies and gentlemen, prepare to be amazed.",
+    "asr_logprob": -0.323,
+    "word_match": 1.0,
+    "sim": 0.9,
+    "pass": true,
+    "score": 13.376,
+    "words": [
+     [
+      " Ladies",
+      0.0,
+      0.46
+     ],
+     [
+      " and",
+      0.46,
+      0.68
+     ],
+     [
+      " gentlemen,",
+      0.68,
+      1.08
+     ],
+     [
+      " prepare",
+      1.66,
+      1.96
+     ],
+     [
+      " to",
+      1.96,
+      2.28
+     ],
+     [
+      " be",
+      2.28,
+      2.4
+     ],
+     [
+      " amazed.",
+      2.4,
+      2.88
+     ]
+    ],
+    "dur": 3.44,
+    "peak_db": -12.729,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.014,
+    "pause_floor_db": -97.975,
+    "pause_hf_ratio": 0.021,
+    "speech_t0": 0.12,
+    "speech_t1": 3.15,
+    "tail_db": -104.808,
+    "truncated": false,
+    "f0_median": 130.145,
+    "f0_spread_st": 9.081
+   },
+   {
+    "seed": 2,
+    "file": "takes/mag_bm_george__L1_s2.wav",
+    "gen_s": 6.02,
+    "rtf": 1.83,
+    "asr": "Ladies and gentlemen, prepare to be amazed.",
+    "asr_logprob": -0.33,
+    "word_match": 1.0,
+    "sim": 0.899,
+    "pass": true,
+    "score": 13.365,
+    "words": [
+     [
+      " Ladies",
+      0.0,
+      0.5
+     ],
+     [
+      " and",
+      0.5,
+      0.84
+     ],
+     [
+      " gentlemen,",
+      0.84,
+      1.2
+     ],
+     [
+      " prepare",
+      1.68,
+      1.96
+     ],
+     [
+      " to",
+      1.96,
+      2.2
+     ],
+     [
+      " be",
+      2.2,
+      2.34
+     ],
+     [
+      " amazed.",
+      2.34,
+      2.82
+     ]
+    ],
+    "dur": 3.28,
+    "peak_db": -10.687,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.793,
+    "pause_floor_db": -88.42,
+    "pause_hf_ratio": 0.023,
+    "speech_t0": 0.12,
+    "speech_t1": 3.0,
+    "tail_db": -104.742,
+    "truncated": false,
+    "f0_median": 118.765,
+    "f0_spread_st": 8.504
+   },
+   {
+    "seed": 3,
+    "file": "takes/mag_bm_george__L1_s3.wav",
+    "gen_s": 5.75,
+    "rtf": 1.82,
+    "asr": "Ladies and gentlemen, prepare to be amazed.",
+    "asr_logprob": -0.344,
+    "word_match": 1.0,
+    "sim": 0.88,
+    "pass": true,
+    "score": 12.965,
+    "words": [
+     [
+      " Ladies",
+      0.0,
+      0.46
+     ],
+     [
+      " and",
+      0.46,
+      0.82
+     ],
+     [
+      " gentlemen,",
+      0.82,
+      1.2
+     ],
+     [
+      " prepare",
+      1.54,
+      1.88
+     ],
+     [
+      " to",
+      1.88,
+      2.18
+     ],
+     [
+      " be",
+      2.18,
+      2.3
+     ],
+     [
+      " amazed.",
+      2.3,
+      2.72
+     ]
+    ],
+    "dur": 3.16,
+    "peak_db": -12.411,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -21.176,
+    "pause_floor_db": -79.685,
+    "pause_hf_ratio": 0.011,
+    "speech_t0": 0.04,
+    "speech_t1": 2.89,
+    "tail_db": -101.272,
+    "truncated": false,
+    "f0_median": 137.131,
+    "f0_spread_st": 5.352
+   }
+  ]
+ },
+ "mag_bm_george__L2": {
+  "character": "mag_bm_george",
+  "text": "[fear] Wait! Don't touch that!",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_bm_george.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 3,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/mag_bm_george__L2_s1.wav",
+    "gen_s": 3.66,
+    "rtf": 2.35,
+    "asr": "Wait, don't touch that.",
+    "asr_logprob": -0.385,
+    "word_match": 1.0,
+    "sim": 0.82,
+    "pass": true,
+    "score": 13.016,
+    "words": [
+     [
+      " Wait,",
+      0.0,
+      0.26
+     ],
+     [
+      " don't",
+      0.58,
+      0.76
+     ],
+     [
+      " touch",
+      0.76,
+      0.92
+     ],
+     [
+      " that.",
+      0.92,
+      1.18
+     ]
+    ],
+    "dur": 1.56,
+    "peak_db": -12.385,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.631,
+    "pause_floor_db": -87.364,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.07,
+    "speech_t1": 1.24,
+    "tail_db": -104.825,
+    "truncated": false,
+    "f0_median": 133.589,
+    "f0_spread_st": 7.52
+   },
+   {
+    "seed": 2,
+    "file": "takes/mag_bm_george__L2_s2.wav",
+    "gen_s": 3.99,
+    "rtf": 2.32,
+    "asr": "Wait, don't touch that.",
+    "asr_logprob": -0.403,
+    "word_match": 1.0,
+    "sim": 0.799,
+    "pass": false,
+    "score": 12.89,
+    "words": [
+     [
+      " Wait,",
+      0.0,
+      0.28
+     ],
+     [
+      " don't",
+      0.64,
+      0.94
+     ],
+     [
+      " touch",
+      0.94,
+      1.08
+     ],
+     [
+      " that.",
+      1.08,
+      1.34
+     ]
+    ],
+    "dur": 1.72,
+    "peak_db": -12.199,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.702,
+    "pause_floor_db": -98.388,
+    "pause_hf_ratio": 0.071,
+    "speech_t0": 0.09,
+    "speech_t1": 1.4,
+    "tail_db": -104.689,
+    "truncated": false,
+    "f0_median": 142.909,
+    "f0_spread_st": 7.174
+   },
+   {
+    "seed": 3,
+    "file": "takes/mag_bm_george__L2_s3.wav",
+    "gen_s": 4.2,
+    "rtf": 2.19,
+    "asr": "Wait, don't touch that.",
+    "asr_logprob": -0.454,
+    "word_match": 1.0,
+    "sim": 0.825,
+    "pass": true,
+    "score": 13.021,
+    "words": [
+     [
+      " Wait,",
+      0.0,
+      0.3
+     ],
+     [
+      " don't",
+      0.72,
+      1.04
+     ],
+     [
+      " touch",
+      1.04,
+      1.22
+     ],
+     [
+      " that.",
+      1.22,
+      1.54
+     ]
+    ],
+    "dur": 1.92,
+    "peak_db": -12.886,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.732,
+    "pause_floor_db": -100.284,
+    "pause_hf_ratio": 0.022,
+    "speech_t0": 0.08,
+    "speech_t1": 1.59,
+    "tail_db": -104.835,
+    "truncated": false,
+    "f0_median": 130.71,
+    "f0_spread_st": 8.347
+   }
+  ]
+ },
+ "mag_am_fenrir__L1": {
+  "character": "mag_am_fenrir",
+  "text": "[dramatic] Ladies and gentlemen... prepare to be amazed!",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_am_fenrir.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/mag_am_fenrir__L1_s1.wav",
+    "gen_s": 5.62,
+    "rtf": 1.86,
+    "asr": "Ladies and gentlemen, prepare to be amazed.",
+    "asr_logprob": -0.45,
+    "word_match": 1.0,
+    "sim": 0.864,
+    "pass": true,
+    "score": 13.141,
+    "words": [
+     [
+      " Ladies",
+      0.0,
+      0.4
+     ],
+     [
+      " and",
+      0.4,
+      0.84
+     ],
+     [
+      " gentlemen,",
+      0.84,
+      1.24
+     ],
+     [
+      " prepare",
+      1.86,
+      1.88
+     ],
+     [
+      " to",
+      1.88,
+      2.1
+     ],
+     [
+      " be",
+      2.1,
+      2.24
+     ],
+     [
+      " amazed.",
+      2.24,
+      2.64
+     ]
+    ],
+    "dur": 3.02,
+    "peak_db": -9.659,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.945,
+    "pause_floor_db": -79.86,
+    "pause_hf_ratio": 0.008,
+    "speech_t0": 0.1,
+    "speech_t1": 2.79,
+    "tail_db": -104.841,
+    "truncated": false,
+    "f0_median": 137.356,
+    "f0_spread_st": 14.513
+   },
+   {
+    "seed": 2,
+    "file": "takes/mag_am_fenrir__L1_s2.wav",
+    "gen_s": 6.12,
+    "rtf": 1.71,
+    "asr": "Ladies and gentlemen, prepare to be amazed.",
+    "asr_logprob": -0.392,
+    "word_match": 1.0,
+    "sim": 0.879,
+    "pass": true,
+    "score": 13.244,
+    "words": [
+     [
+      " Ladies",
+      0.0,
+      0.7
+     ],
+     [
+      " and",
+      0.7,
+      1.06
+     ],
+     [
+      " gentlemen,",
+      1.06,
+      1.56
+     ],
+     [
+      " prepare",
+      1.94,
+      2.18
+     ],
+     [
+      " to",
+      2.18,
+      2.44
+     ],
+     [
+      " be",
+      2.44,
+      2.6
+     ],
+     [
+      " amazed.",
+      2.6,
+      2.98
+     ]
+    ],
+    "dur": 3.58,
+    "peak_db": -7.169,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.586,
+    "pause_floor_db": -77.53,
+    "pause_hf_ratio": 0.022,
+    "speech_t0": 0.35,
+    "speech_t1": 3.23,
+    "tail_db": -104.815,
+    "truncated": false,
+    "f0_median": 136.357,
+    "f0_spread_st": 10.68
+   },
+   {
+    "seed": 3,
+    "file": "takes/mag_am_fenrir__L1_s3.wav",
+    "gen_s": 5.44,
+    "rtf": 1.88,
+    "asr": "Ladies and Gentlemen, Prepare to be amazed!",
+    "asr_logprob": -0.459,
+    "word_match": 1.0,
+    "sim": 0.858,
+    "pass": true,
+    "score": 13.116,
+    "words": [
+     [
+      " Ladies",
+      0.0,
+      0.5
+     ],
+     [
+      " and",
+      0.5,
+      0.78
+     ],
+     [
+      " Gentlemen,",
+      0.78,
+      1.32
+     ],
+     [
+      " Prepare",
+      1.7,
+      1.72
+     ],
+     [
+      " to",
+      1.72,
+      1.92
+     ],
+     [
+      " be",
+      1.92,
+      2.04
+     ],
+     [
+      " amazed!",
+      2.04,
+      2.34
+     ]
+    ],
+    "dur": 2.9,
+    "peak_db": -8.799,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.752,
+    "pause_floor_db": -80.806,
+    "pause_hf_ratio": 0.009,
+    "speech_t0": 0.22,
+    "speech_t1": 2.58,
+    "tail_db": -100.265,
+    "truncated": false,
+    "f0_median": 141.556,
+    "f0_spread_st": 8.181
+   }
+  ]
+ },
+ "mag_am_fenrir__L2": {
+  "character": "mag_am_fenrir",
+  "text": "[fear] Wait! Don't touch that!",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_am_fenrir.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/mag_am_fenrir__L2_s1.wav",
+    "gen_s": 3.69,
+    "rtf": 2.28,
+    "asr": "Wait. Don't touch that.",
+    "asr_logprob": -0.428,
+    "word_match": 1.0,
+    "sim": 0.792,
+    "pass": true,
+    "score": 12.948,
+    "words": [
+     [
+      " Wait.",
+      0.0,
+      0.28
+     ],
+     [
+      " Don't",
+      0.64,
+      0.86
+     ],
+     [
+      " touch",
+      0.86,
+      0.98
+     ],
+     [
+      " that.",
+      0.98,
+      1.26
+     ]
+    ],
+    "dur": 1.62,
+    "peak_db": -5.161,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.735,
+    "pause_floor_db": -80.287,
+    "pause_hf_ratio": 0.072,
+    "speech_t0": 0.07,
+    "speech_t1": 1.26,
+    "tail_db": -104.83,
+    "truncated": false,
+    "f0_median": 120.061,
+    "f0_spread_st": 8.459
+   },
+   {
+    "seed": 2,
+    "file": "takes/mag_am_fenrir__L2_s2.wav",
+    "gen_s": 3.72,
+    "rtf": 2.35,
+    "asr": "Wait, don't touch that.",
+    "asr_logprob": -0.552,
+    "word_match": 1.0,
+    "sim": 0.804,
+    "pass": true,
+    "score": 12.861,
+    "words": [
+     [
+      " Wait,",
+      0.0,
+      0.28
+     ],
+     [
+      " don't",
+      0.58,
+      0.84
+     ],
+     [
+      " touch",
+      0.84,
+      0.98
+     ],
+     [
+      " that.",
+      0.98,
+      1.24
+     ]
+    ],
+    "dur": 1.58,
+    "peak_db": -6.876,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.482,
+    "pause_floor_db": -74.834,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.09,
+    "speech_t1": 1.29,
+    "tail_db": -85.9,
+    "truncated": false,
+    "f0_median": 127.288,
+    "f0_spread_st": 10.627
+   },
+   {
+    "seed": 3,
+    "file": "takes/mag_am_fenrir__L2_s3.wav",
+    "gen_s": 3.94,
+    "rtf": 2.16,
+    "asr": "Wait, don't touch that.",
+    "asr_logprob": -0.491,
+    "word_match": 1.0,
+    "sim": 0.787,
+    "pass": false,
+    "score": 12.87,
+    "words": [
+     [
+      " Wait,",
+      0.0,
+      0.34
+     ],
+     [
+      " don't",
+      0.78,
+      1.02
+     ],
+     [
+      " touch",
+      1.02,
+      1.18
+     ],
+     [
+      " that.",
+      1.18,
+      1.46
+     ]
+    ],
+    "dur": 1.82,
+    "peak_db": -7.803,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.462,
+    "pause_floor_db": -76.691,
+    "pause_hf_ratio": 0.003,
+    "speech_t0": 0.1,
+    "speech_t1": 1.46,
+    "tail_db": -89.569,
+    "truncated": false,
+    "f0_median": 162.051,
+    "f0_spread_st": 14.552
+   }
+  ]
+ },
+ "rab_am_puck__L3": {
+  "character": "rab_am_puck",
+  "text": "[happy] Thank you!",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_am_puck.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/rab_am_puck__L3_s1.wav",
+    "gen_s": 2.64,
+    "rtf": 2.81,
+    "asr": "Thank you.",
+    "asr_logprob": -0.682,
+    "word_match": 1.0,
+    "sim": 0.662,
+    "pass": true,
+    "score": 12.304,
+    "words": [
+     [
+      " Thank",
+      0.0,
+      0.3
+     ],
+     [
+      " you.",
+      0.3,
+      0.6
+     ]
+    ],
+    "dur": 0.94,
+    "peak_db": -12.191,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.235,
+    "pause_floor_db": -72.656,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.08,
+    "speech_t1": 0.65,
+    "tail_db": -99.901,
+    "truncated": false,
+    "f0_median": 112.203,
+    "f0_spread_st": 11.026
+   },
+   {
+    "seed": 2,
+    "file": "takes/rab_am_puck__L3_s2.wav",
+    "gen_s": 2.78,
+    "rtf": 3.09,
+    "asr": "Thank you.",
+    "asr_logprob": -0.58,
+    "word_match": 1.0,
+    "sim": 0.685,
+    "pass": true,
+    "score": 11.953,
+    "words": [
+     [
+      " Thank",
+      0.0,
+      0.36
+     ],
+     [
+      " you.",
+      0.36,
+      0.64
+     ]
+    ],
+    "dur": 0.9,
+    "peak_db": -10.517,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -21.533,
+    "pause_floor_db": -65.845,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.18,
+    "speech_t1": 0.68,
+    "tail_db": -76.042,
+    "truncated": false,
+    "f0_median": 136.979,
+    "f0_spread_st": 3.834
+   },
+   {
+    "seed": 3,
+    "file": "takes/rab_am_puck__L3_s3.wav",
+    "gen_s": 3.19,
+    "rtf": 2.31,
+    "asr": "Hit thank you.",
+    "asr_logprob": -0.774,
+    "word_match": 0.5,
+    "sim": 0.686,
+    "pass": false,
+    "score": 2.284,
+    "words": [
+     [
+      " Hit",
+      0.0,
+      0.46
+     ],
+     [
+      " thank",
+      0.46,
+      0.74
+     ],
+     [
+      " you.",
+      0.74,
+      1.14
+     ]
+    ],
+    "dur": 1.38,
+    "peak_db": -10.781,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -20.355,
+    "pause_floor_db": -64.173,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.3,
+    "speech_t1": 1.22,
+    "tail_db": -79.742,
+    "truncated": false,
+    "f0_median": 124.866,
+    "f0_spread_st": 23.977
+   }
+  ]
+ },
+ "rab_af_bella__L3": {
+  "character": "rab_af_bella",
+  "text": "[happy] Thank you!",
+  "model": "nano",
+  "ref": "../../../../shared/audio_references/kokoro_src/kref_af_bella.wav",
+  "params": {
+   "temperature": 0.78,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 3,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/rab_af_bella__L3_s1.wav",
+    "gen_s": 3.09,
+    "rtf": 2.86,
+    "asr": "Thank you.",
+    "asr_logprob": -0.551,
+    "word_match": 1.0,
+    "sim": 0.669,
+    "pass": true,
+    "score": 12.455,
+    "words": [
+     [
+      " Thank",
+      0.0,
+      0.32
+     ],
+     [
+      " you.",
+      0.32,
+      0.7
+     ]
+    ],
+    "dur": 1.08,
+    "peak_db": -12.365,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -26.114,
+    "pause_floor_db": -80.779,
+    "pause_hf_ratio": 0.009,
+    "speech_t0": 0.11,
+    "speech_t1": 0.8,
+    "tail_db": -80.332,
+    "truncated": false,
+    "f0_median": 212.203,
+    "f0_spread_st": 9.718
+   },
+   {
+    "seed": 2,
+    "file": "takes/rab_af_bella__L3_s2.wav",
+    "gen_s": 2.99,
+    "rtf": 3.25,
+    "asr": "Thank you.",
+    "asr_logprob": -0.574,
+    "word_match": 1.0,
+    "sim": 0.637,
+    "pass": true,
+    "score": 12.338,
+    "words": [
+     [
+      " Thank",
+      0.0,
+      0.26
+     ],
+     [
+      " you.",
+      0.26,
+      0.62
+     ]
+    ],
+    "dur": 0.92,
+    "peak_db": -14.837,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -28.467,
+    "pause_floor_db": -81.464,
+    "pause_hf_ratio": 0.003,
+    "speech_t0": 0.1,
+    "speech_t1": 0.7,
+    "tail_db": -80.046,
+    "truncated": false,
+    "f0_median": 219.274,
+    "f0_spread_st": 8.88
+   },
+   {
+    "seed": 3,
+    "file": "takes/rab_af_bella__L3_s3.wav",
+    "gen_s": 3.43,
+    "rtf": 2.68,
+    "asr": "Thank you.",
+    "asr_logprob": -0.431,
+    "word_match": 1.0,
+    "sim": 0.68,
+    "pass": true,
+    "score": 12.608,
+    "words": [
+     [
+      " Thank",
+      0.0,
+      0.5
+     ],
+     [
+      " you.",
+      0.5,
+      0.8
+     ]
+    ],
+    "dur": 1.28,
+    "peak_db": -12.119,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.548,
+    "pause_floor_db": -79.749,
+    "pause_hf_ratio": 0.008,
+    "speech_t0": 0.34,
+    "speech_t1": 0.93,
+    "tail_db": -80.429,
+    "truncated": false,
+    "f0_median": 206.885,
+    "f0_spread_st": 7.996
+   }
+  ]
+ }
+}

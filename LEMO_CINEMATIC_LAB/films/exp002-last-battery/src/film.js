@@ -13,7 +13,7 @@ const eio = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2
 const lv = (a, b, u) => a.map((x, i) => lerp(x, b[i], u)), twos = t => Math.floor(t * 15 + 1e-6) / 15;
 export const DUR = 30, GY = .39;
 export const LINES = [{ id: 'rob_L1', t: 8.3, text: 'Hey... can you hear me?' }, { id: 'rob_L2', t: 14.1, text: "It's okay... you can have mine." }];
-export const SUBS = [[8.2, 10.6, 'Hey... can you hear me?'], [14.0, 17.2, "It's okay... you can have mine."]];
+export const SUBS = [[8.2, 10.85, 'Hey... can you hear me?'], [14.0, 18.15, "It's okay... you can have mine."]];
 export const SHOTS = [[0, 5, 'S1'], [5, 10, 'S2'], [10, 17, 'S3'], [17, 22, 'S4'], [22, 27, 'S5'], [27, 30, 'S6']];
 const shotAt = t => SHOTS.find(s => t >= s[0] && t < s[1]) || SHOTS[5];
 
@@ -29,12 +29,24 @@ export async function setupFilm({ scene, camera, post, robot, dog, battery }) {
   const DOG0 = { p: [1.6, -4.95], yaw: Math.PI / 2 };
   const CONN0 = [-6.0, GY + .26, -6.2];
   const T2 = 2 * Math.PI;   // the dog turns away from the robot (through -z), so yaws keep increasing
-  const DP = makePath(DOG0, [{ turn: 1.5 * Math.PI }, { to: [-3.4, -6.2] }, { turn: .25 + T2 }, { to: [-2.55, -2.45] }, { turn: Math.PI / 2 + T2 }, { to: [-2.25, -2.45] }, { to: [-3.0, -2.45] }, { turn: 2.74 + T2 }, { to: [-1.2, -6.7] }, { turn: 1.37 + T2 }, { to: [1.55, -6.15] }, { turn: T2 }], 1.1);
+  // first a few steps forward (away from the kneeling robot), then the turn, so the tail never sweeps through the robot
+  const DP = makePath(DOG0, [{ to: [5.4, -4.95] }, { turn: 1.5 * Math.PI }, { to: [-3.4, -6.4] }, { turn: .25 + T2 }, { to: [-2.55, -2.45] }, { turn: Math.PI / 2 + T2 }, { to: [-2.25, -2.45] }, { to: [-3.0, -2.45] }, { turn: 2.74 + T2 }, { to: [-1.2, -6.9] }, { turn: 1.37 + T2 }, { to: [1.55, -6.6] }, { turn: T2 }], 1.1);
   // travel keys: turn 20.6–21.1, run to the connector 21.1–22.5, (bite), turn 23.0–23.45, carry 23.45–24.9, square up 24.9–25.1,
   // push the plug home 25.1–25.6, back off 26.0–26.6, walk round to the robot's front 27.1–28.4
   const dS = DP.ss.slice(1);
-  const dTravel = t => travel(t, [[20.6, 0], [21.1, dS[0]], [22.5, dS[1], 'lin'], [23.0, dS[1]], [23.45, dS[2]], [24.9, dS[3], 'lin'], [25.1, dS[4]], [25.6, dS[5], 'out'], [26.0, dS[5]], [26.6, dS[6]], [27.1, dS[6]], [27.4, dS[7]], [27.95, dS[8], 'lin'], [28.15, dS[9]], [28.6, dS[10], 'lin'], [28.85, dS[11]]]);
+  const dTravel = t => travel(t, [[20.3, 0], [21.0, dS[0]], [21.7, dS[1]], [22.9, dS[2], 'lin'], [23.3, dS[2]], [23.75, dS[3]], [25.0, dS[4], 'lin'], [25.15, dS[5]], [25.6, dS[6], 'out'], [26.0, dS[6]], [26.6, dS[7]], [27.1, dS[7]], [27.4, dS[8]], [27.95, dS[9], 'lin'], [28.15, dS[10]], [28.6, dS[11], 'lin'], [28.85, dS[12]]]);
 
+  // ———————— the battery's journey (one object): robot bay → popped out → claw → dog bay ————————
+  const TG = 184 / 15, TREL = 217 / 15;   // grip and release, on drawings of the twos
+  const batLocal = t => V(0, .78, .55 + .85 * eo(seg(t, 11.85, 12.0)));   // the spring pushes it out of the bay when the hatch is open
+  let GRIP_V = V(0, 1.4 + R.palm + .6, 0), B_TG = null, DOGBAY = null;
+  function batteryTarget(t) {   // where the battery origin (its bottom centre) must be, in world space
+    if (t < TG || !B_TG) { return robot.torso.localToWorld(batLocal(t)); }
+    const lift = eio(seg(t, TG, 12.9)), look = eio(seg(t, 12.9, 13.4)), carry = eio(seg(t, 13.6, 14.1)), lower = eio(seg(t, 14.1, TREL));
+    const up1 = B_TG.clone().add(V(0, 1.0, -.5)), up2 = DOGBAY.clone().add(V(-.5, 2.6, 1.0)), over = DOGBAY.clone().add(V(0, 1.7, 0));
+    let p = B_TG.clone().lerp(up1, lift); if (look > 0) p = up1.clone().lerp(up2, look); if (carry > 0) p = up2.clone().lerp(over, carry); if (lower > 0) p = over.clone().lerp(DOGBAY, lower);
+    return p;
+  }
   // ———————— the robot ————————
   const pel = R.standPelvis;
   function robotPose(t) {
@@ -62,41 +74,45 @@ export async function setupFilm({ scene, camera, post, robot, dog, battery }) {
     const Lst = [kx + R.hipX, 0, kz], Rst = [kx - R.hipX, 0, kz], Lk = [kx + R.hipX, 0, kz - 1.25], Rk = [kx - R.hipX, 0, kz + 2.15];
     const lf = lv(Lst, Lk, stepF); lf[1] = .45 * Math.sin(Math.PI * stepF); const rf = lv(Rst, Rk, stepB); rf[1] = .35 * Math.sin(Math.PI * stepB);
     let slump = eio(seg(t, 15.8, 17.0)) * (1 - eio(seg(t, 26.6, 27.6)));
-    const lean = .32 + .12 * eio(seg(t, 12.9, 13.4)) * (1 - eio(seg(t, 15.0, 15.8))) + .18 * slump;
-    P.pelvis = [kx, lerp(pel - .14, 2.25, k) - .35 * slump, kz + .35 * k];
+    const transfer = eio(seg(t, 12.9, 13.4)) * (1 - eio(seg(t, 15.0, 15.8))), touchLean = eio(seg(t, 8.0, 8.6)) * (1 - eio(seg(t, 9.6, 10.0)));
+    const lean = .32 + .3 * transfer + .14 * touchLean + .18 * slump;
+    P.pelvis = [kx, lerp(pel - .14, 2.25, k) - .35 * slump - .35 * transfer, kz + .35 * k];
     P.body = { yaw: Math.PI, pitch: lerp(.07, lean, k), roll: -.08 * slump };
     P.feet = { L: { p: lf, yaw: Math.PI }, R: { p: rf, yaw: Math.PI, pitch: -.35 * stepB } };
     robot.pose({ ...P, hands: {} });   // pose once to read the torso frame for handles and the bay
     const toW = (lx, ly, lz) => robot.torso.localToWorld(V(lx, ly, lz));
     const bayFront = toW(0, .78 + .7, .55 + .45);
     const ownHandle = robot.hatch.localToWorld(V(1.6, -.35, .3));
-    const restL = toW(-2.05, -.9, .9).toArray(), restR = toW(2.05, -.9, .9).toArray();
+    const restL = toW(-1.95, -.25, 1.0).toArray(), restR = toW(1.95, -.25, 1.0).toArray();
+    // a hand that touches something: the wrist stops short by the hand's length, along the reach
+    const reachW = (c, s) => { const sh = toW(s * R.shX, R.shY, 0), d = c.clone().sub(sh).normalize(); return c.clone().addScaledVector(d, -(R.palm + .45)).toArray(); };
     const dogHandle = dogHatchHandle(t);
     const dogBay = dogBayTop();
     // left hand: touches the dog's shoulder (8.2–9.6) · opens its own hatch (11.0–11.8) · opens the dog's hatch (13.0–13.8) · closes it (14.5–14.9)
     let L = restL, gL = .25;
-    const touch = [DOG_W.p[0] + 1.1, GY + 1.95, DOG_W.p[1] + .35];
-    if (t < 10.0) L = lv(restL, touch, eio(seg(t, 8.0, 8.6)) * (1 - eio(seg(t, 9.6, 10.0)))), L[1] += .12 * Math.sin(t * 9) * (t > 8.6 && t < 9.6);
-    else if (t < 12.2) { L = lv(restL, ownHandle.toArray(), eio(seg(t, 10.9, 11.25)) * (1 - eio(seg(t, 11.8, 12.2)))); gL = t > 11.2 && t < 11.85 ? .85 : .25; }
-    else if (t < 15.2) { L = lv(restL, dogHandle.toArray(), eio(seg(t, 13.0, 13.4)) * (1 - eio(seg(t, 14.9, 15.2)))); gL = t > 13.35 && t < 14.95 ? .85 : .25; }
+    const touch = V(DOG_W.p[0] + 1.0, GY + 1.95, DOG_W.p[1] + .75);
+    if (t < 10.0) { L = lv(restL, reachW(touch, -1), eio(seg(t, 8.0, 8.6)) * (1 - eio(seg(t, 9.6, 10.0)))); L[1] += .1 * Math.sin(t * 9) * (t > 8.6 && t < 9.6); }
+    else if (t < 12.2) { L = lv(restL, reachW(ownHandle, -1), eio(seg(t, 10.9, 11.25)) * (1 - eio(seg(t, 11.8, 12.2)))); gL = t > 11.2 && t < 11.85 ? .85 : .25; }
+    else if (t < 15.2) { L = lv(restL, reachW(dogHandle, -1), eio(seg(t, 13.0, 13.4)) * (1 - eio(seg(t, 14.9, 15.2)))); gL = t > 13.35 && t < 14.95 ? .85 : .25; }
     // right hand: into the bay (11.8–12.2), grips, pulls the battery out (12.3–12.9), lifts it to look (12.9–13.4), carries it over the dog's open bay (13.6–14.1), lowers it in (14.1–14.5), lets go
-    const dirIn = new THREE.Vector3(.15, -.1, -1).applyAxisAngle(V(0, 1, 0), Math.PI).normalize();   // pointing into its own chest
-    const wristAtBay = bayFront.clone().addScaledVector(dirIn, -(R.palm + .55) + .05);
-    const outP = toW(.9, 2.2, 2.6), lookP = toW(.4, 3.0, 2.2), overDog = V(dogBay.x, dogBay.y + 2.2, dogBay.z), inDog = V(dogBay.x, dogBay.y + 1.35, dogBay.z);
+    // right hand: the battery has popped out of the bay (spring, 11.85–12.0); the claw comes down on its top (11.9–12.2), grips (12.15–12.27),
+    // lifts it clear (–12.9), raises it to look at it (–13.4), carries it over the dog's open bay (13.6–14.1) and lowers it in (–14.47), lets go.
+    // The battery is carried rigidly by the hand (see frame()); the wrist targets come from where the battery must be.
+    const B = batteryTarget(t), v = GRIP_V;   // battery origin target (world) and the constant battery→wrist offset (claw straight down)
     let Rw = restR, gR = .25, rdir;
-    const rIn = eio(seg(t, 11.8, 12.2)), grip = eo(seg(t, 12.15, 12.3)), pull = eio(seg(t, 12.3, 12.9)), up = eio(seg(t, 12.9, 13.4)), carry = eio(seg(t, 13.6, 14.1)), lower = eio(seg(t, 14.1, 14.5)), rel = eio(seg(t, 14.55, 15.1));
-    if (t < 12.3) { Rw = lv(restR, wristAtBay.toArray(), rIn); rdir = rIn > 0 ? dirIn.toArray() : undefined; gR = .25 + .65 * grip; }
-    else if (t < 14.55) { Rw = lv(wristAtBay.toArray(), outP.toArray(), pull); if (up > 0) Rw = lv(outP.toArray(), lookP.toArray(), up); if (carry > 0) Rw = lv(lookP.toArray(), overDog.clone().add(V(0, 0, 1.1)).toArray(), carry); if (lower > 0) Rw = lv(overDog.clone().add(V(0, 0, 1.1)).toArray(), inDog.clone().add(V(0, 0, 1.1)).toArray(), lower);
-      rdir = [0, -.35, -1]; gR = .9; }
-    else { Rw = lv(inDog.clone().add(V(0, .2, 1.1)).toArray(), restR, rel); gR = .9 - .65 * rel; }
+    const rIn = eio(seg(t, 11.9, 12.2)), grip = eo(seg(t, 12.15, 12.27)), rel = eio(seg(t, TREL + .05, TREL + .6));
+    if (t < TG) { Rw = lv(restR, B.clone().add(v).toArray(), rIn); rdir = rIn > 0 ? [0, -1, 0] : undefined; gR = .25 + .65 * grip; }
+    else if (t < TREL + .05) { Rw = B.clone().add(v).toArray(); rdir = [0, -1, 0]; gR = .9; }
+    else { Rw = lv(B.clone().add(v).add(V(0, .4, 0)).toArray(), restR, rel); rdir = rel < .5 ? [0, -1, 0] : undefined; gR = .9 - .65 * rel; }
     // the slump: arms hang, hands drop toward the knees
-    if (slump > 0) { const hL = toW(-1.7, -1.4, 1.6).toArray(), hR = toW(1.7, -1.4, 1.6).toArray(); L = lv(L, hL, slump); Rw = lv(Rw, hR, slump); gL = lerp(gL, .05, slump); gR = lerp(gR, .05, slump); rdir = undefined; }
+    if (slump > 0) { const hL = toW(-1.6, -.1, 1.4).toArray(), hR = toW(1.6, -.1, 1.4).toArray(); L = lv(L, hL, slump); Rw = lv(Rw, hR, slump); gL = lerp(gL, .05, slump); gR = lerp(gR, .05, slump); rdir = undefined; }
     // the hug (28.25–28.9): arms go round the dog's neck, hands behind it (clear of its head)
     const hug = eio(seg(t, 28.25, 28.9));
     if (hug > 0) { const nk = dogNeckW(t); L = lv(L, [nk.x + 1.05, nk.y + .35, nk.z - .5], hug); Rw = lv(Rw, [nk.x - 1.05, nk.y + .35, nk.z - .5], hug); gL = gR = .55; rdir = undefined; }
     P.hands = { L: { p: L.map((v, i) => i === 1 ? v - GY : v), grip: gL, pole: [3, 0, 0] }, R: { p: Rw.map((v, i) => i === 1 ? v - GY : v), grip: gR, dir: rdir, pole: [-2, 0, 1] } };
     // head + face: looks down at the dog, at its own chest (hesitation), at the battery, at the dog; fades; wakes; happy
     const lookChest = eio(seg(t, 10.2, 10.6)) * (1 - eio(seg(t, 12.9, 13.2)));
+    const up = eio(seg(t, 12.9, 13.4)), carry = eio(seg(t, 13.6, 14.1));   // looking at the battery, then at the dog's bay
     P.head = { pitch: .2 + .32 * lookChest - .15 * up * (1 - carry) + .35 * slump - .25 * eio(seg(t, 27.0, 27.5)) * (1 - hug * .4), yaw: .25 * up * (1 - carry) + .15 * Math.sin(t * 1.3) * (t > 8 && t < 10), roll: (t > 8.2 && t < 9.8 ? .16 : 0) - .1 * slump };
     const fade = eio(seg(t, 15.6, 17.0)), wake = eio(seg(t, 26.2, 27.2)), open = eio(seg(t, 27.0, 27.4));
     const glow = Math.max(.04, (1 - fade) * (t < 26 ? 1 : 0) + wake * .98);
@@ -146,20 +162,20 @@ export async function setupFilm({ scene, camera, post, robot, dog, battery }) {
       const w0 = toWorld(DOG0.p, DOG0.yaw, lx, lz), w1 = toWorld(DOG0.p, DOG0.yaw, sx, sz);
       feet[id] = [lerp(w0[0], w1[0], u), .55 * Math.sin(Math.PI * u), lerp(w0[1], w1[1], u)];
     }
-    if (t >= 20.5) for (const id of order) {
+    if (t >= 19.45) for (const id of order) {
       const [sx, sz] = standOff[id], ph = { HL: 0, FL: .25, HR: .5, FR: .75 }[id];
-      const f = footAt(DP, s, { lx: sx, lz: sz, ph, Ls: 1.7, sw: .25, h: .5, y: 0 }); feet[id] = f.p;
+      const f = footAt(DP, s, { lx: sx, lz: sz, ph, Ls: 2.4, sw: .38, h: .5, y: 0 }); feet[id] = f.p;
     }
     const front = eio(seg(t, 18.2, 18.8)), hind = eio(seg(t, 18.8, 19.4));
-    const moving = t > 20.6 && t < 28.9, trot = moving ? .07 * Math.sin(s / 1.7 * Math.PI * 4) : 0;
+    const moving = t > 20.3 && t < 28.9, trot = moving ? .07 * Math.sin(s / 2.4 * Math.PI * 4) : 0;
     P.body = { p: [q.p[0], lerp(1.05, D.bodyY, (front + hind) / 2) + trot, q.p[1]], yaw: q.yaw, pitch: t < 19.4 ? .04 - .18 * front + .18 * hind : 0, roll: (1 - front) * .05 };
     P.feet = feet;
     // head: notices the robot (19.4), nudges it (19.6–20.3), notices the post (20.3), bites the connector (22.5–23.0), carries it, pushes it home
-    const nudge = Math.sin(seg(t, 19.6, 20.3) * Math.PI * 2) * (t > 19.6 && t < 20.3);
-    const bite = eio(seg(t, 22.5, 22.8)) * (1 - eio(seg(t, 25.75, 26.0))), headDown = eio(seg(t, 22.4, 22.75)) * (1 - eio(seg(t, 23.0, 23.3)));
-    P.neck = lerp(-.35, .15, front) - .5 * headDown + (t > 23.3 && t < 25.8 ? -.05 : 0);
-    P.head = { pitch: lerp(.35, -.05, front) + .5 * headDown + .1 * nudge + (t > 23.3 && t < 25.8 ? .12 : 0), yaw: (t > 19.4 && t < 20.4 ? .7 * eio(seg(t, 19.4, 19.6)) : 0) + (t > 20.3 && t < 20.8 ? -.5 * Math.sin(seg(t, 20.3, 20.8) * Math.PI) : 0) + (t > 27.8 ? .2 * Math.sin(t * 3) : 0), roll: t > 19.4 && t < 20.4 ? .2 : 0 };
-    P.jaw = t < 22.45 ? 0 : t < 22.7 ? .5 * seg(t, 22.45, 22.6) : t < 25.75 ? lerp(.5, .16, seg(t, 22.7, 22.82)) : lerp(.16, .5, seg(t, 25.75, 25.9)) * (1 - seg(t, 26.2, 26.4));
+    const nudge = Math.sin(seg(t, 19.55, 20.0) * Math.PI * 2) * (t > 19.55 && t < 20.0);
+    const bite = eio(seg(t, 22.9, 23.2)) * (1 - eio(seg(t, 25.75, 26.0))), headDown = eio(seg(t, 22.8, 23.15)) * (1 - eio(seg(t, 23.4, 23.7)));
+    P.neck = lerp(-.35, .15, front) - .5 * headDown + (t > 23.7 && t < 25.8 ? -.05 : 0);
+    P.head = { pitch: lerp(.35, -.05, front) + .5 * headDown + .1 * nudge + (t > 23.7 && t < 25.8 ? .12 : 0), yaw: (t > 19.4 && t < 20.0 ? .7 * eio(seg(t, 19.4, 19.55)) : 0) + (t > 20.0 && t < 20.5 ? -.5 * Math.sin(seg(t, 20.0, 20.5) * Math.PI) : 0) + (t > 27.8 ? .2 * Math.sin(t * 3) : 0), roll: t > 19.4 && t < 20.4 ? .2 : 0 };
+    P.jaw = t < 22.85 ? 0 : t < 23.1 ? .5 * seg(t, 22.85, 23.0) : t < 25.75 ? lerp(.5, .16, seg(t, 23.1, 23.22)) : lerp(.16, .5, seg(t, 25.75, 25.9)) * (1 - seg(t, 26.2, 26.4));
     const happy = t > 27.1, wag = happy ? 1 : t > 19.2 && t < 20.4 ? .5 : 0;
     P.tail = { yaw: [.35, .45, .5, .5].map((a, i) => a * wag * Math.sin(t * 2 * Math.PI * (happy ? 3.2 : 2) - i * .6)), pitch: [lerp(-.4, .7, eo(seg(t, 18.6, 19.2))), .2, .1, 0] };
     if (happy) P.ears = { L: [.45, .35], R: [.45, .35] };
@@ -171,7 +187,7 @@ export async function setupFilm({ scene, camera, post, robot, dog, battery }) {
   const ground = (x, z) => (z < -5 ? .72 : GY) + .14;
   let portW = null;
   const endAt = t => {
-    if (t < 22.75) return V(...CONN0);
+    if (t < 23.12) return V(...CONN0);
     if (t < 25.6) { dog.pose(dogPoseRaw(t)); return dog.state.mouth.clone(); }
     return portW.clone().add(V(-.35, 0, 0));
   };
@@ -188,6 +204,12 @@ export async function setupFilm({ scene, camera, post, robot, dog, battery }) {
       if (step >= 0 && step % 4 === 0) frames.push(pts.map(p => p.clone()));
     }
   }
+  // grip / release offsets (computed once from the poses at those drawings)
+  DOGBAY = (() => { dog.pose(dogPoseRaw(TREL)); return dog.body.localToWorld(V(0, -.7, 0)); })();
+  robot.pose(robotPose(TG - 1 / 15)); B_TG = robot.torso.localToWorld(batLocal(TG));
+  { robot.pose(robotPose(TG)); const top = robot.torso.localToWorld(batLocal(TG)).add(V(0, 1.4, 0)); GRIP_V = robot.state.hand[1].wrist.clone().sub(robot.state.hand[1].tip).add(top).sub(B_TG); }
+  const OFF = (() => { robot.pose(robotPose(TG)); const Mh = robot.arms[1].hand.matrixWorld.clone(), Mb = new THREE.Matrix4().compose(robot.torso.localToWorld(batLocal(TG)), robot.torso.getWorldQuaternion(new THREE.Quaternion()), V(1, 1, 1)); return Mh.invert().multiply(Mb); })();
+  const OFF2 = (() => { robot.pose(robotPose(TREL)); dog.pose(dogPoseRaw(TREL)); const Mb = robot.arms[1].hand.matrixWorld.clone().multiply(OFF); return dog.body.matrixWorld.clone().invert().multiply(Mb); })();
   const cableAt = t => frames[clamp(Math.round((Math.max(t, t0sim) - t0sim) * 30), 0, frames.length - 1)];
   const cableMat = rubberMat('#1f2328'); let tube = null;
 
@@ -210,12 +232,18 @@ export async function setupFilm({ scene, camera, post, robot, dog, battery }) {
   function cam(t) {
     const st = shotAt(t)[2], rp = RP.at(rTravel(Math.min(t, 7.3)));
     let pos, look, focus, aper, fov = 32;
-    if (st === 'S1') { const u = eio(seg(t, 0, 5)); pos = lv([-30, 70, 44], [rp.p[0] - 5, 5.2, 24], u); look = lv([-10, 8, -10], [rp.p[0] + 2, 4.4, -2.6], u); fov = lerp(42, 30, u); focus = look; aper = lerp(150, 600, u); }
-    else if (st === 'S2') { const u = eio(seg(t, 5, 7.6)); pos = lv([rp.p[0] - 2, 5.0, 23], [5.0, 4.0, 15], u); look = lv([rp.p[0] + 2.5, 4.0, -2.2], [1.8, 3.0, -3.4], u); const rack = eio(seg(t, 5.9, 6.4)) * (1 - eio(seg(t, 7.2, 7.8))); focus = rack > .5 ? V(DOG0.p[0], 1.6, DOG0.p[1]).toArray() : [rp.p[0], 5, rp.p[1]]; aper = 900; }
-    else if (st === 'S3') { const u = (t - 10) / 7; pos = [lerp(3.0, 2.6, u), lerp(7.4, 7.0, u), lerp(-11.2, -10.2, u)]; look = [1.5, lerp(4.4, 3.9, u), -2.0]; focus = [1.6, 4.0, -2.6]; aper = 1100; fov = 30; }
-    else if (st === 'S4') { const rack = eio(seg(t, 20.3, 20.9)); pos = [7.0, 2.5, -.4]; look = lv([1.8, 2.0, -4.8], [-4, 2.4, -6.8], rack * .6); focus = rack > .5 ? [POST.x, 3, POST.z] : [1.8, 2.2, -4.8]; aper = 1000; fov = 30; }
-    else if (st === 'S5') { const dp = DP.at(dTravel(t)).p, u = eio(seg(t, 24.6, 25.2)); pos = lv([dp[0] + 1, 3.2, 4.2], [-1.6, 3.9, 2.6], u); look = lv([dp[0], 2.6, dp[1] - 1], [.1, 3.5, -2.4], u); focus = u > .5 ? [.1, 3.6, -2.3] : [dp[0], 3, dp[1]]; aper = 1100; fov = lerp(34, 28, u); }
-    else { const u = eio(seg(t, 27.6, 30)); pos = lv([7.5, 5.0, 4.5], [24, 34, 40], u); look = lv([1.6, 3.8, -3.6], [-2, 6, -10], u); focus = [1.6, 3.8, -3.6]; aper = lerp(900, 250, u); fov = lerp(32, 40, u); }
+    if (st === 'S1') { const u = eio(seg(t, 0, 5)); pos = lv([-30, 70, 44], [rp.p[0] - 6, 5.6, 28], u); look = lv([-10, 8, -10], [rp.p[0] + 2.5, 4.6, -2.8], u); fov = lerp(42, 30, u); focus = lv([-10, 8, -10], [rp.p[0], 5, -2.2], u); aper = lerp(150, 600, u); }
+    else if (st === 'S2') {   // track beside the robot; as it kneels, swing round to its profile (+x side): the dog in front of it
+      const u = eio(seg(t, 5, 7.9)); pos = lv([rp.p[0] - 2, 5.0, 24], [14.5, 5.4, -1.6], u); look = lv([rp.p[0] + 2.5, 4.2, -2.4], [1.8, 2.8, -3.8], u);
+      const rack = eio(seg(t, 5.9, 6.4)) * (1 - eio(seg(t, 7.2, 7.8))); focus = rack > .5 ? [DOG0.p[0], 1.6, DOG0.p[1]] : u > .8 ? [1.6, 3.6, -2.8] : [rp.p[0], 5, rp.p[1]]; aper = 800; fov = lerp(32, 34, u); }
+    else if (st === 'S3') { const u = (t - 10) / 7; pos = [lerp(-3.6, -3.2, u), lerp(6.4, 6.0, u), lerp(-11.0, -10.2, u)]; look = [1.3, lerp(4.0, 3.5, u), -3.0]; focus = [1.4, 3.4, -3.4]; aper = 700; fov = 34; }   // left of the lamppost and the tree: a clear line to hands, battery and face
+    else if (st === 'S4') {   // from behind the dog's side (the street's far side): the dog wakes in front, the slumped robot behind it; then a rack to the post
+      const rack = eio(seg(t, 20.0, 20.6)); pos = [14.0, 4.6, -12.5]; look = lv([2.8, 2.6, -4.6], [-2.0, 2.8, -6.0], rack); focus = rack > .5 ? [POST.x, 3, POST.z] : [2.4, 2.4, -4.8]; aper = 700; fov = lerp(38, 42, rack); }
+    else if (st === 'S5') {   // track with the dog from the street side; then the plug-in from the side, connector, mouth and port in one frame
+      const dp = DP.at(dTravel(t)).p, u = eio(seg(t, 24.4, 25.0)); pos = lv([dp[0] + .5, 4.6, 8.5], [-2.2, 9.6, 6.8], u); look = lv([dp[0], 2.4, dp[1]], [-.4, 3.4, -2.4], u);
+      focus = u > .5 ? [-.2, 3.5, -2.3] : [dp[0], 2.6, dp[1]]; aper = 800; fov = lerp(36, 30, u); }
+    else {   // profile of the two (robot opens its eyes, the hug), then pull back and crane up as the sunbeam crosses the towers
+      const u = eio(seg(t, 28.4, 30)); pos = lv([-9.5, 5.2, -5.0], [-34, 32, 16], u); look = lv([1.6, 3.4, -4.3], [2, 5, -8], u); focus = lv([1.6, 3.4, -4.0], [1.6, 3.4, -4.0], u); aper = lerp(700, 250, u); fov = lerp(32, 40, u); }
     camera.position.set(...pos); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(...look);
     post.dof.focus = camera.position.distanceTo(V(...focus)); post.dof.aper = aper; post.dof.maxCoc = 14;
     // shadow frustum fitted to the shot
@@ -238,12 +266,11 @@ export async function setupFilm({ scene, camera, post, robot, dog, battery }) {
     const t = Math.min(t0, DUR - 1e-4), tc = twos(t);
     const RPz = robotPose(tc); robot.pose(RPz);
     const DPz = dogPoseRaw(tc); dog.pose(DPz);
-    // the battery: robot bay → robot hand → dog bay (one object, always somewhere)
+    // the battery: robot bay → robot hand (rigidly, with the grip offset) → dog bay (rigidly, with the release offset)
     battery.visible = true; battery.userData.set(1, 1);
-    const st = robot.state;
-    if (tc < 12.3) { battery.position.copy(robot.torso.localToWorld(V(0, .78, .55))); battery.quaternion.copy(robot.torso.getWorldQuaternion(new THREE.Quaternion())); }
-    else if (tc < 14.55) { const tip = st.hand[1].tip.clone().add(V(0, GY, 0)); battery.position.copy(tip).add(V(0, -.72, 0)); battery.quaternion.identity(); }
-    else { battery.position.copy(dog.body.localToWorld(V(0, -.7, 0))); battery.quaternion.copy(dog.body.getWorldQuaternion(new THREE.Quaternion())); }
+    if (tc < TG) { battery.position.copy(robot.torso.localToWorld(batLocal(tc))); battery.quaternion.copy(robot.torso.getWorldQuaternion(new THREE.Quaternion())); }
+    else if (tc < TREL) { const M = robot.arms[1].hand.matrixWorld.clone().multiply(OFF); M.decompose(battery.position, battery.quaternion, new THREE.Vector3()); }
+    else { const M = dog.body.matrixWorld.clone().multiply(OFF2); M.decompose(battery.position, battery.quaternion, new THREE.Vector3()); }
     // cable
     const f = cableAt(tc);
     if (tube) { scene.remove(tube); tube.geometry.dispose(); }
@@ -274,8 +301,8 @@ export const EV = (() => {
   add(8.6, 'tap'); add(9.0, 'tap'); add(11.25, 'grab_small'); add(11.4, 'hinge'); add(12.25, 'latch'); add(12.35, 'slide'); add(12.4, 'alarm_soft');
   add(13.4, 'hinge'); add(14.45, 'click'); add(14.85, 'hinge_close'); add(15.6, 'powerdown', { dur: 1.4 });
   add(17.4, 'powerup', { dur: .5 }); add(17.65, 'servo_small'); add(17.9, 'servo_small'); for (let i = 0; i < 4; i++) add(18.2 + i * .28 + .26, 'paw');
-  add(19.9, 'tap'); add(20.1, 'tap');
-  for (let t = 20.7; t < 22.5; t += .21) add(t, 'paw'); add(22.75, 'bite'); add(23.0, 'drag', { dur: 2.1 }); for (let t = 23.5; t < 25.0; t += .25) add(t, 'paw');
+  add(19.75, 'tap'); add(19.95, 'tap');
+  for (let t = 20.35; t < 22.9; t += .2) add(t, 'paw'); add(23.12, 'bite'); add(23.3, 'drag', { dur: 1.9 }); for (let t = 23.8; t < 25.0; t += .25) add(t, 'paw');
   add(25.6, 'plug'); add(25.65, 'charge', { dur: 1.6 }); add(27.0, 'boot'); add(27.2, 'wag', { dur: 1.6 }); for (let t = 27.4; t < 28.6; t += .22) add(t, 'paw'); add(28.9, 'hug');
   return ev.sort((a, b) => a.t - b.t);
 })();
