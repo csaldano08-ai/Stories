@@ -1835,18 +1835,18 @@
    "name": "Blob Simulation",
    "category": "Data & Maps",
    "series": 2,
-   "status": "queued",
-   "note": "",
+   "status": "done",
+   "note": "A crowd-simulation reading of the run: one Pip is one person, colour is speed (OKLab ramp 1.3 to 4.06 m/s); AKI is the yellow Pip at 4.06 m/",
    "adaptation": true,
    "engine": [
     "Canvas 2D",
     "three.js 3D (WebGL)"
    ],
-   "video": null,
-   "native": null,
-   "preview": null,
-   "thumb": null,
-   "report": null
+   "video": "styles/099_pip-simulation/final.mp4",
+   "native": "styles/099_pip-simulation/final_native.mp4",
+   "preview": "styles/099_pip-simulation/preview.mp4",
+   "thumb": "styles/099_pip-simulation/thumbnail.png",
+   "report": "styles/099_pip-simulation/qa_report.md"
   }
  ]
 }

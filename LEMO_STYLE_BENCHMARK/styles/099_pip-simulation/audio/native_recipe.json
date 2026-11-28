@@ -1,0 +1,15 @@
+{
+ "slug": "pip-simulation",
+ "recipe": {
+  "bpm": 124,
+  "key": "F",
+  "prog": "bright",
+  "lead": "marimba",
+  "rain": 0.25,
+  "step": "wood",
+  "splash": "cartoon",
+  "chime": "glock",
+  "wet": 0.15,
+  "family": "cartoon"
+ }
+}
