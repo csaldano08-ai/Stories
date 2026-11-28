@@ -12,7 +12,7 @@ while [ $a -lt 300 ]; do b=$((a + N)); [ $b -gt 300 ] && b=300
   if [ ! -s "$C/$f" ]; then
     if [ -n "$DEADLINE" ] && [ "$(date +%s)" -ge "$DEADLINE" ]; then echo "   time budget spent: stopping before chunk $a:$b"; exit 2; fi
     start=$(date +%s)
-    node "$B/tools/render_long.mjs" "$ST/source" --fps 30 --workers 3 --frames $a:$b --out "$C/$f" 2>&1 | grep -v "^\[note\]\|GL Driver\|^\[page\]\|^w[0-9]" | tail -1
+    node "$B/tools/render_long.mjs" "$ST/source" --fps 30 --workers ${WORKERS:-3} --frames $a:$b --out "$C/$f" 2>&1 | grep -v "^\[note\]\|GL Driver\|^\[page\]\|^w[0-9]" | tail -1
     echo "   chunk $a:$b $(( $(date +%s) - start )) s"
   fi
   [ -s "$C/$f" ] || { echo "chunk $a:$b missing"; exit 1; }
