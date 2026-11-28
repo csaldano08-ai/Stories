@@ -1,0 +1,10 @@
+bass_drum
+cellos
+cellos_pizz
+glockenspiel
+harmonica
+horn
+upright
+violins
+violins_pizz
+music box (pluck.py modal model)

@@ -1,0 +1,22 @@
+bass_drum
+bassoon_stac
+clarinet
+clarinet_stac
+contrabass_pizz
+crash
+glockenspiel
+hihat
+honky_tonk
+snare
+sus_cymbal
+timpani
+trombone
+trumpet
+trumpet_mute
+trumpet_stac
+tuba
+tuba_stac
+vibraphone
+woodblock
+xylophone
+banjo (pluck.py physical model)
