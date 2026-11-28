@@ -1571,18 +1571,18 @@
    "name": "Memphis Diorama",
    "category": "3D & Miniature",
    "series": 2,
-   "status": "queued",
-   "note": "",
+   "status": "done",
+   "note": "Night tabletop street diorama on a torn-edge paper sheet; puddle splash, lamp pools, 11:58 bubble, clock tower at 8 s, small caption under t",
    "adaptation": false,
    "engine": [
     "Canvas 2D",
     "three.js 3D (WebGL)"
    ],
-   "video": null,
-   "native": null,
-   "preview": null,
-   "thumb": null,
-   "report": null
+   "video": "styles/085_memphis-diorama/final.mp4",
+   "native": "styles/085_memphis-diorama/final_native.mp4",
+   "preview": "styles/085_memphis-diorama/preview.mp4",
+   "thumb": "styles/085_memphis-diorama/thumbnail.png",
+   "report": "styles/085_memphis-diorama/qa_report.md"
   },
   {
    "id": "086",
