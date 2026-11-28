@@ -1,0 +1,16 @@
+{
+ "slug": "security-xray",
+ "recipe": {
+  "bpm": 80,
+  "key": "D",
+  "prog": "minor",
+  "lead": null,
+  "rain": 0.2,
+  "drone": 0.15,
+  "step": "soft",
+  "watch": "beep",
+  "chime": "beep",
+  "pad": 0.6,
+  "family": "documentary"
+ }
+}

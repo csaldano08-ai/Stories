@@ -1685,18 +1685,18 @@
    "name": "Security X-ray",
    "category": "Instruments & Evidence",
    "series": 2,
-   "status": "queued",
-   "note": "",
+   "status": "done",
+   "note": "Airport-style security X-ray: AKI runs past the console (S1), tray scan with dual-energy colours (S2), watch read in the image as 11:58 (S3)",
    "adaptation": true,
    "engine": [
     "Canvas 2D",
     "three.js 3D (WebGL)"
    ],
-   "video": null,
-   "native": null,
-   "preview": null,
-   "thumb": null,
-   "report": null
+   "video": "styles/091_security-xray/final.mp4",
+   "native": "styles/091_security-xray/final_native.mp4",
+   "preview": "styles/091_security-xray/preview.mp4",
+   "thumb": "styles/091_security-xray/thumbnail.png",
+   "report": "styles/091_security-xray/qa_report.md"
   },
   {
    "id": "092",
