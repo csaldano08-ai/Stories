@@ -1,0 +1,15 @@
+{
+ "slug": "glass-product",
+ "recipe": {
+  "bpm": 84,
+  "key": "E",
+  "prog": "pop",
+  "lead": "pluck",
+  "rain": 0,
+  "step": "soft",
+  "chime": "bell",
+  "pad": 0.8,
+  "room": 1.8,
+  "family": "realistic"
+ }
+}

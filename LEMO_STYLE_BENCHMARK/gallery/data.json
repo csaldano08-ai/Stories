@@ -1552,18 +1552,18 @@
    "name": "Glass Product Render",
    "category": "3D & Miniature",
    "series": 2,
-   "status": "queued",
-   "note": "",
+   "status": "done",
+   "note": "Chrome-and-glass AKI; S1 on a black stage, S2 on a lit blue studio sweep (fixes the near-black frames of the first render), watch exploded 7",
    "adaptation": false,
    "engine": [
     "Canvas 2D",
     "three.js 3D (WebGL)"
    ],
-   "video": null,
-   "native": null,
-   "preview": null,
-   "thumb": null,
-   "report": null
+   "video": "styles/084_glass-product/final.mp4",
+   "native": "styles/084_glass-product/final_native.mp4",
+   "preview": "styles/084_glass-product/preview.mp4",
+   "thumb": "styles/084_glass-product/thumbnail.png",
+   "report": "styles/084_glass-product/qa_report.md"
   },
   {
    "id": "085",
