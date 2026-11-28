@@ -192,7 +192,7 @@ function buildAki(t, vis) {
 }
 
 // ═════════ timing of the scans
-const PINGS = RUN.contacts.filter(c => c.t0 < EV.splash - .01).map(c => ({ t: c.t0, x: wx(c.x + 44), amp: 1.0, v: 6.5, tau: .5 }))
+const PINGS = RUN.contacts.filter(c => c.t0 < EV.splash - .01).map(c => ({ t: c.t0, x: wx(c.x + 44), amp: c.t0 < EV.splash - .01 ? 2.6 : 1.0, v: 6.5, tau: .5 }))
   .concat([{ t: SPL.t0, x: SXW, amp: 1.6, v: 28, tau: 1.3 }]);                           // footfalls, then the splash: the first light
 const surge = t => { const f = ((t / BEAT) % 1 + 1) % 1; return 1.6 * (eo(f / .45) - f); };   // an ease-out push per beat over a steady drift
 const SA_at = t => t < SPL.t0 ? -1e6 : SXW - .5 + 5.0 * (t - SPL.t0) + 1.4 * eo(seg(t, SPL.t0, SPL.t0 + .5)) + surge(t);

@@ -1,0 +1,1 @@
+092 rerun chunk 0:50 after queue (first-second footfall pings brightened; blackdetect 0-0.97 s)
