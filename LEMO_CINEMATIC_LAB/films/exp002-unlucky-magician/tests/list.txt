@@ -1,0 +1,4 @@
+file 'rig_walk.mp4'
+file 'rig_wand.mp4'
+file 'rig_hat.mp4'
+file 'rig_morph.mp4'

@@ -1,0 +1,11 @@
+THE UNLUCKY MAGICIAN — third-party material
+
+Fonts (SIL Open Font License 1.1), installed from npm @fontsource packages into fonts/:
+- Shrikhand — Jonny Pinhorn
+- Limelight — Eben Sorkin
+- IM FELL English SC — Igino Marini
+
+Code adapted from the Lemo-Opuscar library's rubber-hose demo (see the library's LICENSE):
+- src/toon.js (constant-width ink, line boil), src/film.js (4:3 gate and film damage), src/kit.js (pie eyes, gloves, shoes, mouths; palette changed)
+
+Characters, rig, story and drawings: original to this film.
