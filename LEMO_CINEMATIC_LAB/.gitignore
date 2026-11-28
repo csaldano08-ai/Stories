@@ -15,3 +15,5 @@ films/*/audio/music/score.wav
 films/*/audio/stems/
 films/*/audio/mix.wav
 films/*/out/
+films/*/build*.log
+films/*/render.log
