@@ -1704,18 +1704,18 @@
    "name": "Radar Sweep Documentary",
    "category": "Instruments & Evidence",
    "series": 2,
-   "status": "queued",
-   "note": "",
+   "status": "done",
+   "note": "Dark documentary: the world is black until a scan lights it. First light is AKI's own footfalls and the splash ping, a title written by a sc",
    "adaptation": true,
    "engine": [
     "Canvas 2D",
     "three.js 3D (WebGL)"
    ],
-   "video": null,
-   "native": null,
-   "preview": null,
-   "thumb": null,
-   "report": null
+   "video": "styles/092_dark-documentary/final.mp4",
+   "native": "styles/092_dark-documentary/final_native.mp4",
+   "preview": "styles/092_dark-documentary/preview.mp4",
+   "thumb": "styles/092_dark-documentary/thumbnail.png",
+   "report": "styles/092_dark-documentary/qa_report.md"
   },
   {
    "id": "093",

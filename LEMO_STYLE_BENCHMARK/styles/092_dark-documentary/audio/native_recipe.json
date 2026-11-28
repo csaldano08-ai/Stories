@@ -1,0 +1,17 @@
+{
+ "slug": "dark-documentary",
+ "recipe": {
+  "bpm": 60,
+  "key": "D",
+  "prog": "tense",
+  "lead": null,
+  "rain": 0.3,
+  "drone": 0.25,
+  "step": "soft",
+  "chime": "ping",
+  "room": 2.2,
+  "wet": 0.3,
+  "watch": "ping",
+  "family": "dark"
+ }
+}
