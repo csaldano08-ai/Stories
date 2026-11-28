@@ -1,0 +1,19 @@
+{
+ "status": "done",
+ "note": "Visible-light street for the first 1.3 s, then the thermal camera takes over (iron palette, NUC flick): cold puddle 4.3 C, AKI max 33.5 C, s",
+ "measured": {
+  "frames": 300,
+  "fps": "30/1",
+  "size": "1920x1080",
+  "codec": "h264",
+  "pix_fmt": "yuvj420p",
+  "duration_s": 10.0,
+  "audio": "aac 48000 Hz 2 ch",
+  "black": [],
+  "frozen_ge_0.7s": [],
+  "lufs": -14.2,
+  "true_peak_dbtp": -1.0,
+  "size_mb": 5.1
+ },
+ "fails": []
+}

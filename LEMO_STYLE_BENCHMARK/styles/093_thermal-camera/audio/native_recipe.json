@@ -1,0 +1,16 @@
+{
+ "slug": "thermal-camera",
+ "recipe": {
+  "bpm": 80,
+  "key": "D",
+  "prog": "minor",
+  "lead": null,
+  "rain": 0.35,
+  "drone": 0.1,
+  "step": "soft",
+  "watch": "beep",
+  "chime": "beep",
+  "pad": 0.6,
+  "family": "documentary"
+ }
+}
