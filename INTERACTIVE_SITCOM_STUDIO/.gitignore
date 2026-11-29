@@ -2,3 +2,8 @@ playground/out_*/
 playground/render_*.log
 shared/audio/stems/
 shared/audio/playground_mix.wav
+episodes/*/out_*/
+episodes/*/audio/stems_p*/
+episodes/*/audio/mix_p*.wav
+episodes/*/voice/cast/takes/
+episodes/*/voice/cast.log

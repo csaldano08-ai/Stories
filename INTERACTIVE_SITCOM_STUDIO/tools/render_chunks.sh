@@ -8,7 +8,7 @@ a=0
 while [ $a -lt $N ]; do b=$((a + K)); [ $b -gt $N ] && b=$N; f="c_$(printf %04d $a).mp4"
   if [ ! -s "$C/$f" ]; then
     [ -n "$DEADLINE" ] && [ "$(date +%s)" -ge "$DEADLINE" ] && { echo "deadline: stop before $a"; exit 2; }
-    s=$(date +%s); node "$T/render_long.mjs" "$EP" --size 1080x1920 --fps 30 --workers $W --q "c=$CID&ss=$SS" --frames $a:$b --out "$C/$f" 2>&1 | grep -v "note\]\|GL Driver" | tail -1
+    s=$(date +%s); node "$T/render_long.mjs" "$EP" --size 1080x1920 --fps 30 --workers $W --q "${Q:-c=$CID}&ss=$SS" --frames $a:$b --out "$C/$f" 2>&1 | grep -v "note\]\|GL Driver" | tail -1
     echo "chunk $a:$b $(( $(date +%s) - s )) s"
   fi
   [ -s "$C/$f" ] || { echo "chunk $a missing"; exit 1; }

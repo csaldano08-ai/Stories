@@ -18,14 +18,18 @@ const RAMP = toonRamp([.52, .8, 1]);
 const T = (color, o = {}) => new THREE.MeshToonMaterial({ color, gradientMap: RAMP, ...o });
 
 export function kit(spec) {
+  // modular look (future votes): weight scales the girth of pelvis / belly / chest only (bone lengths never change)
+  const fw = (.55 + .45 * spec.build.weight) / (.55 + .45 * .85), L = spec.look || {};
   const C = {
     skin: '#f2bf98', skinD: '#e0a07e', nose: '#f0a283', hair: '#4a3020', hood: '#3d9c95', hoodD: '#2f7c76', cuff: '#2f7c76',
     pants: '#3b4766', shoe: '#efe9dc', sole: '#d8cfbd', accent: '#e4613f', frame: '#2b2420', lens: '#d6f3ff', iris: '#5b4a2e', mouth: '#4a1a2a', tongue: '#e8637a', teeth: '#fffdf4', bag: '#c58f8a', stain: '#e8932f',
   };
+  if (L.hood) { C.hood = L.hood; C.hoodD = L.hoodD || L.hood; C.cuff = C.hoodD; }
+  if (L.pants) C.pants = L.pants;
   const R = mulberry(spec.skin.pimpleSeed || 7);
   const K = {};
   // —— torso ——
-  K.pelvis = () => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), T(C.pants)); m.scale.set(2.45, 1.35, 1.95); m.position.y = -.1; g.add(m); return g; };
+  K.pelvis = () => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), T(C.pants)); m.scale.set(2.45, 1.35, 1.95); m.position.y = -.1; g.add(m); g.scale.set(.75 + .25 * fw, 1, .75 + .25 * fw); return g; };
   K.belly = () => {   // the belly bends with the lower spine; the hoodie is a size too small: a strip of belly shows over the waistband
     const g = new THREE.Group();
     const b = new THREE.Mesh(new THREE.SphereGeometry(1, 36, 24), T(C.hood)); b.scale.set(2.75, 2.35, 2.5); b.position.set(0, 1.75, .3); g.add(b);
@@ -38,15 +42,16 @@ export function kit(spec) {
     const patch = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12, Math.PI * .4, Math.PI * .2, Math.PI * .3, Math.PI * .2), new THREE.MeshToonMaterial({ map: tex, gradientMap: RAMP }));
     patch.scale.set(2.78, 2.38, 2.53); patch.position.set(0, 1.75, .3); patch.rotation.y = 0; patch.userData.outline = false; g.add(patch);
     // stains (cheese dust and ketchup): small decals sitting just above the fabric
-    [[.9, .9, '#e8932f', .32], [-1.1, .35, '#c0392b', .22], [.25, .15, '#e8932f', .2]].forEach(([u, v, c, s]) => {
+    (spec.top.stains ? [[.9, .9, '#e8932f', .32], [-1.1, .35, '#c0392b', .22], [.25, .15, '#e8932f', .2]] : []).forEach(([u, v, c, s]) => {
       const d = new THREE.Mesh(new THREE.CircleGeometry(s, 9), T(c)); const dir = V(u / 2.75, (v + .2) / 2.35, .85).normalize();
       d.position.set(dir.x * 2.78, 1.75 + dir.y * 2.38, .3 + dir.z * 2.53); d.lookAt(d.position.clone().add(V(dir.x / 2.75, dir.y / 2.35, dir.z / 2.5))); d.userData.outline = false; g.add(d);
     });
+    g.scale.set(fw, 1, fw); g.userData.base = [fw, 1, fw];   // belly girth (and the 'suck in' gag scales it further)
     return g;
   };
   K.chest = () => {
     const g = new THREE.Group();
-    const c = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), T(C.hood)); c.scale.set(2.85, 1.45, 2.05); c.position.set(0, .2, 0); g.add(c);
+    const c = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), T(C.hood)); c.scale.set(2.85 * (.82 + .18 * fw), 1.45, 2.05 * (.8 + .2 * fw)); c.position.set(0, .2, 0); g.add(c);
     // hood bunched behind the neck + drawstrings
     const hood = new THREE.Mesh(new THREE.TorusGeometry(1.15, .5, 10, 24, Math.PI * 1.3), T(C.hoodD)); hood.rotation.set(Math.PI / 2 - .25, 0, -Math.PI * .15 - Math.PI * .5); hood.position.set(0, 1.25, -.7); g.add(hood);
     for (const s of [-1, 1]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.5, 5), T('#efe9dc')); st.position.set(s * .45, .55, 1.95); st.rotation.x = .3; g.add(st);
@@ -106,7 +111,7 @@ export function kit(spec) {
     const teethLo = teeth.clone(); teethLo.material = teeth.material; M.add(teethLo);
     const tongue = new THREE.Mesh(new THREE.CircleGeometry(.22, 14), new THREE.MeshBasicMaterial({ color: C.tongue })); tongue.scale.set(1.3, .7, 1); tongue.userData.outline = false; M.add(tongue);
     // glasses: thick frames, coke-bottle lenses (concentric rings), tape on the bridge, temples to the ears
-    const G = new THREE.Group(); g.add(G);
+    const G = new THREE.Group(); g.add(G); G.visible = spec.glasses.style !== 'none';
     const lensZ = Math.max(at(.78, .3).p.z, at(-.78, .3).p.z) + .32;
     for (const s of [1, -1]) {
       const sh = new THREE.Shape(); const w = .82, h = .72, rr = .32; sh.moveTo(-w + rr, -h); sh.lineTo(w - rr, -h); sh.quadraticCurveTo(w, -h, w, -h + rr); sh.lineTo(w, h - rr); sh.quadraticCurveTo(w, h, w - rr, h); sh.lineTo(-w + rr, h); sh.quadraticCurveTo(-w, h, -w, h - rr); sh.lineTo(-w, -h + rr); sh.quadraticCurveTo(-w, -h, -w + rr, -h);
@@ -126,9 +131,9 @@ export function kit(spec) {
       const n = h.n.clone().lerp(V(0, 1, 0), .25).normalize(); c.position.copy(h.p.clone().addScaledVector(n, len * .32 + .05)); c.quaternion.setFromUnitVectors(V(0, 1, 0), n); c.rotateX(tilt[0]); c.rotateZ(tilt[1]); H.add(c); };
     for (let i = 0; i < 46; i++) { const a = R() * Math.PI * 2, el = .3 + R() * 1.1; const d = V(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el) - .15);
       // greasy: most clumps lie down along the scalp (tilted towards the tangent), a few stick out
-      const wild = R() < .2 && d.z < .3; clump(d, wild ? .9 + R() * .5 : .55 + R() * .45, .42 + R() * .22, wild ? [(R() - .5) * 1.4, (R() - .5) * 1.4] : [1.0 + R() * .35, (R() - .5) * .8]); }
+      const wild = spec.hair.style === 'mess' && R() < .2 && d.z < .3; clump(d, wild ? .9 + R() * .5 : .55 + R() * .45, .42 + R() * .22, wild ? [(R() - .5) * 1.4, (R() - .5) * 1.4] : [(d.z > .15 ? -1 : 1) * (1.0 + R() * .35), (R() - .5) * .8]); }   // front clumps comb backwards, never over the glasses
     clump(V(.15, 1, -.25), 1.3, .22, [-.35, .5]); clump(V(-.1, 1, -.3), 1.0, .2, [.3, -.6]);   // cowlick antennas
-    for (let i = 1; i < 6; i++) {   // fringe: greasy strands lying on the forehead, ends above the frame tops
+    for (let i = 1; i < (spec.hair.style === 'fringe' ? 6 : 1); i++) {   // fringe: greasy strands lying on the forehead, ends above the frame tops
       const x = -1.3 + i * .43 + (R() - .5) * .12, top = at(x * .8, 2.0), end = at(x, 1.8 + R() * .1); if (!top || !end) continue;
       const a = top.p.clone().add(V(0, 0, .08)), b = end.p.clone().add(V((R() - .5) * .2, 0, .1));
       const s = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, a.clone().lerp(b, .5).add(V(0, 0, .25)), b), 8, .16 - i % 2 * .04, 5), T(C.hair)); H.add(s);

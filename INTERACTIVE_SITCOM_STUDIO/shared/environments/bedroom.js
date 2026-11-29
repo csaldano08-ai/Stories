@@ -8,7 +8,8 @@ const pos = (o, x, y, z) => { o.position.set(x, y, z); return o; };
 
 function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 
-export function makeBedroom(K) {
+export function makeBedroom(K, opts = {}) {
+  const time = opts.time || 'day';
   const P = K.P, g = new THREE.Group(), box = (w, h, d, col, o = {}) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), K.M(col, o)); return m; };
   const at = (m, x, y, z, ry = 0) => { m.position.set(x, y, z); m.rotation.y = ry; g.add(m); return m; };
   // —— shell ——
@@ -18,7 +19,13 @@ export function makeBedroom(K) {
   at(box(36, 1.2, .5, P.trim), 0, .6, -9.8); at(box(.5, 1.2, 30, P.trim), -17.8, .6, 5);
   const rug = new THREE.Mesh(new THREE.CircleGeometry(6.5, 40), K.M(P.rug, { pat: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.set(0, .03, 1); rug.receiveShadow = true; rug.userData.outline = false; g.add(rug);
   // —— window with half-closed curtains (a cave, but daylight leaks in) ——
-  const sky = canvasTex(256, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, P.sky0); gr.addColorStop(1, P.sky1); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = P.roofs; for (let i = 0; i < 9; i++) c.fillRect(i * 30 - 6, h * .62 + (i % 3) * 14, 26, h); });
+  const sky = canvasTex(256, 256, (c, w, h) => {   // the view out of the window, by time of day
+    const SK = { day: [P.sky0, P.sky1], night: ['#0b1030', '#26305e'], evening: ['#5b4a9e', '#ff9a62'] }[time];
+    const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, SK[0]); gr.addColorStop(1, SK[1]); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+    if (time === 'night') { c.fillStyle = '#fff6d0'; for (let i = 0; i < 26; i++) c.fillRect((i * 97) % w, (i * 53) % (h * .55), 2, 2); c.beginPath(); c.arc(w * .74, h * .2, 16, 0, 7); c.fill(); }
+    if (time === 'evening') { c.fillStyle = '#ffd28a'; c.beginPath(); c.arc(w * .3, h * .62, 26, 0, 7); c.fill(); }
+    c.fillStyle = time === 'night' ? '#151a33' : P.roofs; for (let i = 0; i < 9; i++) c.fillRect(i * 30 - 6, h * .62 + (i % 3) * 14, 26, h);
+    if (time !== 'day') { c.fillStyle = '#ffd27a'; for (let i = 0; i < 14; i++) c.fillRect((i * 37) % w + 4, h * .7 + (i * 13) % 50, 5, 6); } });
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(7, 8), K.glow(sky)); glass.position.set(-4, 13, -9.9); glass.userData.outline = false; g.add(glass);
   for (const [x, w] of [[-4, 7.6]]) { at(box(w, .45, .5, P.trim), x, 17.1, -9.6); at(box(w, .45, .5, P.trim), x, 8.9, -9.6); at(box(.45, 8.6, .5, P.trim), x - 3.6, 13, -9.6); at(box(.45, 8.6, .5, P.trim), x + 3.6, 13, -9.6); at(box(.25, 8, .3, P.trim), x, 13, -9.65); }
   for (const s of [-1, 1]) { const cur = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.5, 10.5, 10, 1, true, 0, Math.PI), K.M(P.curtain, { pat: P.curtainPat, side: THREE.DoubleSide })); cur.rotation.y = Math.PI; cur.scale.set(s < 0 ? 1.4 : 1.1, 1, .5); cur.position.set(-4 + s * (s < 0 ? 2.6 : 3.1), 12.5, -9.3); g.add(cur); }
@@ -33,10 +40,10 @@ export function makeBedroom(K) {
     c.fillStyle = '#ef476f'; c.font = '900 34px Arial Black'; c.fillText('DEFEAT', 18, 46); c.fillStyle = '#fff'; c.font = '700 20px Arial'; c.fillText('0 / 11 / 2', 20, 76); c.fillStyle = '#06d6a0'; c.fillRect(w - 150, 20, 130, 14); });
   const frame = box(7.4, 4.4, .4, P.dark); frame.position.set(0, 4.4, 0); mon.add(frame);
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(7.0, 4.0), K.glow(scr)); screen.position.set(0, 4.4, .21); screen.userData.outline = false; mon.add(screen);
-  const kb = at(box(5.2, .3, 1.7, P.dark), 2.6, 7.55, 4.6, .12); const rgb = new THREE.Mesh(new THREE.BoxGeometry(5.0, .06, 1.5), K.glow(null, P.rgb)); rgb.position.y = .17; rgb.userData.outline = false; kb.add(rgb);
+  const kb = at(box(5.2, .3, 1.7, P.dark), 2.2, 7.55, 4.2, .12); const rgb = new THREE.Mesh(new THREE.BoxGeometry(5.0, .06, 1.5), K.glow(null, P.rgb)); rgb.position.y = .17; rgb.userData.outline = false; kb.add(rgb);
   at(box(3.2, .08, 2.6, P.pad), 7.0, 7.45, 4.6); at(box(.7, .35, 1.1, P.dark), 7.0, 7.62, 4.6);
   const can = (x, z, col, tilt = 0) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.33, .33, 1.2, 14), K.M(col)); c.position.set(x, tilt ? .33 : 7.4 + .6, z); if (tilt) { c.rotation.z = Math.PI / 2; c.rotation.y = tilt; } g.add(c); return c; };
-  can(-.9, 8.4, P.can); can(10.2, 4.6, P.can2); can(11.0, 5.4, P.can); can(-3.5, 6.5, P.can2, .6); can(3.0, -1.5, P.can, 1.9);
+  can(8.6, 8.4, P.can); can(10.2, 4.6, P.can2); can(11.0, 5.4, P.can); can(-3.5, 6.5, P.can2, .6); can(3.0, -1.5, P.can, 1.9);
   const pizza = at(box(4.2, .3, 4.2, P.pizzaBox), 9.6, 7.55, 7.6, .3); const slice = new THREE.Mesh(new THREE.ConeGeometry(1.3, .2, 3), K.M(P.pizza)); slice.position.set(.2, .25, .2); slice.rotation.y = .4; pizza.add(slice);
   const lamp = new THREE.Group(); at(lamp, 11.0, 7.4, 8.4); lamp.add(pos(new THREE.Mesh(new THREE.CylinderGeometry(.8, .9, .3, 16), K.M(P.dark)), 0, .15, 0));
   lamp.add(pos(new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, 3.6, 8), K.M(P.dark)), 0, 1.9, 0)); const shade = new THREE.Mesh(new THREE.ConeGeometry(1.1, 1.3, 16, 1, true), K.M(P.lamp, { side: THREE.DoubleSide })); shade.position.set(-.4, 3.8, -.4); shade.rotation.z = .5; lamp.add(shade);
@@ -67,7 +74,7 @@ export function makeBedroom(K) {
   poster(-12.2, 13.0, 4.8, 3.4, (c, w, h) => { c.fillStyle = P.poster2; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.beginPath(); c.arc(w * .3, h * .55, 50, 0, 7); c.fill(); c.fillStyle = P.posterFg; c.font = '900 36px Arial Black'; c.fillText('LANE', 120, 90); c.fillText('LORDS', 120, 132); });
   K.outline && K.outline(g);
   g.traverse(o => { if (o.isMesh && !o.userData.isOutline && o.userData.outline !== false) { o.castShadow = true; o.receiveShadow = true; } });
-  return { group: g, chair, monitorPos: V(4.6, 11.8, 7.8), lampPos: V(10.4, 11.0, 8.0), windowPos: V(-4, 13, -9.5) };
+  return { group: g, chair, sky, monitorScreen: screen, monitorTex: scr, monitorPos: V(4.6, 11.8, 7.8), lampPos: V(10.4, 11.0, 8.0), windowPos: V(-4, 13, -9.5) };
 }
 
 // the phone: a chat with Sofia on its screen (a canvas texture that gets the new message at the notification)
