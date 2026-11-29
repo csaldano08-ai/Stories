@@ -1,0 +1,3 @@
+file 'rig_robot.mp4'
+file 'rig_dog.mp4'
+file 'rig_cable.mp4'
