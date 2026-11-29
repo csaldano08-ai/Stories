@@ -1,0 +1,34 @@
+{
+ "file": "EP01_parte3.mp4",
+ "width": 1080,
+ "height": 1920,
+ "fps": "30/1",
+ "frames": 967,
+ "duration_s": 32.233,
+ "integrated_LUFS": -14.1,
+ "true_peak_dBTP": -1.4,
+ "black_segments": [],
+ "frozen_segments": [
+  [
+   "27.533333",
+   "29.466667"
+  ]
+ ],
+ "frozen_open_at_end": true,
+ "narration": {
+  "script_words": 47,
+  "heard_words": 48,
+  "word_match_ratio": 0.947,
+  "differences": [
+   {
+    "script": "videochiamata",
+    "heard": "video chiamata"
+   },
+   {
+    "script": "piace",
+    "heard": "piacere"
+   }
+  ]
+ },
+ "contact_sheet": "EP01_parte3_contact.jpg"
+}
