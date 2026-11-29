@@ -1,0 +1,57 @@
+[Script Info]
+Title: Paco & Milo — Italiano Cantando · ep02
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ES,Quicksand,66,&H004EC1F2,&H50E0EFF6,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,14,0,2,60,60,380,1
+Style: IT,Quicksand,66,&H006FC28D,&H50E0EFF6,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,14,0,2,60,60,380,1
+Style: TR_ES,Quicksand,42,&H004EC1F2,&H004EC1F2,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,10,0,2,60,60,312,1
+Style: TR_IT,Quicksand,42,&H006FC28D,&H006FC28D,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,10,0,2,60,60,312,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:09.43,0:00:11.58,ES,paco,0,0,0,,{\k35}{\1c&H004EC1F2\kf26}¿Me {\1c&H004EC1F2\kf36}enseñas {\1c&H004EC1F2\kf46}italiano?
+Dialogue: 0,0:00:09.43,0:00:11.58,TR_IT,,0,0,0,,Mi insegni l'italiano?
+Dialogue: 1,0:00:12.43,0:00:14.32,ES,milo,0,0,0,,{\k35}{\1c&H004EC1F2\kf44}¡Claro! {\1c&H004EC1F2\kf24}¿Tienes {\1c&H004EC1F2\kf44}hambre?
+Dialogue: 0,0:00:12.43,0:00:14.32,TR_IT,,0,0,0,,Certo! Hai fame?
+Dialogue: 1,0:00:14.32,0:00:15.98,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf76}¡Muchísima!
+Dialogue: 0,0:00:14.32,0:00:15.98,TR_IT,,0,0,0,,Moltissima!
+Dialogue: 1,0:00:15.98,0:00:17.28,ES,milo (uncertain),0,0,0,,{\k30}{\1c&H004EC1F2\kf26}¡Pues {\1c&H004EC1F2\kf46}escucha!
+Dialogue: 0,0:00:15.98,0:00:17.28,TR_IT,,0,0,0,,Allora ascolta!
+Dialogue: 1,0:00:17.28,0:00:18.82,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf36}¿Cómo {\1c&H004EC1F2\kf18}se {\1c&H004EC1F2\kf22}dice {\1c&H004EC1F2\kf28}pan?
+Dialogue: 0,0:00:17.28,0:00:18.82,TR_IT,,0,0,0,,Come si dice «pan»?
+Dialogue: 1,0:00:18.82,0:00:20.98,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf46}Pane, {\1c&H006FC28D\kf16}pane, {\1c&H006FC28D\kf16}un {\1c&H006FC28D\kf16}po' {\1c&H006FC28D\kf8}di {\1c&H006FC28D\kf46}pane.
+Dialogue: 0,0:00:18.82,0:00:20.98,TR_ES,,0,0,0,,Pan, pan, un poco de pan.
+Dialogue: 1,0:00:20.98,0:00:22.68,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf44}¿Y {\1c&H004EC1F2\kf18}cómo {\1c&H004EC1F2\kf20}se {\1c&H004EC1F2\kf24}dice {\1c&H004EC1F2\kf36}leche?
+Dialogue: 0,0:00:20.98,0:00:22.68,TR_IT,,0,0,0,,E come si dice «leche»?
+Dialogue: 1,0:00:22.68,0:00:25.00,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf50}Latte, {\1c&H006FC28D\kf30}latte, {\1c&H006FC28D\kf26}un {\1c&H006FC28D\kf52}bicchiere {\1c&H006FC28D\kf12}di {\1c&H006FC28D\kf42}latte.
+Dialogue: 0,0:00:22.68,0:00:25.00,TR_ES,,0,0,0,,Leche, un vaso de leche.
+Dialogue: 1,0:00:25.00,0:00:27.22,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf44}¿Y {\1c&H004EC1F2\kf4}si {\1c&H004EC1F2\kf24}quiero {\1c&H004EC1F2\kf22}una {\1c&H004EC1F2\kf76}manzana?
+Dialogue: 0,0:00:25.00,0:00:27.22,TR_IT,,0,0,0,,E se voglio una mela?
+Dialogue: 1,0:00:27.22,0:00:29.28,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf44}Mela, {\1c&H006FC28D\kf46}mela, {\1c&H006FC28D\kf20}una {\1c&H006FC28D\kf46}bella {\1c&H006FC28D\kf42}mela.
+Dialogue: 0,0:00:27.22,0:00:29.28,TR_ES,,0,0,0,,Manzana, una bella manzana.
+Dialogue: 1,0:00:29.28,0:00:30.74,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf20}Tengo {\1c&H004EC1F2\kf36}sed, {\1c&H004EC1F2\kf26}¿cómo {\1c&H004EC1F2\kf10}se {\1c&H004EC1F2\kf20}dice {\1c&H004EC1F2\kf30}agua?
+Dialogue: 0,0:00:29.28,0:00:30.74,TR_IT,,0,0,0,,Ho sete, come si dice «agua»?
+Dialogue: 1,0:00:30.74,0:00:32.34,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf40}Acqua, {\1c&H006FC28D\kf44}acqua, {\1c&H006FC28D\kf30}acqua {\1c&H006FC28D\kf38}fresca.
+Dialogue: 0,0:00:30.74,0:00:32.34,TR_ES,,0,0,0,,Agua, agua fresca.
+Dialogue: 1,0:00:32.34,0:00:33.98,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf26}¿Y {\1c&H004EC1F2\kf16}cómo {\1c&H004EC1F2\kf18}se {\1c&H004EC1F2\kf30}dice {\1c&H004EC1F2\kf46}fresa?
+Dialogue: 0,0:00:32.34,0:00:33.98,TR_IT,,0,0,0,,E come si dice «fresa»?
+Dialogue: 1,0:00:33.98,0:00:36.14,IT,milo (uncertain),0,0,0,,{\k30}{\1c&H006FC28D\kf54}Fragola, {\1c&H006FC28D\kf66}fragola, {\1c&H004EC1F2\kf14}¡qué {\1c&H004EC1F2\kf70}sorpresa!
+Dialogue: 0,0:00:33.98,0:00:36.14,TR_ES,,0,0,0,,Fresa, fresa, ¡qué sorpresa!
+Dialogue: 1,0:00:36.14,0:00:37.24,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf10}¿Y {\1c&H004EC1F2\kf12}si {\1c&H004EC1F2\kf14}quiero {\1c&H004EC1F2\kf14}un {\1c&H004EC1F2\kf46}helado?
+Dialogue: 0,0:00:36.14,0:00:37.24,TR_IT,,0,0,0,,E se voglio un gelato?
+Dialogue: 1,0:00:37.24,0:00:38.98,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf46}Gelato, {\1c&H006FC28D\kf54}gelato, {\1c&H006FC28D\kf8}al {\1c&H006FC28D\kf58}cioccolato.
+Dialogue: 0,0:00:37.24,0:00:38.98,TR_ES,,0,0,0,,Helado, de chocolate.
+Dialogue: 1,0:00:38.98,0:00:40.56,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf14}¡Ya {\1c&H004EC1F2\kf12}sé {\1c&H004EC1F2\kf32}pedir {\1c&H004EC1F2\kf18}en {\1c&H004EC1F2\kf46}italiano!
+Dialogue: 0,0:00:38.98,0:00:40.56,TR_IT,,0,0,0,,So già ordinare in italiano!
+Dialogue: 1,0:00:40.56,0:00:42.66,IT,milo (uncertain),0,0,0,,{\k30}{\1c&H006FC28D\kf42}Vorrei {\1c&H006FC28D\kf10}un {\1c&H006FC28D\kf58}gelato, {\1c&H006FC28D\kf14}per {\1c&H006FC28D\kf64}favore.
+Dialogue: 0,0:00:40.56,0:00:42.66,TR_ES,,0,0,0,,Quisiera un helado, por favor.
+Dialogue: 1,0:00:42.66,0:00:44.00,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf22}¿Y {\1c&H004EC1F2\kf10}tú {\1c&H004EC1F2\kf8}me {\1c&H004EC1F2\kf14}lo {\1c&H004EC1F2\kf22}vas {\1c&H004EC1F2\kf12}a {\1c&H004EC1F2\kf30}pagar?
+Dialogue: 0,0:00:42.66,0:00:44.00,TR_IT,,0,0,0,,E me lo paghi tu?
+Dialogue: 1,0:00:44.00,0:00:46.12,IT,milo (uncertain),0,0,0,,{\k30}{\1c&H006FC28D\kf18}¡Ja, {\1c&H006FC28D\kf12}ja! {\1c&H006FC28D\kf20}¡Non {\1c&H006FC28D\kf18}ci {\1c&H006FC28D\kf54}pensare!
+Dialogue: 0,0:00:44.00,0:00:46.12,TR_ES,,0,0,0,,¡Ja, ja! ¡Ni lo pienses!
