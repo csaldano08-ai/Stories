@@ -10,7 +10,7 @@ import { FOOD } from '../../assets/props/food.js';
 import { lightRig } from '../../assets/lighting/studio.js';
 import { clamp, lerp, sstep, DEG } from '../../engine/facet.js';
 import { makeActor, makeLipsync, trackAt, pathAt, ease } from '../../engine/act.js';
-import { ACTORS, GROOVE, HOLD, MARK, MARK2, TITLE, RECAP, SHOTS, HEAD_H, DUR, BEAT_DROP } from './timeline.js';
+import { ACTORS, GROOVE, HOLD, MARK, MARK2, TITLE, FADE_OUT, SHOTS, HEAD_H, DUR, BEAT_DROP } from './timeline.js';
 
 const QS = new URLSearchParams(location.search);
 const W = innerWidth, H = innerHeight, SSAA = +(QS.get('ssaa') ?? 1), SC = H / 1920;
@@ -208,23 +208,8 @@ function title(t) {
   g.font = `500 ${32 * SC}px Quicksand`; g.fillStyle = '#354C63'; g.fillText(TITLE.line3, W / 2, 428 * SC);
   g.restore();
 }
-function recap(t) {
-  if (t < RECAP.t0) return;
-  const a = sstep(RECAP.t0, RECAP.t0 + .5, t), x = W / 2, y0 = 190 * SC, rowH = 76 * SC;
-  g.save(); g.globalAlpha = a * .84; g.fillStyle = CREAM; g.beginPath(); g.roundRect(W * .12, y0 - 100 * SC, W * .76, 140 * SC + rowH * RECAP.words.length, 40 * SC); g.fill();
-  g.globalAlpha = a; g.textBaseline = 'middle'; g.textAlign = 'center';
-  g.font = `700 ${56 * SC}px "Josefin Sans"`; g.fillStyle = '#354C63'; g.fillText('PACO & MILO', x, y0 - 38 * SC);
-  RECAP.words.forEach(([es, it], i) => {
-    const s = t - (RECAP.t0 + .5 + i * .3), al = a * clamp(s * 3), y = y0 + 56 * SC + i * rowH + 24 * SC * Math.exp(-7 * Math.max(0, s)) * (s < 0 ? 0 : 1);
-    if (s <= 0) return;
-    g.globalAlpha = al; g.font = `600 ${46 * SC}px "Josefin Sans"`; g.textAlign = 'right'; g.fillStyle = '#C9772F'; g.fillText(es, x - 42 * SC, y);
-    g.textAlign = 'center'; g.fillStyle = 'rgba(53,76,99,.7)'; g.fillText('→', x, y);
-    g.textAlign = 'left'; g.fillStyle = '#4F7A3A'; g.fillText(it, x + 42 * SC, y);
-  });
-  g.restore();
-}
-function fade(t) { const [a, b] = RECAP.fade, k = sstep(a, b, t); if (k <= 0) return; g.save(); g.globalAlpha = k; g.fillStyle = '#1d1a17'; g.fillRect(0, 0, W, H); g.restore(); }
-function hud(t) { g.clearRect(0, 0, W, H); if (QS.get('nohud')) return; title(t); cards(t); karaoke(t); recap(t); fade(t); }
+function fade(t) { const [a, b] = FADE_OUT, k = sstep(a, b, t); if (k <= 0) return; g.save(); g.globalAlpha = k; g.fillStyle = '#1d1a17'; g.fillRect(0, 0, W, H); g.restore(); }
+function hud(t) { g.clearRect(0, 0, W, H); if (QS.get('nohud')) return; title(t); cards(t); karaoke(t); fade(t); }
 
 // —— render ——
 function render(t) {

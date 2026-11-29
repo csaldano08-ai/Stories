@@ -169,7 +169,7 @@ export const HOLD = [
 ];
 
 export const TITLE = { t0: 1.0, t1: 7.6, line1: 'PACO & MILO', line2: 'APRENDE ITALIANO', line3: 'Episodio 2 · Aprende italiano' };
-export const RECAP = { t0: 47.2, words: [['pan', 'pane'], ['leche', 'latte'], ['manzana', 'mela'], ['agua', 'acqua'], ['fresa', 'fragola'], ['helado', 'gelato']], fade: [57.4, 59.6] };
+export const FADE_OUT = [57.4, 59.6];   // closing dissolve to dark (the end-of-film recap card was removed at the director's request)
 
 // shots: [t0, t1, name] — camera functions in main.js. Cuts on question/answer boundaries, never per word (brief §8).
 export const SHOTS = [
