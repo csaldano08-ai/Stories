@@ -3,3 +3,4 @@ episodes/*/out_*/
 episodes/*/render_*.log
 episodes/*/audio/stems/
 episodes/*/audio/mix.wav
+episodes/*/audio/mix_master.wav

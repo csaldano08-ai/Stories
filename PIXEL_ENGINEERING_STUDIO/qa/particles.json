@@ -1,0 +1,51 @@
+{
+ "step_s": 0.05,
+ "samples": 841,
+ "groups": {
+  "combustion gas": {
+   "checked": 588700,
+   "outside": 0,
+   "examples": []
+  },
+  "steam (boiler → cylinders)": {
+   "checked": 353220,
+   "outside": 0,
+   "examples": []
+  },
+  "exhaust (cylinders → chimney)": {
+   "checked": 218660,
+   "outside": 0,
+   "examples": []
+  },
+  "fire": {
+   "checked": 437320,
+   "outside": 0,
+   "examples": []
+  },
+  "sparks": {
+   "checked": 50460,
+   "outside": 0,
+   "examples": []
+  },
+  "bubbles (barrel)": {
+   "checked": 353220,
+   "outside": 0,
+   "examples": []
+  },
+  "bubbles (firebox)": {
+   "checked": 100920,
+   "outside": 0,
+   "examples": []
+  },
+  "cylinder steam/exhaust": {
+   "checked": 395121,
+   "outside": 0,
+   "examples": []
+  },
+  "valve-chest steam": {
+   "checked": 84100,
+   "outside": 0,
+   "examples": []
+  }
+ }
+}

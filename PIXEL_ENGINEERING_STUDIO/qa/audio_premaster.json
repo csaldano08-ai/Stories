@@ -1,0 +1,106 @@
+{
+ "file": "mix.wav",
+ "integrated_LUFS": -16.6,
+ "loudness_range_LU": 3.6,
+ "true_peak_dBTP": -0.4,
+ "sample_rate": 48000,
+ "duration_s": 42.0,
+ "samples_at_or_over_0.999": 0,
+ "dc_offset": [
+  -1e-06,
+  -2e-06
+ ],
+ "hum_peak_over_neighbours_dB": {
+  "50": -4.2,
+  "60": 1.7,
+  "100": 4.3,
+  "120": -1.8,
+  "150": -1.4,
+  "180": -6.1
+ },
+ "quietest_second": {
+  "start_s": 27.5,
+  "rms_dBFS": -25.7,
+  "hf_flatness_6_16k": 0.819
+ },
+ "stems": {
+  "ambience": {
+   "peak_dBFS": -15.2,
+   "rms_dBFS": -38.7
+  },
+  "foley": {
+   "peak_dBFS": -0.1,
+   "rms_dBFS": -25.0
+  },
+  "music": {
+   "peak_dBFS": -7.3,
+   "rms_dBFS": -22.3
+  },
+  "sfx": {
+   "peak_dBFS": -3.7,
+   "rms_dBFS": -28.0
+  }
+ },
+ "sfx_sync": {
+  "scene": {
+   "events": 7,
+   "onset_found": 7,
+   "median_offset_ms": 0.2,
+   "p95_abs_offset_ms": 52.4
+  },
+  "rail_joint": {
+   "events": 93,
+   "onset_found": 87,
+   "median_offset_ms": 0.2,
+   "p95_abs_offset_ms": 47.1
+  },
+  "chuff": {
+   "events": 192,
+   "onset_found": 192,
+   "median_offset_ms": 0.3,
+   "p95_abs_offset_ms": 1.4
+  },
+  "rod_knock": {
+   "events": 48,
+   "onset_found": 48,
+   "median_offset_ms": 0.3,
+   "p95_abs_offset_ms": 1.5
+  },
+  "section_open": {
+   "events": 1,
+   "onset_found": 1,
+   "median_offset_ms": 1.0,
+   "p95_abs_offset_ms": 1.0
+  },
+  "slowmo_in": {
+   "events": 1,
+   "onset_found": 0,
+   "median_offset_ms": null,
+   "p95_abs_offset_ms": null
+  },
+  "section_open_small": {
+   "events": 1,
+   "onset_found": 1,
+   "median_offset_ms": -3.0,
+   "p95_abs_offset_ms": 3.0
+  },
+  "slowmo_out": {
+   "events": 1,
+   "onset_found": 1,
+   "median_offset_ms": -7.2,
+   "p95_abs_offset_ms": 7.2
+  },
+  "section_close": {
+   "events": 1,
+   "onset_found": 1,
+   "median_offset_ms": -30.8,
+   "p95_abs_offset_ms": 30.8
+  },
+  "section_close_small": {
+   "events": 1,
+   "onset_found": 1,
+   "median_offset_ms": -34.7,
+   "p95_abs_offset_ms": 34.7
+  }
+ }
+}

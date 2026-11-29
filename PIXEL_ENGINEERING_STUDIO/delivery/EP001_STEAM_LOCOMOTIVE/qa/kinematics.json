@@ -1,0 +1,146 @@
+{
+ "fps": 60,
+ "frames": 2521,
+ "duration_s": 42,
+ "speed_m_s": 5.379977419272521,
+ "speed_km_h": 19.367918709381076,
+ "wheel_turn_s": 0.8,
+ "film_distance_m": 206.99463120652513,
+ "wheel_turns": 48.09375000000345,
+ "exhaust_beats_expected": 192,
+ "chuff_events": 192,
+ "time_monotonic": true,
+ "rolling_slip_max_m": 3.409772464380012e-14,
+ "steam_side_matches_piston_direction": "5013/5038",
+ "mismatch_sample": [
+  {
+   "f": 12,
+   "s": -1,
+   "f_stroke": 0
+  },
+  {
+   "f": 132,
+   "s": -1,
+   "f_stroke": 0
+  },
+  {
+   "f": 144,
+   "s": 1,
+   "f_stroke": 0
+  },
+  {
+   "f": 156,
+   "s": -1,
+   "f_stroke": 0
+  },
+  {
+   "f": 168,
+   "s": 1,
+   "f_stroke": 0
+  },
+  {
+   "f": 180,
+   "s": -1,
+   "f_stroke": 0
+  },
+  {
+   "f": 192,
+   "s": 1,
+   "f_stroke": 0
+  },
+  {
+   "f": 204,
+   "s": -1,
+   "f_stroke": 0
+  }
+ ],
+ "mismatch_max_stroke_fraction": 0.0010000000000000009,
+ "max_abs_error_m": {
+  "len_mainRod": {
+   "v": 8.881784197001252e-16,
+   "frame": 28
+  },
+  "len_eccRod": {
+   "v": 6.661338147750939e-16,
+   "frame": 20
+  },
+  "len_linkTail": {
+   "v": 1.4988010832439613e-15,
+   "frame": 998
+  },
+  "len_radiusRod": {
+   "v": 8.881784197001252e-16,
+   "frame": 7
+  },
+  "len_unionLink": {
+   "v": 5.551115123125783e-16,
+   "frame": 192
+  },
+  "len_lever": {
+   "v": 1.9593660027794613e-10,
+   "frame": 38
+  },
+  "len_crankR": {
+   "v": 1.6653345369377348e-16,
+   "frame": 47
+  },
+  "len_valveAxis": {
+   "v": 0,
+   "frame": 0
+  },
+  "mesh_mainRod_start_vs_crankpin": {
+   "v": 0,
+   "frame": 0
+  },
+  "mesh_mainRod_end_vs_pin": {
+   "v": 9.155133597044475e-16,
+   "frame": 1907
+  },
+  "mesh_eccentricRod_end_vs_pin": {
+   "v": 6.280369834735101e-16,
+   "frame": 1085
+  },
+  "mesh_radiusRod_end_vs_pin": {
+   "v": 8.881784197001252e-16,
+   "frame": 8
+  },
+  "mesh_combinationLever_end_vs_pin": {
+   "v": 1.959368445998323e-10,
+   "frame": 854
+  },
+  "mesh_unionLink_end_vs_pin": {
+   "v": 8.95090418262362e-16,
+   "frame": 578
+  },
+  "mesh_couplingRod_vs_pins": {
+   "v": 0,
+   "frame": 0
+  }
+ },
+ "min_clearance_m": {
+  "piston_to_back_cover": {
+   "v": 0.047063890360953486,
+   "frame": 1674
+  },
+  "piston_to_front_cover": {
+   "v": 0.052242389305972914,
+   "frame": 1400
+  },
+  "crosshead_in_slidebars_rear": {
+   "v": 0.10206389036095365,
+   "frame": 1674
+  },
+  "crosshead_in_slidebars_front": {
+   "v": 0.10724238930597219,
+   "frame": 1400
+  },
+  "valve_head_to_chest_rear": {
+   "v": 0.05545217484823439,
+   "frame": 1660
+  },
+  "valve_head_to_chest_front": {
+   "v": 0.05545274254003907,
+   "frame": 2089
+  }
+ }
+}

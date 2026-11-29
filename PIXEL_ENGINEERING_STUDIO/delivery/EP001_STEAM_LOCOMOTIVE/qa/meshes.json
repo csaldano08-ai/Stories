@@ -1,0 +1,433 @@
+{
+ "parts": 61,
+ "not_closed_or_inverted": [],
+ "detail": {
+  "shell_0": {
+   "triangles": 384,
+   "edges": 576,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 1.07925
+  },
+  "shell_1": {
+   "triangles": 384,
+   "edges": 576,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00832
+  },
+  "shell_2": {
+   "triangles": 384,
+   "edges": 576,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00832
+  },
+  "shell_3": {
+   "triangles": 384,
+   "edges": 576,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00832
+  },
+  "shell_4": {
+   "triangles": 384,
+   "edges": 576,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.47842
+  },
+  "shell_5": {
+   "triangles": 192,
+   "edges": 288,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.17683
+  },
+  "shell_6": {
+   "triangles": 160,
+   "edges": 240,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.79629
+  },
+  "shell_7": {
+   "triangles": 12,
+   "edges": 18,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.14256
+  },
+  "shell_8": {
+   "triangles": 192,
+   "edges": 144,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.1174
+  },
+  "shell_9": {
+   "triangles": 192,
+   "edges": 288,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.06033
+  },
+  "shell_10": {
+   "triangles": 32,
+   "edges": 48,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.1866
+  },
+  "shell_11": {
+   "triangles": 32,
+   "edges": 48,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.1866
+  },
+  "water": {
+   "triangles": 6796,
+   "edges": 10080,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 5.91151
+  },
+  "water_legs": {
+   "triangles": 32,
+   "edges": 48,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 1.51709
+  },
+  "firebox_inner": {
+   "triangles": 28,
+   "edges": 42,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.28162
+  },
+  "tube_0": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_1": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_2": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_3": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_4": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_5": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_6": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_7": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_8": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_9": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_10": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_11": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_12": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_13": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_14": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_15": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_16": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_17": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_18": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_19": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_20": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_21": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_22": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_23": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_24": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_25": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_26": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_27": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_28": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_29": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00922
+  },
+  "tube_30": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01371
+  },
+  "tube_31": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01371
+  },
+  "tube_32": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01371
+  },
+  "tube_33": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01371
+  },
+  "tube_34": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01371
+  },
+  "tube_35": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01371
+  },
+  "tube_36": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01371
+  },
+  "tube_37": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01371
+  },
+  "tube_38": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01371
+  },
+  "tube_39": {
+   "triangles": 80,
+   "edges": 120,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01371
+  },
+  "dry_pipe": {
+   "triangles": 96,
+   "edges": 144,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.01347
+  },
+  "blastpipe": {
+   "triangles": 112,
+   "edges": 168,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.00888
+  },
+  "cylinder_L": {
+   "triangles": 224,
+   "edges": 336,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.10318
+  },
+  "valve_chest_L": {
+   "triangles": 160,
+   "edges": 240,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.03928
+  },
+  "cylinder_R": {
+   "triangles": 224,
+   "edges": 336,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.10318
+  },
+  "valve_chest_R": {
+   "triangles": 160,
+   "edges": 240,
+   "edges_not_shared_by_2": 0,
+   "edges_with_inconsistent_winding": 0,
+   "signed_volume_m3": 0.03928
+  }
+ }
+}
