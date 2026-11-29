@@ -1,0 +1,9 @@
+# heavy / regenerable
+tools/venv/
+tools/bin/
+node_modules/
+__pycache__/
+*.pyc
+renders/**/*.mp4
+renders/**/frames/
+*.part

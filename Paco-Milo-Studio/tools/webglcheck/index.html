@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<style>html,body{margin:0;background:#E9DEC8}</style></head><body>
+<script type="module">
+import * as THREE from 'three';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); document.body.appendChild(r.domElement);
+const gl = r.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info');
+const info = { three: THREE.REVISION, webgl2: r.capabilities.isWebGL2, renderer: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), maxTex: r.capabilities.maxTextureSize, maxSamples: r.capabilities.maxSamples, floatRT: !!gl.getExtension('EXT_color_buffer_float') };
+console.error('WEBGLINFO ' + JSON.stringify(info));
+const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, .1, 50); c.position.set(0, 1, 5); c.lookAt(0, 0, 0);
+const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshStandardMaterial({ color: '#D17A42', flatShading: true, roughness: .9 })); s.add(m);
+s.add(new THREE.HemisphereLight('#fff', '#536B46', 1)); const d = new THREE.DirectionalLight('#fff', 2); d.position.set(2, 3, 2); s.add(d);
+window.DUR = 1; window.render = t => { m.rotation.y = t; r.render(s, c); }; window.render(0.5); window.READY = true;
+</script></body></html>
