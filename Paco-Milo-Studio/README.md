@@ -17,7 +17,7 @@ Independent production folder for **Paco & Milo — Italiano Cantando**, in the 
 | Second half (44.6–66.75 s) staged in `timeline.js` / `main.js` | ✅ stills checked, not rendered; `build.sh full` renders only these 665 frames and appends them to the approved preview |
 | Style saved to `~/lemo-my-styles/mediterranean-low-poly/` | ⏳ after approval (MY-STYLES.md §6) |
 | Full episode 01 | ⏳ after approval of the preview |
-| **Episode 02 — Aprende Italiano** (61.06 s): audio pipeline, lyric timeline (copione verified), market + gelateria set, 6 hand-held food props, rap staging on the measured beat grid, strict per-singer lip-sync (numeric QC per line) | 🟡 draft 540×960 rendering → `renders/ep02_draft/` |
+| **Episode 02 — Aprende Italiano** (61.06 s): audio pipeline, lyric timeline (copione verified), market + gelateria set, 6 hand-held food props, rap staging on the measured beat grid, strict per-singer lip-sync (numeric QC per line) | ✅ final 1080×1920 delivered → `renders/ep02_full/paco_milo_ep02.mp4` (git-ignored) + `subtitles/ep02_es-it.{srt,ass}` + `episodes/ep02/QC_REPORT.md` |
 
 ## Concept round 1
 

@@ -15,7 +15,7 @@ solo codificato AAC 320 kb/s, loudness identico al master (verifica al punto 10)
 | 7 | Prese degli oggetti e collisioni | ✅ ogni cibo vola dalla bancarella/carretto e atterra ESATTAMENTE nel palmo sinistro del gatto (conversione world→local al frame: nessun disallineamento possibile); il supporto tiene bicchiere e bottiglia verticali. Fix QC: ingresso di Paco reindirizzato davanti alla bancarella (il percorso originale la attraversava); bottiglia riposizionata sopra il karaoke; gesto della sete reinquadrato; card finale ridotta (copriva le teste) |
 | 8 | Correttezza delle parole italiane | ✅ pane, latte, un bicchiere di latte, mela, acqua, fragola (non "frangola"), gelato, al cioccolato, «Vorrei un gelato, per favore», «Non ci pensare» — controllate a mano su card, karaoke e SRT |
 | 9 | Correzione errori | ✅ due giri: pose di presa (gli oggetti finivano sul muso), occlusione del muso di Paco (il gatto ora "bara" di un quarto verso camera quando mostra un cibo), margini lip-sync tra cantanti, più i 4 fix del punto 7 |
-| 10 | Export finale | 1080×1920, 30 fps, H.264 CRF 14 + AAC 320k; QA tecnico su file finale: stream, durata, niente fotogrammi neri, loudness = master (`tools/qa_video.sh <file> 61.056 audio/ep02/master/aprende_italiano.mp3`) |
+| 10 | Export finale | ✅ `renders/ep02_full/paco_milo_ep02.mp4`: 1080×1920, 30 fps, 1832 fotogrammi, 61,013 s; H.264 10,1 Mb/s + AAC 48 kHz 303 kb/s. QA tecnico misurato (`tools/qa_video.sh`): zero fotogrammi neri; loudness **−15,8 LUFS = master −15,8 LUFS** (picco −0,7 vs −0,6 dBFS); foglio di contatto 0–46 s + fotogrammi del finale 47–61 s controllati a vista (card riepilogo con le 6 coppie, teste libere, dissolvenza regolare) |
 
 ## Consegna
 
