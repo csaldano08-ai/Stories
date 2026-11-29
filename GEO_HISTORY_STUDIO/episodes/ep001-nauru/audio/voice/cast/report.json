@@ -1,0 +1,2529 @@
+{
+ "nar_bm_lewis__N1": {
+  "character": "nar_bm_lewis",
+  "text": "This tiny island became one of the richest countries per person on Earth. Then, its greatest source of wealth nearly disappeared.",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/nar_bm_lewis__N1_s1.wav",
+    "gen_s": 125.31,
+    "rtf": 16.4,
+    "asr": "This tiny island became one of the richest countries per person on Earth. Then, its greatest source of wealth nearly disappeared.",
+    "asr_logprob": -0.269,
+    "word_match": 1.0,
+    "sim": 0.926,
+    "pass": true,
+    "score": 13.507,
+    "words": [
+     [
+      " This",
+      0.0,
+      0.3
+     ],
+     [
+      " tiny",
+      0.3,
+      0.64
+     ],
+     [
+      " island",
+      0.64,
+      1.0
+     ],
+     [
+      " became",
+      1.0,
+      1.34
+     ],
+     [
+      " one",
+      1.34,
+      1.54
+     ],
+     [
+      " of",
+      1.54,
+      1.64
+     ],
+     [
+      " the",
+      1.64,
+      1.72
+     ],
+     [
+      " richest",
+      1.72,
+      1.98
+     ],
+     [
+      " countries",
+      1.98,
+      2.42
+     ],
+     [
+      " per",
+      2.42,
+      2.66
+     ],
+     [
+      " person",
+      2.66,
+      2.96
+     ],
+     [
+      " on",
+      2.96,
+      3.24
+     ],
+     [
+      " Earth.",
+      3.24,
+      3.5
+     ],
+     [
+      " Then,",
+      4.26,
+      4.58
+     ],
+     [
+      " its",
+      4.9,
+      5.16
+     ],
+     [
+      " greatest",
+      5.16,
+      5.48
+     ],
+     [
+      " source",
+      5.48,
+      5.82
+     ],
+     [
+      " of",
+      5.82,
+      6.0
+     ],
+     [
+      " wealth",
+      6.0,
+      6.28
+     ],
+     [
+      " nearly",
+      6.28,
+      6.6
+     ],
+     [
+      " disappeared.",
+      6.6,
+      7.16
+     ]
+    ],
+    "dur": 7.64,
+    "peak_db": -4.629,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.865,
+    "pause_floor_db": -102.233,
+    "pause_hf_ratio": 0.011,
+    "speech_t0": 0.11,
+    "speech_t1": 7.31,
+    "tail_db": -104.837,
+    "truncated": false,
+    "f0_median": 112.498,
+    "f0_spread_st": 14.801
+   },
+   {
+    "seed": 2,
+    "file": "takes/nar_bm_lewis__N1_s2.wav",
+    "gen_s": 14.01,
+    "rtf": 1.9,
+    "asr": "This tiny island became one of the richest countries per person on Earth. Then its greatest source of wealth nearly disappeared.",
+    "asr_logprob": -0.231,
+    "word_match": 1.0,
+    "sim": 0.945,
+    "pass": true,
+    "score": 13.606,
+    "words": [
+     [
+      " This",
+      0.0,
+      0.24
+     ],
+     [
+      " tiny",
+      0.24,
+      0.52
+     ],
+     [
+      " island",
+      0.52,
+      0.9
+     ],
+     [
+      " became",
+      0.9,
+      1.38
+     ],
+     [
+      " one",
+      1.38,
+      1.6
+     ],
+     [
+      " of",
+      1.6,
+      1.7
+     ],
+     [
+      " the",
+      1.7,
+      1.8
+     ],
+     [
+      " richest",
+      1.8,
+      2.06
+     ],
+     [
+      " countries",
+      2.06,
+      2.5
+     ],
+     [
+      " per",
+      2.5,
+      2.82
+     ],
+     [
+      " person",
+      2.82,
+      3.14
+     ],
+     [
+      " on",
+      3.14,
+      3.38
+     ],
+     [
+      " Earth.",
+      3.38,
+      3.6
+     ],
+     [
+      " Then",
+      4.18,
+      4.44
+     ],
+     [
+      " its",
+      4.44,
+      4.78
+     ],
+     [
+      " greatest",
+      4.78,
+      5.12
+     ],
+     [
+      " source",
+      5.12,
+      5.42
+     ],
+     [
+      " of",
+      5.42,
+      5.64
+     ],
+     [
+      " wealth",
+      5.64,
+      5.92
+     ],
+     [
+      " nearly",
+      5.92,
+      6.32
+     ],
+     [
+      " disappeared.",
+      6.32,
+      6.86
+     ]
+    ],
+    "dur": 7.36,
+    "peak_db": -6.066,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.495,
+    "pause_floor_db": -81.681,
+    "pause_hf_ratio": 0.017,
+    "speech_t0": 0.1,
+    "speech_t1": 7.01,
+    "tail_db": -104.784,
+    "truncated": false,
+    "f0_median": 102.922,
+    "f0_spread_st": 12.501
+   }
+  ]
+ },
+ "nar_bm_lewis__N2": {
+  "character": "nar_bm_lewis",
+  "text": "Nauru is a tiny Pacific nation, covering just about twenty-one square kilometres.",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 2,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/nar_bm_lewis__N2_s1.wav",
+    "gen_s": 12.95,
+    "rtf": 2.45,
+    "asr": "Nauru is a tiny Pacific nation, covering just about 21 square kilometers.",
+    "asr_logprob": -0.256,
+    "word_match": 0.769,
+    "sim": 0.917,
+    "pass": false,
+    "score": 3.494,
+    "words": [
+     [
+      " Nauru",
+      0.0,
+      0.5
+     ],
+     [
+      " is",
+      0.5,
+      0.64
+     ],
+     [
+      " a",
+      0.64,
+      0.78
+     ],
+     [
+      " tiny",
+      0.78,
+      1.06
+     ],
+     [
+      " Pacific",
+      1.06,
+      1.44
+     ],
+     [
+      " nation,",
+      1.44,
+      1.96
+     ],
+     [
+      " covering",
+      2.38,
+      2.64
+     ],
+     [
+      " just",
+      2.64,
+      2.9
+     ],
+     [
+      " about",
+      2.9,
+      3.16
+     ],
+     [
+      " 21",
+      3.16,
+      3.74
+     ],
+     [
+      " square",
+      3.74,
+      4.14
+     ],
+     [
+      " kilometers.",
+      4.14,
+      4.6
+     ]
+    ],
+    "dur": 5.28,
+    "peak_db": -5.248,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -21.69,
+    "pause_floor_db": -105.011,
+    "pause_hf_ratio": 0.011,
+    "speech_t0": 0.08,
+    "speech_t1": 4.92,
+    "tail_db": -104.647,
+    "truncated": false,
+    "f0_median": 107.254,
+    "f0_spread_st": 14.067
+   },
+   {
+    "seed": 2,
+    "file": "takes/nar_bm_lewis__N2_s2.wav",
+    "gen_s": 12.45,
+    "rtf": 2.39,
+    "asr": "Nauru is a tiny Pacific nation, covering just about 21 square kilometres.",
+    "asr_logprob": -0.241,
+    "word_match": 0.846,
+    "sim": 0.922,
+    "pass": false,
+    "score": 3.524,
+    "words": [
+     [
+      " Nauru",
+      0.0,
+      0.52
+     ],
+     [
+      " is",
+      0.52,
+      0.66
+     ],
+     [
+      " a",
+      0.66,
+      0.8
+     ],
+     [
+      " tiny",
+      0.8,
+      1.12
+     ],
+     [
+      " Pacific",
+      1.12,
+      1.44
+     ],
+     [
+      " nation,",
+      1.44,
+      1.96
+     ],
+     [
+      " covering",
+      2.3,
+      2.62
+     ],
+     [
+      " just",
+      2.62,
+      2.86
+     ],
+     [
+      " about",
+      2.86,
+      3.14
+     ],
+     [
+      " 21",
+      3.14,
+      3.7
+     ],
+     [
+      " square",
+      3.7,
+      4.08
+     ],
+     [
+      " kilometres.",
+      4.08,
+      4.56
+     ]
+    ],
+    "dur": 5.2,
+    "peak_db": -5.057,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.387,
+    "pause_floor_db": -76.814,
+    "pause_hf_ratio": 0.004,
+    "speech_t0": 0.09,
+    "speech_t1": 4.88,
+    "tail_db": -104.442,
+    "truncated": false,
+    "f0_median": 105.364,
+    "f0_spread_st": 11.149
+   }
+  ]
+ },
+ "nar_bm_lewis__N3": {
+  "character": "nar_bm_lewis",
+  "text": "Beneath its surface lay an extraordinary natural resource: phosphate, a valuable ingredient in agricultural fertilisers.",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/nar_bm_lewis__N3_s1.wav",
+    "gen_s": 15.02,
+    "rtf": 2.03,
+    "asr": "Beneath its surface lay an extraordinary natural resource, phosphate, a valuable ingredient in agricultural fertilizers.",
+    "asr_logprob": -0.285,
+    "word_match": 0.933,
+    "sim": 0.945,
+    "pass": false,
+    "score": 3.549,
+    "words": [
+     [
+      " Beneath",
+      0.0,
+      0.44
+     ],
+     [
+      " its",
+      0.44,
+      0.6
+     ],
+     [
+      " surface",
+      0.6,
+      1.0
+     ],
+     [
+      " lay",
+      1.0,
+      1.28
+     ],
+     [
+      " an",
+      1.28,
+      1.42
+     ],
+     [
+      " extraordinary",
+      1.42,
+      1.94
+     ],
+     [
+      " natural",
+      1.94,
+      2.46
+     ],
+     [
+      " resource,",
+      2.46,
+      3.02
+     ],
+     [
+      " phosphate,",
+      3.66,
+      3.86
+     ],
+     [
+      " a",
+      4.4,
+      4.44
+     ],
+     [
+      " valuable",
+      4.44,
+      4.76
+     ],
+     [
+      " ingredient",
+      4.76,
+      5.22
+     ],
+     [
+      " in",
+      5.22,
+      5.58
+     ],
+     [
+      " agricultural",
+      5.58,
+      6.12
+     ],
+     [
+      " fertilizers.",
+      6.12,
+      6.98
+     ]
+    ],
+    "dur": 7.4,
+    "peak_db": -3.363,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -21.238,
+    "pause_floor_db": -70.035,
+    "pause_hf_ratio": 0.026,
+    "speech_t0": 0.13,
+    "speech_t1": 7.08,
+    "tail_db": -102.539,
+    "truncated": false,
+    "f0_median": 107.622,
+    "f0_spread_st": 12.471
+   },
+   {
+    "seed": 2,
+    "file": "takes/nar_bm_lewis__N3_s2.wav",
+    "gen_s": 12.22,
+    "rtf": 1.73,
+    "asr": "beneath its surface lay an extraordinary natural resource, phosphate, a valuable ingredient in agricultural fertilizers.",
+    "asr_logprob": -0.278,
+    "word_match": 0.933,
+    "sim": 0.938,
+    "pass": false,
+    "score": 3.537,
+    "words": [
+     [
+      " beneath",
+      0.0,
+      0.32
+     ],
+     [
+      " its",
+      0.32,
+      0.58
+     ],
+     [
+      " surface",
+      0.58,
+      1.0
+     ],
+     [
+      " lay",
+      1.0,
+      1.24
+     ],
+     [
+      " an",
+      1.24,
+      1.38
+     ],
+     [
+      " extraordinary",
+      1.38,
+      1.98
+     ],
+     [
+      " natural",
+      1.98,
+      2.36
+     ],
+     [
+      " resource,",
+      2.36,
+      2.94
+     ],
+     [
+      " phosphate,",
+      3.48,
+      3.68
+     ],
+     [
+      " a",
+      4.14,
+      4.2
+     ],
+     [
+      " valuable",
+      4.2,
+      4.54
+     ],
+     [
+      " ingredient",
+      4.54,
+      4.98
+     ],
+     [
+      " in",
+      4.98,
+      5.32
+     ],
+     [
+      " agricultural",
+      5.32,
+      5.84
+     ],
+     [
+      " fertilizers.",
+      5.84,
+      6.62
+     ]
+    ],
+    "dur": 7.08,
+    "peak_db": -2.134,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.65,
+    "pause_floor_db": -79.375,
+    "pause_hf_ratio": 0.069,
+    "speech_t0": 0.1,
+    "speech_t1": 6.74,
+    "tail_db": -104.672,
+    "truncated": false,
+    "f0_median": 98.636,
+    "f0_spread_st": 13.1
+   }
+  ]
+ },
+ "nar_bm_lewis__N4": {
+  "character": "nar_bm_lewis",
+  "text": "Quite a lot, actually.",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/nar_bm_lewis__N4_s1.wav",
+    "gen_s": 5.63,
+    "rtf": 4.02,
+    "asr": "quite a lot actually.",
+    "asr_logprob": -0.598,
+    "word_match": 1.0,
+    "sim": 0.799,
+    "pass": true,
+    "score": 12.799,
+    "words": [
+     [
+      " quite",
+      0.0,
+      0.26
+     ],
+     [
+      " a",
+      0.26,
+      0.42
+     ],
+     [
+      " lot",
+      0.42,
+      0.6
+     ],
+     [
+      " actually.",
+      0.6,
+      0.94
+     ]
+    ],
+    "dur": 1.4,
+    "peak_db": -11.221,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -24.191,
+    "pause_floor_db": -79.195,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 1.08,
+    "tail_db": -104.83,
+    "truncated": false,
+    "f0_median": 98.282,
+    "f0_spread_st": 10.927
+   },
+   {
+    "seed": 2,
+    "file": "takes/nar_bm_lewis__N4_s2.wav",
+    "gen_s": 5.22,
+    "rtf": 3.52,
+    "asr": "quite a lot actually.",
+    "asr_logprob": -0.461,
+    "word_match": 1.0,
+    "sim": 0.819,
+    "pass": true,
+    "score": 12.997,
+    "words": [
+     [
+      " quite",
+      0.0,
+      0.26
+     ],
+     [
+      " a",
+      0.26,
+      0.42
+     ],
+     [
+      " lot",
+      0.42,
+      0.6
+     ],
+     [
+      " actually.",
+      0.6,
+      1.0
+     ]
+    ],
+    "dur": 1.48,
+    "peak_db": -8.345,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.646,
+    "pause_floor_db": -80.255,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.07,
+    "speech_t1": 1.12,
+    "tail_db": -104.76,
+    "truncated": false,
+    "f0_median": 117.476,
+    "f0_spread_st": 10.234
+   }
+  ]
+ },
+ "nar_bm_lewis__N5": {
+  "character": "nar_bm_lewis",
+  "text": "After independence in nineteen sixty-eight, Nauru gained control of its phosphate industry. Export revenues transformed the country's economy.",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/nar_bm_lewis__N5_s1.wav",
+    "gen_s": 18.22,
+    "rtf": 2.1,
+    "asr": "After independence in 1968, Nauru gained control of its phosphate industry. Export revenues transformed the country's economy.",
+    "asr_logprob": -0.227,
+    "word_match": 0.842,
+    "sim": 0.939,
+    "pass": false,
+    "score": 3.591,
+    "words": [
+     [
+      " After",
+      0.0,
+      0.38
+     ],
+     [
+      " independence",
+      0.38,
+      0.98
+     ],
+     [
+      " in",
+      0.98,
+      1.24
+     ],
+     [
+      " 1968,",
+      1.24,
+      2.1
+     ],
+     [
+      " Nauru",
+      2.58,
+      2.82
+     ],
+     [
+      " gained",
+      2.82,
+      3.0
+     ],
+     [
+      " control",
+      3.0,
+      3.46
+     ],
+     [
+      " of",
+      3.46,
+      3.66
+     ],
+     [
+      " its",
+      3.66,
+      3.8
+     ],
+     [
+      " phosphate",
+      3.8,
+      4.2
+     ],
+     [
+      " industry.",
+      4.2,
+      4.8
+     ],
+     [
+      " Export",
+      5.96,
+      6.24
+     ],
+     [
+      " revenues",
+      6.24,
+      6.62
+     ],
+     [
+      " transformed",
+      6.62,
+      7.24
+     ],
+     [
+      " the",
+      7.24,
+      7.48
+     ],
+     [
+      " country's",
+      7.48,
+      7.84
+     ],
+     [
+      " economy.",
+      7.84,
+      8.2
+     ]
+    ],
+    "dur": 8.68,
+    "peak_db": -3.124,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.455,
+    "pause_floor_db": -105.016,
+    "pause_hf_ratio": 0.01,
+    "speech_t0": 0.1,
+    "speech_t1": 8.31,
+    "tail_db": -104.826,
+    "truncated": false,
+    "f0_median": 94.206,
+    "f0_spread_st": 15.779
+   },
+   {
+    "seed": 2,
+    "file": "takes/nar_bm_lewis__N5_s2.wav",
+    "gen_s": 17.44,
+    "rtf": 1.87,
+    "asr": "After independence in 1968, Nauru gained control of its phosphate industry. Export revenues transformed the country's economy.",
+    "asr_logprob": -0.213,
+    "word_match": 0.842,
+    "sim": 0.923,
+    "pass": false,
+    "score": 3.557,
+    "words": [
+     [
+      " After",
+      0.0,
+      0.36
+     ],
+     [
+      " independence",
+      0.36,
+      0.94
+     ],
+     [
+      " in",
+      0.94,
+      1.26
+     ],
+     [
+      " 1968,",
+      1.26,
+      2.26
+     ],
+     [
+      " Nauru",
+      2.74,
+      3.04
+     ],
+     [
+      " gained",
+      3.04,
+      3.36
+     ],
+     [
+      " control",
+      3.36,
+      3.82
+     ],
+     [
+      " of",
+      3.82,
+      4.06
+     ],
+     [
+      " its",
+      4.06,
+      4.18
+     ],
+     [
+      " phosphate",
+      4.18,
+      4.6
+     ],
+     [
+      " industry.",
+      4.6,
+      5.24
+     ],
+     [
+      " Export",
+      6.46,
+      6.76
+     ],
+     [
+      " revenues",
+      6.76,
+      7.18
+     ],
+     [
+      " transformed",
+      7.18,
+      7.84
+     ],
+     [
+      " the",
+      7.84,
+      8.1
+     ],
+     [
+      " country's",
+      8.1,
+      8.54
+     ],
+     [
+      " economy.",
+      8.54,
+      8.9
+     ]
+    ],
+    "dur": 9.32,
+    "peak_db": -3.552,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.434,
+    "pause_floor_db": -105.021,
+    "pause_hf_ratio": 0.011,
+    "speech_t0": 0.11,
+    "speech_t1": 8.99,
+    "tail_db": -104.842,
+    "truncated": false,
+    "f0_median": 101.25,
+    "f0_spread_st": 16.722
+   }
+  ]
+ },
+ "nar_bm_lewis__N6": {
+  "character": "nar_bm_lewis",
+  "text": "Some of the wealth was invested for future generations. But poor investment decisions and heavy spending weakened those savings.",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/nar_bm_lewis__N6_s1.wav",
+    "gen_s": 13.87,
+    "rtf": 1.97,
+    "asr": "Some of the wealth was invested for future generations, that poor investment decisions and heavy spending weakened those savings.",
+    "asr_logprob": -0.244,
+    "word_match": 0.947,
+    "sim": 0.93,
+    "pass": false,
+    "score": 3.546,
+    "words": [
+     [
+      " Some",
+      0.0,
+      0.28
+     ],
+     [
+      " of",
+      0.28,
+      0.42
+     ],
+     [
+      " the",
+      0.42,
+      0.5
+     ],
+     [
+      " wealth",
+      0.5,
+      0.7
+     ],
+     [
+      " was",
+      0.7,
+      0.9
+     ],
+     [
+      " invested",
+      0.9,
+      1.32
+     ],
+     [
+      " for",
+      1.32,
+      1.56
+     ],
+     [
+      " future",
+      1.56,
+      1.84
+     ],
+     [
+      " generations,",
+      1.84,
+      2.48
+     ],
+     [
+      " that",
+      2.94,
+      3.18
+     ],
+     [
+      " poor",
+      3.18,
+      3.42
+     ],
+     [
+      " investment",
+      3.42,
+      3.88
+     ],
+     [
+      " decisions",
+      3.88,
+      4.32
+     ],
+     [
+      " and",
+      4.32,
+      4.64
+     ],
+     [
+      " heavy",
+      4.64,
+      4.86
+     ],
+     [
+      " spending",
+      4.86,
+      5.4
+     ],
+     [
+      " weakened",
+      5.4,
+      5.74
+     ],
+     [
+      " those",
+      5.74,
+      6.1
+     ],
+     [
+      " savings.",
+      6.1,
+      6.48
+     ]
+    ],
+    "dur": 7.04,
+    "peak_db": -6.85,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.002,
+    "pause_floor_db": -104.543,
+    "pause_hf_ratio": 0.031,
+    "speech_t0": 0.11,
+    "speech_t1": 6.72,
+    "tail_db": -104.834,
+    "truncated": false,
+    "f0_median": 101.881,
+    "f0_spread_st": 13.05
+   },
+   {
+    "seed": 2,
+    "file": "takes/nar_bm_lewis__N6_s2.wav",
+    "gen_s": 14.82,
+    "rtf": 2.06,
+    "asr": "Some of the wealth was invested for future generations, but poor investment decisions and heavy spending weakened those savings.",
+    "asr_logprob": -0.186,
+    "word_match": 1.0,
+    "sim": 0.937,
+    "pass": true,
+    "score": 13.625,
+    "words": [
+     [
+      " Some",
+      0.0,
+      0.32
+     ],
+     [
+      " of",
+      0.32,
+      0.48
+     ],
+     [
+      " the",
+      0.48,
+      0.6
+     ],
+     [
+      " wealth",
+      0.6,
+      0.86
+     ],
+     [
+      " was",
+      0.86,
+      1.06
+     ],
+     [
+      " invested",
+      1.06,
+      1.5
+     ],
+     [
+      " for",
+      1.5,
+      1.76
+     ],
+     [
+      " future",
+      1.76,
+      2.02
+     ],
+     [
+      " generations,",
+      2.02,
+      2.68
+     ],
+     [
+      " but",
+      3.16,
+      3.52
+     ],
+     [
+      " poor",
+      3.52,
+      3.78
+     ],
+     [
+      " investment",
+      3.78,
+      4.26
+     ],
+     [
+      " decisions",
+      4.26,
+      4.7
+     ],
+     [
+      " and",
+      4.7,
+      4.96
+     ],
+     [
+      " heavy",
+      4.96,
+      5.16
+     ],
+     [
+      " spending",
+      5.16,
+      5.64
+     ],
+     [
+      " weakened",
+      5.64,
+      5.94
+     ],
+     [
+      " those",
+      5.94,
+      6.28
+     ],
+     [
+      " savings.",
+      6.28,
+      6.6
+     ]
+    ],
+    "dur": 7.2,
+    "peak_db": -6.074,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.88,
+    "pause_floor_db": -81.409,
+    "pause_hf_ratio": 0.014,
+    "speech_t0": 0.11,
+    "speech_t1": 6.87,
+    "tail_db": -104.841,
+    "truncated": false,
+    "f0_median": 101.594,
+    "f0_spread_st": 13.9
+   }
+  ]
+ },
+ "nar_bm_lewis__N7": {
+  "character": "nar_bm_lewis",
+  "text": "But phosphate was finite. As the richest deposits were depleted, revenues fell, investments lost value, and much of the island was left severely damaged.",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/nar_bm_lewis__N7_s1.wav",
+    "gen_s": 20.69,
+    "rtf": 2.09,
+    "asr": "but phosphate was finite. As the richest deposits were depleted, revenues fell, investments lost value and much of the island was left severely damaged.",
+    "asr_logprob": -0.181,
+    "word_match": 1.0,
+    "sim": 0.931,
+    "pass": true,
+    "score": 13.612,
+    "words": [
+     [
+      " but",
+      0.0,
+      0.22
+     ],
+     [
+      " phosphate",
+      0.22,
+      0.66
+     ],
+     [
+      " was",
+      0.66,
+      0.94
+     ],
+     [
+      " finite.",
+      0.94,
+      1.46
+     ],
+     [
+      " As",
+      2.2,
+      2.34
+     ],
+     [
+      " the",
+      2.34,
+      2.48
+     ],
+     [
+      " richest",
+      2.48,
+      2.72
+     ],
+     [
+      " deposits",
+      2.72,
+      3.08
+     ],
+     [
+      " were",
+      3.08,
+      3.38
+     ],
+     [
+      " depleted,",
+      3.38,
+      3.86
+     ],
+     [
+      " revenues",
+      4.58,
+      4.78
+     ],
+     [
+      " fell,",
+      4.78,
+      5.28
+     ],
+     [
+      " investments",
+      5.9,
+      6.08
+     ],
+     [
+      " lost",
+      6.08,
+      6.46
+     ],
+     [
+      " value",
+      6.46,
+      6.9
+     ],
+     [
+      " and",
+      6.9,
+      7.46
+     ],
+     [
+      " much",
+      7.46,
+      7.68
+     ],
+     [
+      " of",
+      7.68,
+      7.82
+     ],
+     [
+      " the",
+      7.82,
+      7.96
+     ],
+     [
+      " island",
+      7.96,
+      8.14
+     ],
+     [
+      " was",
+      8.14,
+      8.32
+     ],
+     [
+      " left",
+      8.32,
+      8.54
+     ],
+     [
+      " severely",
+      8.54,
+      8.92
+     ],
+     [
+      " damaged.",
+      8.92,
+      9.38
+     ]
+    ],
+    "dur": 9.88,
+    "peak_db": -6.596,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.034,
+    "pause_floor_db": -77.359,
+    "pause_hf_ratio": 0.004,
+    "speech_t0": 0.11,
+    "speech_t1": 9.52,
+    "tail_db": -104.729,
+    "truncated": false,
+    "f0_median": 101.58,
+    "f0_spread_st": 12.946
+   },
+   {
+    "seed": 2,
+    "file": "takes/nar_bm_lewis__N7_s2.wav",
+    "gen_s": 18.44,
+    "rtf": 1.95,
+    "asr": "but phosphate was finite. As the richest deposits were depleted, revenues fell, investments lost value, and much of the island was left severely damaged.",
+    "asr_logprob": -0.165,
+    "word_match": 1.0,
+    "sim": 0.924,
+    "pass": true,
+    "score": 13.606,
+    "words": [
+     [
+      " but",
+      0.0,
+      0.22
+     ],
+     [
+      " phosphate",
+      0.22,
+      0.6
+     ],
+     [
+      " was",
+      0.6,
+      0.82
+     ],
+     [
+      " finite.",
+      0.82,
+      1.28
+     ],
+     [
+      " As",
+      1.96,
+      2.08
+     ],
+     [
+      " the",
+      2.08,
+      2.22
+     ],
+     [
+      " richest",
+      2.22,
+      2.52
+     ],
+     [
+      " deposits",
+      2.52,
+      2.94
+     ],
+     [
+      " were",
+      2.94,
+      3.16
+     ],
+     [
+      " depleted,",
+      3.16,
+      3.58
+     ],
+     [
+      " revenues",
+      4.06,
+      4.24
+     ],
+     [
+      " fell,",
+      4.24,
+      4.7
+     ],
+     [
+      " investments",
+      5.2,
+      5.44
+     ],
+     [
+      " lost",
+      5.44,
+      5.84
+     ],
+     [
+      " value,",
+      5.84,
+      6.3
+     ],
+     [
+      " and",
+      6.74,
+      6.88
+     ],
+     [
+      " much",
+      6.88,
+      7.1
+     ],
+     [
+      " of",
+      7.1,
+      7.28
+     ],
+     [
+      " the",
+      7.28,
+      7.38
+     ],
+     [
+      " island",
+      7.38,
+      7.62
+     ],
+     [
+      " was",
+      7.62,
+      7.86
+     ],
+     [
+      " left",
+      7.86,
+      8.08
+     ],
+     [
+      " severely",
+      8.08,
+      8.5
+     ],
+     [
+      " damaged.",
+      8.5,
+      8.94
+     ]
+    ],
+    "dur": 9.44,
+    "peak_db": -6.224,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.798,
+    "pause_floor_db": -74.156,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.1,
+    "speech_t1": 9.1,
+    "tail_db": -104.397,
+    "truncated": false,
+    "f0_median": 92.362,
+    "f0_spread_st": 11.666
+   }
+  ]
+ },
+ "nar_bm_lewis__N8": {
+  "character": "nar_bm_lewis",
+  "text": "Nauru's story reveals the danger of building an economy around a resource that cannot last forever.",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/nar_bm_lewis__N8_s1.wav",
+    "gen_s": 11.3,
+    "rtf": 2.11,
+    "asr": "Nauru's story reveals the danger of building an economy around a resource that cannot last forever.",
+    "asr_logprob": -0.221,
+    "word_match": 1.0,
+    "sim": 0.908,
+    "pass": true,
+    "score": 13.503,
+    "words": [
+     [
+      " Nauru's",
+      0.0,
+      0.54
+     ],
+     [
+      " story",
+      0.54,
+      0.78
+     ],
+     [
+      " reveals",
+      0.78,
+      1.14
+     ],
+     [
+      " the",
+      1.14,
+      1.36
+     ],
+     [
+      " danger",
+      1.36,
+      1.62
+     ],
+     [
+      " of",
+      1.62,
+      1.92
+     ],
+     [
+      " building",
+      1.92,
+      2.12
+     ],
+     [
+      " an",
+      2.12,
+      2.34
+     ],
+     [
+      " economy",
+      2.34,
+      2.74
+     ],
+     [
+      " around",
+      2.74,
+      3.08
+     ],
+     [
+      " a",
+      3.08,
+      3.26
+     ],
+     [
+      " resource",
+      3.26,
+      3.68
+     ],
+     [
+      " that",
+      3.68,
+      3.94
+     ],
+     [
+      " cannot",
+      3.94,
+      4.2
+     ],
+     [
+      " last",
+      4.2,
+      4.48
+     ],
+     [
+      " forever.",
+      4.48,
+      4.94
+     ]
+    ],
+    "dur": 5.36,
+    "peak_db": -7.186,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.663,
+    "pause_floor_db": -79.814,
+    "pause_hf_ratio": 0.019,
+    "speech_t0": 0.08,
+    "speech_t1": 5.04,
+    "tail_db": -104.837,
+    "truncated": false,
+    "f0_median": 91.088,
+    "f0_spread_st": 12.037
+   },
+   {
+    "seed": 2,
+    "file": "takes/nar_bm_lewis__N8_s2.wav",
+    "gen_s": 11.9,
+    "rtf": 2.11,
+    "asr": "Naru's story reveals the danger of building an economy around a resource that cannot last forever.",
+    "asr_logprob": -0.17,
+    "word_match": 0.938,
+    "sim": 0.918,
+    "pass": false,
+    "score": 3.583,
+    "words": [
+     [
+      " Naru's",
+      0.0,
+      0.54
+     ],
+     [
+      " story",
+      0.54,
+      0.8
+     ],
+     [
+      " reveals",
+      0.8,
+      1.16
+     ],
+     [
+      " the",
+      1.16,
+      1.44
+     ],
+     [
+      " danger",
+      1.44,
+      1.68
+     ],
+     [
+      " of",
+      1.68,
+      2.0
+     ],
+     [
+      " building",
+      2.0,
+      2.22
+     ],
+     [
+      " an",
+      2.22,
+      2.48
+     ],
+     [
+      " economy",
+      2.48,
+      2.82
+     ],
+     [
+      " around",
+      2.82,
+      3.28
+     ],
+     [
+      " a",
+      3.28,
+      3.46
+     ],
+     [
+      " resource",
+      3.46,
+      3.84
+     ],
+     [
+      " that",
+      3.84,
+      4.14
+     ],
+     [
+      " cannot",
+      4.14,
+      4.4
+     ],
+     [
+      " last",
+      4.4,
+      4.78
+     ],
+     [
+      " forever.",
+      4.78,
+      5.18
+     ]
+    ],
+    "dur": 5.64,
+    "peak_db": -8.375,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.58,
+    "pause_floor_db": -76.479,
+    "pause_hf_ratio": 0.088,
+    "speech_t0": 0.09,
+    "speech_t1": 5.3,
+    "tail_db": -104.836,
+    "truncated": false,
+    "f0_median": 93.088,
+    "f0_spread_st": 11.694
+   }
+  ]
+ },
+ "nar_bm_lewis__N9": {
+  "character": "nar_bm_lewis",
+  "text": "Sometimes, a country's greatest treasure can become its greatest challenge.",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_lewis.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/nar_bm_lewis__N9_s1.wav",
+    "gen_s": 11.17,
+    "rtf": 2.76,
+    "asr": "Sometimes, a country's greatest treasure can become its greatest challenge.",
+    "asr_logprob": -0.236,
+    "word_match": 1.0,
+    "sim": 0.917,
+    "pass": true,
+    "score": 13.513,
+    "words": [
+     [
+      " Sometimes,",
+      0.0,
+      0.52
+     ],
+     [
+      " a",
+      0.88,
+      1.02
+     ],
+     [
+      " country's",
+      1.02,
+      1.46
+     ],
+     [
+      " greatest",
+      1.46,
+      1.76
+     ],
+     [
+      " treasure",
+      1.76,
+      2.08
+     ],
+     [
+      " can",
+      2.08,
+      2.3
+     ],
+     [
+      " become",
+      2.3,
+      2.54
+     ],
+     [
+      " its",
+      2.54,
+      2.7
+     ],
+     [
+      " greatest",
+      2.7,
+      3.04
+     ],
+     [
+      " challenge.",
+      3.04,
+      3.58
+     ]
+    ],
+    "dur": 4.04,
+    "peak_db": -7.884,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.595,
+    "pause_floor_db": -81.946,
+    "pause_hf_ratio": 0.012,
+    "speech_t0": 0.11,
+    "speech_t1": 3.72,
+    "tail_db": -104.705,
+    "truncated": false,
+    "f0_median": 93.341,
+    "f0_spread_st": 11.52
+   },
+   {
+    "seed": 2,
+    "file": "takes/nar_bm_lewis__N9_s2.wav",
+    "gen_s": 9.84,
+    "rtf": 2.56,
+    "asr": "Sometimes a country's greatest treasure can become its greatest challenge.",
+    "asr_logprob": -0.26,
+    "word_match": 1.0,
+    "sim": 0.902,
+    "pass": true,
+    "score": 13.445,
+    "words": [
+     [
+      " Sometimes",
+      0.0,
+      0.52
+     ],
+     [
+      " a",
+      0.52,
+      0.82
+     ],
+     [
+      " country's",
+      0.82,
+      1.26
+     ],
+     [
+      " greatest",
+      1.26,
+      1.52
+     ],
+     [
+      " treasure",
+      1.52,
+      1.88
+     ],
+     [
+      " can",
+      1.88,
+      2.12
+     ],
+     [
+      " become",
+      2.12,
+      2.4
+     ],
+     [
+      " its",
+      2.4,
+      2.58
+     ],
+     [
+      " greatest",
+      2.58,
+      2.9
+     ],
+     [
+      " challenge.",
+      2.9,
+      3.4
+     ]
+    ],
+    "dur": 3.84,
+    "peak_db": -7.528,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -23.543,
+    "pause_floor_db": -80.17,
+    "pause_hf_ratio": 0.05,
+    "speech_t0": 0.11,
+    "speech_t1": 3.51,
+    "tail_db": -104.809,
+    "truncated": false,
+    "f0_median": 95.368,
+    "f0_spread_st": 13.056
+   }
+  ]
+ },
+ "ast_bf_emma__A1": {
+  "character": "ast_bf_emma",
+  "text": "Wait... people actually pay for this?",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bf_emma.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/ast_bf_emma__A1_s1.wav",
+    "gen_s": 5.84,
+    "rtf": 2.33,
+    "asr": "Wait, people actually pay for this?",
+    "asr_logprob": -0.393,
+    "word_match": 1.0,
+    "sim": 0.843,
+    "pass": true,
+    "score": 13.135,
+    "words": [
+     [
+      " Wait,",
+      0.0,
+      0.36
+     ],
+     [
+      " people",
+      0.72,
+      1.04
+     ],
+     [
+      " actually",
+      1.04,
+      1.38
+     ],
+     [
+      " pay",
+      1.38,
+      1.66
+     ],
+     [
+      " for",
+      1.66,
+      1.84
+     ],
+     [
+      " this?",
+      1.84,
+      2.04
+     ]
+    ],
+    "dur": 2.5,
+    "peak_db": -6.563,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -21.882,
+    "pause_floor_db": -80.044,
+    "pause_hf_ratio": 0.004,
+    "speech_t0": 0.07,
+    "speech_t1": 2.18,
+    "tail_db": -84.584,
+    "truncated": false,
+    "f0_median": 221.596,
+    "f0_spread_st": 8.798
+   },
+   {
+    "seed": 2,
+    "file": "takes/ast_bf_emma__A1_s2.wav",
+    "gen_s": 7.02,
+    "rtf": 2.9,
+    "asr": "Wait, people actually pay for this.",
+    "asr_logprob": -0.375,
+    "word_match": 1.0,
+    "sim": 0.803,
+    "pass": true,
+    "score": 13.035,
+    "words": [
+     [
+      " Wait,",
+      0.0,
+      0.34
+     ],
+     [
+      " people",
+      0.64,
+      0.9
+     ],
+     [
+      " actually",
+      0.9,
+      1.24
+     ],
+     [
+      " pay",
+      1.24,
+      1.52
+     ],
+     [
+      " for",
+      1.52,
+      1.7
+     ],
+     [
+      " this.",
+      1.7,
+      1.92
+     ]
+    ],
+    "dur": 2.42,
+    "peak_db": -6.029,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -24.525,
+    "pause_floor_db": -81.317,
+    "pause_hf_ratio": 0.014,
+    "speech_t0": 0.08,
+    "speech_t1": 2.03,
+    "tail_db": -88.289,
+    "truncated": false,
+    "f0_median": 212.763,
+    "f0_spread_st": 14.93
+   }
+  ]
+ },
+ "ast_bf_emma__A2": {
+  "character": "ast_bf_emma",
+  "text": "Should we save some of this for the future?",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bf_emma.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/ast_bf_emma__A2_s1.wav",
+    "gen_s": 5.65,
+    "rtf": 2.5,
+    "asr": "Should we save some of this for the future?",
+    "asr_logprob": -0.207,
+    "word_match": 1.0,
+    "sim": 0.819,
+    "pass": true,
+    "score": 13.25,
+    "words": [
+     [
+      " Should",
+      0.0,
+      0.24
+     ],
+     [
+      " we",
+      0.24,
+      0.4
+     ],
+     [
+      " save",
+      0.4,
+      0.64
+     ],
+     [
+      " some",
+      0.64,
+      0.88
+     ],
+     [
+      " of",
+      0.88,
+      1.02
+     ],
+     [
+      " this",
+      1.02,
+      1.14
+     ],
+     [
+      " for",
+      1.14,
+      1.34
+     ],
+     [
+      " the",
+      1.34,
+      1.48
+     ],
+     [
+      " future?",
+      1.48,
+      1.7
+     ]
+    ],
+    "dur": 2.26,
+    "peak_db": -13.508,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -25.731,
+    "pause_floor_db": -82.184,
+    "pause_hf_ratio": 0.006,
+    "speech_t0": 0.08,
+    "speech_t1": 1.95,
+    "tail_db": -98.836,
+    "truncated": false,
+    "f0_median": 240.522,
+    "f0_spread_st": 13.276
+   },
+   {
+    "seed": 2,
+    "file": "takes/ast_bf_emma__A2_s2.wav",
+    "gen_s": 6.13,
+    "rtf": 2.58,
+    "asr": "Should we save some of this for the future?",
+    "asr_logprob": -0.232,
+    "word_match": 1.0,
+    "sim": 0.803,
+    "pass": true,
+    "score": 13.178,
+    "words": [
+     [
+      " Should",
+      0.0,
+      0.26
+     ],
+     [
+      " we",
+      0.26,
+      0.4
+     ],
+     [
+      " save",
+      0.4,
+      0.66
+     ],
+     [
+      " some",
+      0.66,
+      0.92
+     ],
+     [
+      " of",
+      0.92,
+      1.08
+     ],
+     [
+      " this",
+      1.08,
+      1.22
+     ],
+     [
+      " for",
+      1.22,
+      1.42
+     ],
+     [
+      " the",
+      1.42,
+      1.54
+     ],
+     [
+      " future?",
+      1.54,
+      1.78
+     ]
+    ],
+    "dur": 2.38,
+    "peak_db": -10.775,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -24.319,
+    "pause_floor_db": -82.471,
+    "pause_hf_ratio": 0.046,
+    "speech_t0": 0.09,
+    "speech_t1": 2.02,
+    "tail_db": -81.879,
+    "truncated": false,
+    "f0_median": 205.003,
+    "f0_spread_st": 9.204
+   }
+  ]
+ },
+ "ast_bf_emma__A3": {
+  "character": "ast_bf_emma",
+  "text": "So... what's Plan B?",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bf_emma.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/ast_bf_emma__A3_s1.wav",
+    "gen_s": 6.47,
+    "rtf": 3.2,
+    "asr": "So, what's plan B?",
+    "asr_logprob": -0.323,
+    "word_match": 1.0,
+    "sim": 0.819,
+    "pass": true,
+    "score": 13.135,
+    "words": [
+     [
+      " So,",
+      0.0,
+      0.46
+     ],
+     [
+      " what's",
+      0.88,
+      1.26
+     ],
+     [
+      " plan",
+      1.26,
+      1.36
+     ],
+     [
+      " B?",
+      1.36,
+      1.7
+     ]
+    ],
+    "dur": 2.02,
+    "peak_db": -7.264,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -25.639,
+    "pause_floor_db": -83.268,
+    "pause_hf_ratio": 0.04,
+    "speech_t0": 0.08,
+    "speech_t1": 1.83,
+    "tail_db": -96.977,
+    "truncated": false,
+    "f0_median": 182.101,
+    "f0_spread_st": 9.133
+   },
+   {
+    "seed": 2,
+    "file": "takes/ast_bf_emma__A3_s2.wav",
+    "gen_s": 5.58,
+    "rtf": 2.76,
+    "asr": "So, what's plan B?",
+    "asr_logprob": -0.334,
+    "word_match": 1.0,
+    "sim": 0.789,
+    "pass": false,
+    "score": 12.89,
+    "words": [
+     [
+      " So,",
+      0.0,
+      0.42
+     ],
+     [
+      " what's",
+      0.86,
+      1.18
+     ],
+     [
+      " plan",
+      1.18,
+      1.36
+     ],
+     [
+      " B?",
+      1.36,
+      1.66
+     ]
+    ],
+    "dur": 2.02,
+    "peak_db": -14.633,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -26.034,
+    "pause_floor_db": -91.695,
+    "pause_hf_ratio": 0.053,
+    "speech_t0": 0.08,
+    "speech_t1": 1.79,
+    "tail_db": -100.676,
+    "truncated": false,
+    "f0_median": 181.431,
+    "f0_spread_st": 6.863
+   }
+  ]
+ },
+ "off_am_fenrir__O1": {
+  "character": "off_am_fenrir",
+  "text": "Of course. Right after this investment.",
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_am_fenrir.wav",
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/off_am_fenrir__O1_s1.wav",
+    "gen_s": 6.08,
+    "rtf": 2.51,
+    "asr": "Of course, right after this investment.",
+    "asr_logprob": -0.396,
+    "word_match": 1.0,
+    "sim": 0.805,
+    "pass": true,
+    "score": 13.02,
+    "words": [
+     [
+      " Of",
+      0.0,
+      0.22
+     ],
+     [
+      " course,",
+      0.22,
+      0.48
+     ],
+     [
+      " right",
+      0.94,
+      1.18
+     ],
+     [
+      " after",
+      1.18,
+      1.42
+     ],
+     [
+      " this",
+      1.42,
+      1.66
+     ],
+     [
+      " investment.",
+      1.66,
+      2.04
+     ]
+    ],
+    "dur": 2.42,
+    "peak_db": -3.821,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -20.455,
+    "pause_floor_db": -80.887,
+    "pause_hf_ratio": 0.052,
+    "speech_t0": 0.1,
+    "speech_t1": 2.16,
+    "tail_db": -101.193,
+    "truncated": false,
+    "f0_median": 139.171,
+    "f0_spread_st": 9.765
+   },
+   {
+    "seed": 2,
+    "file": "takes/off_am_fenrir__O1_s2.wav",
+    "gen_s": 8.68,
+    "rtf": 3.71,
+    "asr": "Of course, right after this investment.",
+    "asr_logprob": -0.347,
+    "word_match": 1.0,
+    "sim": 0.822,
+    "pass": true,
+    "score": 13.118,
+    "words": [
+     [
+      " Of",
+      0.0,
+      0.2
+     ],
+     [
+      " course,",
+      0.2,
+      0.44
+     ],
+     [
+      " right",
+      0.78,
+      1.0
+     ],
+     [
+      " after",
+      1.0,
+      1.24
+     ],
+     [
+      " this",
+      1.24,
+      1.46
+     ],
+     [
+      " investment.",
+      1.46,
+      1.94
+     ]
+    ],
+    "dur": 2.34,
+    "peak_db": -4.336,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -22.716,
+    "pause_floor_db": -79.904,
+    "pause_hf_ratio": 0.005,
+    "speech_t0": 0.06,
+    "speech_t1": 2.05,
+    "tail_db": -104.666,
+    "truncated": false,
+    "f0_median": 162.081,
+    "f0_spread_st": 12.011
+   }
+  ]
+ }
+}

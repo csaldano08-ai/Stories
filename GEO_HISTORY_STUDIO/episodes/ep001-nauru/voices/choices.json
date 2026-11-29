@@ -1,0 +1,119 @@
+{
+ "N1": {
+  "take": "nar_bm_lewis__N1_s2",
+  "asr": "This tiny island became one of the richest countries per person on Earth. Then its greatest source of wealth nearly disappeared.",
+  "word_match": 1.0,
+  "sim": 0.945,
+  "f0_spread_st": 12.501,
+  "pause_floor_db": -81.681,
+  "auto_pass": true
+ },
+ "N2": {
+  "take": "nar_bm_lewis__N2_s2",
+  "asr": "Nauru is a tiny Pacific nation, covering just about 21 square kilometres.",
+  "word_match": 0.846,
+  "sim": 0.922,
+  "f0_spread_st": 11.149,
+  "pause_floor_db": -76.814,
+  "auto_pass": false
+ },
+ "N3": {
+  "take": "nar_bm_lewis__N3_s1",
+  "asr": "Beneath its surface lay an extraordinary natural resource, phosphate, a valuable ingredient in agricultural fertilizers.",
+  "word_match": 0.933,
+  "sim": 0.945,
+  "f0_spread_st": 12.471,
+  "pause_floor_db": -70.035,
+  "auto_pass": false
+ },
+ "N4": {
+  "take": "nar_bm_lewis__N4_s2",
+  "asr": "quite a lot actually.",
+  "word_match": 1.0,
+  "sim": 0.819,
+  "f0_spread_st": 10.234,
+  "pause_floor_db": -80.255,
+  "auto_pass": true
+ },
+ "N5": {
+  "take": "nar_bm_lewis__N5_s1",
+  "asr": "After independence in 1968, Nauru gained control of its phosphate industry. Export revenues transformed the country's economy.",
+  "word_match": 0.842,
+  "sim": 0.939,
+  "f0_spread_st": 15.779,
+  "pause_floor_db": -105.016,
+  "auto_pass": false
+ },
+ "N6": {
+  "take": "nar_bm_lewis__N6_s2",
+  "asr": "Some of the wealth was invested for future generations, but poor investment decisions and heavy spending weakened those savings.",
+  "word_match": 1.0,
+  "sim": 0.937,
+  "f0_spread_st": 13.9,
+  "pause_floor_db": -81.409,
+  "auto_pass": true
+ },
+ "N7": {
+  "take": "nar_bm_lewis__N7_s1",
+  "asr": "but phosphate was finite. As the richest deposits were depleted, revenues fell, investments lost value and much of the island was left severely damaged.",
+  "word_match": 1.0,
+  "sim": 0.931,
+  "f0_spread_st": 12.946,
+  "pause_floor_db": -77.359,
+  "auto_pass": true
+ },
+ "N8": {
+  "take": "nar_bm_lewis__N8_s1",
+  "asr": "Nauru's story reveals the danger of building an economy around a resource that cannot last forever.",
+  "word_match": 1.0,
+  "sim": 0.908,
+  "f0_spread_st": 12.037,
+  "pause_floor_db": -79.814,
+  "auto_pass": true
+ },
+ "N9": {
+  "take": "nar_bm_lewis__N9_s1",
+  "asr": "Sometimes, a country's greatest treasure can become its greatest challenge.",
+  "word_match": 1.0,
+  "sim": 0.917,
+  "f0_spread_st": 11.52,
+  "pause_floor_db": -81.946,
+  "auto_pass": true
+ },
+ "A1": {
+  "take": "ast_bf_emma__A1_s1",
+  "asr": "Wait, people actually pay for this?",
+  "word_match": 1.0,
+  "sim": 0.843,
+  "f0_spread_st": 8.798,
+  "pause_floor_db": -80.044,
+  "auto_pass": true
+ },
+ "A2": {
+  "take": "ast_bf_emma__A2_s1",
+  "asr": "Should we save some of this for the future?",
+  "word_match": 1.0,
+  "sim": 0.819,
+  "f0_spread_st": 13.276,
+  "pause_floor_db": -82.184,
+  "auto_pass": true
+ },
+ "A3": {
+  "take": "ast_bf_emma__A3_s1",
+  "asr": "So, what's plan B?",
+  "word_match": 1.0,
+  "sim": 0.819,
+  "f0_spread_st": 9.133,
+  "pause_floor_db": -83.268,
+  "auto_pass": true
+ },
+ "O1": {
+  "take": "off_am_fenrir__O1_s2",
+  "asr": "Of course, right after this investment.",
+  "word_match": 1.0,
+  "sim": 0.822,
+  "f0_spread_st": 12.011,
+  "pause_floor_db": -79.904,
+  "auto_pass": true
+ }
+}

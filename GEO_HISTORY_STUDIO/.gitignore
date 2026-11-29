@@ -1,0 +1,7 @@
+node_modules/
+episodes/*/out/
+episodes/*/render.log
+episodes/*/audio/stems/
+episodes/*/audio/mix.wav
+episodes/*/audio/voice/cast.log
+data/raw/ne_10m_admin_0_countries.geojson

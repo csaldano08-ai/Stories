@@ -1,0 +1,80 @@
+[
+ {
+  "id": "nar_bm_lewis__N1",
+  "character": "nar_bm_lewis",
+  "text": "This tiny island became one of the richest countries per person on Earth. Then, its greatest source of wealth nearly disappeared.",
+  "takes": 2
+ },
+ {
+  "id": "nar_bm_lewis__N2",
+  "character": "nar_bm_lewis",
+  "text": "Nauru is a tiny Pacific nation, covering just about twenty-one square kilometres.",
+  "takes": 2
+ },
+ {
+  "id": "nar_bm_lewis__N3",
+  "character": "nar_bm_lewis",
+  "text": "Beneath its surface lay an extraordinary natural resource: phosphate, a valuable ingredient in agricultural fertilisers.",
+  "takes": 2
+ },
+ {
+  "id": "nar_bm_lewis__N4",
+  "character": "nar_bm_lewis",
+  "text": "Quite a lot, actually.",
+  "takes": 2
+ },
+ {
+  "id": "nar_bm_lewis__N5",
+  "character": "nar_bm_lewis",
+  "text": "After independence in nineteen sixty-eight, Nauru gained control of its phosphate industry. Export revenues transformed the country's economy.",
+  "takes": 2
+ },
+ {
+  "id": "nar_bm_lewis__N6",
+  "character": "nar_bm_lewis",
+  "text": "Some of the wealth was invested for future generations. But poor investment decisions and heavy spending weakened those savings.",
+  "takes": 2
+ },
+ {
+  "id": "nar_bm_lewis__N7",
+  "character": "nar_bm_lewis",
+  "text": "But phosphate was finite. As the richest deposits were depleted, revenues fell, investments lost value, and much of the island was left severely damaged.",
+  "takes": 2
+ },
+ {
+  "id": "nar_bm_lewis__N8",
+  "character": "nar_bm_lewis",
+  "text": "Nauru's story reveals the danger of building an economy around a resource that cannot last forever.",
+  "takes": 2
+ },
+ {
+  "id": "nar_bm_lewis__N9",
+  "character": "nar_bm_lewis",
+  "text": "Sometimes, a country's greatest treasure can become its greatest challenge.",
+  "takes": 2
+ },
+ {
+  "id": "ast_bf_emma__A1",
+  "character": "ast_bf_emma",
+  "text": "Wait... people actually pay for this?",
+  "takes": 2
+ },
+ {
+  "id": "ast_bf_emma__A2",
+  "character": "ast_bf_emma",
+  "text": "Should we save some of this for the future?",
+  "takes": 2
+ },
+ {
+  "id": "ast_bf_emma__A3",
+  "character": "ast_bf_emma",
+  "text": "So... what's Plan B?",
+  "takes": 2
+ },
+ {
+  "id": "off_am_fenrir__O1",
+  "character": "off_am_fenrir",
+  "text": "Of course. Right after this investment.",
+  "takes": 2
+ }
+]
