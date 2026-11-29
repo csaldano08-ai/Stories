@@ -1,0 +1,49 @@
+decoded /home/user/Stories/Paco-Milo-Studio/audio/ep02/analysis/master_48k.wav
+2026-11-29 17:31:36.938 - INFO - cli - Separator version 0.48.0 beginning with input path(s): /home/user/Stories/Paco-Milo-Studio/audio/ep02/analysis/master_48k.wav
+2026-11-29 17:31:55.725 - INFO - separator - Separator version 0.48.0 instantiating with output_dir: /home/user/Stories/Paco-Milo-Studio/audio/ep02/analysis/stems, output_format: FLAC
+2026-11-29 17:31:55.725 - INFO - separator - Using model directory from model_file_dir parameter: /home/user/Stories/Paco-Milo-Studio/tools/models
+2026-11-29 17:31:55.726 - INFO - separator - Operating System: Linux #1 SMP PREEMPT_DYNAMIC @0
+2026-11-29 17:31:55.726 - INFO - separator - System: Linux Node: vm Release: 6.18.44-fc-v880 Machine: x86_64 Proc: x86_64
+2026-11-29 17:31:55.726 - INFO - separator - Python Version: 3.12.3
+2026-11-29 17:31:55.726 - INFO - separator - PyTorch Version: 2.5.1+cpu
+2026-11-29 17:31:55.816 - INFO - separator - FFmpeg installed: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+2026-11-29 17:31:55.817 - INFO - separator - ONNX Runtime CPU package installed with version: 1.32.0
+2026-11-29 17:31:55.819 - INFO - separator - No hardware acceleration could be configured, running in CPU mode
+2026-11-29 17:31:55.819 - INFO - separator - Loading model UVR-MDX-NET-Voc_FT.onnx...
+2026-11-29 17:31:57.837 - INFO - separator - Hash of model file /home/user/Stories/Paco-Milo-Studio/tools/models/UVR-MDX-NET-Voc_FT.onnx is 77d07b2667ddf05b9e3175941b4454a0
+2026-11-29 17:32:03.336 - INFO - separator - Load model duration: 00:00:07
+2026-11-29 17:32:03.336 - INFO - separator - Processing file: /home/user/Stories/Paco-Milo-Studio/audio/ep02/analysis/master_48k.wav
+2026-11-29 17:32:03.336 - INFO - separator - Starting separation process for audio_file_path: /home/user/Stories/Paco-Milo-Studio/audio/ep02/analysis/master_48k.wav
+2026-11-29 17:32:03.338 - INFO - common_separator - Input audio subtype: PCM_24
+2026-11-29 17:32:03.338 - INFO - common_separator - Detected input bit depth: 24-bit
+  0%|          | 0/15 [00:00<?, ?it/s]  7%|▋         | 1/15 [00:04<01:01,  4.37s/it] 13%|█▎        | 2/15 [00:07<00:50,  3.86s/it] 20%|██        | 3/15 [00:10<00:37,  3.10s/it] 27%|██▋       | 4/15 [00:12<00:29,  2.68s/it] 33%|███▎      | 5/15 [00:14<00:26,  2.63s/it] 40%|████      | 6/15 [00:16<00:21,  2.42s/it] 47%|████▋     | 7/15 [00:18<00:18,  2.26s/it] 53%|█████▎    | 8/15 [00:20<00:15,  2.16s/it] 60%|██████    | 9/15 [00:22<00:13,  2.19s/it] 67%|██████▋   | 10/15 [00:24<00:10,  2.14s/it] 73%|███████▎  | 11/15 [00:27<00:08,  2.16s/it] 80%|████████  | 12/15 [00:29<00:06,  2.15s/it] 87%|████████▋ | 13/15 [00:31<00:04,  2.14s/it] 93%|█████████▎| 14/15 [00:33<00:02,  2.19s/it]100%|██████████| 15/15 [00:35<00:00,  2.19s/it]100%|██████████| 15/15 [00:35<00:00,  2.38s/it]
+  0%|          | 0/11 [00:00<?, ?it/s] 18%|█▊        | 2/11 [00:00<00:00, 12.24it/s] 36%|███▋      | 4/11 [00:00<00:00, 12.24it/s] 55%|█████▍    | 6/11 [00:00<00:00, 12.29it/s] 73%|███████▎  | 8/11 [00:00<00:00, 12.29it/s] 91%|█████████ | 10/11 [00:00<00:00, 12.31it/s]100%|██████████| 11/11 [00:00<00:00, 12.35it/s]
+2026-11-29 17:32:42.503 - INFO - mdx_separator - Saving Instrumental stem to master_48k_(Instrumental)_UVR-MDX-NET-Voc_FT.flac...
+2026-11-29 17:32:42.503 - INFO - common_separator - Audio duration is 0.02 hours (61.01 seconds).
+2026-11-29 17:32:42.503 - INFO - common_separator - Using pydub for writing.
+2026-11-29 17:32:42.507 - INFO - common_separator - Writing output with 24-bit depth
+2026-11-29 17:32:42.905 - INFO - mdx_separator - Saving Vocals stem to master_48k_(Vocals)_UVR-MDX-NET-Voc_FT.flac...
+2026-11-29 17:32:42.905 - INFO - common_separator - Audio duration is 0.02 hours (61.01 seconds).
+2026-11-29 17:32:42.905 - INFO - common_separator - Using pydub for writing.
+2026-11-29 17:32:42.911 - INFO - common_separator - Writing output with 24-bit depth
+2026-11-29 17:32:43.355 - INFO - common_separator - Clearing input audio file paths, sources and stems...
+2026-11-29 17:32:43.356 - INFO - separator - Separation duration: 00:00:40
+2026-11-29 17:32:43.356 - INFO - cli - Separation complete! Output file(s): master_48k_(Instrumental)_UVR-MDX-NET-Voc_FT.flac master_48k_(Vocals)_UVR-MDX-NET-Voc_FT.flac
+stem separated in 68s
+vocal_env.json written, 1832 frames
+voiced spans: [[10.03, 11.07], [13.03, 13.9], [14.87, 15.43], [16.53, 17.0], [17.83, 45.7]]
+== es ==
+    9.78- 10.64 lp -0.14 ns 0.18 | ¿Me@9.78(0.94) enseñas@10.04(1.00) italiano?@10.40(1.00)
+   12.78- 13.86 lp -0.35 ns 0.26 | Claro,@12.78(0.82) tienes@13.22(0.26) hambre.@13.46(1.00)
+   14.62- 15.36 lp -0.29 ns 0.01 | Muchísima.@14.62(0.92)
+   16.28- 17.00 lp -0.47 ns 0.14 | Se@16.28(0.22) escucha.@16.54(0.97)
+   17.58- 36.26 lp -0.11 ns 0.26 | ¿Cómo@17.58(0.66) se@17.94(1.00) dice@18.12(1.00) pan?@18.34(0.93) Pane,@19.12(0.86) pane,@19.58(1.00) un@19.78(0.97) podi@19.96(0.65) pane.@20.18(0.82) ¿Y@21.28(0.99) cómo@21.72(1.00) se@21.90(1.00) dice@22.10(1.00) leche?@22.34(1.00) Latte,@23.16(0.72) latte,@23.60(0.99) un@24.00(1.00) bicchere@24.06(0.67) di@24.50(0.99) latte.@24.70(1.00) ¿Y@25.30(1.00) si@25.74(1.00) quiero@25.78(0.98) una@26.02(1.00) manzana?@26.24(1.00) Mela,@27.52(1.00) mela,@27.96(1.00) una@28.42(1.00) bella@28.62(0.99) mela.@29.08(1.00) ¿Tengo@29.58(0.93) sed?@29.78(1.00) ¿Cómo@30.14(1.00) se@30.40(1.00) dice@30.50(1.00) agua?@30.70(1.00) Acqua,@31.04(0.74) acqua,@31.44(0.99) acqua@31.88(0.96) fresca.@32.18(0.99) ¿Y@32.64(1.00) cómo@32.90(1.00) se@33.06(1.00) dice@33.24(1.00) fresa?@33.54(0.91) Frangola,@34.28(0.92) frangola,@34.82(0.99) ¡qué@35.48(0.83) sorpresa!@35.66(1.00)
+   36.52- 45.52 lp -0.11 ns 0.26 | ¿Y@36.52(0.99) si@36.54(1.00) quiero@36.54(1.00) un@36.80(1.00) helado?@36.94(1.00) Gelato,@37.54(1.00) gelato,@38.00(1.00) al@38.54(0.93) cioccolato.@38.62(0.79) ¿Ya@39.28(0.71) sé@39.42(0.70) pedir@39.54(0.98) en@39.86(0.78) italiano?@40.06(1.00) Borré@40.86(0.91) el@41.30(0.32) gelato,@41.40(1.00) por@41.98(0.97) favor,@42.10(0.99) ¿eh?@42.60(0.92) ¿Y@42.96(0.98) tú@43.18(1.00) me@43.28(1.00) lo@43.36(0.98) vas@43.50(1.00) a@43.70(1.00) pagar?@43.84(1.00) Ja,@44.32(0.29) ja,@44.48(1.00) no@44.72(0.95) te@44.86(0.87) pensare.@44.92(0.70)
+== it ==
+    9.78- 10.86 lp -0.33 ns 0.18 | Mi@9.78(0.29) insegni@10.06(0.84) l@10.34(0.48) 'italiano?@10.46(1.00)
+   12.78- 13.82 lp -0.73 ns 0.26 | Claro,@12.78(0.08) tiene@13.24(0.50) sangue.@13.46(0.63)
+   14.62- 15.38 lp -0.51 ns 0.01 | Muchissima!@14.62(0.78)
+   16.28- 16.80 lp -0.73 ns 0.14 | Grazie@16.28(0.64) a@16.54(0.40) tutti.@16.62(0.79)
+   17.58- 45.52 lp -0.14 ns 0.26 | Come@17.58(0.62) si@17.92(0.96) dice@18.12(0.98) pan,@18.36(0.38) pane@18.88(0.98) pane@19.56(0.60) un@19.74(0.89) po'@19.90(0.99) di@20.06(1.00) pane,@20.10(1.00) e@20.66(0.98) come@21.66(1.00) si@21.90(1.00) dice@22.12(1.00) leche,@22.36(0.50) latte@22.98(0.99) latte@23.48(1.00) un@23.78(0.98) bicchiere@24.04(0.75) di@24.56(1.00) latte,@24.68(1.00) e@25.24(1.00) se@25.68(1.00) chiedo@25.78(0.55) una@26.10(0.95) manzana,@26.24(1.00) mela@27.00(0.98) mela,@27.88(1.00) una@28.42(1.00) bella@28.62(0.99) mela,@29.08(1.00) tengo@29.56(0.98) sed,@29.72(0.64) come@30.16(0.99) si@30.30(0.99) dice@30.52(1.00) acqua,@30.74(0.87) acqua,@31.08(1.00) acqua,@31.48(1.00) acqua@31.88(1.00) fresca,@32.18(1.00) e@32.64(1.00) come@32.84(1.00) si@33.06(0.99) dice@33.24(1.00) fresca,@33.56(0.89) frangola,@34.22(0.90) frangola,@34.82(1.00) che@35.48(1.00) sorpresa,@35.62(0.99) e@36.44(1.00) se@36.54(0.98) chiedo@36.54(1.00) un@36.82(1.00) elato,@36.96(0.80) gelato@37.52(1.00) gelato,@37.96(0.84) al@38.54(0.98) cioccolato,@38.62(0.84) e@39.32(0.86) se@39.34(0.46) chiedo@39.46(0.87) un@39.74(0.87) italiano,@40.04(0.90) borre@40.96(0.56) un@41.28(0.77) gelato@41.38(1.00) per@41.96(0.82) favore,@42.10(1.00) e@42.90(1.00) tu@43.12(1.00) me@43.20(1.00) lo@43.40(1.00) vas@43.50(0.65) a@43.72(0.98) pagar,@43.84(0.69) non@44.30(0.88) ti@44.78(0.66) pensare.@44.98(1.00)
+beats: 103.4 BPM, 96 beats, phase 0, music low-end from 9.31s
+pipeline done

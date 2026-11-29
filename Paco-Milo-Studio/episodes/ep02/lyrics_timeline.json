@@ -1,0 +1,1706 @@
+{
+ "source": "tools/vocal_pipeline.py on the isolated vocal stem; es+it passes merged per line; copione verified against the track",
+ "cast": {
+  "paco": "grey mouse, yellow sweater — asks in Spanish",
+  "milo": "orange cat, green jacket — answers in Italian",
+  "note": "the episode-2 brief swaps the two names; the series cast (ep01, confirmed by the user) is kept"
+ },
+ "duration": 61.056,
+ "vocals_end": 45.52,
+ "music_fade": [
+  52.0,
+  58.5
+ ],
+ "lines": [
+  {
+   "id": "i1",
+   "t0": 9.78,
+   "t1": 10.86,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Me",
+     "t0": 9.78,
+     "t1": 10.04,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "enseñas",
+     "t0": 10.04,
+     "t1": 10.4,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "italiano?",
+     "t0": 10.4,
+     "t1": 10.86,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Mi insegni l'italiano?"
+   }
+  },
+  {
+   "id": "i2",
+   "t0": 12.78,
+   "t1": 13.9,
+   "kind": "line",
+   "lang": "es",
+   "who": "milo",
+   "words": [
+    {
+     "w": "¡Claro!",
+     "t0": 12.78,
+     "t1": 13.22,
+     "lang": "es",
+     "who": "milo"
+    },
+    {
+     "w": "¿Tienes",
+     "t0": 13.22,
+     "t1": 13.46,
+     "lang": "es",
+     "who": "milo"
+    },
+    {
+     "w": "hambre?",
+     "t0": 13.46,
+     "t1": 13.9,
+     "lang": "es",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Certo! Hai fame?"
+   }
+  },
+  {
+   "id": "i3",
+   "t0": 14.62,
+   "t1": 15.38,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¡Muchísima!",
+     "t0": 14.62,
+     "t1": 15.38,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Moltissima!"
+   }
+  },
+  {
+   "id": "i4",
+   "t0": 16.28,
+   "t1": 17.0,
+   "kind": "line",
+   "lang": "es",
+   "who": "milo",
+   "words": [
+    {
+     "w": "¡Pues",
+     "t0": 16.28,
+     "t1": 16.54,
+     "lang": "es",
+     "who": "milo"
+    },
+    {
+     "w": "escucha!",
+     "t0": 16.54,
+     "t1": 17.0,
+     "lang": "es",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Allora ascolta!"
+   },
+   "uncertain": true,
+   "note": "both passes mis-hear this line; the copione says \"¡Pues escucha!\" and the timing is solid"
+  },
+  {
+   "id": "q1",
+   "t0": 17.58,
+   "t1": 18.62,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Cómo",
+     "t0": 17.58,
+     "t1": 17.94,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "se",
+     "t0": 17.94,
+     "t1": 18.12,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "dice",
+     "t0": 18.12,
+     "t1": 18.34,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "pan?",
+     "t0": 18.34,
+     "t1": 18.62,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Come si dice «pan»?"
+   }
+  },
+  {
+   "id": "a1",
+   "t0": 19.12,
+   "t1": 20.6,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Pane,",
+     "t0": 19.12,
+     "t1": 19.56,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "pane,",
+     "t0": 19.58,
+     "t1": 19.74,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "un",
+     "t0": 19.74,
+     "t1": 19.9,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "po'",
+     "t0": 19.9,
+     "t1": 20.06,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "di",
+     "t0": 20.06,
+     "t1": 20.14,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "pane.",
+     "t0": 20.14,
+     "t1": 20.6,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Pan, pan, un poco de pan."
+   }
+  },
+  {
+   "id": "q2",
+   "t0": 21.28,
+   "t1": 22.7,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 21.28,
+     "t1": 21.72,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "cómo",
+     "t0": 21.72,
+     "t1": 21.9,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "se",
+     "t0": 21.9,
+     "t1": 22.1,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "dice",
+     "t0": 22.1,
+     "t1": 22.34,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "leche?",
+     "t0": 22.34,
+     "t1": 22.7,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "E come si dice «leche»?"
+   }
+  },
+  {
+   "id": "a2",
+   "t0": 22.98,
+   "t1": 25.1,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Latte,",
+     "t0": 22.98,
+     "t1": 23.48,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "latte,",
+     "t0": 23.48,
+     "t1": 23.78,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "un",
+     "t0": 23.78,
+     "t1": 24.04,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "bicchiere",
+     "t0": 24.04,
+     "t1": 24.56,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "di",
+     "t0": 24.56,
+     "t1": 24.68,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "latte.",
+     "t0": 24.68,
+     "t1": 25.1,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Leche, un vaso de leche."
+   }
+  },
+  {
+   "id": "q3",
+   "t0": 25.3,
+   "t1": 27.0,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 25.3,
+     "t1": 25.74,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "si",
+     "t0": 25.74,
+     "t1": 25.78,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "quiero",
+     "t0": 25.78,
+     "t1": 26.02,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "una",
+     "t0": 26.02,
+     "t1": 26.24,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "manzana?",
+     "t0": 26.24,
+     "t1": 27.0,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "E se voglio una mela?"
+   }
+  },
+  {
+   "id": "a3",
+   "t0": 27.52,
+   "t1": 29.5,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Mela,",
+     "t0": 27.52,
+     "t1": 27.96,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "mela,",
+     "t0": 27.96,
+     "t1": 28.42,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "una",
+     "t0": 28.42,
+     "t1": 28.62,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "bella",
+     "t0": 28.62,
+     "t1": 29.08,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "mela.",
+     "t0": 29.08,
+     "t1": 29.5,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Manzana, una bella manzana."
+   }
+  },
+  {
+   "id": "q4",
+   "t0": 29.58,
+   "t1": 31.0,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "Tengo",
+     "t0": 29.58,
+     "t1": 29.78,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "sed,",
+     "t0": 29.78,
+     "t1": 30.08,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "¿cómo",
+     "t0": 30.14,
+     "t1": 30.4,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "se",
+     "t0": 30.4,
+     "t1": 30.5,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "dice",
+     "t0": 30.5,
+     "t1": 30.7,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "agua?",
+     "t0": 30.7,
+     "t1": 31.0,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Ho sete, come si dice «agua»?"
+   }
+  },
+  {
+   "id": "a4",
+   "t0": 31.04,
+   "t1": 32.56,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Acqua,",
+     "t0": 31.04,
+     "t1": 31.44,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "acqua,",
+     "t0": 31.44,
+     "t1": 31.88,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "acqua",
+     "t0": 31.88,
+     "t1": 32.18,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "fresca.",
+     "t0": 32.18,
+     "t1": 32.56,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Agua, agua fresca."
+   }
+  },
+  {
+   "id": "q5",
+   "t0": 32.64,
+   "t1": 34.0,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 32.64,
+     "t1": 32.9,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "cómo",
+     "t0": 32.9,
+     "t1": 33.06,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "se",
+     "t0": 33.06,
+     "t1": 33.24,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "dice",
+     "t0": 33.24,
+     "t1": 33.54,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "fresa?",
+     "t0": 33.54,
+     "t1": 34.0,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "E come si dice «fresa»?"
+   }
+  },
+  {
+   "id": "a5",
+   "t0": 34.28,
+   "t1": 36.32,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Fragola,",
+     "t0": 34.28,
+     "t1": 34.78,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "fragola,",
+     "t0": 34.82,
+     "t1": 35.36,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "¡qué",
+     "t0": 35.48,
+     "t1": 35.62,
+     "lang": "es",
+     "who": "milo"
+    },
+    {
+     "w": "sorpresa!",
+     "t0": 35.62,
+     "t1": 36.32,
+     "lang": "es",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Fresa, fresa, ¡qué sorpresa!"
+   },
+   "uncertain": true,
+   "note": "both passes hear \"frangola\"; the karaoke and the card show the correct Italian \"fragola\""
+  },
+  {
+   "id": "q6",
+   "t0": 36.44,
+   "t1": 37.4,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 36.44,
+     "t1": 36.54,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "si",
+     "t0": 36.54,
+     "t1": 36.66,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "quiero",
+     "t0": 36.66,
+     "t1": 36.8,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "un",
+     "t0": 36.8,
+     "t1": 36.94,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "helado?",
+     "t0": 36.94,
+     "t1": 37.4,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "E se voglio un gelato?"
+   }
+  },
+  {
+   "id": "a6",
+   "t0": 37.54,
+   "t1": 39.2,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Gelato,",
+     "t0": 37.54,
+     "t1": 38.0,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "gelato,",
+     "t0": 38.0,
+     "t1": 38.54,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "al",
+     "t0": 38.54,
+     "t1": 38.62,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "cioccolato.",
+     "t0": 38.62,
+     "t1": 39.2,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Helado, de chocolate."
+   }
+  },
+  {
+   "id": "f1",
+   "t0": 39.28,
+   "t1": 40.5,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¡Ya",
+     "t0": 39.28,
+     "t1": 39.42,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "sé",
+     "t0": 39.42,
+     "t1": 39.54,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "pedir",
+     "t0": 39.54,
+     "t1": 39.86,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "en",
+     "t0": 39.86,
+     "t1": 40.04,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "italiano!",
+     "t0": 40.04,
+     "t1": 40.5,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "So già ordinare in italiano!"
+   }
+  },
+  {
+   "id": "f2",
+   "t0": 40.86,
+   "t1": 42.74,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Vorrei",
+     "t0": 40.86,
+     "t1": 41.28,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "un",
+     "t0": 41.28,
+     "t1": 41.38,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "gelato,",
+     "t0": 41.38,
+     "t1": 41.96,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "per",
+     "t0": 41.96,
+     "t1": 42.1,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "favore.",
+     "t0": 42.1,
+     "t1": 42.74,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Quisiera un helado, por favor."
+   },
+   "uncertain": true,
+   "note": "first word heard \"borré/borre\"; the copione says \"Vorrei\""
+  },
+  {
+   "id": "f3",
+   "t0": 42.96,
+   "t1": 44.14,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 42.96,
+     "t1": 43.18,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "tú",
+     "t0": 43.18,
+     "t1": 43.28,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "me",
+     "t0": 43.28,
+     "t1": 43.36,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "lo",
+     "t0": 43.36,
+     "t1": 43.5,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "vas",
+     "t0": 43.5,
+     "t1": 43.72,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "a",
+     "t0": 43.72,
+     "t1": 43.84,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "pagar?",
+     "t0": 43.84,
+     "t1": 44.14,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "E me lo paghi tu?"
+   }
+  },
+  {
+   "id": "f4",
+   "t0": 44.3,
+   "t1": 45.52,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "¡Ja,",
+     "t0": 44.3,
+     "t1": 44.48,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "ja!",
+     "t0": 44.48,
+     "t1": 44.6,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "¡Non",
+     "t0": 44.6,
+     "t1": 44.8,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "ci",
+     "t0": 44.8,
+     "t1": 44.98,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "pensare!",
+     "t0": 44.98,
+     "t1": 45.52,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "¡Ja, ja! ¡Ni lo pienses!"
+   },
+   "uncertain": true,
+   "note": "the laugh is sung (Spanish pass hears \"Ja, ja\"); \"ci\" heard \"ti\", the copione says \"Non ci pensare\""
+  }
+ ],
+ "sing": [
+  {
+   "who": "paco",
+   "t0": 9.78,
+   "t1": 10.04,
+   "kind": "word",
+   "text": "¿Me",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 10.04,
+   "t1": 10.4,
+   "kind": "word",
+   "text": "enseñas",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 10.4,
+   "t1": 10.86,
+   "kind": "word",
+   "text": "italiano?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 12.78,
+   "t1": 13.22,
+   "kind": "word",
+   "text": "¡Claro!",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 13.22,
+   "t1": 13.46,
+   "kind": "word",
+   "text": "¿Tienes",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 13.46,
+   "t1": 13.9,
+   "kind": "word",
+   "text": "hambre?",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 14.62,
+   "t1": 15.38,
+   "kind": "word",
+   "text": "¡Muchísima!",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 16.28,
+   "t1": 16.54,
+   "kind": "word",
+   "text": "¡Pues",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 16.54,
+   "t1": 17.0,
+   "kind": "word",
+   "text": "escucha!",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 17.58,
+   "t1": 17.94,
+   "kind": "word",
+   "text": "¿Cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 17.94,
+   "t1": 18.12,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 18.12,
+   "t1": 18.34,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 18.34,
+   "t1": 18.62,
+   "kind": "word",
+   "text": "pan?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 19.12,
+   "t1": 19.56,
+   "kind": "word",
+   "text": "Pane,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 19.58,
+   "t1": 19.74,
+   "kind": "word",
+   "text": "pane,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 19.74,
+   "t1": 19.9,
+   "kind": "word",
+   "text": "un",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 19.9,
+   "t1": 20.06,
+   "kind": "word",
+   "text": "po'",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 20.06,
+   "t1": 20.14,
+   "kind": "word",
+   "text": "di",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 20.14,
+   "t1": 20.6,
+   "kind": "word",
+   "text": "pane.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 21.28,
+   "t1": 21.72,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 21.72,
+   "t1": 21.9,
+   "kind": "word",
+   "text": "cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 21.9,
+   "t1": 22.1,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 22.1,
+   "t1": 22.34,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 22.34,
+   "t1": 22.7,
+   "kind": "word",
+   "text": "leche?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 22.98,
+   "t1": 23.48,
+   "kind": "word",
+   "text": "Latte,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 23.48,
+   "t1": 23.78,
+   "kind": "word",
+   "text": "latte,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 23.78,
+   "t1": 24.04,
+   "kind": "word",
+   "text": "un",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 24.04,
+   "t1": 24.56,
+   "kind": "word",
+   "text": "bicchiere",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 24.56,
+   "t1": 24.68,
+   "kind": "word",
+   "text": "di",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 24.68,
+   "t1": 25.1,
+   "kind": "word",
+   "text": "latte.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 25.3,
+   "t1": 25.74,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 25.74,
+   "t1": 25.78,
+   "kind": "word",
+   "text": "si",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 25.78,
+   "t1": 26.02,
+   "kind": "word",
+   "text": "quiero",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 26.02,
+   "t1": 26.24,
+   "kind": "word",
+   "text": "una",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 26.24,
+   "t1": 27.0,
+   "kind": "word",
+   "text": "manzana?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 27.52,
+   "t1": 27.96,
+   "kind": "word",
+   "text": "Mela,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 27.96,
+   "t1": 28.42,
+   "kind": "word",
+   "text": "mela,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 28.42,
+   "t1": 28.62,
+   "kind": "word",
+   "text": "una",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 28.62,
+   "t1": 29.08,
+   "kind": "word",
+   "text": "bella",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 29.08,
+   "t1": 29.5,
+   "kind": "word",
+   "text": "mela.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 29.58,
+   "t1": 29.78,
+   "kind": "word",
+   "text": "Tengo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 29.78,
+   "t1": 30.08,
+   "kind": "word",
+   "text": "sed,",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 30.14,
+   "t1": 30.4,
+   "kind": "word",
+   "text": "¿cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 30.4,
+   "t1": 30.5,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 30.5,
+   "t1": 30.7,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 30.7,
+   "t1": 31.0,
+   "kind": "word",
+   "text": "agua?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 31.04,
+   "t1": 31.44,
+   "kind": "word",
+   "text": "Acqua,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 31.44,
+   "t1": 31.88,
+   "kind": "word",
+   "text": "acqua,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 31.88,
+   "t1": 32.18,
+   "kind": "word",
+   "text": "acqua",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 32.18,
+   "t1": 32.56,
+   "kind": "word",
+   "text": "fresca.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 32.64,
+   "t1": 32.9,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 32.9,
+   "t1": 33.06,
+   "kind": "word",
+   "text": "cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 33.06,
+   "t1": 33.24,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 33.24,
+   "t1": 33.54,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 33.54,
+   "t1": 34.0,
+   "kind": "word",
+   "text": "fresa?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 34.28,
+   "t1": 34.78,
+   "kind": "word",
+   "text": "Fragola,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 34.82,
+   "t1": 35.36,
+   "kind": "word",
+   "text": "fragola,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 35.48,
+   "t1": 35.62,
+   "kind": "word",
+   "text": "¡qué",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 35.62,
+   "t1": 36.32,
+   "kind": "word",
+   "text": "sorpresa!",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 36.44,
+   "t1": 36.54,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 36.54,
+   "t1": 36.66,
+   "kind": "word",
+   "text": "si",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 36.66,
+   "t1": 36.8,
+   "kind": "word",
+   "text": "quiero",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 36.8,
+   "t1": 36.94,
+   "kind": "word",
+   "text": "un",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 36.94,
+   "t1": 37.4,
+   "kind": "word",
+   "text": "helado?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 37.54,
+   "t1": 38.0,
+   "kind": "word",
+   "text": "Gelato,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 38.0,
+   "t1": 38.54,
+   "kind": "word",
+   "text": "gelato,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 38.54,
+   "t1": 38.62,
+   "kind": "word",
+   "text": "al",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 38.62,
+   "t1": 39.2,
+   "kind": "word",
+   "text": "cioccolato.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 39.28,
+   "t1": 39.42,
+   "kind": "word",
+   "text": "¡Ya",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 39.42,
+   "t1": 39.54,
+   "kind": "word",
+   "text": "sé",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 39.54,
+   "t1": 39.86,
+   "kind": "word",
+   "text": "pedir",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 39.86,
+   "t1": 40.04,
+   "kind": "word",
+   "text": "en",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 40.04,
+   "t1": 40.5,
+   "kind": "word",
+   "text": "italiano!",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 40.86,
+   "t1": 41.28,
+   "kind": "word",
+   "text": "Vorrei",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 41.28,
+   "t1": 41.38,
+   "kind": "word",
+   "text": "un",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 41.38,
+   "t1": 41.96,
+   "kind": "word",
+   "text": "gelato,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 41.96,
+   "t1": 42.1,
+   "kind": "word",
+   "text": "per",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 42.1,
+   "t1": 42.74,
+   "kind": "word",
+   "text": "favore.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 42.96,
+   "t1": 43.18,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 43.18,
+   "t1": 43.28,
+   "kind": "word",
+   "text": "tú",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 43.28,
+   "t1": 43.36,
+   "kind": "word",
+   "text": "me",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 43.36,
+   "t1": 43.5,
+   "kind": "word",
+   "text": "lo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 43.5,
+   "t1": 43.72,
+   "kind": "word",
+   "text": "vas",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 43.72,
+   "t1": 43.84,
+   "kind": "word",
+   "text": "a",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 43.84,
+   "t1": 44.14,
+   "kind": "word",
+   "text": "pagar?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 44.3,
+   "t1": 44.48,
+   "kind": "word",
+   "text": "¡Ja,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 44.48,
+   "t1": 44.6,
+   "kind": "word",
+   "text": "ja!",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 44.6,
+   "t1": 44.8,
+   "kind": "word",
+   "text": "¡Non",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 44.8,
+   "t1": 44.98,
+   "kind": "word",
+   "text": "ci",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 44.98,
+   "t1": 45.52,
+   "kind": "word",
+   "text": "pensare!",
+   "lang": "it"
+  }
+ ],
+ "vocab": [
+  {
+   "es": "pan",
+   "it": "pane",
+   "obj": "pane",
+   "t_es": 18.34,
+   "t_it": 19.12,
+   "t1": 21.1
+  },
+  {
+   "es": "leche",
+   "it": "latte",
+   "obj": "latte",
+   "t_es": 22.34,
+   "t_it": 22.98,
+   "t1": 25.2
+  },
+  {
+   "es": "manzana",
+   "it": "mela",
+   "obj": "mela",
+   "t_es": 26.24,
+   "t_it": 27.52,
+   "t1": 29.5
+  },
+  {
+   "es": "agua",
+   "it": "acqua",
+   "obj": "acqua",
+   "t_es": 30.7,
+   "t_it": 31.04,
+   "t1": 32.6
+  },
+  {
+   "es": "fresa",
+   "it": "fragola",
+   "obj": "fragola",
+   "t_es": 33.54,
+   "t_it": 34.28,
+   "t1": 36.4
+  },
+  {
+   "es": "helado",
+   "it": "gelato",
+   "obj": "gelato",
+   "t_es": 36.94,
+   "t_it": 37.54,
+   "t1": 39.9
+  }
+ ]
+}

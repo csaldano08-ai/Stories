@@ -1,0 +1,100 @@
+1
+00:00:09,430 --> 00:00:11,580
+¿Me enseñas italiano?
+Mi insegni l'italiano?
+
+2
+00:00:12,430 --> 00:00:14,320
+¡Claro! ¿Tienes hambre?
+Certo! Hai fame?
+
+3
+00:00:14,320 --> 00:00:15,980
+¡Muchísima!
+Moltissima!
+
+4
+00:00:15,980 --> 00:00:17,280
+¡Pues escucha!
+Allora ascolta!
+
+5
+00:00:17,280 --> 00:00:18,820
+¿Cómo se dice pan?
+Come si dice «pan»?
+
+6
+00:00:18,820 --> 00:00:20,980
+Pane, pane, un po' di pane.
+Pan, pan, un poco de pan.
+
+7
+00:00:20,980 --> 00:00:22,680
+¿Y cómo se dice leche?
+E come si dice «leche»?
+
+8
+00:00:22,680 --> 00:00:25,000
+Latte, latte, un bicchiere di latte.
+Leche, un vaso de leche.
+
+9
+00:00:25,000 --> 00:00:27,220
+¿Y si quiero una manzana?
+E se voglio una mela?
+
+10
+00:00:27,220 --> 00:00:29,280
+Mela, mela, una bella mela.
+Manzana, una bella manzana.
+
+11
+00:00:29,280 --> 00:00:30,740
+Tengo sed, ¿cómo se dice agua?
+Ho sete, come si dice «agua»?
+
+12
+00:00:30,740 --> 00:00:32,340
+Acqua, acqua, acqua fresca.
+Agua, agua fresca.
+
+13
+00:00:32,340 --> 00:00:33,980
+¿Y cómo se dice fresa?
+E come si dice «fresa»?
+
+14
+00:00:33,980 --> 00:00:36,140
+Fragola, fragola, ¡qué sorpresa!
+Fresa, fresa, ¡qué sorpresa!
+
+15
+00:00:36,140 --> 00:00:37,240
+¿Y si quiero un helado?
+E se voglio un gelato?
+
+16
+00:00:37,240 --> 00:00:38,980
+Gelato, gelato, al cioccolato.
+Helado, de chocolate.
+
+17
+00:00:38,980 --> 00:00:40,560
+¡Ya sé pedir en italiano!
+So già ordinare in italiano!
+
+18
+00:00:40,560 --> 00:00:42,660
+Vorrei un gelato, per favore.
+Quisiera un helado, por favor.
+
+19
+00:00:42,660 --> 00:00:44,000
+¿Y tú me lo vas a pagar?
+E me lo paghi tu?
+
+20
+00:00:44,000 --> 00:00:46,120
+¡Ja, ja! ¡Non ci pensare!
+¡Ja, ja! ¡Ni lo pienses!
+

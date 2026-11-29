@@ -21,3 +21,6 @@ renders/*/lipsync/
 renders/*/out/
 renders/*/render.log
 renders/*/patch.log
+audio/ep02/master/
+audio/ep02/analysis/*.wav
+audio/ep02/analysis/stems/

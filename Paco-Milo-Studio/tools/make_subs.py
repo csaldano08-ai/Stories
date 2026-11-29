@@ -10,7 +10,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[1:]
 END = float(args[args.index('--end') + 1]) if '--end' in args else 1e9
 NAME = args[args.index('--name') + 1] if '--name' in args else 'ep01'
-L = json.load(open(os.path.join(ROOT, 'episodes', 'ep01', 'lyrics.json')))['lines']
+LYR = args[args.index('--lyrics') + 1] if '--lyrics' in args else os.path.join('episodes', 'ep01', 'lyrics.json')
+L = json.load(open(os.path.join(ROOT, LYR)))['lines']
 L = [l for l in L if l['t0'] < END]
 
 def span(i):   # same rule as the burned-in karaoke: in 0.35 s early, hold ≥ 1.8 s and the line + 0.6 s,

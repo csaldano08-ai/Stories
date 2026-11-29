@@ -149,6 +149,7 @@ export function buildCharacter(S) {
   // —— head + face ——
   const Hd = S.head.kind === 'cat' ? catHead({ ...S.head, col: c }) : mouseHead({ ...S.head, col: c });
   C.face = buildFace(J, Hd, Hd.cfg);
+  C.J = J;   // joint map, e.g. C.J.wrR to parent a hand-held prop
   C.pose = P => applyPose(C, P);
   C.setFace = f => C.face.apply(f);
   C.pose({});
