@@ -1,2 +1,2 @@
-{"NARRATORE": {"model": "mtl3", "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav", "lang": "it",
+{"NARRATORE": {"model": "mtl3", "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav", "lang": "it",
   "params": {"temperature": 0.7, "exaggeration": 0.55, "cfg_weight": 0.45}}}
