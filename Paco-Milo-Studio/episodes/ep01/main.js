@@ -5,11 +5,11 @@ import { makePost } from '/core/three/post.js';
 import { buildMilo } from '../../assets/characters/models/milo.js';
 import { buildPaco } from '../../assets/characters/models/paco.js';
 import { buildPiazza } from '../../assets/environments/piazza.js';
-import { mouseFigurine, cheeseWedge } from '../../assets/props/vocab.js';
+import { mouseFigurine, cheeseWedge, handshake } from '../../assets/props/vocab.js';
 import { lightRig } from '../../assets/lighting/studio.js';
 import { clamp, lerp, sstep, DEG } from '../../engine/facet.js';
 import { makeActor, makeLipsync, trackAt, pathAt, ease } from './act.js';
-import { ACTORS, GROOVE, GRID, PROPS, CARDS, TITLE, SHOTS, HEAD_H, PREVIEW_END, DUR_FULL } from './timeline.js';
+import { ACTORS, GROOVE, GRID, PROPS, CARDS, TITLE, RECAP, SHOTS, HEAD_H, PREVIEW_END, DUR_FULL } from './timeline.js';
 
 const QS = new URLSearchParams(location.search);
 const W = innerWidth, H = innerHeight, SSAA = +(QS.get('ssaa') ?? 1), SC = H / 1920;
@@ -31,7 +31,7 @@ const holders = {};
 for (const w of ['milo', 'paco']) { holders[w] = new THREE.Group(); holders[w].add(CH[w].root); scene.add(holders[w]); }
 
 // —— props ——
-const fig = mouseFigurine(), cheese = cheeseWedge(); scene.add(fig, cheese);
+const fig = mouseFigurine(), cheese = cheeseWedge(), hands = handshake(); scene.add(fig, cheese, hands);
 const pop = s => s <= 0 ? 0 : 1 - Math.exp(-9 * s) * Math.cos(17 * s);
 function propsAt(t) {
   const F = PROPS.fig, Cz = PROPS.cheese, o = {};
@@ -42,6 +42,9 @@ function propsAt(t) {
   const up = ease((t - Cz.rise) / .8), back = ease((t - Cz.out) / .8), home = new THREE.Vector3(...Cz.home), at = new THREE.Vector3(...Cz.at);
   const p = home.clone().lerp(at, up * (1 - back)); p.y += Math.sin(Math.PI * clamp(up - back)) * .45 * (up < 1 ? 1 : 0) + (up >= 1 && back <= 0 ? .03 * Math.sin(t * 2.4) : 0);
   o.cheese = { p, s: lerp(.62, 1, up * (1 - back)), ry: up * (1 - back) * (t - Cz.rise) * 1.6 + .4, vis: true };
+  // handshake (amigo → amico): pops in between the pair, sways, pops out
+  const Hd = PROPS.hands, hs = pop(t - Hd.in) * (1 - sstep(Hd.out, Hd.out + .35, t));
+  o.hands = { p: new THREE.Vector3(...Hd.at).add(new THREE.Vector3(0, .025 * Math.sin(t * 2.2), 0)), s: hs * (Hd.size ?? 1), ry: .2 * Math.sin(t * .8) + (1 - ease((t - Hd.in) / .7)) * -2.4, vis: t > Hd.in && t < Hd.out + .35 };
   return o;
 }
 
@@ -60,6 +63,7 @@ function target(name, t, who) {
   if (name === 'table') return set.anchors.cafeTable.clone();
   if (name === 'fig') return PROPNOW.fig.p.clone().add(new THREE.Vector3(0, .25, 0));
   if (name === 'cheese') return PROPNOW.cheese.p.clone().add(new THREE.Vector3(0, .1, 0));
+  if (name === 'hands') return PROPNOW.hands.p.clone();
   if (name === 'sky') return new THREE.Vector3(1.4, 4.4, 3.2);
   if (name === 'down') { const h = headPos(who, t); return h.add(new THREE.Vector3(-.5, -1.2, .9)); }
   return null;
@@ -81,7 +85,7 @@ const V = (...a) => new THREE.Vector3(...a);
 const orbit = (c, az, el, d) => c.clone().add(V(Math.cos(el * DEG) * Math.sin(az * DEG), Math.sin(el * DEG), Math.cos(el * DEG) * Math.cos(az * DEG)).multiplyScalar(d));
 function shotAt(t) { const f = QS.get('force'); if (f) return [t - 1, t + 1, f]; for (const s of SHOTS) if (t >= s[0] && t < s[1]) return s; return SHOTS.at(-1); }
 function cam(t) {
-  const [t0, t1, name] = shotAt(t), u = clamp((t - t0) / (t1 === 99 ? PREVIEW_END - t0 : t1 - t0)), e = ease(u), sm = u * u * (3 - 2 * u);
+  const [t0, t1, name] = shotAt(t), u = clamp((t - t0) / (t1 === 99 ? DUR_FULL - t0 : t1 - t0)), e = ease(u), sm = u * u * (3 - 2 * u);
   const Hm = headPos('milo', t), Hp = headPos('paco', t), mid = Hm.clone().lerp(Hp, .5);
   let pos, look, fov = 34, focus = mid, aper = 20;
   switch (name) {
@@ -96,6 +100,14 @@ function cam(t) {
     case 'vocabFig': { const c = V(0.0, 1.12, 0.3); pos = orbit(c, 4, 6, lerp(4.0, 3.6, sm)); look = c; fov = 33; focus = PROPNOW.fig.vis ? PROPNOW.fig.p : mid; aper = 14; break; }
     case 'vocabCheese': { const cp = PROPNOW.cheese.p.clone(), c = cp.clone().lerp(V(0, 1.45, 0.1), .4); pos = orbit(c, lerp(26, 12, sm), lerp(12, 6, sm), lerp(3.0, 3.6, sm)); look = c; fov = 32; focus = cp; aper = 20; break; }
     case 'arc': { const c = V(0.0, 1.12, 0.12); pos = orbit(c, lerp(-32, 24, sm), 6, 4.3); look = c; fov = 34; focus = mid; aper = 12; break; }
+    // —— full episode (t > 44.6) ——
+    case 'danceWide': { const c = V(0, 1.0, 0.15); pos = orbit(c, lerp(-16, 6, sm), lerp(3, 5, sm), lerp(5.6, 5.0, sm)); look = c; fov = 34; focus = mid; aper = 8; break; }   // the break: both dance, the piazza around them
+    case 'danceLow': { const c = V(0.0, 1.05, 0.15); pos = orbit(c, lerp(-10, -2, sm), -7, lerp(5.4, 5.0, sm)); look = c; fov = 32; focus = mid; aper = 12; break; }
+    case 'pacoAsk': { const c = Hp.clone().add(V(0, -.05, 0)); pos = orbit(c, lerp(-66, -72, sm), 3, lerp(2.9, 2.3, sm)); look = c.clone().add(V(0, -.08, 0)); fov = 30; focus = Hp; aper = 34; break; }   // Paco thinks, then asks
+    case 'twoAnswer': { const c = V(0.04, 1.2, 0.15); pos = orbit(c, lerp(-14, -9, sm), 2, lerp(5.5, 5.2, sm)); look = c; fov = 31; focus = Hm; aper = 12; break; }   // Milo: "Amico!", the handshake between them
+    case 'pacoThanks': { const c = Hp.clone().add(V(0, -.12, 0)); pos = orbit(c, lerp(-64, -70, sm), 2, lerp(2.7, 2.45, sm)); look = c.clone().add(V(0, -.06, 0)); fov = 30; focus = Hp; aper = 30; break; }   // Paco: "Grazie, amico!"
+    case 'bowWide': { const c = V(0, 1.05, 0.15); pos = orbit(c, lerp(-10, -4, sm), lerp(13, 9, sm), lerp(5.5, 5.2, sm)); look = c; fov = 32; focus = Hm; aper = 8; break; }   // Milo bows to the audience
+    case 'finale': { const c = V(0, 1.2, -0.4); pos = orbit(c, lerp(6, 12, e), lerp(5, 22, e), lerp(4.4, 12, e)); look = c.clone().add(V(0, lerp(0, 1.4, e), 0)); fov = lerp(34, 38, e); focus = mid; aper = lerp(10, 3, e); break; }   // the goodbye, then up over the piazza
     default: { const c = V(0, 1.3, -0.4); pos = orbit(c, lerp(10, 16, e), lerp(7, 13, e), lerp(4.2, 8.8, e)); look = c; fov = 34; focus = mid; aper = 5; }
   }
   camera.fov = fov; camera.position.copy(pos); camera.lookAt(look); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
@@ -168,7 +180,23 @@ function title(t) {
   g.font = `500 ${32 * SC}px Quicksand`; g.fillStyle = '#354C63'; g.fillText('Episodio 1 · En italiano cantarás', W / 2, 428 * SC);
   g.restore();
 }
-function hud(t) { g.clearRect(0, 0, W, H); if (QS.get('nohud')) return; title(t); cards(t); karaoke(t); }
+function recap(t) {
+  if (t < RECAP.t0) return;
+  const a = sstep(RECAP.t0, RECAP.t0 + .5, t), x = W / 2, y0 = 250 * SC, rowH = 104 * SC;
+  g.save(); g.globalAlpha = a * .84; g.fillStyle = CREAM; g.beginPath(); g.roundRect(W * .1, y0 - 120 * SC, W * .8, 150 * SC + rowH * RECAP.words.length, 40 * SC); g.fill();
+  g.globalAlpha = a; g.textBaseline = 'middle'; g.textAlign = 'center';
+  g.font = `700 ${70 * SC}px "Josefin Sans"`; g.fillStyle = '#354C63'; g.fillText('PACO & MILO', x, y0 - 40 * SC);
+  RECAP.words.forEach(([es, it], i) => {
+    const s = t - (RECAP.t0 + .5 + i * .35), al = a * clamp(s * 3), y = y0 + 70 * SC + i * rowH + 30 * SC * Math.exp(-7 * Math.max(0, s)) * (s < 0 ? 0 : 1);
+    if (s <= 0) return;
+    g.globalAlpha = al; g.font = `600 ${62 * SC}px "Josefin Sans"`; g.textAlign = 'right'; g.fillStyle = '#C9772F'; g.fillText(es, x - 50 * SC, y);
+    g.textAlign = 'center'; g.fillStyle = 'rgba(53,76,99,.7)'; g.fillText('→', x, y);
+    g.textAlign = 'left'; g.fillStyle = '#4F7A3A'; g.fillText(it, x + 50 * SC, y);
+  });
+  g.restore();
+}
+function fade(t) { const [a, b] = RECAP.fade, k = sstep(a, b, t); if (k <= 0) return; g.save(); g.globalAlpha = k; g.fillStyle = '#1d1a17'; g.fillRect(0, 0, W, H); g.restore(); }
+function hud(t) { g.clearRect(0, 0, W, H); if (QS.get('nohud')) return; title(t); cards(t); karaoke(t); recap(t); fade(t); }
 
 // —— render ——
 function render(t) {
@@ -178,6 +206,7 @@ function render(t) {
   holders.paco.visible = shot !== 'otsMilo';   // POV shot: the camera stands in for Paco, whose snout would otherwise poke into the frame edge
   fig.visible = PROPNOW.fig.vis; fig.position.copy(PROPNOW.fig.p); fig.scale.setScalar(Math.max(1e-3, PROPNOW.fig.s)); fig.rotation.y = PROPNOW.fig.ry;
   cheese.position.copy(PROPNOW.cheese.p); cheese.scale.setScalar(PROPNOW.cheese.s); cheese.rotation.y = PROPNOW.cheese.ry;
+  hands.visible = PROPNOW.hands.vis; hands.position.copy(PROPNOW.hands.p); hands.scale.setScalar(Math.max(1e-3, PROPNOW.hands.s)); hands.rotation.y = PROPNOW.hands.ry;
   set.update(t);
   if (!QS.get('dry')) { post.composer.render(); hud(t); }
   window.SHOT = shot;

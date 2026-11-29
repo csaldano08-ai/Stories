@@ -44,18 +44,24 @@ export function cheeseWedge() {
 }
 
 // amigo → amico: two faceted hands meeting in a handshake (one orange-cream, one pink-grey)
+// amigo → amico: a handshake on the same sand plinth as the figurine. Left forearm olive with a cream shirt cuff and a
+// cream hand (Milo), right forearm mustard with a ribbed cuff and a pink-grey hand (Paco), clasped, thumbs on top.
 export function handshake() {
   const g = new THREE.Group();
-  const hand = (col, s) => {
-    const h = new THREE.Group();
-    h.add(mesh(tube({ rings: [{ y: 0, rx: .045, rz: .045 }, { y: .16, rx: .04, rz: .04 }], seg: 6, color: s > 0 ? PAL.olive : PAL.mustard, seed: 220 + s })));
-    const palm = mesh(blob({ detail: 1, r: [.05, .06, .03], color: col, seed: 222 + s, jitter: .1 })); palm.position.y = .2; h.add(palm);
-    h.rotation.z = s * 70 * DEG; h.position.set(-s * .16, 0, 0);
-    return h;
+  g.add(mesh(tube({ rings: [{ y: .06, rx: .2, rz: .2 }, { y: 0, rx: .22, rz: .22 }], seg: 8, color: PAL.sand, seed: 201, dome: 0, jitter: 0, rot: Math.PI / 8 })));
+  const arm = (s, col, cuff) => {   // s = -1 left (Milo), +1 right (Paco)
+    const a = new THREE.Group();
+    a.add(mesh(tube({ rings: [{ y: 0, rx: .056, rz: .056 }, { y: .2, rx: .05, rz: .05 }], seg: 7, color: col, seed: 230 + s })));
+    a.add(mesh(tube({ rings: [{ y: .19, rx: .057, rz: .057 }, { y: .228, rx: .053, rz: .053 }], seg: 7, color: cuff, seed: 233 + s })));
+    a.rotation.z = s * 62 * DEG; a.position.set(s * .25, .13, 0); return a;
   };
-  g.add(hand(PAL.cream, 1), hand(PAL.pinkGrey, -1));
-  g.position.y = .25;
-  const w = new THREE.Group(); w.add(g); return w;
+  g.add(arm(-1, PAL.olive, PAL.cream), arm(1, PAL.mustard, PAL.mustardDark));
+  const part = (r, col, seed, x, y, z, rz = 0) => { const m = mesh(blob({ detail: 1, r, color: col, seed, jitter: .08 })); m.position.set(x, y, z); m.rotation.z = rz; g.add(m); };
+  part([.072, .05, .056], PAL.cream, 240, -.018, .252, .004, -.25);     // Milo's hand
+  part([.066, .046, .052], PAL.pinkGrey, 241, .02, .244, -.004, .25);   // Paco's hand
+  part([.026, .018, .02], PAL.cream, 242, .036, .292, .03, .5);         // thumbs
+  part([.024, .017, .019], PAL.pinkGrey, 243, -.034, .286, -.03, -.5);
+  return g;
 }
 
 export const VOCAB_BUILD = { mouse: mouseFigurine, cheese: cheeseWedge, handshake };
