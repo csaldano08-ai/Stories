@@ -1,0 +1,11 @@
+{
+ "source": "user, 2026-11-29: 'il topo è quello che chiede e il gatto è quello che risponde'",
+ "Character 1": "Paco",
+ "Character 2": "Milo",
+ "lines": [
+  { "t0": 52.7, "t1": 54.4, "who": "Paco", "role": "asks", "text": "¿cómo se dice amigo?" },
+  { "t0": 54.8, "t1": 56.4, "who": "Milo", "role": "answers", "text": "amico" },
+  { "t0": 56.7, "t1": 58.4, "who": "Paco", "role": "thanks", "text": "grazie, amico | gracias, amigo (uncertain)" }
+ ],
+ "untagged_default_proposed": "Spanish word → Paco, Italian answer → Milo, refrains shared (awaiting confirmation)"
+}
