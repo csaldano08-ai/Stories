@@ -12,7 +12,8 @@ Independent production folder for **Paco & Milo — Italiano Cantando**, in the 
 | Character engine, rigs, face rig, visemes, expressions | ✅ |
 | **Concept round 1** (`renders/concepts/`) | ✅ **waiting for approval** |
 | Master audio analysed (`audio/AUDIO_NOTES.md`) | ✅ with open questions |
-| Animation + lip-sync test, vertical video with subtitles, piazza set | ⏳ after approval |
+| Piazza set, vocabulary props, acting + lip-sync engine, karaoke, SRT/ASS | ✅ |
+| **Episode 01 preview** (0–44.6 s, 1080×1920, 30 fps): `sh episodes/ep01/build.sh preview` | 🟡 rendering → `renders/preview/` |
 | Style saved to `~/lemo-my-styles/mediterranean-low-poly/` | ⏳ after approval (MY-STYLES.md §6) |
 | Full episode | ⏳ after approval of the preview |
 
@@ -28,12 +29,13 @@ Independent production folder for **Paco & Milo — Italiano Cantando**, in the 
 | `assets/characters/rigs/` | `rig.js` (skeleton, hands, pose blend), `face.js` (eyes, lids, brows, jaw, mouth, ears), `poses.js` |
 | `assets/characters/expressions/` | `expressions.js` (10 presets) |
 | `assets/characters/lipsync/` | `visemes.js` (Spanish/Italian mouth shapes, letter → viseme) |
-| `assets/environments/` | piazza set (next round) |
+| `assets/environments/` | `piazza.js` (buildings, bell tower, fountain, café, olive trees, bunting, cobbles, sky) |
+| `assets/props/` | `vocab.js` (vocabulary objects: mouse figurine, cheese wedge, handshake) |
 | `assets/lighting/` | `studio.js` (studio, golden, noon rigs) |
 | `assets/cameras/` | `presets.js` (lenses, shot sizes, `aim()`) |
 | `audio/` | `master/` (the user's soundtrack, untouched, not committed), `analysis/`, `AUDIO_NOTES.md` |
 | `subtitles/` | SRT / ASS (episode) |
-| `episodes/` | episode scenes and timelines |
+| `episodes/ep01/` | `TREATMENT.md`, `timeline.js` (acting, props, shots), `act.js` (pose/walk/groove/gaze/blink/lip-sync), `main.js` (scene, cameras, karaoke), `lyrics.json`, `build.sh` |
 | `renders/` | `concepts/`, `final/` |
 | `engine/` | `facet.js` (faceted geometry kit), `palette.js` |
 | `concepts/`, `sheet/` | pages rendered by the engine (`index.html?app=…`) |

@@ -34,6 +34,17 @@ Tempo **117.5 BPM** (beat every 0.511 s), first beat 0.232 s; downbeat phase est
 4. **Words unknown at 8.5–14 s and 16.5–28.3 s.** If there are lyrics there, please send the lyric sheet; otherwise they are animated as vocalise (open vowels, no subtitles).
 5. **Language of 56.7–58.4 s and 60 s** ("grazie amico" vs "gracias amigo"): needed for the gold/green subtitle colour.
 
+## Defaults applied for the preview (user: "sì" to the proposals, 2026-11-29)
+
+| Open point | Applied in the preview | Change later? |
+|---|---|---|
+| Variants | Milo A + Paco A | any variant swaps in one line (`buildMilo('B')`) |
+| Intro without dialogue | staged as a wordless conversation (looks, wave, reactions, the cheese gag) | yes, if a dialogue track arrives |
+| Sung "Character uno / dos" | not in the subtitles; the singer's mouth still moves | one flag in `tools/build_lyrics.py` |
+| Vocalise 8.6–14.3 s, 16.6–21.1 s | Milo | split point measured at 21.13 s (quietest frame) |
+| Vocalise 21.1–28.4 s and the tag at 28.5 s | Paco | |
+| 56.7 s "grazie, amico" / "gracias, amigo" | Italian (green), marked uncertain in the ASS | after the user listens |
+
 ## Vocabulary detected (for 3D objects and ES → IT cards)
 
 | ES | IT | First sung | Object |

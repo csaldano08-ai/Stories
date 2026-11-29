@@ -1,0 +1,596 @@
+{
+ "source": "transcript_vocals.json (es) + vocal_env.json; speakers confirmed by the user",
+ "vocalise_split": 21.133,
+ "lines": [
+  {
+   "id": "v1",
+   "t0": 30.0,
+   "t1": 32.44,
+   "kind": "vocab",
+   "words": [
+    {
+     "w": "Ratón",
+     "t0": 30.0,
+     "t1": 31.48,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "topo",
+     "t0": 31.38,
+     "t1": 32.44,
+     "lang": "it",
+     "who": "milo"
+    }
+   ]
+  },
+  {
+   "id": "v2",
+   "t0": 32.46,
+   "t1": 34.3,
+   "kind": "vocab",
+   "words": [
+    {
+     "w": "queso",
+     "t0": 32.46,
+     "t1": 33.22,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "formaggio",
+     "t0": 33.32,
+     "t1": 34.3,
+     "lang": "it",
+     "who": "milo"
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "t0": 34.68,
+   "t1": 36.34,
+   "kind": "line",
+   "lang": "es",
+   "who": "both",
+   "words": [
+    {
+     "w": "Aprendemos",
+     "t0": 34.68,
+     "t1": 35.48,
+     "lang": "es",
+     "who": "both"
+    },
+    {
+     "w": "poco",
+     "t0": 35.48,
+     "t1": 35.78,
+     "lang": "es",
+     "who": "both"
+    },
+    {
+     "w": "a",
+     "t0": 35.78,
+     "t1": 36.0,
+     "lang": "es",
+     "who": "both"
+    },
+    {
+     "w": "poco",
+     "t0": 36.0,
+     "t1": 36.34,
+     "lang": "es",
+     "who": "both"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Impariamo poco a poco"
+   }
+  },
+  {
+   "id": "r2",
+   "t0": 36.62,
+   "t1": 41.1,
+   "kind": "line",
+   "lang": "es",
+   "who": "both",
+   "words": [
+    {
+     "w": "Una",
+     "t0": 36.62,
+     "t1": 37.24,
+     "lang": "es",
+     "who": "both"
+    },
+    {
+     "w": "palabra,",
+     "t0": 37.24,
+     "t1": 38.34,
+     "lang": "es",
+     "who": "both"
+    },
+    {
+     "w": "otra",
+     "t0": 38.42,
+     "t1": 39.62,
+     "lang": "es",
+     "who": "both"
+    },
+    {
+     "w": "más",
+     "t0": 39.62,
+     "t1": 40.4,
+     "lang": "es",
+     "who": "both"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Una parola, un'altra ancora"
+   }
+  },
+  {
+   "id": "r3",
+   "t0": 42.4,
+   "t1": 44.267,
+   "kind": "line",
+   "lang": "es",
+   "who": "both",
+   "words": [
+    {
+     "w": "En",
+     "t0": 42.4,
+     "t1": 42.8,
+     "lang": "es",
+     "who": "both"
+    },
+    {
+     "w": "italiano",
+     "t0": 42.8,
+     "t1": 43.06,
+     "lang": "es",
+     "who": "both"
+    },
+    {
+     "w": "cantarás",
+     "t0": 43.06,
+     "t1": 43.94,
+     "lang": "es",
+     "who": "both"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "In italiano canterai"
+   }
+  },
+  {
+   "id": "q1",
+   "t0": 53.54,
+   "t1": 54.4,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Cómo",
+     "t0": 53.54,
+     "t1": 53.76,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "se",
+     "t0": 53.76,
+     "t1": 53.8,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "dice",
+     "t0": 53.8,
+     "t1": 54.0,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "amigo?",
+     "t0": 54.0,
+     "t1": 54.4,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Come si dice «amigo»?"
+   }
+  },
+  {
+   "id": "q2",
+   "t0": 55.86,
+   "t1": 56.32,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Amico!",
+     "t0": 55.86,
+     "t1": 56.32,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "¡Amigo!"
+   }
+  },
+  {
+   "id": "q3",
+   "t0": 57.62,
+   "t1": 58.32,
+   "kind": "line",
+   "lang": "it",
+   "who": "paco",
+   "uncertain": true,
+   "words": [
+    {
+     "w": "Grazie,",
+     "t0": 57.62,
+     "t1": 57.92,
+     "lang": "it",
+     "who": "paco"
+    },
+    {
+     "w": "amico!",
+     "t0": 58.08,
+     "t1": 58.32,
+     "lang": "it",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "¡Gracias, amigo!"
+   }
+  }
+ ],
+ "sing": [
+  {
+   "who": "milo",
+   "t0": 8.63,
+   "t1": 14.3,
+   "kind": "vocalise"
+  },
+  {
+   "who": "milo",
+   "t0": 16.63,
+   "t1": 21.133,
+   "kind": "vocalise"
+  },
+  {
+   "who": "paco",
+   "t0": 21.133,
+   "t1": 28.4,
+   "kind": "vocalise"
+  },
+  {
+   "who": "paco",
+   "t0": 28.5,
+   "t1": 29.98,
+   "kind": "tag",
+   "text": "Character uno"
+  },
+  {
+   "who": "paco",
+   "t0": 30.0,
+   "t1": 31.48,
+   "kind": "word",
+   "text": "Ratón",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 31.38,
+   "t1": 32.44,
+   "kind": "word",
+   "text": "topo",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 32.46,
+   "t1": 33.22,
+   "kind": "word",
+   "text": "queso",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 33.32,
+   "t1": 34.3,
+   "kind": "word",
+   "text": "formaggio",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 34.68,
+   "t1": 35.48,
+   "kind": "word",
+   "text": "Aprendemos",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 34.68,
+   "t1": 35.48,
+   "kind": "word",
+   "text": "Aprendemos",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 35.48,
+   "t1": 35.78,
+   "kind": "word",
+   "text": "poco",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 35.48,
+   "t1": 35.78,
+   "kind": "word",
+   "text": "poco",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 35.78,
+   "t1": 36.0,
+   "kind": "word",
+   "text": "a",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 35.78,
+   "t1": 36.0,
+   "kind": "word",
+   "text": "a",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 36.0,
+   "t1": 36.34,
+   "kind": "word",
+   "text": "poco",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 36.0,
+   "t1": 36.34,
+   "kind": "word",
+   "text": "poco",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 36.62,
+   "t1": 37.24,
+   "kind": "word",
+   "text": "Una",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 36.62,
+   "t1": 37.24,
+   "kind": "word",
+   "text": "Una",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 37.24,
+   "t1": 38.34,
+   "kind": "word",
+   "text": "palabra,",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 37.24,
+   "t1": 38.34,
+   "kind": "word",
+   "text": "palabra,",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 38.42,
+   "t1": 39.62,
+   "kind": "word",
+   "text": "otra",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 38.42,
+   "t1": 39.62,
+   "kind": "word",
+   "text": "otra",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 39.62,
+   "t1": 40.4,
+   "kind": "word",
+   "text": "más",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 39.62,
+   "t1": 40.4,
+   "kind": "word",
+   "text": "más",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 42.4,
+   "t1": 42.8,
+   "kind": "word",
+   "text": "En",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 42.4,
+   "t1": 42.8,
+   "kind": "word",
+   "text": "En",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 42.8,
+   "t1": 43.06,
+   "kind": "word",
+   "text": "italiano",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 42.8,
+   "t1": 43.06,
+   "kind": "word",
+   "text": "italiano",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 43.06,
+   "t1": 43.94,
+   "kind": "word",
+   "text": "cantarás",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 43.06,
+   "t1": 43.94,
+   "kind": "word",
+   "text": "cantarás",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 52.7,
+   "t1": 53.5,
+   "kind": "tag",
+   "text": "Character uno"
+  },
+  {
+   "who": "paco",
+   "t0": 53.54,
+   "t1": 53.76,
+   "kind": "word",
+   "text": "¿Cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 53.76,
+   "t1": 53.8,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 53.8,
+   "t1": 54.0,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 54.0,
+   "t1": 54.4,
+   "kind": "word",
+   "text": "amigo?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 54.8,
+   "t1": 55.54,
+   "kind": "tag",
+   "text": "Character dos"
+  },
+  {
+   "who": "milo",
+   "t0": 55.86,
+   "t1": 56.32,
+   "kind": "word",
+   "text": "Amico!",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 56.74,
+   "t1": 57.54,
+   "kind": "tag",
+   "text": "Character uno"
+  },
+  {
+   "who": "paco",
+   "t0": 57.62,
+   "t1": 57.92,
+   "kind": "word",
+   "text": "Grazie,",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 58.08,
+   "t1": 58.32,
+   "kind": "word",
+   "text": "amico!",
+   "lang": "it"
+  }
+ ],
+ "vocab": [
+  {
+   "es": "ratón",
+   "it": "topo",
+   "obj": "mouse",
+   "t_es": 30.0,
+   "t_it": 31.38
+  },
+  {
+   "es": "queso",
+   "it": "formaggio",
+   "obj": "cheese",
+   "t_es": 32.46,
+   "t_it": 33.32
+  },
+  {
+   "es": "amigo",
+   "it": "amico",
+   "obj": "handshake",
+   "t_es": 54.0,
+   "t_it": 55.86
+  }
+ ]
+}
