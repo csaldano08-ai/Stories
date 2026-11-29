@@ -151,7 +151,7 @@ export function makeLipsync(lyrics, env) {
     const s = S[S.length - 1], u = clamp((t - s.t0) / Math.max(.05, s.t1 - s.t0));
     let tgt;
     if (!s.units.length) {   // vocalise: vowel changes with the syllable rhythm, opening follows the voice
-      const k = Math.floor((t - s.t0) / .42 + h3(Math.floor(s.t0), 1, 1) * 3), v1 = VISEME[VOW[k % VOW.length]], v2 = VISEME[VOW[(k + 1) % VOW.length]], f = sstep(.7, 1, ((t - s.t0) / .42) % 1);
+      const dt = Math.max(0, t - s.t0), n = VOW.length, k = Math.floor(dt / .42 + h3(Math.floor(s.t0), 1, 1) * 3), v1 = VISEME[VOW[k % n]], v2 = VISEME[VOW[(k + 1) % n]], f = sstep(.7, 1, (dt / .42) % 1);
       tgt = { open: lerp(v1.open, v2.open, f), wide: lerp(v1.wide, v2.wide, f), round: lerp(v1.round, v2.round, f), teeth: .3 };
     } else {
       let i = s.units.findIndex(x => u >= x.u0 && u < x.u1); if (i < 0) i = s.units.length - 1;

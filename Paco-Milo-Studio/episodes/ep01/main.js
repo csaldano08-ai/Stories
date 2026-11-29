@@ -178,7 +178,7 @@ function render(t) {
   fig.visible = PROPNOW.fig.vis; fig.position.copy(PROPNOW.fig.p); fig.scale.setScalar(Math.max(1e-3, PROPNOW.fig.s)); fig.rotation.y = PROPNOW.fig.ry;
   cheese.position.copy(PROPNOW.cheese.p); cheese.scale.setScalar(PROPNOW.cheese.s); cheese.rotation.y = PROPNOW.cheese.ry;
   set.update(t);
-  post.composer.render(); hud(t);
+  if (!QS.get('dry')) { post.composer.render(); hud(t); }
   window.SHOT = shot;
 }
 window.DUR = +(QS.get('dur') ?? PREVIEW_END);
