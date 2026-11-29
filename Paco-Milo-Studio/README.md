@@ -1,0 +1,63 @@
+# Paco-Milo-Studio
+
+Independent production folder for **Paco & Milo — Italiano Cantando**, in the custom style **Mediterranean Low Poly** (draft in `style/`), built with the Lemo-Opuscar toolchain.
+
+## Status
+
+| Step | State |
+|---|---|
+| Lemo-Opuscar installed (plugin `lemo-opuscar@lemolab`, library `~/lemo-opuscar` @ 439b98a, core tier) | ✅ |
+| Guides read: AGENTS.md, TECHNIQUE.md, DIRECTOR.md, MY-STYLES.md | ✅ |
+| lowpoly-island style + demo source studied (technique base) | ✅ |
+| Character engine, rigs, face rig, visemes, expressions | ✅ |
+| **Concept round 1** (`renders/concepts/`) | ✅ **waiting for approval** |
+| Master audio analysed (`audio/AUDIO_NOTES.md`) | ✅ with open questions |
+| Animation + lip-sync test, vertical video with subtitles, piazza set | ⏳ after approval |
+| Style saved to `~/lemo-my-styles/mediterranean-low-poly/` | ⏳ after approval (MY-STYLES.md §6) |
+| Full episode | ⏳ after approval of the preview |
+
+## Concept round 1
+
+`renders/concepts/`: `01_milo_variants`, `02_paco_variants`, `03_head_portraits`, `04_expressions_{milo,paco}`, `05/06_model_sheet_*_A`, `07_milo_paco_pair`. Rebuild all: `sh tools/render_concepts.sh` (≈ 6.5 min on CPU).
+
+## Folders
+
+| Folder | Holds |
+|---|---|
+| `assets/characters/models/` | `heads.js` (cat, mouse), `body.js` (assembler, clothing), `milo.js`, `paco.js` (variants A/B/C) |
+| `assets/characters/rigs/` | `rig.js` (skeleton, hands, pose blend), `face.js` (eyes, lids, brows, jaw, mouth, ears), `poses.js` |
+| `assets/characters/expressions/` | `expressions.js` (10 presets) |
+| `assets/characters/lipsync/` | `visemes.js` (Spanish/Italian mouth shapes, letter → viseme) |
+| `assets/environments/` | piazza set (next round) |
+| `assets/lighting/` | `studio.js` (studio, golden, noon rigs) |
+| `assets/cameras/` | `presets.js` (lenses, shot sizes, `aim()`) |
+| `audio/` | `master/` (the user's soundtrack, untouched, not committed), `analysis/`, `AUDIO_NOTES.md` |
+| `subtitles/` | SRT / ASS (episode) |
+| `episodes/` | episode scenes and timelines |
+| `renders/` | `concepts/`, `final/` |
+| `engine/` | `facet.js` (faceted geometry kit), `palette.js` |
+| `concepts/`, `sheet/` | pages rendered by the engine (`index.html?app=…`) |
+| `style/` | draft `STYLE.md`, `CHANGES.md`, `style.json` |
+| `tools/` | `render_concepts.sh`, `analyze_audio.py`, WebGL check; local venvs and ffmpeg (git-ignored) |
+
+## Rendering environment (verified 2026-11-29)
+
+| Dependency | Found | Status |
+|---|---|---|
+| Node.js | 22.23.5 | ✅ |
+| Python | 3.13.18 (system); 3.12 venvs via uv | ✅ |
+| FFmpeg | system 6.1.1 — **library needs ≥ 7** (6.x under-reports length through `loudnorm`) | ⚠ worked around: ffmpeg 9.0.2 static in `tools/bin/` (imageio-ffmpeg) |
+| three.js | r170 (library `node_modules`) | ✅ |
+| WebGL | WebGL2 via ANGLE → **SwiftShader (software, no GPU)** | ✅ works, slow |
+| Headless browser | Chromium headless shell (Playwright) | ✅ |
+| Lemo-Opuscar packages | core ✅ · voice ✗ · music ✗ (not needed: the soundtrack is supplied) | ✅ |
+| Audio analysis | faster-whisper 1.2.1 + large-v3, librosa 1.0.1, audio-separator (MDX), torch 2.5.1 CPU, SpeechBrain ECAPA | ✅ |
+| Network | HuggingFace, PyPI, PyTorch CPU index, GitHub: reachable. `dl.fbaipublicfiles.com` (demucs weights): **blocked** → MDX model used instead | ⚠ |
+
+**Render cost (measured):** 1920×1080 still with GTAO + DOF ≈ 3.5–6 s at 1× SSAA; 960×1080 at 2× SSAA ≈ 7.5 s. A 66.75 s episode at 30 fps is 2 003 vertical frames: ≈ 3 h at 1× SSAA, ≈ 10–12 h at 2×, on this CPU-only container. A machine with a GPU renders the same in minutes.
+
+## Technique base: what was taken from lowpoly-island
+
+Flat shading with `MeshStandardMaterial({ flatShading })` and no textures; per-facet lightness jitter; GTAO to draw seams between faceted parts; the post chain (MSAA → AO → DOF → bloom → grade → Neutral tone mapping, 2× SSAA); deterministic hashed jitter. Not taken: the orthographic island, hex tiles, story, shots, score. The camera is perspective and the subject is characters.
+
+Copyright: the reference image (a green papercraft cat) was used for the facet style only; Milo and Paco are new designs (species, palette, costumes, faces, proportions) and do not reproduce it.

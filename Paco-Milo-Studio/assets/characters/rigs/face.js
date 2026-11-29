@@ -99,8 +99,8 @@ export function buildFace(J, H, cfg) {
     [sd.iris, sd.iris2, sd.pupil, sd.hi, sd.hi2].forEach(p => tilt.add(p.m));
     sd.AL = AL.map(p => [p[0] * .985, p[1] * .985]);
     // lids: full almond × 1.15, pivot on the top (upper) or bottom (lower) edge; scale.y = closure
-    const LA = AL.map(p => [p[0] * 1.16, p[1] * 1.2]), top = Math.max(...LA.map(p => p[1])), bot = Math.min(...LA.map(p => p[1]));
-    const lidG = new THREE.Group(); lidG.position.z = .009; tilt.add(lidG);
+    const LA = AL.map(p => [p[0] * 1.07, p[1] * 1.12]), top = Math.max(...LA.map(p => p[1])), bot = Math.min(...LA.map(p => p[1]));
+    const lidG = new THREE.Group(); lidG.position.z = .0072; tilt.add(lidG);
     const up = mesh(plate({ pts: LA.map(p => [p[0], p[1] - top]), depth: .006, color: cfg.col.lid, cj: 0 })); const upP = new THREE.Group(); upP.position.y = top; upP.add(up); lidG.add(upP);
     const lo = mesh(plate({ pts: LA.map(p => [p[0], p[1] - bot]), depth: .006, color: cfg.col.lidLo ?? cfg.col.lid, cj: 0 })); const loP = new THREE.Group(); loP.position.y = bot; loP.add(lo); lidG.add(loP);
     Object.assign(sd, { eg, tilt, lidG, upP, loP, top, bot, e });

@@ -42,13 +42,13 @@ export function buildCharacter(S) {
 
   // hips / garment hem (on the pelvis)
   const sp = d.spine;
-  J.pelvis.add(mesh(tube({ rings: [{ y: sp - .02, rx: B.waist[0] * .97, rz: B.waist[1] * .97 }, { y: 0, rx: B.hip[0], rz: B.hip[1] }, { y: -.095, rx: B.hip[0] * .92, rz: B.hip[1] * .9 }], seg: 10, color: c.trousers, seed: 52 })));
+  J.pelvis.add(mesh(tube({ rings: [{ y: sp - .02, rx: B.waist[0] * .88, rz: B.waist[1] * .88 }, { y: 0, rx: B.hip[0], rz: B.hip[1] }, { y: -.095, rx: B.hip[0] * .92, rz: B.hip[1] * .9 }], seg: 10, color: c.trousers, seed: 52 })));
   const hemY = O.hem ?? -.06;
   if (O.top === 'jacket') {
-    J.pelvis.add(mesh(tube({ rings: [{ y: sp + .02, rx: B.waist[0] * 1.02, rz: B.waist[1] * 1.03 }, { y: sp * .4, rx: B.hip[0] * 1.03, rz: B.hip[1] * 1.04 }, { y: hemY, rx: B.hip[0] * 1.1, rz: B.hip[1] * 1.08 }], seg: 10, color: c.jacket, seed: 53, rot: 72 * DEG, alt: false, caps: [false, false], cj: .03 })));
+    J.pelvis.add(mesh(tube({ rings: [{ y: sp + .02, rx: B.waist[0] * 1.03, rz: B.waist[1] * 1.04 }, { y: sp * .4, rx: B.hip[0] * 1.07, rz: B.hip[1] * 1.08 }, { y: hemY, rx: B.hip[0] * 1.13, rz: B.hip[1] * 1.12 }], seg: 10, color: c.jacket, seed: 53, rot: 72 * DEG, alt: false, caps: [false, false], cj: .03 })));
   } else {
-    J.pelvis.add(mesh(tube({ rings: [{ y: sp + .02, rx: B.waist[0] * 1.03, rz: B.waist[1] * 1.04 }, { y: sp * .3, rx: B.hip[0] * 1.03, rz: B.hip[1] * 1.03 }, { y: hemY + .035, rx: B.hip[0] * 1.04, rz: B.hip[1] * 1.04 }], seg: 10, color: band, seed: 53, caps: [false, false] })));
-    J.pelvis.add(mesh(tube({ rings: [{ y: hemY + .04, rx: B.hip[0] * 1.07, rz: B.hip[1] * 1.07 }, { y: hemY, rx: B.hip[0] * 1.06, rz: B.hip[1] * 1.06 }], seg: 12, color: c.rib, seed: 54, cj: .05, caps: [false, false] })));
+    J.pelvis.add(mesh(tube({ rings: [{ y: sp + .02, rx: B.waist[0] * 1.04, rz: B.waist[1] * 1.05 }, { y: sp * .3, rx: B.hip[0] * 1.08, rz: B.hip[1] * 1.08 }, { y: hemY + .035, rx: B.hip[0] * 1.09, rz: B.hip[1] * 1.09 }], seg: 10, color: band, seed: 53, caps: [false, false] })));
+    J.pelvis.add(mesh(tube({ rings: [{ y: hemY + .04, rx: B.hip[0] * 1.12, rz: B.hip[1] * 1.12 }, { y: hemY, rx: B.hip[0] * 1.11, rz: B.hip[1] * 1.11 }], seg: 12, color: c.rib, seed: 54, cj: .05, caps: [false, false] })));
   }
 
   // —— neck, collar and front details ——
@@ -90,7 +90,7 @@ export function buildCharacter(S) {
   const A = B.arm;   // [shoulder r, elbow r, wrist r]
   for (const Sd of ['L', 'R']) {
     const sh = J['sh' + Sd], el = J['el' + Sd], wr = J['wr' + Sd];
-    sh.add(mesh(blob({ detail: 1, r: [A[0] * 1.15, A[0] * 1.08, A[0] * 1.08], color: top, seed: 80, jitter: .06 })));
+    { const cap = mesh(blob({ detail: 1, r: [A[0] * 1.0, A[0] * .95, A[0] * 1.0], color: top, seed: 80, jitter: .06 })); cap.position.set(-A[0] * .15, -.005, 0); sh.add(cap); }
     sh.add(mesh(tube({ rings: [{ y: .02, rx: A[0], rz: A[0] }, { y: -d.upper * .5, rx: lerp(A[0], A[1], .5) * 1.02, rz: lerp(A[0], A[1], .5) }, { y: -d.upper - .01, rx: A[1], rz: A[1] }], seg: 7, color: top, seed: 81 })));
     el.add(mesh(blob({ detail: 1, r: [A[1] * 1.03, A[1] * 1.03, A[1] * 1.03], color: top, seed: 82, jitter: .05 })));
     if (O.sleeve === 'rolled') {

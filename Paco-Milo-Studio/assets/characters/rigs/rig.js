@@ -98,9 +98,11 @@ export function applyPose(C, P0) {
 }
 
 export function groundFeet(C) {
-  C.root.updateMatrixWorld(true);
-  const y = Math.min(...['L', 'R'].map(S => new THREE.Vector3().setFromMatrixPosition(C.J['an' + S].matrixWorld).y)) - C.dims.ankleH;
-  C.J.root.position.y -= y;
+  let top = C.root; while (top.parent) top = top.parent; top.updateMatrixWorld(true);
+  const par = C.root.parent;
+  const ys = ['L', 'R'].map(S => { const p = new THREE.Vector3().setFromMatrixPosition(C.J['an' + S].matrixWorld); if (par) par.worldToLocal(p); return p.y; });
+  C.root.position.y -= Math.min(...ys) - C.dims.ankleH;
+  top.updateMatrixWorld(true);
 }
 
 // blend two poses (all numeric leaves), u in 0..1

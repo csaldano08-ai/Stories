@@ -1,0 +1,38 @@
+beats: tempo 117.5 BPM, 117 beats, 275 onsets, dur 66.75s
+model large-v3 loaded in 8s
+[es] detected es (1.00) in 36s
+   28.34- 29.98  p=-0.48  Charácter 1
+   30.00- 34.24  p=-0.27  Ratón, topo, queso por mayo
+   34.24- 36.40  p=-0.27  Aprendemos poco a poco
+   36.40- 40.44  p=-0.27  Una palabra, otra más
+   41.60- 43.96  p=-0.27  En italiano cantarás
+   52.18- 54.54  p=-0.27  Charácter único se dice amigo
+   54.54- 56.34  p=-0.27  Charácter dos, amigo
+   56.34- 58.38  p=-0.27  Charácter uno, gracias amigo
+   63.30- 64.70  p=-0.48  ¡Gracias!
+[it] detected it (1.00) in 33s
+   27.18- 29.98  p=-0.74  Character 1
+   30.00- 32.42  p=-0.36  RATON TOPO
+   32.42- 34.38  p=-0.36  CHESO POR MAYO
+   34.38- 36.16  p=-0.36  APRENDEMOS POCO A POCO
+   36.16- 38.00  p=-0.36  UNA PALAVRA
+   38.86- 40.32  p=-0.36  OTRA MA
+   40.32- 43.94  p=-0.36  IN ITALIANO CANTARAS
+   51.84- 53.60  p=-0.36  CHARACTER UNICO
+   53.60- 54.72  p=-0.36  DICE AMIGO
+   54.72- 56.64  p=-0.36  CHARACTER 2 AMICO
+   56.64- 58.54  p=-0.36  CHARACTER 1 GRAZIE AMICO
+   62.22- 65.62  p=-0.52  Grazie a tutti
+[auto] detected es (0.96) in 28s
+   28.34- 29.98  p=-0.48  Charácter 1
+   30.00- 34.24  p=-0.27  Ratón, topo, queso por mayo
+   34.24- 36.40  p=-0.27  Aprendemos poco a poco
+   36.40- 40.44  p=-0.27  Una palabra, otra más
+   41.60- 43.96  p=-0.27  En italiano cantarás
+   52.18- 54.54  p=-0.27  Charácter único se dice amigo
+   54.54- 56.34  p=-0.27  Charácter dos, amigo
+   56.34- 58.38  p=-0.27  Charácter uno, gracias amigo
+   63.30- 64.70  p=-0.48  ¡Gracias!
+/home/user/Stories/Paco-Milo-Studio/tools/venv/lib/python3.12/site-packages/numba/np/ufunc/dufunc.py:303: RuntimeWarning: invalid value encountered in cast
+  return super().__call__(*args, **kws)
+done

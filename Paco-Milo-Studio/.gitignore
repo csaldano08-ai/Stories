@@ -1,9 +1,18 @@
 # heavy / regenerable
 tools/venv/
+tools/sepvenv/
+tools/models/
 tools/bin/
 node_modules/
 __pycache__/
 *.pyc
-renders/**/*.mp4
-renders/**/frames/
 *.part
+# the user's master soundtrack and derived audio (kept local; rebuild analysis with tools/analyze_audio.py)
+audio/master/
+audio/analysis/*.wav
+audio/analysis/stems/
+# render intermediates
+renders/concepts/parts/
+renders/concepts/wip/
+renders/**/frames/
+renders/**/*.mp4

@@ -1,0 +1,10 @@
+Paco & Milo — Italiano Cantando · Paco-Milo-Studio
+
+Code and 3D assets: original, made for this project (engine/, assets/, concepts/, sheet/, tools/).
+Fonts: Josefin Sans, Quicksand — SIL Open Font License 1.1, Google Fonts (fonts/).
+three.js r170 — MIT (loaded from the Lemo-Opuscar library's node_modules at render time).
+Post-processing: core/three/post.js and the render tools from Lemo-Opuscar (github.com/lemomo-ai/lemo-opuscar) — MIT, used unmodified from the library.
+Technique reference: Lemo-Opuscar style "lowpoly-island" (MIT) — techniques only, no code or assets copied.
+Master soundtrack: "En italiano cantarás" (artist tag: FrameAcademy), supplied by the user; not modified. Not committed to git.
+Analysis only (not in any output): faster-whisper + Whisper large-v3 (MIT), librosa (ISC), audio-separator + UVR-MDX-NET-Voc_FT (MIT), SpeechBrain ECAPA (Apache-2.0).
+Style reference image supplied by the user: used for the faceted look only; not reproduced.
