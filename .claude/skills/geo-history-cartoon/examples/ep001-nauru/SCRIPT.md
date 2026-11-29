@@ -1,0 +1,22 @@
+# EP001 — THE ISLAND THAT SOLD ITSELF · final script (timed against the recorded takes)
+
+Vertical 1080×1920 · 30 fps · 84 s · English. Times = line start (take length in brackets).
+Facts and wording: `../../research/FACTS_VERIFIED.md`. The office scenes are a **satirical dramatisation** with imaginary
+characters; no line is a quotation of a real person.
+
+| Time | Scene / picture | Sound / words |
+|---|---|---|
+| 0.0–7.7 | **S01 THE IMPOSSIBLE ISLAND** — the real Nauru coastline in 3D, covered in cars, cash and coins; a fast orbit; the wealth sinks as mining scars open; pull-back off the planet; title NAURU / THE ISLAND THAT SOLD ITSELF | NARRATOR 0.5 (7.2 s): "This tiny island became one of the richest countries per person on Earth. Then, its greatest source of wealth nearly disappeared." |
+| 7.7–15.4 | **S02 A COUNTRY YOU CAN BARELY SEE** — globe: Australia, PNG, NZ, the Pacific; a marker pulses on Nauru; dashed line "> 3,000 km to Australia"; the dive; ≈ 21 km² · 3rd smallest country; the island rises from the sea; 2 km scale bar; time rewinds to c. 1900 | NARRATOR 8.4 (5.1 s): "Nauru is a tiny Pacific nation, covering just about 21 square kilometres." |
+| 15.4–22.7 | **S03 THE STRANGEST TREASURE** — low shot on the reconstructed shore before mining; seabirds; time-lapse of deep time; the ground is cut open: phosphate rock in the limestone (simplified, guano-derived standard account) | NARRATOR 15.4 (7.2 s): "Beneath its surface lay an extraordinary natural resource: phosphate, a valuable ingredient in agricultural fertilisers." |
+| 22.7–29.0 | **S03b** — match onto the same layer on a paper stage: the ASSISTANT rises into frame holding a sample, looks at it; looks up at the voice; then at the rock with sudden interest | ASSISTANT 23.5 (2.4 s): "Wait... people actually pay for this?" · music stops · NARRATOR 26.3 (1.3 s): "Quite a lot, actually." · a 'ding' on her reaction |
+| 29.0–38.6 | **S04 FROM ISLAND TO FORTUNE** — through the sample into the mine: excavator digs, truck carries, cantilever loads, ship leaves; tags 1906 · 1920 · 1968 · 1970; ≈ 2 million t/yr (1970s); amber export routes (schematic) become the chart line | NARRATOR 29.3 (8.5 s): "After independence in 1968, Nauru gained control of its phosphate industry. Export revenues transformed the country's economy." |
+| 38.6–52.7 | **S05 THE MONEY MACHINE** — the chart is on the office wall; the ASSISTANT walks in, lays the folder on the desk; the OFFICIAL takes the cover's edge, flips it open; a golden pop-up "investment" rises; ≈ A$1 billion trust at its peak (c. 1991); the pop-up topples; the camera pushes into the island model on the desk | ASSISTANT 40.7: "Should we save some of this for the future?" · OFFICIAL 43.2: "Of course. Right after this investment." · NARRATOR 46.4 (7.0 s): "Some of the wealth was invested for future generations. But poor investment decisions and heavy spending weakened those savings." |
+| 52.7–64.3 | **S06 WHEN THE ISLAND RAN OUT** — match cut to the real island; mining spreads across the plateau 1970s→2000s, pinnacles, vegetation gone; the chart turns red and falls; ≈ 80 % of the land (the interior plateau) | NARRATOR 54.3 (9.7 s): "But phosphate was finite. As the richest deposits were depleted, revenues fell, investments lost value, and much of the island was left severely damaged." |
+| 64.3–70.0 | **S06b** — the office: she opens the ledger (red figures falling), they look at each other | ASSISTANT 66.8 (2.0 s): "So... what's Plan B?" — then real silence (no music, no laugh) |
+| 70.0–84.0 | **S07 THE PRICE OF A FORTUNE** — through the window to the island today: rehabilitation on mined land (NRC, since 1999), fishing licence fees as the main non-aid income; pull back to Earth; end title | NARRATOR 70.4 (5.2 s): "Nauru's story reveals the danger of building an economy around a resource that cannot last forever." · NARRATOR 76.8 (3.9 s): "Sometimes, a country's greatest treasure can become its greatest challenge." |
+
+Changes from the brief's draft and why: "21 square kilometres" is read as words for the voice; the narration says
+"gained control after independence", the picture shows the precise step (1970 takeover of the industry); the
+chart is labelled "illustrative trend — shape only" because no reliable annual revenue series was found; we do
+not say the phosphate is gone (secondary mining continues) — the narration says "richest deposits were depleted".

@@ -1,0 +1,93 @@
+{
+ "nar_am_michael": {
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_am_michael.wav",
+  "f0_range": [
+   60,
+   300
+  ],
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "nar_bm_lewis": {
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_lewis.wav",
+  "f0_range": [
+   60,
+   300
+  ],
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "nar_bm_george": {
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bm_george.wav",
+  "f0_range": [
+   60,
+   300
+  ],
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "off_am_fenrir": {
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_am_fenrir.wav",
+  "f0_range": [
+   60,
+   320
+  ],
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "off_am_puck": {
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_am_puck.wav",
+  "f0_range": [
+   60,
+   320
+  ],
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "ast_bf_emma": {
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_bf_emma.wav",
+  "f0_range": [
+   120,
+   450
+  ],
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ },
+ "ast_af_heart": {
+  "model": "nano",
+  "ref": "../../../../assets/voice_refs/kref_af_heart.wav",
+  "f0_range": [
+   120,
+   450
+  ],
+  "params": {
+   "temperature": 0.75,
+   "top_p": 0.95,
+   "repetition_penalty": 1.2
+  }
+ }
+}
