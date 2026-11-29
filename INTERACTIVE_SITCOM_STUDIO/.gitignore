@@ -1,0 +1,4 @@
+playground/out_*/
+playground/render_*.log
+shared/audio/stems/
+shared/audio/playground_mix.wav

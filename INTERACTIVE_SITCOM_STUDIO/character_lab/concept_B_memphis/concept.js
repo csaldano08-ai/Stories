@@ -84,7 +84,7 @@ export function kit(spec) {
       eyes.push({ s, piv, pup, lid, lidLo, cx: s * .86 });
     }
     const br = new THREE.Mesh(new THREE.BoxGeometry(.3, .14, .14), M(C.frame)); br.position.set(0, .42, lensZ); g.add(br);
-    const brows = [1, -1].map(s => { const m = new THREE.Mesh(new THREE.ConeGeometry(.2, 1.1, 3), M(C.hair)); g.add(m); return { s, m }; });   // wedge brows
+    const brows = [1, -1].map(s => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.06, .2, 1.15, 3), M(C.hair)); m.scale.z = .45; g.add(m); return { s, m }; });   // flat wedge brows (thick inner end)
     const mh = at(0, -1.0); const Mo = new THREE.Group(); Mo.position.set(0, -1.0, mh.p.z + .03); Mo.scale.setScalar(1.3); Mo.rotation.x = -.2; g.add(Mo);
     const inner = new THREE.Mesh(mouthGeo(1), new THREE.MeshBasicMaterial({ color: C.ink, side: THREE.DoubleSide })); inner.userData.outline = false; Mo.add(inner);
     const tongue = new THREE.Mesh(new THREE.CircleGeometry(.22, 16), new THREE.MeshBasicMaterial({ color: C.pink })); tongue.scale.set(1.3, .6, 1); tongue.position.z = .005; tongue.userData.outline = false; Mo.add(tongue);
@@ -117,7 +117,7 @@ export function kit(spec) {
         e.lid.scale.y = Math.max(.001, L.up); e.lid.visible = L.up > .01; e.lid.rotation.z = e.s * (B.tilt || 0) * -.3;
         e.lidLo.scale.y = Math.max(.001, L.lo * .7); e.lidLo.visible = L.lo > .01; }
       for (const b of brows) { const B = b.s === 1 ? F.browL : F.browR; const [i, , o] = browCurve(b.s, B, BROW); const mid = i.clone().lerp(o, .5); const h = at(mid.x, mid.y);
-        b.m.position.set(mid.x, mid.y, (h ? h.p.z : 1.6) + .12); b.m.rotation.set(0, 0, Math.atan2(o.y - i.y, o.x - i.x) + Math.PI / 2 * b.s); }
+        b.m.position.set(mid.x, mid.y, (h ? h.p.z : 1.6) + .06); b.m.rotation.set(0, 0, Math.atan2(o.y - i.y, o.x - i.x) + Math.PI / 2 * b.s); }
       const m = F.mouth; setMouthMorphs(inner, m); head.morphTargetInfluences[0] = m.open * .9; head.morphTargetInfluences[1] = F.cheek.puff; Mo.position.y = -1.0 - m.open * .14;
       teeth.visible = m.teeth >= 1 && m.open > .03; teeth.position.y = .04 + m.open * .12 + m.smile * .05; tongue.visible = m.open > .3; tongue.position.y = -m.open * .45;
       blush.forEach(b => b.material.opacity = .9 * F.cheek.blush); drops.forEach((d, i) => d.visible = F.fx.sweat > i * .3 + .05);
@@ -152,3 +152,17 @@ export function backdrop(scene) {   // a round yellow plinth with Memphis confet
     m.position.set(Math.cos(a) * r, .25, Math.sin(a) * r); m.rotation.set(R() * 3, R() * 3, R() * 3); g.add(m); }
   addOutlines(g, outlineMat(INFO.ink, 3.5));
 }
+
+// —— environment kit for the playground: the room as a Memphis diorama (flat 3-tone material, patterns, ink outline) ——
+export function envKit() {
+  return {
+    M: (c, o = {}) => memphis(c, o.pat || 0, o.pc || '#FFFCF6', { side: o.side, scale: o.scale || .6 }),
+    glow: (tex, col) => new THREE.MeshBasicMaterial(tex ? { map: tex } : { color: col || '#ffffff' }),
+    outline: g => addOutlines(g, outlineMat(INFO.ink, 3.2)),
+    P: { floor: '#FF9C6B', floorPat: 1, wall: '#B9A0FF', wall2: '#5CC8FF', wallPat: 0, trim: '#FFFCF6', rug: '#FFD234', sky0: '#5CC8FF', sky1: '#FFD36E', roofs: '#FF7EB3', curtain: '#2F5BFF', curtainPat: 4,
+      desk: '#5EDFB0', deskLeg: '#25214A', dark: '#25214A', rgb: '#FF7EB3', pad: '#2F5BFF', can: '#2FCB7A', can2: '#FF5A5F', pizzaBox: '#FFFCF6', pizza: '#FFD234', lamp: '#FF7EB3',
+      chair: '#2F5BFF', chairAccent: '#FFD234', bedFrame: '#FF5A5F', sheet: '#FFFCF6', duvet: '#5CC8FF', duvetPat: 3, sock: '#FFFCF6', sock2: '#FF5A5F', laundry: '#B9A0FF',
+      wood: '#FFD234', wood2: '#FF9C6B', fig1: '#FF5A5F', fig2: '#2F5BFF', fig3: '#2FCB7A', posterBg: '#25214A', posterFg: '#FFD234', poster2: '#FF5A5F', phone: '#25214A' },
+  };
+}
+export function envLights() { return {}; }

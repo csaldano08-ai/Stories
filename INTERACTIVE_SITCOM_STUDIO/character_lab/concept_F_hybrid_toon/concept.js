@@ -128,8 +128,8 @@ export function kit(spec) {
       // greasy: most clumps lie down along the scalp (tilted towards the tangent), a few stick out
       const wild = R() < .2 && d.z < .3; clump(d, wild ? .9 + R() * .5 : .55 + R() * .45, .42 + R() * .22, wild ? [(R() - .5) * 1.4, (R() - .5) * 1.4] : [1.0 + R() * .35, (R() - .5) * .8]); }
     clump(V(.15, 1, -.25), 1.3, .22, [-.35, .5]); clump(V(-.1, 1, -.3), 1.0, .2, [.3, -.6]);   // cowlick antennas
-    for (let i = 0; i < 7; i++) {   // fringe: greasy strands lying on the forehead, ends above the frame tops
-      const x = -1.3 + i * .43 + (R() - .5) * .12, top = at(x * .8, 2.0), end = at(x, 1.62 + R() * .1); if (!top || !end) continue;
+    for (let i = 1; i < 6; i++) {   // fringe: greasy strands lying on the forehead, ends above the frame tops
+      const x = -1.3 + i * .43 + (R() - .5) * .12, top = at(x * .8, 2.0), end = at(x, 1.8 + R() * .1); if (!top || !end) continue;
       const a = top.p.clone().add(V(0, 0, .08)), b = end.p.clone().add(V((R() - .5) * .2, 0, .1));
       const s = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, a.clone().lerp(b, .5).add(V(0, 0, .25)), b), 8, .16 - i % 2 * .04, 5), T(C.hair)); H.add(s);
     }
@@ -223,4 +223,26 @@ export function lights(scene) {
   const k = new THREE.DirectionalLight('#fff1dc', 2.4); k.position.set(14, 30, 22); k.castShadow = true; k.shadow.mapSize.set(2048, 2048);
   Object.assign(k.shadow.camera, { left: -12, right: 12, top: 22, bottom: -4, near: 1, far: 90 }); k.shadow.bias = -.0005; k.shadow.radius = 2; scene.add(k);
   const rim = new THREE.DirectionalLight('#bfe8ff', .9); rim.position.set(-18, 14, -20); scene.add(rim);
+}
+
+// —— environment kit for the playground (same toon ramp + outline as the character; a warmer, dirtier, more detailed room) ——
+export function envKit() {
+  return {
+    M: (c, o = {}) => T(c, o.side ? { side: o.side } : {}),
+    glow: (tex, col) => new THREE.MeshBasicMaterial(tex ? { map: tex } : { color: col || '#ffffff' }),
+    outline: g => addOutlines(g, outlineMat(INFO.ink, 3.0)),
+    P: { floor: '#b98a5e', wall: '#8f9fb0', wall2: '#7f8fa2', trim: '#e8dcc6', rug: '#5d4a73', sky0: '#9fd3f2', sky1: '#f6e3b4', roofs: '#c7a98b', curtain: '#3f4d6b',
+      desk: '#d9c4a0', deskLeg: '#3a3440', dark: '#2b2a33', rgb: '#7cf5d0', pad: '#3d3550', can: '#5be37d', can2: '#ff5a5f', pizzaBox: '#e9d6b0', pizza: '#f0b14a', lamp: '#ffcf6e',
+      chair: '#2e2b36', chairAccent: '#e4613f', bedFrame: '#6e5844', sheet: '#e6e2d6', duvet: '#4f7fb8', sock: '#f2efe6', sock2: '#e4613f', laundry: '#9a8d7a',
+      wood: '#9a7552', wood2: '#a8835e', fig1: '#ef476f', fig2: '#ffd166', fig3: '#06d6a0', posterBg: '#1f1f24', posterFg: '#ffd166', poster2: '#3d9c95', phone: '#25232b' },
+  };
+}
+export function envLights(scene, R) {
+  scene.add(new THREE.HemisphereLight('#ffe9d2', '#4b3f5c', 1.15));
+  const sun = new THREE.DirectionalLight('#fff0d6', 1.9); sun.position.set(-10, 26, -24); sun.target.position.set(1, 6, 4); scene.add(sun, sun.target);   // through the window, from behind
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -14, near: 2, far: 80 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
+  const key = new THREE.DirectionalLight('#ffe2c4', 1.1); key.position.set(-18, 20, 26); scene.add(key);   // soft front fill from the camera side
+  const mon = new THREE.PointLight('#8fd8ff', 22, 16, 1.6); mon.position.copy(R.monitorPos).add(new THREE.Vector3(-1, -.8, -2.2)); scene.add(mon);
+  const lamp = new THREE.PointLight('#ffc070', 18, 18, 1.6); lamp.position.copy(R.lampPos); scene.add(lamp);
+  return { mon };
 }
