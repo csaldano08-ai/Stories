@@ -127,8 +127,8 @@ function cam(t) {
     case 'miloLatte': { const c = Hm.clone().lerp(PALM, .5).add(V(0, .03, 0)); pos = orbit(c, lerp(10, 4, sm), -5, lerp(2.5, 2.28, sm)); look = c; fov = 32; focus = PALM; aper = 20; break; }
     case 'pacoQ3': { const c = Hp.clone().add(V(0, -.28, 0)); pos = orbit(c, lerp(-38, -33, sm), 4, lerp(3.4, 3.0, sm)); look = c.clone().add(V(.15, 0, 0)); fov = 32; focus = Hp; aper = 15; break; }   // wide enough to read the point at the stall
     case 'miloMela': { const c = Hm.clone().lerp(PALM, .5).add(V(0, .03, 0)); pos = orbit(c, lerp(6, 0, sm), -4, lerp(2.5, 2.28, sm)); look = c; fov = 32; focus = PALM; aper = 22; break; }
-    case 'pacoQ4': { const c = Hp.clone().add(V(0, -.04, 0)); pos = orbit(c, lerp(-60, -55, sm), 1, lerp(2.1, 1.95, sm)); look = c.clone().add(V(0, -.06, 0)); fov = 30; focus = Hp; aper = 38; break; }
-    case 'miloAcqua': { const c = Hm.clone().lerp(PALM, .5).add(V(0, .03, 0)); pos = orbit(c, lerp(12, 6, sm), -5, lerp(2.5, 2.28, sm)); look = c; fov = 32; focus = PALM; aper = 20; break; }
+    case 'pacoQ4': { const c = Hp.clone().add(V(0, -.14, 0)); pos = orbit(c, lerp(-58, -52, sm), 2, lerp(2.5, 2.3, sm)); look = c.clone().add(V(0, -.04, 0)); fov = 31; focus = Hp; aper = 30; break; }   // wide enough for the hand at the throat
+    case 'miloAcqua': { const c = Hm.clone().lerp(PALM, .58).add(V(0, .04, 0)); pos = orbit(c, lerp(12, 6, sm), -6, lerp(2.45, 2.25, sm)); look = c; fov = 32; focus = PALM; aper = 20; break; }   // bottle above the karaoke pill
     case 'pacoQ5': { const c = Hp.clone().add(V(0, -.24, 0)); pos = orbit(c, lerp(-34, -30, sm), 3, lerp(3.2, 2.9, sm)); look = c.clone().add(V(.15, 0, 0)); fov = 32; focus = Hp; aper = 16; break; }
     case 'twoFragola': { const c = mid.clone().add(V(0, -.28, 0)); pos = orbit(c, lerp(4, 10, sm), 2, lerp(4.6, 4.2, sm)); look = c; fov = 32; focus = PALM; aper = 12; break; }
     case 'cartTrack': { pos = V(2.4, 1.5, 4.8).lerp(V(-1.9, 1.5, 4.9), sm); const c = mid.clone().add(V(0, -.32, 0)); look = c; fov = 34; focus = mid; aper = 10; break; }   // lateral truck as they cross to the gelateria
@@ -137,8 +137,8 @@ function cam(t) {
     case 'miloOrder': { const c = Hm.clone().add(V(-.12, -.2, 0)); pos = orbit(c, lerp(-4, 5, sm), 2, lerp(3.1, 2.75, sm)); look = c; fov = 31; focus = PALM; aper = 14; break; }   // the cart and its cone sign behind him
     case 'pacoSly': { const c = Hp.clone().add(V(0, -.05, 0)); pos = orbit(c, lerp(-62, -56, sm), 1, lerp(2.2, 2.0, sm)); look = c.clone().add(V(0, -.06, 0)); fov = 30; focus = Hp; aper = 36; break; }
     case 'miloNo': { const c = Hm.clone().add(V(0, -.12, 0)); pos = orbit(c, lerp(8, 14, sm), 0, lerp(2.45, 2.2, sm)); look = c; fov = 30; focus = Hm; aper = 28; break; }
-    case 'danceWide': { const c = V(-0.65, 1.05, 0.35); pos = orbit(c, lerp(-12, 6, sm), 5, lerp(5.3, 4.8, sm)); look = c; fov = 33; focus = mid; aper = 9; break; }
-    default: { const c = V(-0.7, 1.15, 0.3); pos = orbit(c, lerp(4, 8, e), lerp(4, 15, e), lerp(5.0, 8.6, e)); look = c.clone().add(V(0, lerp(0, .9, e), 0)); fov = lerp(33, 37, e); focus = mid; aper = lerp(9, 4, e); }
+    case 'danceWide': { const c = V(-0.65, 1.28, 0.35); pos = orbit(c, lerp(-12, 6, sm), 9, lerp(5.4, 5.0, sm)); look = c; fov = 33; focus = mid; aper = 9; break; }
+    default: { const c = V(-0.7, 1.3, 0.3); pos = orbit(c, lerp(4, 8, e), lerp(7, 16, e), lerp(5.0, 8.6, e)); look = c.clone().add(V(0, lerp(0, .9, e), 0)); fov = lerp(33, 37, e); focus = mid; aper = lerp(9, 4, e); }
   }
   camera.fov = fov; camera.position.copy(pos); camera.lookAt(look); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   post.dof.focus = camera.position.distanceTo(focus); post.dof.aper = aper; post.dof.maxCoc = 9;
@@ -210,16 +210,16 @@ function title(t) {
 }
 function recap(t) {
   if (t < RECAP.t0) return;
-  const a = sstep(RECAP.t0, RECAP.t0 + .5, t), x = W / 2, y0 = 240 * SC, rowH = 92 * SC;
-  g.save(); g.globalAlpha = a * .84; g.fillStyle = CREAM; g.beginPath(); g.roundRect(W * .1, y0 - 115 * SC, W * .8, 150 * SC + rowH * RECAP.words.length, 40 * SC); g.fill();
+  const a = sstep(RECAP.t0, RECAP.t0 + .5, t), x = W / 2, y0 = 190 * SC, rowH = 76 * SC;
+  g.save(); g.globalAlpha = a * .84; g.fillStyle = CREAM; g.beginPath(); g.roundRect(W * .12, y0 - 100 * SC, W * .76, 140 * SC + rowH * RECAP.words.length, 40 * SC); g.fill();
   g.globalAlpha = a; g.textBaseline = 'middle'; g.textAlign = 'center';
-  g.font = `700 ${64 * SC}px "Josefin Sans"`; g.fillStyle = '#354C63'; g.fillText('PACO & MILO', x, y0 - 42 * SC);
+  g.font = `700 ${56 * SC}px "Josefin Sans"`; g.fillStyle = '#354C63'; g.fillText('PACO & MILO', x, y0 - 38 * SC);
   RECAP.words.forEach(([es, it], i) => {
-    const s = t - (RECAP.t0 + .5 + i * .3), al = a * clamp(s * 3), y = y0 + 62 * SC + i * rowH + 26 * SC * Math.exp(-7 * Math.max(0, s)) * (s < 0 ? 0 : 1);
+    const s = t - (RECAP.t0 + .5 + i * .3), al = a * clamp(s * 3), y = y0 + 56 * SC + i * rowH + 24 * SC * Math.exp(-7 * Math.max(0, s)) * (s < 0 ? 0 : 1);
     if (s <= 0) return;
-    g.globalAlpha = al; g.font = `600 ${54 * SC}px "Josefin Sans"`; g.textAlign = 'right'; g.fillStyle = '#C9772F'; g.fillText(es, x - 46 * SC, y);
+    g.globalAlpha = al; g.font = `600 ${46 * SC}px "Josefin Sans"`; g.textAlign = 'right'; g.fillStyle = '#C9772F'; g.fillText(es, x - 42 * SC, y);
     g.textAlign = 'center'; g.fillStyle = 'rgba(53,76,99,.7)'; g.fillText('→', x, y);
-    g.textAlign = 'left'; g.fillStyle = '#4F7A3A'; g.fillText(it, x + 46 * SC, y);
+    g.textAlign = 'left'; g.fillStyle = '#4F7A3A'; g.fillText(it, x + 42 * SC, y);
   });
   g.restore();
 }

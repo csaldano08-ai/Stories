@@ -49,7 +49,7 @@ export function waterBottle() {
   const g = new THREE.Group(), gm = glassMat(); gm.opacity = .6; gm.roughness = .2;
   const body = mesh(tube({ rings: [{ y: 0, rx: .05, rz: .05 }, { y: .13, rx: .052, rz: .052 }, { y: .175, rx: .03, rz: .03 }, { y: .215, rx: .021, rz: .021 }], seg: 8, color: '#CFE4EC', cj: .012, seed: 320, caps: [true, false] }), gm);
   g.add(body);
-  const water = mesh(tube({ rings: [{ y: .006, rx: .044, rz: .044 }, { y: .115, rx: .046, rz: .046 }], seg: 8, color: '#9EC8D8', cj: .02, seed: 321 }));
+  const water = mesh(tube({ rings: [{ y: .006, rx: .044, rz: .044 }, { y: .115, rx: .046, rz: .046 }], seg: 8, color: '#7FB5CC', cj: .02, seed: 321 }));
   g.add(water);
   const cap = mesh(tube({ rings: [{ y: .215, rx: .023, rz: .023 }, { y: .245, rx: .023, rz: .023 }], seg: 8, color: PAL.blue, cj: .03, seed: 322 }));
   g.add(cap);

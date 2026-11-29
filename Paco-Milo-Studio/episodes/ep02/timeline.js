@@ -109,7 +109,7 @@ export const ACTORS = {
   },
   paco: {
     who: 'paco', seed: 7, stride: .82, headH: HEAD_H.paco,
-    path: [{ t: 0, p: [4.3, -2.4] }, { t: 4.6, p: [4.3, -2.4] }, { t: 9.2, p: MARK.paco }, { t: 36.6, p: MARK.paco }, { t: 37.7, p: MARK2.paco }],
+    path: [{ t: 0, p: [4.5, -2.6] }, { t: 4.6, p: [4.5, -2.6] }, { t: 6.6, p: [3.2, -0.2] }, { t: 9.2, p: MARK.paco }, { t: 36.6, p: MARK.paco }, { t: 37.7, p: MARK2.paco }],   // in FRONT of the stall
     facing: [k(0, { ry: -38 }), k(9.2, { ry: -38 }), k(9.9, { ry: -62 }, .7),
       k(19.2, { ry: -62 }), k(19.8, { ry: -78 }, .5), k(21.1, { ry: -78 }), k(21.6, { ry: -58 }, .5),   // watches Milo's bread
       k(25.0, { ry: -58 }), k(25.6, { ry: -16 }, .5), k(26.9, { ry: -16 }), k(27.6, { ry: -62 }, .5),   // half-turn: points at the stall (+x)
