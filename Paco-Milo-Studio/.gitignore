@@ -16,3 +16,7 @@ renders/concepts/parts/
 renders/concepts/wip/
 renders/**/frames/
 renders/**/*.mp4
+renders/*/stills/
+renders/*/lipsync/
+renders/*/out/
+renders/*/render.log
