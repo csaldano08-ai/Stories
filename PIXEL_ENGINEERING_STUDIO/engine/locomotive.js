@@ -3,7 +3,7 @@
 // interior parts exist all the time. Axes: x forward, y up, z left; origin = main (3rd coupled) axle at rail level.
 // update(θ) drives the WHOLE mechanism from the single wheel angle θ via kinematics.js (constant link lengths).
 import * as THREE from 'three';
-import { toon, PAL } from './materials.js';
+import { toon, PAL, glow } from './materials.js';
 import { pin, crosshead, walschaerts } from './kinematics.js';
 
 export const DIM = {                         // metres (VERIFIED / ESTIMATED in research/ENGINEERING_SOURCES.md)
@@ -34,6 +34,7 @@ export function buildLocomotive() {
   // —— frame, buffer beams, running boards ——
   for (const s of [-1, 1]) { const f = box(10.2, .55, .06, M.frame); f.position.set(1.0, 1.05, s * .56); root.add(f); }
   const bb = box(.25, .45, 2.9, M.buffer); bb.position.set(6.05, 1.05, 0); root.add(bb);
+  for (const s of [-1, 1]) { const lamp = box(.16, .2, .2, glow('#ffe27a')); lamp.position.set(6.1, 1.4, s * 1.05); root.add(lamp); }
   for (const s of [-1, 1]) { const b = cyl(.17, .45, M.gear); b.rotation.z = Math.PI / 2; b.position.set(6.38, 1.05, s * .87); root.add(b); const h = cyl(.22, .06, M.tyre); h.rotation.z = Math.PI / 2; h.position.set(6.62, 1.05, s * .87); root.add(h); }
   for (const s of [-1, 1]) { const rb = box(8.9, .06, .42, M.frame); rb.position.set(1.0, 1.72, s * 1.2); root.add(rb); }
   // —— boiler barrel (closed shell), bands, smokebox, firebox outer, dome, chimney, sand dome, safety valves ——
@@ -42,6 +43,9 @@ export function buildLocomotive() {
   for (const x of [.6, 1.9, 3.3]) { const b = shell(D.boilerR, D.boilerR + .02, x, x + .08, 48, M.band); b.position.y = D.boilerY; B.add(b); P.shells.push([b, PAL.band]); }
   const sbox = shell(D.boilerR - .03, D.boilerR + .05, D.smokebox[0], D.smokebox[1], 48, M.smoke); sbox.position.y = D.boilerY; B.add(sbox); P.shells.push([sbox, PAL.smoke]);
   const sdoor = new THREE.Mesh(new THREE.CylinderGeometry(D.boilerR + .02, D.boilerR + .02, .08, 48), M.smoke); sdoor.rotation.z = Math.PI / 2; sdoor.position.set(D.smokebox[1] + .04, D.boilerY, 0); B.add(sdoor); P.shells.push([sdoor, PAL.smoke]);
+  // smokebox door furniture: two white hand rails, a plain red plate (no number); lamps on the buffer beam
+  for (const dy of [.36, -.36]) { const hr = box(.05, .05, .95, toon('rod')); hr.position.set(D.smokebox[1] + .12, D.boilerY + dy, 0); B.add(hr); }
+  const plate = box(.04, .17, .38, toon('buffer')); plate.position.set(D.smokebox[1] + .1, D.boilerY + .1, 0); B.add(plate);
   const tpF = new THREE.Mesh(new THREE.CylinderGeometry(D.boilerR - .045, D.boilerR - .045, .05, 48), M.tube); tpF.rotation.z = Math.PI / 2; tpF.position.set(D.barrel[1], D.boilerY, 0); B.add(tpF); P.tubePlateF = tpF;
   // firebox: outer wrapper (closed, wall thickness) as an extruded U-section along x
   const fbOuter = (() => { const s = new THREE.Shape(); const w = .66, y0 = 1.32, y1 = D.boilerY + .5; s.moveTo(-w, y0); s.lineTo(w, y0); s.lineTo(w, y1 - .12); s.quadraticCurveTo(w, y1, w - .12, y1); s.lineTo(-w + .12, y1); s.quadraticCurveTo(-w, y1, -w, y1 - .12); s.lineTo(-w, y0);
@@ -145,6 +149,14 @@ export function buildLocomotive() {
   coalT.position.set(D.tender[1] - tl * .26, 3.4, 0); Tn.add(coalT);
   const tframe = box(tl + .4, .4, 1.4, M.frame); tframe.position.set(tx, 1.05, 0); Tn.add(tframe);
   P.tenderWheels = []; for (const ax of [-.36, 0, .36]) for (const s of [-1, 1]) { const w = wheelMesh(.52, 0); w.position.set(tx + ax * tl * .8, .52, s * D.wheelZ); if (s < 0) w.rotation.y = Math.PI; Tn.add(w); P.tenderWheels.push(w); }
+  // —— two passenger coaches behind the tender (red, lit windows, two 2-axle bogies each) ——
+  const coachM = toon('#b5383c'), coachRoof = toon('#3a2d3d'), winM = glow('#f2d14a'); P.coachWheels = [];
+  for (let c = 0; c < 2; c++) { const x1 = D.tender[0] - .9 - c * 12.4, x0 = x1 - 11.5, cx = (x0 + x1) / 2, CG = new THREE.Group(); root.add(CG);
+    const bodyC = box(11.5, 2.5, 2.8, coachM); bodyC.position.set(cx, 2.4, 0); CG.add(bodyC);
+    const roofC = box(11.7, .32, 3.0, coachRoof); roofC.position.set(cx, 3.8, 0); CG.add(roofC);
+    const ufr = box(11.0, .3, 1.6, M.frame); ufr.position.set(cx, 1.05, 0); CG.add(ufr);
+    for (let k = 0; k < 7; k++) for (const s of [-1, 1]) { const wdw = box(.95, .75, .04, winM); wdw.position.set(x0 + .9 + k * 1.6, 2.85, s * 1.42); CG.add(wdw); }
+    for (const bx of [x0 + 2.0, x1 - 2.0]) for (const ax of [-.75, .75]) for (const s of [-1, 1]) { const w = wheelMesh(.46, 0); w.position.set(bx + ax, .46, s * D.wheelZ); if (s < 0) w.rotation.y = Math.PI; CG.add(w); P.coachWheels.push(w); } }
   // —— state update from the single wheel angle θ ——
   P.leadW = leadW;
   const G = s => ({ ...GEAR, phase: s > 0 ? 0 : Math.PI / 2 });   // the two sides 90° apart (left leads — documented choice)
@@ -156,6 +168,7 @@ export function buildLocomotive() {
     for (const W of P.wheels) { const ph = W.s > 0 ? 0 : Math.PI / 2; W.w.rotation.z = W.s > 0 ? -th : th; const p = pin(W.x, D.R, D.rc, th, ph); W.cp.position.set(p[0], p[1], W.s * D.cplZ); W.w.userData.cw.rotation.y = 0; W.w.userData.cw.rotation.z = ph; }
     for (const w of P.leadW) w.rotation.z = (w.position.z > 0 ? -1 : 1) * th * D.R / D.leadR;
     for (const w of P.tenderWheels) w.rotation.z = (w.position.z > 0 ? -1 : 1) * th * D.R / .52;
+    for (const w of P.coachWheels) w.rotation.z = (w.position.z > 0 ? -1 : 1) * th * D.R / .46;
     const out = {};
     for (const s of [-1, 1]) { const S = P.side[s], g = G(s), st = walschaerts(g, th); out[s] = st;
       const p0 = pin(D.coupled[3], D.R, D.rc, th, g.phase); place2(S.cpl, p0, [p0[0] + 1, p0[1]], s * D.cplZ);   // coupling rod: translates, never rotates

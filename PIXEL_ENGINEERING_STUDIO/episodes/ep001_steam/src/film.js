@@ -10,6 +10,8 @@ import { makeCut } from '../engine/cutaway.js';
 import { makePoints, ramp, pathFlow, hash } from '../engine/particles.js';
 import { cylinderState } from '../engine/kinematics.js';
 import { PAL, toon } from '../engine/materials.js';
+import { makeSmoke } from '../engine/puffs.js';
+import { makeFlames } from '../engine/flames.js';
 import { makeLabels } from './labels.js';
 
 export const DUR = 42, V = 2 * Math.PI * DIM.R / .8;          // one wheel turn every 0.8 s (75 BPM = 1 turn per beat, 4 exhaust beats)
@@ -32,10 +34,11 @@ const CAM = {
 function camera(t) {
   const X = trainX(t);
   // S1: start low beside the rails, the train approaching; the camera then "catches" the train and swings to the side
-  const w0 = { p: [X0 + 31, .8, 2.7], t: [X + 6, 1.9, -.2] };
+  // low three-quarter front view, close, drifting back slowly while the train comes on (the smoke arcs back over it)
+  const w0 = { p: [X + 19 - t * 1.1, 1.35, 9.8], t: [X + 1.2, 2.9, -.3] };
   const rel = { p: trk(CAM.rel, t), t: trk(CAM.relT, t) };
   const R = { p: [X + rel.p[0], rel.p[1], rel.p[2]], t: [X + rel.t[0], rel.t[1], rel.t[2]] };
-  let u = ez((t - 1.6) / 2.6); let p = lerp(w0.p, R.p, u), tg = lerp(w0.t, R.t, u);
+  let u = ez((t - 2.8) / 2.4); let p = lerp(w0.p, R.p, u), tg = lerp(w0.t, R.t, u);
   // S7: the camera lets the train go and rises over the valley
   if (t > 37) { const X37 = trainX(37), v = ez((t - 37) / 5); const end = [X37 + 6, 15, 58]; p = lerp(R.p.map((x, i) => i === 0 ? X37 + rel.p[0] : x), end, v); tg = [X + 1 + v * 2, 2.2 + v * 1.5, 0]; }
   return { p, t: tg };
@@ -48,8 +51,9 @@ export async function run(Q) {
   const W = innerWidth, H = innerHeight, AW = +(Q.get('aw') || 270), AH = Math.round(AW * H / W);
   const renderer = new THREE.WebGLRenderer({ antialias: false, stencil: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.localClippingEnabled = true;
   document.getElementById('stage').appendChild(renderer.domElement);
+  const SS = +(Q.get('ss') || 3);   // samples per art pixel per axis (3 → 9, the picked one keeps edges hard and stable)
   const scene = new THREE.Scene(); worldLights(scene);
-  const world = buildWorld(); scene.add(world.group);
+  const world = buildWorld({ ss: SS }); scene.add(world.group);
   const L = buildLocomotive(); scene.add(L.root); const D = DIM;
   // saddle (cylinder block) hides the internal steam/exhaust passages between cylinders and smokebox
   const saddle = new THREE.Mesh(new THREE.BoxGeometry(1.0, .9, 1.9), toon('smoke')); saddle.position.set(5.0, 1.45, 0); L.root.add(saddle);
@@ -60,11 +64,13 @@ export async function run(Q) {
   if (Q.get('capdbg')) { const [a, b] = Q.get('capdbg').split('-').map(Number); cut.groups.forEach((g, i) => { if (i < a || i > b) g.mesh.userData.nocap = true; }); }   // debug: keep only caps a…b
   const ccut = makeCut(scene, cplane, [{ mesh: S.cylinder, cap: PAL.cylinder }, { mesh: S.vchest, cap: PAL.cylinder }], { order: 400 });
   // —— particles ——
-  const ss = 2, IN = makePoints(2600, { ss, plane: true }), CY = makePoints(700, { ss, plane: true }), WD = makePoints(900, { ss });
-  L.root.add(IN.pts, CY.pts); scene.add(WD.pts); IN.setPlane(plane); CY.setPlane(cplane);
+  const ss = SS, IN = makePoints(2600, { ss, plane: true }), CY = makePoints(700, { ss, plane: true });
+  L.root.add(IN.pts, CY.pts); IN.setPlane(plane); CY.setPlane(cplane);
+  const SMK = makeSmoke(); scene.add(SMK.mesh);
+  const FL = makeFlames({ x0: D.fireBox[0] + .17, x1: D.fireBox[1] - .07, y0: 1.69, y1: D.boilerY + .23 }); L.root.add(FL.group);
   const fx0 = D.fireBox[0] + .2, fx1 = D.fireBox[1] - .1, fy0 = 1.72, crown = D.boilerY + .2;
-  const fireCol = ramp([[0, '#fff3a0'], [.25, '#ffc040'], [.55, '#ff7a20'], [.85, '#c83a20'], [1, '#5a2222']]);
-  const gasCol = ramp([[0, '#ffb040'], [.35, '#ff7a2a'], [.7, '#c84a3a'], [1, '#6a5a6a']]);
+  const fireCol = ramp([[0, '#fff6b0'], [.5, '#ffd24a'], [1, '#ffa634']]);   // only bright embers: the flame shapes are the shader sheets
+  const gasCol = ramp([[0, '#ffd45a'], [.4, '#ff9a34'], [.8, '#f0703a'], [1, '#b89aa8']]);   // hot gas stays bright in the tubes; greys only leaving the chimney
   const steamCol = ramp([[0, '#ffffff'], [1, '#dfe9f6']]), exhCol = ramp([[0, '#d6dde8'], [1, '#9aa6b8']]);
   const tubesAll = L.P.tubes.concat(L.P.flues);
   const gasPaths = tubesAll.map(tb => [[fx0 + .6, 2.0, tb.z * .6], [fx1 - .1, tb.y - .02, tb.z], [fx1 + .2, tb.y, tb.z], [D.barrel[1] + .03, tb.y, tb.z], [D.barrel[1] + .3, tb.y + .05, tb.z * .5], [D.chimneyX - .05, D.boilerY - .1, 0], [D.chimneyX, D.boilerY + .6, 0], [D.chimneyX, D.boilerY + D.boilerR + .6, 0]]);
@@ -76,12 +82,15 @@ export async function run(Q) {
   const exhPaths = [-1, 1].map(s => [[D.cylX + .1, GEAR.valveY, s * D.cylZ * .9], [D.chimneyX - .1, 1.6, s * .4], [D.chimneyX, D.boilerY - .5, 0], [D.chimneyX, D.boilerY + .6, 0], [D.chimneyX, D.boilerY + D.boilerR + .6, 0]]);
   const exh = pathFlow(IN, 1120, 260, exhPaths, { v: 2.4, r: .03, col: exhCol, size: 1, linear: true });
   const tmpC = new THREE.Color();
+  // primary air: drawn in under the locomotive, up through the ash pan and the grate into the fire (cyan dotted stream)
+  const airPaths = [-.32, -.14].map(z => [[-.4, .5, z * .6], [-1.1, .9, z], [-1.5, 1.35, z], [-1.7, 1.66, z], [-1.95, 2.15, z]]);
+  const air = pathFlow(IN, 2500, 100, airPaths, { v: 1.1, r: .02, col: () => tmpC.set('#7fe6ff'), size: 1, linear: true });
   // a bubble rising at lateral position z from y0 bursts at the water line or under the first tube/flue above it
   const bubbleTop = (z, y0) => { let top = D.waterY - .02; for (const o of tubesAll) if (o.y > y0 && Math.abs(z - o.z) < o.r + .012) top = Math.min(top, o.y - o.r - .012); return Math.max(y0, top); };
   function interior(tt) {
-    gas(tt); steamFlow(tt); exh(tt);
+    gas(tt); steamFlow(tt); exh(tt); air(tt); FL.update(tt);
     // fire: rising from the coal bed, flickering, inside the firebox (never through its walls)
-    for (let k = 0; k < 520; k++) { const i = 1380 + k, life = .55 + hash(k * 2.1) * .7, ph = (tt / life + hash(k * 3.3)) % 1, x = fx0 + hash(k * 5.7 + Math.floor(tt / life + hash(k * 3.3))) * (fx1 - fx0), z = (hash(k * 1.3 + Math.floor(tt / life)) - .5) * .9;
+    for (let k = 0; k < 520; k++) { if (hash(k * 4.4) > .4) { IN.hide(1380 + k); continue; } const i = 1380 + k, life = .55 + hash(k * 2.1) * .7, ph = (tt / life + hash(k * 3.3)) % 1, x = fx0 + hash(k * 5.7 + Math.floor(tt / life + hash(k * 3.3))) * (fx1 - fx0), z = (hash(k * 1.3 + Math.floor(tt / life)) - .5) * .9;
       const y = fy0 + .05 + ph * (crown - fy0 - .1) * (.35 + .65 * hash(k * 9.1)) + Math.sin(tt * 9 + k) * .03; IN.set(i, x + Math.sin(tt * 6 + k) * .04, y, z, fireCol(ph), ph < .3 ? 2 : 1); }
     // sparks: fast, bright, short
     for (let k = 0; k < 60; k++) { const i = 1900 + k, life = .35 + hash(k * 4.4) * .3, ph = (tt / life + hash(k * 7.7)) % 1, b = Math.floor(tt / life + hash(k * 7.7)); const x = fx0 + hash(k + b * 3.1) * (fx1 - fx0), z = (hash(k * 2.2 + b) - .5) * .8;
@@ -112,17 +121,9 @@ export async function run(Q) {
     gasF.visible = gasB.visible = cplane.constant < 2.5;
     CY.commit(); return st;
   }
-  // world smoke & steam from the chimney: born at the chimney at time b (in the train's position at b), then still air
-  function smoke(t, tt) {
-    const n = 900, life = 3.2;
-    for (let k = 0; k < n; k++) { const ph = (tt / life + k / n) % 1, bT = tt - ph * life; if (bT < 0) { WD.hide(k); continue; }
-      const xb = X0 + V * bT, beat = Math.pow(Math.max(0, Math.cos(bT * Math.PI * 2 * 5)), 3);   // 5 exhaust beats per second at this speed
-      if (hash(k * 1.7) > .45 + .55 * beat) { WD.hide(k); continue; }
-      const x = xb + D.chimneyX + (hash(k * 3.3) - .5) * .5 - ph * 1.2, y = D.boilerY + D.boilerR + .75 + ph * 7 * (.6 + .4 * hash(k * 5.1)), z = (hash(k * 7.9) - .5) * (.3 + ph * 2.2);
-      const c = ph < .15 ? '#5a5560' : ph < .5 ? '#8a8492' : '#c9b6c4'; WD.set(k, x, y, z, tmpC.set(c), ph < .15 ? 3 : ph < .5 ? 5 : 7); }
-    WD.commit();
-  }
-  const PL = makePixelPipeline(renderer, { outW: W, outH: H, artW: AW, artH: AH, ss, ink: PAL.ink, dither: 0 });
+  // world smoke: one cel-shaded puff per exhaust beat (5 per second of story time), left behind as the train moves on
+  const smoke = (t, tt) => SMK.update(tt, b => X0 + V * b, [D.chimneyX, D.boilerY + D.boilerR + .62]);
+  const PL = makePixelPipeline(renderer, { outW: W, outH: H, artW: AW, artH: AH, ss, ink: PAL.ink, inkK: 1, edgeRel: .035, edgeAbs: .03, pick: true, dither: 0 });
   const cam = new THREE.PerspectiveCamera(30, W / H, .2, 1500);
   const LB = makeLabels(document.getElementById('ov'), W, H, cam);
   function draw(t) {

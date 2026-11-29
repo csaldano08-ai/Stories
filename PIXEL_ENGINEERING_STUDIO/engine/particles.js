@@ -13,14 +13,14 @@ export function makePoints(n, { ss = 2, plane = null, additive = false } = {}) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3));
   g.setAttribute('size', new THREE.Float32BufferAttribute(new Float32Array(n), 1));
-  const m = new THREE.ShaderMaterial({ transparent: false, depthWrite: true, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
+  const m = new THREE.ShaderMaterial({ transparent: false, depthWrite: false,   /* particles stay out of the depth buffer, so the silhouette outline never inks a 1-px particle */ blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
     uniforms: { ss: { value: ss }, plane: { value: new THREE.Vector4(0, 0, 0, 0) }, usePlane: { value: plane ? 1 : 0 } },
     vertexShader: `attribute float size; attribute vec3 color; varying vec3 vC; varying vec3 vW; uniform float ss;
       void main(){ vC = color; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vec4 mv = viewMatrix * w; gl_Position = projectionMatrix * mv;
         gl_PointSize = size <= 0. ? 0. : max(1., floor(size + .5)) * ss; }`,
     fragmentShader: `varying vec3 vC; varying vec3 vW; uniform vec4 plane; uniform float usePlane;
       void main(){ if (usePlane > .5 && dot(vW, plane.xyz) + plane.w < 0.) discard; gl_FragColor = vec4(vC, 1.); }` });
-  const pts = new THREE.Points(g, m); pts.frustumCulled = false;
+  const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 900;   // drawn after every opaque part and section cap (they still depth-TEST)
   const P = g.attributes.position.array, C = g.attributes.color.array, S = g.attributes.size.array;
   for (let i = 0; i < n; i++) P[i * 3 + 1] = -1e5;
   return {
