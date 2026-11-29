@@ -16,7 +16,8 @@ Independent production folder for **Paco & Milo — Italiano Cantando**, in the 
 | **Episode 01 preview** (0–44.6 s, 1080×1920, 30 fps): `sh episodes/ep01/build.sh preview` | ✅ v2 in `renders/preview/` (three shots fixed with `tools/patch_render.sh`) — **waiting for approval** |
 | Second half (44.6–66.75 s) staged in `timeline.js` / `main.js` | ✅ stills checked, not rendered; `build.sh full` renders only these 665 frames and appends them to the approved preview |
 | Style saved to `~/lemo-my-styles/mediterranean-low-poly/` | ⏳ after approval (MY-STYLES.md §6) |
-| Full episode | ⏳ after approval of the preview |
+| Full episode 01 | ⏳ after approval of the preview |
+| **Episode 02 — Aprende Italiano** (61.06 s): audio pipeline, lyric timeline (copione verified), market + gelateria set, 6 hand-held food props, rap staging on the measured beat grid, strict per-singer lip-sync (numeric QC per line) | 🟡 draft 540×960 rendering → `renders/ep02_draft/` |
 
 ## Concept round 1
 
@@ -34,8 +35,9 @@ Independent production folder for **Paco & Milo — Italiano Cantando**, in the 
 | `assets/props/` | `vocab.js` (vocabulary objects: mouse figurine, cheese wedge, handshake) |
 | `assets/lighting/` | `studio.js` (studio, golden, noon rigs) |
 | `assets/cameras/` | `presets.js` (lenses, shot sizes, `aim()`) |
-| `audio/` | `master/` (the user's soundtrack, untouched, not committed), `analysis/`, `AUDIO_NOTES.md` |
+| `audio/` | ep01: `master/`, `analysis/`; ep02: `ep02/master/`, `ep02/analysis/` (masters untouched, not committed); `AUDIO_NOTES.md` |
 | `subtitles/` | SRT / ASS (episode) |
+| `episodes/ep02/` | `timeline.js`, `main.js`, `lyrics_timeline.json`, `build.sh` (draft/full) — Aprende Italiano |
 | `episodes/ep01/` | `TREATMENT.md`, `timeline.js` (acting, props, shots), `act.js` (pose/walk/groove/gaze/blink/lip-sync), `main.js` (scene, cameras, karaoke), `lyrics.json`, `build.sh` |
 | `renders/` | `concepts/`, `final/` |
 | `engine/` | `facet.js` (faceted geometry kit), `palette.js` |
