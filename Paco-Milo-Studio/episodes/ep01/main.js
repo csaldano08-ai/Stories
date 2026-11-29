@@ -100,9 +100,10 @@ function cam(t) {
     case 'pacoClose': { const c = Hp.clone().add(V(0, -.03, 0)); pos = orbit(c, -60, 3, lerp(2.15, 1.9, sm)); look = c.clone().add(V(0, -.08, 0)); fov = 30; focus = Hp; aper = 40; break; }   // az −60: Milo's waving hand stays out of frame
     // —— sung dialogue (8.9–28.7 s) ——
     case 'pacoQ2': { const c = Hp.clone().add(V(0, -.14, 0)); pos = orbit(c, lerp(-60, -54, sm), 2, lerp(2.9, 2.6, sm)); look = c.clone().add(V(0, -.04, 0)); fov = 30; focus = Hp; aper = 28; break; }   // "¿Cómo se dice gato?" pointing at Milo
-    case 'pacoQ3': { const c = Hp.clone().add(V(0, -.1, 0)); pos = orbit(c, lerp(-34, -40, sm), -3, lerp(2.4, 2.2, sm)); look = c.clone().add(V(0, -.06, 0)); fov = 30; focus = Hp; aper = 30; break; }   // "¿Y cómo se dice ratón?" hand on his chest
+    case 'pacoQ3': { const c = Hp.clone().add(V(0, -.16, 0)); pos = orbit(c, lerp(-66, -72, sm), -3, lerp(2.7, 2.45, sm)); look = c.clone().add(V(0, -.04, 0)); fov = 30; focus = Hp; aper = 30; break; }   // "¿Y cómo se dice ratón?": medium, frontal, hand on his chest
     case 'pacoQ4': { const c = Hp.clone().add(V(0, -.08, 0)); pos = orbit(c, lerp(-74, -78, sm), 0, lerp(2.15, 1.95, sm)); look = c.clone().add(V(0, -.05, 0)); fov = 30; focus = Hp; aper = 36; break; }   // "¿Cómo se dice queso?": close-up from Milo's side (the figurines stay out of frame), Paco glances at the café table
     case 'twoGatto': { const c = V(0.0, 1.15, 0.3); pos = orbit(c, lerp(-12, -8, sm), 3, lerp(5.6, 5.3, sm)); look = c; fov = 31; focus = Hm; aper = 12; break; }   // "¡Gatto!": Milo, hand on chest; the cat figurine
+    case 'twoFormaggio': { const c = V(0.05, 1.12, 0.3); pos = orbit(c, lerp(-2, 4, sm), 10, lerp(5.8, 5.4, sm)); look = c; fov = 31; focus = Hm; aper = 12; break; }   // "¡Formaggio!": the cheese flies in from the café table
     case 'twoTopo': { const c = V(0.05, 1.1, 0.3); pos = orbit(c, lerp(8, 2, sm), -5, lerp(5.4, 5.1, sm)); look = c; fov = 31; focus = Hp; aper = 12; break; }   // "¡Topo!": Milo points at Paco; the mouse figurine
     // —— refrain: the three objects in a row ——
     case 'lineupA': { const c = V(0.02, 1.0, 0.5); pos = orbit(c, lerp(-8, -2, sm), 6, lerp(4.9, 4.4, sm)); look = c; fov = 33; focus = V(0, .95, .95); aper = 10; break; }
@@ -112,7 +113,7 @@ function cam(t) {
     case 'pacoTry': { const c = Hp.clone().add(V(0, -.06, 0)); pos = orbit(c, lerp(-80, -58, sm), 3, lerp(2.2, 1.95, sm)); look = c.clone().add(V(0, -.1, 0)); fov = 30; focus = Hp; aper = 36; break; }
     case 'twoEncourage': { const c = mid.clone().add(V(0, -.42, 0)); pos = orbit(c, lerp(4, 12, sm), 5, lerp(4.4, 4.0, sm)); look = c; fov = 32; focus = Hp; aper = 16; break; }   // az > 0: Milo turned toward Paco still shows his face
     case 'vocabFig': { const c = V(0.0, 1.12, 0.3); pos = orbit(c, 4, 6, lerp(4.0, 3.6, sm)); look = c; fov = 33; focus = PROPNOW.fig.vis ? PROPNOW.fig.p : mid; aper = 14; break; }
-    case 'vocabCheese': { const cp = PROPNOW.cheese.p.clone(), c = cp.clone().lerp(V(0, 1.45, 0.1), .4); pos = orbit(c, lerp(26, 12, sm), lerp(12, 6, sm), lerp(3.0, 3.6, sm)); look = c; fov = 32; focus = cp; aper = 20; break; }
+    case 'vocabCheese': { const cp = PROPNOW.cheese.p.clone(), c = cp.clone().lerp(V(0, 1.45, 0.1), .4); pos = orbit(c, lerp(-42, -22, sm), lerp(10, 6, sm), lerp(3.4, 3.8, sm)); look = c; fov = 32; focus = cp; aper = 20; break; }   // from the left, so Milo does not hide the cheese's flight from the café table
     case 'arc': { const c = V(0.0, 1.12, 0.12); pos = orbit(c, lerp(-32, 24, sm), 6, 4.3); look = c; fov = 34; focus = mid; aper = 12; break; }
     // —— full episode (t > 44.6) ——
     case 'danceWide': { const c = V(0, 1.0, 0.15); pos = orbit(c, lerp(-16, 6, sm), lerp(3, 5, sm), lerp(5.6, 5.0, sm)); look = c; fov = 34; focus = mid; aper = 8; break; }   // the break: both dance, the piazza around them

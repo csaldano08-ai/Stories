@@ -42,7 +42,7 @@ const P = {
   pacoSingA: { ...S, chest: [-3, 0, 0], shL: [-22, -10, 34], elL: [-56], shR: [-22, -10, 34], elR: [-56], handL: { curl: .1, spread: .5 }, handR: { curl: .1, spread: .5 } },
   pacoSingB: { ...S, shL: [-40, 0, 8], elL: [-110], handL: { curl: .3 }, shR: [-28, -10, 40], elR: [-50], handR: { curl: .08, spread: .5 } },
   pacoAsk: { ...S, chest: [-2, 0, 0], shL: [-30, -10, 34], elL: [-84], handL: { curl: .05, spread: .5, thumb: 0 }, shR: [-6, 0, 16], elR: [-36], handR: { curl: .35 } },
-  pacoSelf: { ...S, shR: [-36, 0, 6], elR: [-122], wrR: [0, 0, -14], handR: { curl: .6, point: .7, thumb: .6 }, shL: [-4, 0, 14], elL: [-30] },
+  pacoSelf: { ...S, shR: [-38, 0, 8], elR: [-120], wrR: [0, 0, -12], handR: { curl: .15, spread: .3 }, shL: [4, 0, 12], elL: [-24] },   // flat hand on his chest: "me?"
   pacoDanceA: { ...S, spine: [-3, 0, 0], shL: [-20, -10, 30], elL: [-84], handL: { curl: .5 }, shR: [-8, 0, 22], elR: [-46], handR: { curl: .35 } },
   pacoDanceB: { ...S, spine: [-3, 0, 0], shR: [-20, -10, 30], elR: [-84], handR: { curl: .5 }, shL: [-8, 0, 22], elL: [-46], handL: { curl: .35 } },
   pacoThank: { ...S, spine: [6, 0, 0], chest: [4, 0, 0], head: [6, 0, 0], shR: [-38, 0, 8], elR: [-120], wrR: [0, 0, -12], handR: { curl: .15, spread: .3 }, shL: [4, 0, 12], elL: [-24] },
@@ -63,7 +63,7 @@ export const ACTORS = {
       // 8–28.7 s: the sung dialogue — Milo answers each question of Paco's
       k(10.5, P.miloListen), k(11.2, P.miloSing, .5), k(12.5, P.miloSing), k(13.3, P.miloChest, .6), k(14.2, P.miloChest),
       k(14.9, P.miloLaugh, .45), k(16.2, P.miloLaugh), k(16.9, P.miloListen, .55), k(18.4, P.miloListen), k(19.1, P.miloChest, .5), k(20.4, P.miloChest),
-      k(21.0, P.miloListen, .5), k(22.5, P.miloListen), k(23.2, P.miloPoint, .45), k(24.3, P.miloPoint), k(24.9, S, .5), k(26.5, S),   // arms down: Paco's close-up stays clear
+      k(21.0, S, .5), k(22.5, S), k(23.2, P.miloPoint, .45), k(24.3, P.miloPoint), k(24.9, S, .5), k(26.5, S),   // arms down: Paco's close-up stays clear
       k(27.2, P.miloPresent, .5), k(28.5, P.miloPresent), k(29.1, P.miloSing, .5), k(30.9, P.miloSing),
       k(31.35, P.miloPoint, .35), k(32.6, P.miloPoint), k(33.3, P.miloPresent, .35), k(34.5, P.miloPresent),
       k(35.0, P.miloSing, .45), k(DB(17), P.miloSing), k(DB(17) + .4, P.miloSingB, .4), k(DB(18), P.miloSingB), k(DB(18) + .4, P.miloSingC, .4),
@@ -139,7 +139,7 @@ export const SHOTS = [
   [0, DB(2), 'crane'], [DB(2), 8.63, 'arrive'],
   // the sung dialogue: a cut on each question and each answer (Paco's questions in singles, Milo's answers with the object in a two-shot)
   [8.63, 10.4, 'pacoClose'], [10.4, 14.0, 'miloMed'], [14.0, 16.4, 'twoTable'], [16.4, 18.44, 'pacoQ2'], [18.44, 20.42, 'twoGatto'],
-  [20.42, 22.46, 'pacoQ3'], [22.46, 24.4, 'twoTopo'], [24.4, 26.56, 'pacoQ4'], [26.56, 28.7, 'vocabCheese'],
+  [20.42, 22.46, 'pacoQ3'], [22.46, 24.4, 'twoTopo'], [24.4, 26.56, 'pacoQ4'], [26.56, 28.7, 'twoFormaggio'],
   // refrain: the three objects in a row
   [28.7, 31.48, 'lineupA'], [31.48, DB(16), 'lineupB'], [DB(16), DB(19), 'arc'], [DB(19), PREVIEW_END, 'pullback'],
   // full episode only
