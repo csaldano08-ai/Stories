@@ -88,11 +88,11 @@ function cam(t) {
     case 'crane': pos = V(1.2, 14.5, 9.0).lerp(V(2.4, 1.6, 7.8), e); look = V(-2.2, 16.5, -19).lerp(V(-0.9, 1.2, -0.9), e); fov = lerp(40, 34, e); focus = Hm; aper = 4; break;
     case 'arrive': pos = V(1.2, 1.5, 7.4).lerp(V(1.0, 1.45, 6.6), sm); look = V(0, 1.0, -0.5); fov = 36; focus = mid; aper = 8; break;
     case 'miloMed': { const c = Hm.clone().add(V(0, -.18, 0)); pos = orbit(c, 30, 3, lerp(2.5, 1.95, sm)); look = c; fov = 30; focus = Hm; aper = 30; break; }
-    case 'pacoClose': { const c = Hp.clone().add(V(0, -.03, 0)); pos = orbit(c, -74, 3, lerp(2.15, 1.9, sm)); look = c.clone().add(V(0, -.08, 0)); fov = 30; focus = Hp; aper = 40; break; }
+    case 'pacoClose': { const c = Hp.clone().add(V(0, -.03, 0)); pos = orbit(c, -60, 3, lerp(2.15, 1.9, sm)); look = c.clone().add(V(0, -.08, 0)); fov = 30; focus = Hp; aper = 40; break; }   // az −60: Milo's waving hand stays out of frame
     case 'twoTable': { const c = V(-0.42, 1.1, -0.38); pos = orbit(c, 38, 6, lerp(4.7, 4.35, sm)); look = c; fov = 32; focus = Hp; aper = 14; break; }
-    case 'otsMilo': { const c = Hm.clone().add(V(0, -.16, 0)); pos = orbit(c, lerp(42, 34, sm), -9, lerp(2.35, 2.1, sm)); look = c; fov = 32; focus = Hm; aper = 30; break; }   // Paco's eye-line: looking up at Milo
+    case 'otsMilo': { const c = Hm.clone().add(V(0, -.16, 0)); pos = orbit(c, lerp(14, 9, sm), -9, lerp(2.35, 2.1, sm)); look = c; fov = 32; focus = Hm; aper = 30; break; }   // Paco's point of view: the camera is at his eyes (he is hidden in this shot), Milo sings his invitation into the lens
     case 'pacoTry': { const c = Hp.clone().add(V(0, -.06, 0)); pos = orbit(c, lerp(-80, -58, sm), 3, lerp(2.2, 1.95, sm)); look = c.clone().add(V(0, -.1, 0)); fov = 30; focus = Hp; aper = 36; break; }
-    case 'twoEncourage': { const c = mid.clone().add(V(0, -.42, 0)); pos = orbit(c, lerp(-26, -18, sm), 5, lerp(4.4, 4.0, sm)); look = c; fov = 32; focus = Hp; aper = 16; break; }
+    case 'twoEncourage': { const c = mid.clone().add(V(0, -.42, 0)); pos = orbit(c, lerp(4, 12, sm), 5, lerp(4.4, 4.0, sm)); look = c; fov = 32; focus = Hp; aper = 16; break; }   // az > 0: Milo turned toward Paco still shows his face
     case 'vocabFig': { const c = V(0.0, 1.12, 0.3); pos = orbit(c, 4, 6, lerp(4.0, 3.6, sm)); look = c; fov = 33; focus = PROPNOW.fig.vis ? PROPNOW.fig.p : mid; aper = 14; break; }
     case 'vocabCheese': { const cp = PROPNOW.cheese.p.clone(), c = cp.clone().lerp(V(0, 1.45, 0.1), .4); pos = orbit(c, lerp(26, 12, sm), lerp(12, 6, sm), lerp(3.0, 3.6, sm)); look = c; fov = 32; focus = cp; aper = 20; break; }
     case 'arc': { const c = V(0.0, 1.12, 0.12); pos = orbit(c, lerp(-32, 24, sm), 6, 4.3); look = c; fov = 34; focus = mid; aper = 12; break; }
@@ -175,15 +175,18 @@ function render(t) {
   PROPNOW = propsAt(t);
   const shot = cam(t);
   actors.milo.update(t); actors.paco.update(t);
+  holders.paco.visible = shot !== 'otsMilo';   // POV shot: the camera stands in for Paco, whose snout would otherwise poke into the frame edge
   fig.visible = PROPNOW.fig.vis; fig.position.copy(PROPNOW.fig.p); fig.scale.setScalar(Math.max(1e-3, PROPNOW.fig.s)); fig.rotation.y = PROPNOW.fig.ry;
   cheese.position.copy(PROPNOW.cheese.p); cheese.scale.setScalar(PROPNOW.cheese.s); cheese.rotation.y = PROPNOW.cheese.ry;
   set.update(t);
   if (!QS.get('dry')) { post.composer.render(); hud(t); }
   window.SHOT = shot;
 }
-window.DUR = +(QS.get('dur') ?? PREVIEW_END);
-window.render = render;
+// ?from=a&dur=b renders only a … b (for re-rendering a few shots and splicing them in): the page's t = 0 is film time a
+const FROM = +(QS.get('from') ?? 0);
+window.DUR = +(QS.get('dur') ?? PREVIEW_END) - FROM;
+window.render = t => render(t + FROM);
 await document.fonts.load(`700 60px "Josefin Sans"`); await document.fonts.load(`700 60px Quicksand`); await document.fonts.load(`600 40px Quicksand`);
 render(+(QS.get('t') ?? 9));
-window.DBG = { scene, camera, CH, actors };
+window.DBG = { scene, camera, CH, actors, headPos };
 window.READY = true;

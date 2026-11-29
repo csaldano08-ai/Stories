@@ -1,0 +1,25 @@
+[Script Info]
+Title: Paco & Milo — Italiano Cantando · ep01_preview
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ES,Quicksand,66,&H004EC1F2,&H50E0EFF6,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,14,0,2,60,60,380,1
+Style: IT,Quicksand,66,&H006FC28D,&H50E0EFF6,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,14,0,2,60,60,380,1
+Style: TR_ES,Quicksand,42,&H004EC1F2,&H004EC1F2,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,10,0,2,60,60,312,1
+Style: TR_IT,Quicksand,42,&H006FC28D,&H006FC28D,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,10,0,2,60,60,312,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:29.65,0:00:32.16,ES,milo/paco,0,0,0,,{\k35}{\1c&H004EC1F2\kf138}Ratón · {\1c&H006FC28D\kf106}topo
+Dialogue: 1,0:00:32.16,0:00:34.38,ES,milo/paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf86}queso · {\1c&H006FC28D\kf98}formaggio
+Dialogue: 1,0:00:34.38,0:00:36.32,ES,both,0,0,0,,{\k30}{\1c&H004EC1F2\kf80}Aprendemos {\1c&H004EC1F2\kf30}poco {\1c&H004EC1F2\kf22}a {\1c&H004EC1F2\kf34}poco
+Dialogue: 0,0:00:34.38,0:00:36.32,TR_IT,,0,0,0,,Impariamo poco a poco
+Dialogue: 1,0:00:36.32,0:00:41.70,ES,both,0,0,0,,{\k30}{\1c&H004EC1F2\kf62}Una {\1c&H004EC1F2\kf118}palabra, {\1c&H004EC1F2\kf120}otra {\1c&H004EC1F2\kf78}más
+Dialogue: 0,0:00:36.32,0:00:41.70,TR_IT,,0,0,0,,Una parola, un'altra ancora
+Dialogue: 1,0:00:42.05,0:00:44.60,ES,both,0,0,0,,{\k35}{\1c&H004EC1F2\kf40}En {\1c&H004EC1F2\kf26}italiano {\1c&H004EC1F2\kf88}cantarás
+Dialogue: 0,0:00:42.05,0:00:44.60,TR_IT,,0,0,0,,In italiano canterai

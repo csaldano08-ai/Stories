@@ -61,7 +61,8 @@ export const ACTORS = {
       k(21.0, E.singing), k(21.6, E.listening, .5), k(25.0, E.happy, .5), k(28.4, E.happy), k(31.2, E.happy), k(34.4, E.singing, .4), k(50, E.singing),
     ],
     gaze: [k(0, 'table'), k(6.0, 'table'), k(6.5, 'paco', .4), k(9.4, 'paco'), k(9.8, 'sky', .5), k(11.4, 'sky'), k(11.9, 'paco', .4),
-      k(30.0, 'paco'), k(31.3, 'fig', .3), k(32.4, 'fig'), k(32.9, 'cheese', .3), k(33.9, 'cheese'), k(34.6, 'cam', .4), k(36.3, 'cam'), k(36.7, 'paco', .35), k(38.2, 'paco'), k(38.6, 'cam', .35), k(50, 'cam')],
+      // 16.63–21.13 the camera stands at Paco's height (his eye-line), so Milo sings his invitation into the lens; back on Paco before the cut
+      k(16.63, 'paco'), k(17.1, 'cam', .45), k(20.6, 'cam'), k(21.1, 'paco', .45), k(30.0, 'paco'), k(31.3, 'fig', .3), k(32.4, 'fig'), k(32.9, 'cheese', .3), k(33.9, 'cheese'), k(34.6, 'cam', .4), k(36.3, 'cam'), k(36.7, 'paco', .35), k(38.2, 'paco'), k(38.6, 'cam', .35), k(50, 'cam')],
     fx: [{ t0: 7.2, t1: 8.4, type: 'wave', side: 'L' }, { t0: 14.6, t1: 16.2, type: 'laugh' }, { t0: 18.2, t1: 19.0, type: 'beckon', side: 'L' }, { t0: 22.4, t1: 23.6, type: 'nod' }, { t0: 26.0, t1: 27.2, type: 'nod' }],
   },
   paco: {
