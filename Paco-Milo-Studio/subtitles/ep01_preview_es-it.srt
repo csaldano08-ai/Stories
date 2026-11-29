@@ -1,22 +1,66 @@
 1
-00:00:29,650 --> 00:00:32,160
-Ratón · topo
+00:00:08,890 --> 00:00:11,040
+¿Ya me enseñas italiano?
+Mi insegni l'italiano?
 
 2
+00:00:11,040 --> 00:00:13,180
+¡Claro que sí!
+Certo che sì!
+
+3
+00:00:16,950 --> 00:00:19,000
+¿Cómo se dice gato?
+Come si dice «gato»?
+
+4
+00:00:19,000 --> 00:00:20,920
+¡Gatto, gatto, gatto!
+¡Gato, gato, gato!
+
+5
+00:00:20,920 --> 00:00:23,000
+¿Y cómo se dice ratón?
+E come si dice «ratón»?
+
+6
+00:00:23,000 --> 00:00:25,060
+¡Topo, topo, topo!
+¡Ratón, ratón, ratón!
+
+7
+00:00:25,060 --> 00:00:27,080
+¿Cómo se dice queso?
+Come si dice «queso»?
+
+8
+00:00:27,080 --> 00:00:28,420
+¡Formaggio, formaggio!
+¡Queso, queso!
+
+9
+00:00:28,420 --> 00:00:30,080
+Gato · gatto
+
+10
+00:00:30,080 --> 00:00:32,160
+Ratón · topo
+
+11
 00:00:32,160 --> 00:00:34,380
 queso · formaggio
 
-3
+12
 00:00:34,380 --> 00:00:36,320
 Aprendemos poco a poco
 Impariamo poco a poco
 
-4
+13
 00:00:36,320 --> 00:00:41,700
 Una palabra, otra más
 Una parola, un'altra ancora
 
-5
+14
 00:00:42,050 --> 00:00:44,600
 En italiano cantarás
 In italiano canterai

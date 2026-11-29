@@ -5,7 +5,7 @@ import { makePost } from '/core/three/post.js';
 import { buildMilo } from '../../assets/characters/models/milo.js';
 import { buildPaco } from '../../assets/characters/models/paco.js';
 import { buildPiazza } from '../../assets/environments/piazza.js';
-import { mouseFigurine, cheeseWedge, handshake } from '../../assets/props/vocab.js';
+import { catFigurine, mouseFigurine, cheeseWedge, handshake } from '../../assets/props/vocab.js';
 import { lightRig } from '../../assets/lighting/studio.js';
 import { clamp, lerp, sstep, DEG } from '../../engine/facet.js';
 import { makeActor, makeLipsync, trackAt, pathAt, ease } from './act.js';
@@ -31,17 +31,21 @@ const holders = {};
 for (const w of ['milo', 'paco']) { holders[w] = new THREE.Group(); holders[w].add(CH[w].root); scene.add(holders[w]); }
 
 // —— props ——
-const fig = mouseFigurine(), cheese = cheeseWedge(), hands = handshake(); scene.add(fig, cheese, hands);
+const cat = catFigurine(), fig = mouseFigurine(), cheese = cheeseWedge(), hands = handshake(); scene.add(cat, fig, cheese, hands);
 const pop = s => s <= 0 ? 0 : 1 - Math.exp(-9 * s) * Math.cos(17 * s);
 function propsAt(t) {
-  const F = PROPS.fig, Cz = PROPS.cheese, o = {};
-  // figurine: folds in with an overshoot, bobs, slides aside when the cheese arrives, folds out
-  const sIn = pop(t - F.in) * (1 - sstep(F.out, F.out + .4, t)), mv = ease((t - F.move) / .55);
-  o.fig = { p: new THREE.Vector3(...F.at).lerp(new THREE.Vector3(...F.to), mv).add(new THREE.Vector3(0, .03 * Math.sin(t * 2.6), 0)), s: sIn * lerp(1, .85, mv), ry: (1 - ease((t - F.in) / .7)) * -3.1 + .35 * Math.sin(t * .9) - .5, vis: t > F.in && t < F.out + .4 };
-  // cheese: waits on the table, rises in an arc to the singers, spins, goes home
-  const up = ease((t - Cz.rise) / .8), back = ease((t - Cz.out) / .8), home = new THREE.Vector3(...Cz.home), at = new THREE.Vector3(...Cz.at);
+  const o = {}, bump = b => { const k = t - b; return k > 0 && k < .6 ? 1 + .22 * Math.sin(k / .6 * Math.PI) : 1; };
+  // figurines (gato → gatto, ratón → topo): fold in with an overshoot when Milo answers, bob, pulse on their Spanish
+  // word in the refrain, fold out together
+  for (const [key, F] of [['cat', PROPS.cat], ['fig', PROPS.fig]]) {
+    const sIn = pop(t - F.in) * (1 - sstep(F.out, F.out + .4, t));
+    o[key] = { p: new THREE.Vector3(...F.at).add(new THREE.Vector3(0, .03 * Math.sin(t * 2.6 + F.in), 0)), s: sIn * bump(F.bump),
+               ry: (1 - ease((t - F.in) / .7)) * -3.1 + .3 * Math.sin(t * .9 + F.in) + (key === 'cat' ? .25 : -.25), vis: t > F.in && t < F.out + .4 };
+  }
+  // cheese: waits on the café table, rises in an arc to the pair when Milo says "formaggio", pulses on "queso", goes home
+  const Cz = PROPS.cheese, up = ease((t - Cz.rise) / .8), back = ease((t - Cz.out) / .8), home = new THREE.Vector3(...Cz.home), at = new THREE.Vector3(...Cz.at);
   const p = home.clone().lerp(at, up * (1 - back)); p.y += Math.sin(Math.PI * clamp(up - back)) * .45 * (up < 1 ? 1 : 0) + (up >= 1 && back <= 0 ? .03 * Math.sin(t * 2.4) : 0);
-  o.cheese = { p, s: lerp(.62, 1, up * (1 - back)), ry: up * (1 - back) * (t - Cz.rise) * 1.6 + .4, vis: true };
+  o.cheese = { p, s: lerp(.62, 1, up * (1 - back)) * bump(Cz.bump), ry: up * (1 - back) * (t - Cz.rise) * 1.6 + .4, vis: true };
   // handshake (amigo → amico): pops in between the pair, sways, pops out
   const Hd = PROPS.hands, hs = pop(t - Hd.in) * (1 - sstep(Hd.out, Hd.out + .35, t));
   o.hands = { p: new THREE.Vector3(...Hd.at).add(new THREE.Vector3(0, .025 * Math.sin(t * 2.2), 0)), s: hs * (Hd.size ?? 1), ry: .2 * Math.sin(t * .8) + (1 - ease((t - Hd.in) / .7)) * -2.4, vis: t > Hd.in && t < Hd.out + .35 };
@@ -62,6 +66,7 @@ function target(name, t, who) {
   if (name === 'cam') return camera.position.clone();
   if (name === 'table') return set.anchors.cafeTable.clone();
   if (name === 'fig') return PROPNOW.fig.p.clone().add(new THREE.Vector3(0, .25, 0));
+  if (name === 'cat') return PROPNOW.cat.p.clone().add(new THREE.Vector3(0, .3, 0));
   if (name === 'cheese') return PROPNOW.cheese.p.clone().add(new THREE.Vector3(0, .1, 0));
   if (name === 'hands') return PROPNOW.hands.p.clone();
   if (name === 'sky') return new THREE.Vector3(1.4, 4.4, 3.2);
@@ -93,6 +98,15 @@ function cam(t) {
     case 'arrive': pos = V(1.2, 1.5, 7.4).lerp(V(1.0, 1.45, 6.6), sm); look = V(0, 1.0, -0.5); fov = 36; focus = mid; aper = 8; break;
     case 'miloMed': { const c = Hm.clone().add(V(0, -.18, 0)); pos = orbit(c, 30, 3, lerp(2.5, 1.95, sm)); look = c; fov = 30; focus = Hm; aper = 30; break; }
     case 'pacoClose': { const c = Hp.clone().add(V(0, -.03, 0)); pos = orbit(c, -60, 3, lerp(2.15, 1.9, sm)); look = c.clone().add(V(0, -.08, 0)); fov = 30; focus = Hp; aper = 40; break; }   // az −60: Milo's waving hand stays out of frame
+    // —— sung dialogue (8.9–28.7 s) ——
+    case 'pacoQ2': { const c = Hp.clone().add(V(0, -.14, 0)); pos = orbit(c, lerp(-60, -54, sm), 2, lerp(2.9, 2.6, sm)); look = c.clone().add(V(0, -.04, 0)); fov = 30; focus = Hp; aper = 28; break; }   // "¿Cómo se dice gato?" pointing at Milo
+    case 'pacoQ3': { const c = Hp.clone().add(V(0, -.1, 0)); pos = orbit(c, lerp(-34, -40, sm), -3, lerp(2.4, 2.2, sm)); look = c.clone().add(V(0, -.06, 0)); fov = 30; focus = Hp; aper = 30; break; }   // "¿Y cómo se dice ratón?" hand on his chest
+    case 'pacoQ4': { const c = Hp.clone().add(V(0, -.08, 0)); pos = orbit(c, lerp(-74, -78, sm), 0, lerp(2.15, 1.95, sm)); look = c.clone().add(V(0, -.05, 0)); fov = 30; focus = Hp; aper = 36; break; }   // "¿Cómo se dice queso?": close-up from Milo's side (the figurines stay out of frame), Paco glances at the café table
+    case 'twoGatto': { const c = V(0.0, 1.15, 0.3); pos = orbit(c, lerp(-12, -8, sm), 3, lerp(5.6, 5.3, sm)); look = c; fov = 31; focus = Hm; aper = 12; break; }   // "¡Gatto!": Milo, hand on chest; the cat figurine
+    case 'twoTopo': { const c = V(0.05, 1.1, 0.3); pos = orbit(c, lerp(8, 2, sm), -5, lerp(5.4, 5.1, sm)); look = c; fov = 31; focus = Hp; aper = 12; break; }   // "¡Topo!": Milo points at Paco; the mouse figurine
+    // —— refrain: the three objects in a row ——
+    case 'lineupA': { const c = V(0.02, 1.0, 0.5); pos = orbit(c, lerp(-8, -2, sm), 6, lerp(4.9, 4.4, sm)); look = c; fov = 33; focus = V(0, .95, .95); aper = 10; break; }
+    case 'lineupB': { const c = V(0.08, 1.0, 0.5); pos = orbit(c, lerp(-16, -10, sm), 10, lerp(4.4, 4.1, sm)); look = c; fov = 33; focus = V(0, .95, .95); aper = 10; break; }   // a little high: Paco's nearer head drops below Milo's
     case 'twoTable': { const c = V(-0.42, 1.1, -0.38); pos = orbit(c, 38, 6, lerp(4.7, 4.35, sm)); look = c; fov = 32; focus = Hp; aper = 14; break; }
     case 'otsMilo': { const c = Hm.clone().add(V(0, -.16, 0)); pos = orbit(c, lerp(14, 9, sm), -9, lerp(2.35, 2.1, sm)); look = c; fov = 32; focus = Hm; aper = 30; break; }   // Paco's point of view: the camera is at his eyes (he is hidden in this shot), Milo sings his invitation into the lens
     case 'pacoTry': { const c = Hp.clone().add(V(0, -.06, 0)); pos = orbit(c, lerp(-80, -58, sm), 3, lerp(2.2, 1.95, sm)); look = c.clone().add(V(0, -.1, 0)); fov = 30; focus = Hp; aper = 36; break; }
@@ -204,6 +218,7 @@ function render(t) {
   const shot = cam(t);
   actors.milo.update(t); actors.paco.update(t);
   holders.paco.visible = shot !== 'otsMilo';   // POV shot: the camera stands in for Paco, whose snout would otherwise poke into the frame edge
+  cat.visible = PROPNOW.cat.vis; cat.position.copy(PROPNOW.cat.p); cat.scale.setScalar(Math.max(1e-3, PROPNOW.cat.s)); cat.rotation.y = PROPNOW.cat.ry;
   fig.visible = PROPNOW.fig.vis; fig.position.copy(PROPNOW.fig.p); fig.scale.setScalar(Math.max(1e-3, PROPNOW.fig.s)); fig.rotation.y = PROPNOW.fig.ry;
   cheese.position.copy(PROPNOW.cheese.p); cheese.scale.setScalar(PROPNOW.cheese.s); cheese.rotation.y = PROPNOW.cheese.ry;
   hands.visible = PROPNOW.hands.vis; hands.position.copy(PROPNOW.hands.p); hands.scale.setScalar(Math.max(1e-3, PROPNOW.hands.s)); hands.rotation.y = PROPNOW.hands.ry;

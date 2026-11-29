@@ -23,6 +23,28 @@ export function mouseFigurine() {
   return g;
 }
 
+// gato → gatto: a sitting cat figurine on the same sand plinth (orange, cream chest and muzzle, pointed ears, tail
+// curled round the paws), the cat-side twin of the mouse figurine
+export function catFigurine() {
+  const g = new THREE.Group(), fur = PAL.miloFur;
+  g.add(mesh(tube({ rings: [{ y: .06, rx: .2, rz: .2 }, { y: 0, rx: .22, rz: .22 }], seg: 8, color: PAL.sand, seed: 201, dome: 0, jitter: 0, rot: Math.PI / 8 })));
+  const body = mesh(blob({ detail: 1, r: [.1, .16, .1], color: fur, seed: 252, jitter: .12 })); body.position.set(0, .21, 0); g.add(body);
+  const chest = mesh(blob({ detail: 1, r: [.06, .1, .04], color: PAL.cream, seed: 253, jitter: .1 })); chest.position.set(0, .23, .07); g.add(chest);
+  for (const s of [-1, 1]) { const paw = mesh(blob({ detail: 0, r: [.03, .025, .045], color: PAL.cream, seed: 254 + s, jitter: 0 })); paw.position.set(s * .045, .085, .08); g.add(paw); }
+  const head = mesh(blob({ detail: 1, r: [.09, .08, .08], color: fur, seed: 256, jitter: .12, shape: (q, n) => { if (n.y > 0) q.y *= .9; } }));
+  head.position.set(0, .41, .02); g.add(head);
+  const muzzle = mesh(blob({ detail: 0, r: [.045, .03, .03], color: PAL.cream, seed: 257, jitter: 0 })); muzzle.position.set(0, .385, .085); g.add(muzzle);
+  const nose = mesh(blob({ detail: 0, r: [.013, .01, .01], color: '#d9837a', seed: 258, jitter: 0 })); nose.position.set(0, .4, .113); g.add(nose);
+  for (const s of [-1, 1]) {
+    const ear = mesh(plate({ pts: [[-.034, 0], [.034, 0], [0, .075]], depth: .016, color: fur })); ear.position.set(s * .052, .465, .0); ear.rotation.set(-8 * DEG, s * 12 * DEG, -s * 14 * DEG); g.add(ear);
+    const inner = mesh(plate({ pts: [[-.018, 0], [.018, 0], [0, .045]], depth: .006, color: PAL.pink })); inner.position.set(s * .052, .47, .011); inner.rotation.copy(ear.rotation); g.add(inner);
+    const eye = mesh(blob({ detail: 0, r: [.011, .015, .006], color: '#2a1f1c', seed: 259, jitter: 0 })); eye.position.set(s * .035, .425, .085); g.add(eye);
+  }
+  const tail = mesh(tube({ rings: [{ y: 0, rx: .018, rz: .018 }, { y: .1, rx: .016, rz: .016, x: .06 }, { y: .16, rx: .013, rz: .013, x: .14 }, { y: .19, rx: .01, rz: .01, x: .2 }], seg: 5, color: fur, seed: 260 }));
+  tail.position.set(-.06, .06, -.06); tail.rotation.set(-90 * DEG, 0, 30 * DEG); g.add(tail);
+  return g;
+}
+
 // queso → formaggio: a wedge of cheese with round holes (faceted prism, rind on the curved side)
 export function cheeseWedge() {
   const g = new THREE.Group();

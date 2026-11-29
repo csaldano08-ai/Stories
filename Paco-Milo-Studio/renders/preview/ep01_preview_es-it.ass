@@ -15,7 +15,24 @@ Style: TR_IT,Quicksand,42,&H006FC28D,&H006FC28D,&H24634C35,&H24634C35,-1,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 1,0:00:29.65,0:00:32.16,ES,milo/paco,0,0,0,,{\k35}{\1c&H004EC1F2\kf138}Ratón · {\1c&H006FC28D\kf106}topo
+Dialogue: 1,0:00:08.89,0:00:11.04,ES,paco (uncertain),0,0,0,,{\k35}{\1c&H004EC1F2\kf20}¿Ya {\1c&H004EC1F2\kf8}me {\1c&H004EC1F2\kf32}enseñas {\1c&H004EC1F2\kf22}italiano?
+Dialogue: 0,0:00:08.89,0:00:11.04,TR_IT,,0,0,0,,Mi insegni l'italiano?
+Dialogue: 1,0:00:11.04,0:00:13.18,ES,milo,0,0,0,,{\k34}{\1c&H004EC1F2\kf32}¡Claro {\1c&H004EC1F2\kf22}que {\1c&H004EC1F2\kf26}sí!
+Dialogue: 0,0:00:11.04,0:00:13.18,TR_IT,,0,0,0,,Certo che sì!
+Dialogue: 1,0:00:16.95,0:00:19.00,ES,paco,0,0,0,,{\k35}{\1c&H004EC1F2\kf17}¿Cómo {\1c&H004EC1F2\kf9}se {\1c&H004EC1F2\kf28}dice {\1c&H004EC1F2\kf58}gato?
+Dialogue: 0,0:00:16.95,0:00:19.00,TR_IT,,0,0,0,,Come si dice «gato»?
+Dialogue: 1,0:00:19.00,0:00:20.92,IT,milo (uncertain),0,0,0,,{\k30}{\1c&H006FC28D\kf46}¡Gatto, {\1c&H006FC28D\kf36}gatto, {\1c&H006FC28D\kf34}gatto!
+Dialogue: 0,0:00:19.00,0:00:20.92,TR_ES,,0,0,0,,¡Gato, gato, gato!
+Dialogue: 1,0:00:20.92,0:00:23.00,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf16}¿Y {\1c&H004EC1F2\kf10}cómo {\1c&H004EC1F2\kf14}se {\1c&H004EC1F2\kf24}dice {\1c&H004EC1F2\kf52}ratón?
+Dialogue: 0,0:00:20.92,0:00:23.00,TR_IT,,0,0,0,,E come si dice «ratón»?
+Dialogue: 1,0:00:23.00,0:00:25.06,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf36}¡Topo, {\1c&H006FC28D\kf34}topo, {\1c&H006FC28D\kf16}topo!
+Dialogue: 0,0:00:23.00,0:00:25.06,TR_ES,,0,0,0,,¡Ratón, ratón, ratón!
+Dialogue: 1,0:00:25.06,0:00:27.08,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf34}¿Cómo {\1c&H004EC1F2\kf14}se {\1c&H004EC1F2\kf22}dice {\1c&H004EC1F2\kf42}queso?
+Dialogue: 0,0:00:25.06,0:00:27.08,TR_IT,,0,0,0,,Come si dice «queso»?
+Dialogue: 1,0:00:27.08,0:00:28.42,IT,milo (uncertain),0,0,0,,{\k30}{\1c&H006FC28D\kf64}¡Formaggio, {\1c&H006FC28D\kf64}formaggio!
+Dialogue: 0,0:00:27.08,0:00:28.42,TR_ES,,0,0,0,,¡Queso, queso!
+Dialogue: 1,0:00:28.42,0:00:30.08,ES,milo/paco (uncertain),0,0,0,,{\k30}{\1c&H004EC1F2\kf62}Gato · {\1c&H006FC28D\kf102}gatto
+Dialogue: 1,0:00:30.08,0:00:32.16,ES,milo/paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf100}Ratón · {\1c&H006FC28D\kf106}topo
 Dialogue: 1,0:00:32.16,0:00:34.38,ES,milo/paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf86}queso · {\1c&H006FC28D\kf98}formaggio
 Dialogue: 1,0:00:34.38,0:00:36.32,ES,both,0,0,0,,{\k30}{\1c&H004EC1F2\kf80}Aprendemos {\1c&H004EC1F2\kf30}poco {\1c&H004EC1F2\kf22}a {\1c&H004EC1F2\kf34}poco
 Dialogue: 0,0:00:34.38,0:00:36.32,TR_IT,,0,0,0,,Impariamo poco a poco

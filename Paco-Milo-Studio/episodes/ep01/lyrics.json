@@ -1,16 +1,353 @@
 {
- "source": "transcript_vocals.json (es) + vocal_env.json; speakers confirmed by the user",
- "vocalise_split": 21.133,
+ "source": "transcript_vocals_windows.json + transcript_vocals.json (es) + vocal_env.json; speakers from the sung tags, confirmed by the user",
  "lines": [
   {
+   "id": "d1",
+   "t0": 9.24,
+   "t1": 10.06,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Ya",
+     "t0": 9.24,
+     "t1": 9.44,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "me",
+     "t0": 9.44,
+     "t1": 9.52,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "enseñas",
+     "t0": 9.52,
+     "t1": 9.84,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "italiano?",
+     "t0": 9.84,
+     "t1": 10.06,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Mi insegni l'italiano?"
+   },
+   "uncertain": true,
+   "note": "\"ya\" is weak (0.79–0.94); the rest is clear"
+  },
+  {
+   "id": "d2",
+   "t0": 11.38,
+   "t1": 12.18,
+   "kind": "line",
+   "lang": "es",
+   "who": "milo",
+   "words": [
+    {
+     "w": "¡Claro",
+     "t0": 11.38,
+     "t1": 11.7,
+     "lang": "es",
+     "who": "milo"
+    },
+    {
+     "w": "que",
+     "t0": 11.7,
+     "t1": 11.92,
+     "lang": "es",
+     "who": "milo"
+    },
+    {
+     "w": "sí!",
+     "t0": 11.92,
+     "t1": 12.18,
+     "lang": "es",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Certo che sì!"
+   }
+  },
+  {
+   "id": "d3",
+   "t0": 17.3,
+   "t1": 18.42,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Cómo",
+     "t0": 17.3,
+     "t1": 17.47,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "se",
+     "t0": 17.47,
+     "t1": 17.56,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "dice",
+     "t0": 17.56,
+     "t1": 17.84,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "gato?",
+     "t0": 17.84,
+     "t1": 18.42,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Come si dice «gato»?"
+   }
+  },
+  {
+   "id": "d4",
+   "t0": 19.3,
+   "t1": 20.46,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "¡Gatto,",
+     "t0": 19.3,
+     "t1": 19.72,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "gatto,",
+     "t0": 19.76,
+     "t1": 20.08,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "gatto!",
+     "t0": 20.12,
+     "t1": 20.46,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "¡Gato, gato, gato!"
+   },
+   "uncertain": true,
+   "note": "heard as \"gatto\" ×3 (Italian pass) or \"gato\" ×2 (Spanish pass)"
+  },
+  {
+   "id": "d5",
+   "t0": 21.22,
+   "t1": 22.38,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 21.22,
+     "t1": 21.38,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "cómo",
+     "t0": 21.38,
+     "t1": 21.48,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "se",
+     "t0": 21.48,
+     "t1": 21.62,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "dice",
+     "t0": 21.62,
+     "t1": 21.86,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "ratón?",
+     "t0": 21.86,
+     "t1": 22.38,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "E come si dice «ratón»?"
+   }
+  },
+  {
+   "id": "d6",
+   "t0": 23.3,
+   "t1": 24.16,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "¡Topo,",
+     "t0": 23.3,
+     "t1": 23.54,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "topo,",
+     "t0": 23.66,
+     "t1": 23.94,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "topo!",
+     "t0": 24.0,
+     "t1": 24.16,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "¡Ratón, ratón, ratón!"
+   }
+  },
+  {
+   "id": "d7",
+   "t0": 25.36,
+   "t1": 26.48,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Cómo",
+     "t0": 25.36,
+     "t1": 25.7,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "se",
+     "t0": 25.7,
+     "t1": 25.84,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "dice",
+     "t0": 25.84,
+     "t1": 26.06,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "queso?",
+     "t0": 26.06,
+     "t1": 26.48,
+     "lang": "es",
+     "who": "paco"
+    }
+   ],
+   "tr": {
+    "lang": "it",
+    "text": "Come si dice «queso»?"
+   }
+  },
+  {
+   "id": "d8",
+   "t0": 27.38,
+   "t1": 28.66,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "¡Formaggio,",
+     "t0": 27.38,
+     "t1": 28.02,
+     "lang": "it",
+     "who": "milo"
+    },
+    {
+     "w": "formaggio!",
+     "t0": 28.02,
+     "t1": 28.66,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "¡Queso, queso!"
+   },
+   "uncertain": true,
+   "note": "heard as \"por macho, por macho\" (Spanish pass), as \"formaggio\" was elsewhere"
+  },
+  {
+   "id": "v0",
+   "t0": 28.72,
+   "t1": 30.36,
+   "kind": "vocab",
+   "words": [
+    {
+     "w": "Gato",
+     "t0": 28.72,
+     "t1": 29.3,
+     "lang": "es",
+     "who": "paco"
+    },
+    {
+     "w": "gatto",
+     "t0": 29.34,
+     "t1": 30.36,
+     "lang": "it",
+     "who": "milo"
+    }
+   ],
+   "uncertain": true,
+   "note": "the first \"gato\" (28.7–29.3 s) is the weakest word of the refrain (0.55–0.66)"
+  },
+  {
    "id": "v1",
-   "t0": 30.0,
+   "t0": 30.38,
    "t1": 32.44,
    "kind": "vocab",
    "words": [
     {
      "w": "Ratón",
-     "t0": 30.0,
+     "t0": 30.38,
      "t1": 31.48,
      "lang": "es",
      "who": "paco"
@@ -226,7 +563,9 @@
    "tr": {
     "lang": "es",
     "text": "¡Amigo!"
-   }
+   },
+   "uncertain": true,
+   "note": "the Italian pass hears \"amico\", the Spanish pass \"amigo\""
   },
   {
    "id": "q3",
@@ -235,7 +574,6 @@
    "kind": "line",
    "lang": "it",
    "who": "paco",
-   "uncertain": true,
    "words": [
     {
      "w": "Grazie,",
@@ -255,38 +593,318 @@
    "tr": {
     "lang": "es",
     "text": "¡Gracias, amigo!"
-   }
+   },
+   "uncertain": true,
+   "note": "the Spanish pass hears \"gracias, amigo\", the Italian pass \"grazie, amica\": language not settled"
   }
  ],
  "sing": [
   {
-   "who": "milo",
-   "t0": 8.63,
-   "t1": 14.3,
-   "kind": "vocalise"
-  },
-  {
-   "who": "milo",
-   "t0": 16.63,
-   "t1": 21.133,
-   "kind": "vocalise"
-  },
-  {
    "who": "paco",
-   "t0": 21.133,
-   "t1": 28.4,
-   "kind": "vocalise"
-  },
-  {
-   "who": "paco",
-   "t0": 28.5,
-   "t1": 29.98,
+   "t0": 8.56,
+   "t1": 9.2,
    "kind": "tag",
    "text": "Character uno"
   },
   {
    "who": "paco",
-   "t0": 30.0,
+   "t0": 9.24,
+   "t1": 9.44,
+   "kind": "word",
+   "text": "¿Ya",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 9.44,
+   "t1": 9.52,
+   "kind": "word",
+   "text": "me",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 9.52,
+   "t1": 9.84,
+   "kind": "word",
+   "text": "enseñas",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 9.84,
+   "t1": 10.06,
+   "kind": "word",
+   "text": "italiano?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 10.48,
+   "t1": 11.18,
+   "kind": "tag",
+   "text": "Character dos"
+  },
+  {
+   "who": "milo",
+   "t0": 11.38,
+   "t1": 11.7,
+   "kind": "word",
+   "text": "¡Claro",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 11.7,
+   "t1": 11.92,
+   "kind": "word",
+   "text": "que",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 11.92,
+   "t1": 12.18,
+   "kind": "word",
+   "text": "sí!",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 12.94,
+   "t1": 13.7,
+   "kind": "tag",
+   "text": "Character dos"
+  },
+  {
+   "who": "paco",
+   "t0": 16.5,
+   "t1": 17.2,
+   "kind": "tag",
+   "text": "Character uno"
+  },
+  {
+   "who": "paco",
+   "t0": 17.3,
+   "t1": 17.47,
+   "kind": "word",
+   "text": "¿Cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 17.47,
+   "t1": 17.56,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 17.56,
+   "t1": 17.84,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 17.84,
+   "t1": 18.42,
+   "kind": "word",
+   "text": "gato?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 18.46,
+   "t1": 19.2,
+   "kind": "tag",
+   "text": "Character dos"
+  },
+  {
+   "who": "milo",
+   "t0": 19.3,
+   "t1": 19.72,
+   "kind": "word",
+   "text": "¡Gatto,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 19.76,
+   "t1": 20.08,
+   "kind": "word",
+   "text": "gatto,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 20.12,
+   "t1": 20.46,
+   "kind": "word",
+   "text": "gatto!",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 20.42,
+   "t1": 21.22,
+   "kind": "tag",
+   "text": "Character uno"
+  },
+  {
+   "who": "paco",
+   "t0": 21.22,
+   "t1": 21.38,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 21.38,
+   "t1": 21.48,
+   "kind": "word",
+   "text": "cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 21.48,
+   "t1": 21.62,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 21.62,
+   "t1": 21.86,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 21.86,
+   "t1": 22.38,
+   "kind": "word",
+   "text": "ratón?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 22.48,
+   "t1": 23.26,
+   "kind": "tag",
+   "text": "Character dos"
+  },
+  {
+   "who": "milo",
+   "t0": 23.3,
+   "t1": 23.54,
+   "kind": "word",
+   "text": "¡Topo,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 23.66,
+   "t1": 23.94,
+   "kind": "word",
+   "text": "topo,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 24.0,
+   "t1": 24.16,
+   "kind": "word",
+   "text": "topo!",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 24.42,
+   "t1": 25.22,
+   "kind": "tag",
+   "text": "Character uno"
+  },
+  {
+   "who": "paco",
+   "t0": 25.36,
+   "t1": 25.7,
+   "kind": "word",
+   "text": "¿Cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 25.7,
+   "t1": 25.84,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 25.84,
+   "t1": 26.06,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 26.06,
+   "t1": 26.48,
+   "kind": "word",
+   "text": "queso?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 26.6,
+   "t1": 27.26,
+   "kind": "tag",
+   "text": "Character dos"
+  },
+  {
+   "who": "milo",
+   "t0": 27.38,
+   "t1": 28.02,
+   "kind": "word",
+   "text": "¡Formaggio,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 28.02,
+   "t1": 28.66,
+   "kind": "word",
+   "text": "formaggio!",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 28.72,
+   "t1": 29.3,
+   "kind": "word",
+   "text": "Gato",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 29.34,
+   "t1": 30.36,
+   "kind": "word",
+   "text": "gatto",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 30.38,
    "t1": 31.48,
    "kind": "word",
    "text": "Ratón",
@@ -533,7 +1151,7 @@
   },
   {
    "who": "milo",
-   "t0": 54.8,
+   "t0": 54.64,
    "t1": 55.54,
    "kind": "tag",
    "text": "Character dos"
@@ -572,18 +1190,25 @@
  ],
  "vocab": [
   {
+   "es": "gato",
+   "it": "gatto",
+   "obj": "cat",
+   "t_es": 17.84,
+   "t_it": 19.3
+  },
+  {
    "es": "ratón",
    "it": "topo",
    "obj": "mouse",
-   "t_es": 30.0,
-   "t_it": 31.38
+   "t_es": 21.86,
+   "t_it": 23.3
   },
   {
    "es": "queso",
    "it": "formaggio",
    "obj": "cheese",
-   "t_es": 32.46,
-   "t_it": 33.32
+   "t_es": 26.06,
+   "t_it": 27.38
   },
   {
    "es": "amigo",
