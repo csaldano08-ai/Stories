@@ -7,3 +7,4 @@ episodes/*/audio/stems_p*/
 episodes/*/audio/mix_p*.wav
 episodes/*/voice/cast/takes/
 episodes/*/voice/cast.log
+episodes/*/render_*.log

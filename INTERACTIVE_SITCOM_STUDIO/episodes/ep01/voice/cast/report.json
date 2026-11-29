@@ -2632,5 +2632,765 @@
     "f0_spread_st": 33.373
    }
   ]
+ },
+ "P3_02": {
+  "character": "NARRATORE",
+  "text": "Matteo ha tre possibilit\u00e0, e non gliene piace nessuna.",
+  "model": "mtl3",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.7,
+   "exaggeration": 0.55,
+   "cfg_weight": 0.45
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/P3_02_s1.wav",
+    "gen_s": 30.91,
+    "rtf": 7.15,
+    "asr": "Matteo ha tre possibilit\u00e0 e non gli ne piace nessuna.",
+    "asr_logprob": -0.23,
+    "word_match": 0.778,
+    "sim": 0.929,
+    "pass": false,
+    "score": 3.557,
+    "words": [
+     [
+      " Matteo",
+      0.0,
+      0.66
+     ],
+     [
+      " ha",
+      0.66,
+      0.84
+     ],
+     [
+      " tre",
+      0.84,
+      1.04
+     ],
+     [
+      " possibilit\u00e0",
+      1.04,
+      1.84
+     ],
+     [
+      " e",
+      1.84,
+      2.34
+     ],
+     [
+      " non",
+      2.34,
+      2.52
+     ],
+     [
+      " gli",
+      2.52,
+      2.68
+     ],
+     [
+      " ne",
+      2.68,
+      2.8
+     ],
+     [
+      " piace",
+      2.8,
+      3.06
+     ],
+     [
+      " nessuna.",
+      3.06,
+      3.68
+     ]
+    ],
+    "dur": 4.32,
+    "peak_db": -1.805,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.368,
+    "pause_floor_db": -80.125,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.09,
+    "speech_t1": 3.75,
+    "tail_db": -69.462,
+    "truncated": false,
+    "f0_median": 99.723,
+    "f0_spread_st": 11.85
+   },
+   {
+    "seed": 2,
+    "file": "takes/P3_02_s2.wav",
+    "gen_s": 28.67,
+    "rtf": 7.55,
+    "asr": "Matteo ha tre possibilit\u00e0 e non gliene piace nessuna.",
+    "asr_logprob": -0.332,
+    "word_match": 1.0,
+    "sim": 0.935,
+    "pass": true,
+    "score": 13.02,
+    "words": [
+     [
+      " Matteo",
+      0.0,
+      0.62
+     ],
+     [
+      " ha",
+      0.62,
+      0.72
+     ],
+     [
+      " tre",
+      0.72,
+      0.92
+     ],
+     [
+      " possibilit\u00e0",
+      0.92,
+      1.66
+     ],
+     [
+      " e",
+      1.66,
+      2.0
+     ],
+     [
+      " non",
+      2.0,
+      2.12
+     ],
+     [
+      " gliene",
+      2.12,
+      2.32
+     ],
+     [
+      " piace",
+      2.32,
+      2.62
+     ],
+     [
+      " nessuna.",
+      2.62,
+      3.18
+     ]
+    ],
+    "dur": 3.8,
+    "peak_db": -0.765,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.537,
+    "pause_floor_db": -55.459,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.09,
+    "speech_t1": 3.25,
+    "tail_db": -105.068,
+    "truncated": false,
+    "f0_median": 97.913,
+    "f0_spread_st": 11.293
+   }
+  ]
+ },
+ "P3_03": {
+  "character": "NARRATORE",
+  "text": "Uno: accettare, e farsi vedere cos\u00ec com'\u00e8.",
+  "model": "mtl3",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.7,
+   "exaggeration": 0.55,
+   "cfg_weight": 0.45
+  },
+  "chosen": 2,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/P3_03_s1.wav",
+    "gen_s": 25.63,
+    "rtf": 7.37,
+    "asr": "Uno, accettare e farsi vedere cos\u00ec come \u00e8",
+    "asr_logprob": -0.309,
+    "word_match": 0.857,
+    "sim": 0.924,
+    "pass": false,
+    "score": 3.28,
+    "words": [
+     [
+      " Uno,",
+      0.0,
+      0.36
+     ],
+     [
+      " accettare",
+      0.68,
+      1.3
+     ],
+     [
+      " e",
+      1.3,
+      1.54
+     ],
+     [
+      " farsi",
+      1.54,
+      1.86
+     ],
+     [
+      " vedere",
+      1.86,
+      2.1
+     ],
+     [
+      " cos\u00ec",
+      2.1,
+      2.48
+     ],
+     [
+      " come",
+      2.48,
+      2.84
+     ],
+     [
+      " \u00e8",
+      2.84,
+      2.96
+     ]
+    ],
+    "dur": 3.48,
+    "peak_db": -0.944,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.328,
+    "pause_floor_db": -58.178,
+    "pause_hf_ratio": 0.007,
+    "speech_t0": 0.08,
+    "speech_t1": 2.96,
+    "tail_db": -78.272,
+    "truncated": false,
+    "f0_median": 97.721,
+    "f0_spread_st": 11.439
+   },
+   {
+    "seed": 2,
+    "file": "takes/P3_03_s2.wav",
+    "gen_s": 25.84,
+    "rtf": 7.78,
+    "asr": "uno accettare e farsi vedere cos\u00ec come \u00e8",
+    "asr_logprob": -0.327,
+    "word_match": 0.857,
+    "sim": 0.876,
+    "pass": false,
+    "score": 3.301,
+    "words": [
+     [
+      " uno",
+      0.0,
+      0.36
+     ],
+     [
+      " accettare",
+      0.36,
+      1.18
+     ],
+     [
+      " e",
+      1.18,
+      1.34
+     ],
+     [
+      " farsi",
+      1.34,
+      1.64
+     ],
+     [
+      " vedere",
+      1.64,
+      1.86
+     ],
+     [
+      " cos\u00ec",
+      1.86,
+      2.24
+     ],
+     [
+      " come",
+      2.24,
+      2.56
+     ],
+     [
+      " \u00e8",
+      2.56,
+      2.72
+     ]
+    ],
+    "dur": 3.32,
+    "peak_db": -4.293,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.815,
+    "pause_floor_db": -79.474,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 2.74,
+    "tail_db": -68.958,
+    "truncated": false,
+    "f0_median": 90.37,
+    "f0_spread_st": 8.41
+   }
+  ]
+ },
+ "P3_04": {
+  "character": "NARRATORE",
+  "text": "Due: inventare una scusa. La webcam, guarda caso, si \u00e8 rotta.",
+  "model": "mtl3",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.7,
+   "exaggeration": 0.55,
+   "cfg_weight": 0.45
+  },
+  "chosen": 2,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/P3_04_s1.wav",
+    "gen_s": 29.53,
+    "rtf": 5.95,
+    "asr": "2. Inventare una scusa. La webcam guarda caso si \u00e8 rotta.",
+    "asr_logprob": -0.311,
+    "word_match": 0.9,
+    "sim": 0.913,
+    "pass": false,
+    "score": 3.314,
+    "words": [
+     [
+      " 2.",
+      0.0,
+      0.32
+     ],
+     [
+      " Inventare",
+      0.64,
+      1.14
+     ],
+     [
+      " una",
+      1.14,
+      1.3
+     ],
+     [
+      " scusa.",
+      1.3,
+      1.78
+     ],
+     [
+      " La",
+      2.28,
+      2.48
+     ],
+     [
+      " webcam",
+      2.48,
+      2.84
+     ],
+     [
+      " guarda",
+      2.84,
+      3.42
+     ],
+     [
+      " caso",
+      3.42,
+      3.68
+     ],
+     [
+      " si",
+      3.68,
+      3.96
+     ],
+     [
+      " \u00e8",
+      3.96,
+      4.04
+     ],
+     [
+      " rotta.",
+      4.04,
+      4.4
+     ]
+    ],
+    "dur": 4.96,
+    "peak_db": -2.417,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.5,
+    "pause_floor_db": -58.856,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.06,
+    "speech_t1": 4.4,
+    "tail_db": -73.631,
+    "truncated": false,
+    "f0_median": 100.649,
+    "f0_spread_st": 10.092
+   },
+   {
+    "seed": 2,
+    "file": "takes/P3_04_s2.wav",
+    "gen_s": 32.74,
+    "rtf": 6.02,
+    "asr": "2. Inventare una scusa. La webcam, guarda caso, si \u00e8 rotta.",
+    "asr_logprob": -0.325,
+    "word_match": 0.9,
+    "sim": 0.92,
+    "pass": false,
+    "score": 3.435,
+    "words": [
+     [
+      " 2.",
+      0.0,
+      0.34
+     ],
+     [
+      " Inventare",
+      0.7,
+      1.12
+     ],
+     [
+      " una",
+      1.12,
+      1.3
+     ],
+     [
+      " scusa.",
+      1.3,
+      1.78
+     ],
+     [
+      " La",
+      2.36,
+      2.56
+     ],
+     [
+      " webcam,",
+      2.56,
+      2.96
+     ],
+     [
+      " guarda",
+      3.3,
+      3.7
+     ],
+     [
+      " caso,",
+      3.7,
+      4.04
+     ],
+     [
+      " si",
+      4.26,
+      4.4
+     ],
+     [
+      " \u00e8",
+      4.4,
+      4.5
+     ],
+     [
+      " rotta.",
+      4.5,
+      4.88
+     ]
+    ],
+    "dur": 5.44,
+    "peak_db": -4.275,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.679,
+    "pause_floor_db": -105.007,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.08,
+    "speech_t1": 4.9,
+    "tail_db": -105.063,
+    "truncated": false,
+    "f0_median": 94.666,
+    "f0_spread_st": 35.701
+   }
+  ]
+ },
+ "P3_05": {
+  "character": "NARRATORE",
+  "text": "Tre: dirle la verit\u00e0 sulle foto.",
+  "model": "mtl3",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.7,
+   "exaggeration": 0.55,
+   "cfg_weight": 0.45
+  },
+  "chosen": 2,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/P3_05_s1.wav",
+    "gen_s": 21.38,
+    "rtf": 8.1,
+    "asr": "3. Dirle la verit\u00e0 sulle foto",
+    "asr_logprob": -0.362,
+    "word_match": 0.833,
+    "sim": 0.879,
+    "pass": false,
+    "score": 3.199,
+    "words": [
+     [
+      " 3.",
+      0.0,
+      0.26
+     ],
+     [
+      " Dirle",
+      0.62,
+      0.96
+     ],
+     [
+      " la",
+      0.96,
+      1.14
+     ],
+     [
+      " verit\u00e0",
+      1.14,
+      1.44
+     ],
+     [
+      " sulle",
+      1.44,
+      1.72
+     ],
+     [
+      " foto",
+      1.72,
+      1.96
+     ]
+    ],
+    "dur": 2.64,
+    "peak_db": -3.86,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.984,
+    "pause_floor_db": -72.347,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.08,
+    "speech_t1": 2.12,
+    "tail_db": -71.523,
+    "truncated": false,
+    "f0_median": 90.069,
+    "f0_spread_st": 7.403
+   },
+   {
+    "seed": 2,
+    "file": "takes/P3_05_s2.wav",
+    "gen_s": 22.85,
+    "rtf": 7.83,
+    "asr": "3. Dirle la verit\u00e0 sulle foto",
+    "asr_logprob": -0.31,
+    "word_match": 0.833,
+    "sim": 0.893,
+    "pass": false,
+    "score": 3.368,
+    "words": [
+     [
+      " 3.",
+      0.0,
+      0.26
+     ],
+     [
+      " Dirle",
+      0.82,
+      1.12
+     ],
+     [
+      " la",
+      1.12,
+      1.3
+     ],
+     [
+      " verit\u00e0",
+      1.3,
+      1.66
+     ],
+     [
+      " sulle",
+      1.66,
+      1.96
+     ],
+     [
+      " foto",
+      1.96,
+      2.24
+     ]
+    ],
+    "dur": 2.92,
+    "peak_db": -4.325,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -16.583,
+    "pause_floor_db": -104.901,
+    "pause_hf_ratio": 0.019,
+    "speech_t0": 0.08,
+    "speech_t1": 2.41,
+    "tail_db": -76.259,
+    "truncated": false,
+    "f0_median": 97.862,
+    "f0_spread_st": 30.456
+   }
+  ]
+ },
+ "P3_06": {
+  "character": "NARRATORE",
+  "text": "Questa volta non decide lui. Decidete voi.",
+  "model": "mtl3",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.7,
+   "exaggeration": 0.55,
+   "cfg_weight": 0.45
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/P3_06_s1.wav",
+    "gen_s": 26.06,
+    "rtf": 7.4,
+    "asr": "Questa volta non decide lui. Decidete voi.",
+    "asr_logprob": -0.278,
+    "word_match": 1.0,
+    "sim": 0.883,
+    "pass": true,
+    "score": 13.242,
+    "words": [
+     [
+      " Questa",
+      0.0,
+      0.34
+     ],
+     [
+      " volta",
+      0.34,
+      0.58
+     ],
+     [
+      " non",
+      0.58,
+      0.86
+     ],
+     [
+      " decide",
+      0.86,
+      1.26
+     ],
+     [
+      " lui.",
+      1.26,
+      1.6
+     ],
+     [
+      " Decidete",
+      2.0,
+      2.58
+     ],
+     [
+      " voi.",
+      2.58,
+      2.86
+     ]
+    ],
+    "dur": 3.52,
+    "peak_db": -4.009,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -16.246,
+    "pause_floor_db": -58.702,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 2.95,
+    "tail_db": -95.725,
+    "truncated": false,
+    "f0_median": 90.335,
+    "f0_spread_st": 30.91
+   },
+   {
+    "seed": 2,
+    "file": "takes/P3_06_s2.wav",
+    "gen_s": 23.55,
+    "rtf": 7.09,
+    "asr": "Questa volta non decide lui, decidete voi.",
+    "asr_logprob": -0.277,
+    "word_match": 1.0,
+    "sim": 0.889,
+    "pass": true,
+    "score": 13.389,
+    "words": [
+     [
+      " Questa",
+      0.0,
+      0.32
+     ],
+     [
+      " volta",
+      0.32,
+      0.54
+     ],
+     [
+      " non",
+      0.54,
+      0.8
+     ],
+     [
+      " decide",
+      0.8,
+      1.14
+     ],
+     [
+      " lui,",
+      1.14,
+      1.48
+     ],
+     [
+      " decidete",
+      1.8,
+      2.4
+     ],
+     [
+      " voi.",
+      2.4,
+      2.68
+     ]
+    ],
+    "dur": 3.32,
+    "peak_db": -3.514,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.844,
+    "pause_floor_db": -82.461,
+    "pause_hf_ratio": 0.003,
+    "speech_t0": 0.08,
+    "speech_t1": 2.77,
+    "tail_db": -79.032,
+    "truncated": false,
+    "f0_median": 96.759,
+    "f0_spread_st": 8.243
+   }
+  ]
  }
 }

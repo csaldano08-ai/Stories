@@ -40,7 +40,7 @@ const body = F.build(JSON.parse(JSON.stringify(MATTEO))); scene.add(body.root);
 body.root.traverse(o => { if (o.isMesh && !o.userData.isOutline) o.castShadow = true; });
 const phone = makeChatPhone(K); scene.add(phone.group); K.outline(phone.group);
 // chips bag on the desk, a chip that lives in the right hand while he eats
-const bag = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), K.M('#e4613f')); bag.scale.set(.8, 1.0, .45); bag.position.set(...(S.bag || [-3.9, 8.25, 4.7])); bag.rotation.set(.2, .5, .15); scene.add(bag); K.outline(bag);
+const bag = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), K.M('#e4613f')); bag.scale.set(.8, 1.0, .45); bag.position.set(...(S.bag || [-11.5, 5.6, 2.0]));   /* on the bed, sunk into the duvet (it used to float beside the desk) */ bag.rotation.set(.2, .5, .15); scene.add(bag); K.outline(bag);
 const chip = new THREE.Mesh(new THREE.CircleGeometry(.32, 7), K.M('#f2b84b', { side: THREE.DoubleSide })); scene.add(chip);
 // mirror (part 2): a real planar reflection of the room and of Matteo (Reflector renders the scene from the mirrored camera)
 let mirror = null;

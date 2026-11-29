@@ -79,8 +79,8 @@ for i, c in enumerate(cues):
     if cue == 'vote':                 # upbeat button loop for the vote card (Swiss: on the beat, no bounce)
         b = 60 / 120; k = 0
         for t in np.arange(t0, t1 - .05, b):
-            n(t, 'marimba', ['C4', 'G4', 'A4', 'E4'][k % 4], b, .4, 0, .7); n(t, 'bass_drum', 'a', .2, .4 if k % 2 == 0 else 0, 0, .6) if k % 2 == 0 else None
-            if k % 2 == 1: n(t, 'claps', 'a', .2, .3, .2, .5)
+            n(t, 'marimba', ['C4', 'G4', 'A4', 'E4'][k % 4], b, .4, 0, .7); (n(t, 'drum_kit', 'kick_drum_left', .2, .4, 0, .6) if k % 2 == 0 else None)
+            if k % 2 == 1: n(t, 'claps', 'group', .2, .3, .2, .5)
             k += 1
 for e in EVS:   # one-shot stings tied to events
     if e.get('s') == 'sting':
