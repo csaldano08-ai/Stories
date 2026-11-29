@@ -21,7 +21,7 @@ Tools: faster-whisper large-v3 (int8, CPU) on the full mix and on an isolated vo
 | 52.7 – 54.4 s | **Paco** (Character 1, asks): "¿cómo se dice amigo?" | medium (words); speaker confirmed by the user |
 | 54.8 – 56.4 s | **Milo** (Character 2, answers): "amico" (the Italian pass hears "amico", the Spanish pass "amigo") | medium (words); speaker confirmed by the user |
 | 56.7 – 58.4 s | **Paco** (Character 1): "grazie, amico" or "gracias, amigo" — the two passes disagree | ⚠ words uncertain; speaker confirmed |
-| 59.9 – 60.5 s | "Gracias" / "Grazie" (very short) | ⚠ uncertain |
+| 59.9 – 60.5 s | "Gracias" / "Grazie" (very short) heard by Whisper on the mix only | ⚠ uncertain: the isolated vocal stem has no energy after 59 s, so it is treated as music (no subtitle, no mouth movement) |
 | ~61 – 63 s | music tail, fade; silence from ~63.5 s | high |
 
 Tempo **117.5 BPM** (beat every 0.511 s), first beat 0.232 s; downbeat phase estimated from low-end energy (verify by ear before locking cuts).

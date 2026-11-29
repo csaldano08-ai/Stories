@@ -13,7 +13,8 @@ Independent production folder for **Paco & Milo — Italiano Cantando**, in the 
 | **Concept round 1** (`renders/concepts/`) | ✅ **waiting for approval** |
 | Master audio analysed (`audio/AUDIO_NOTES.md`) | ✅ with open questions |
 | Piazza set, vocabulary props, acting + lip-sync engine, karaoke, SRT/ASS | ✅ |
-| **Episode 01 preview** (0–44.6 s, 1080×1920, 30 fps): `sh episodes/ep01/build.sh preview` | 🟡 rendering → `renders/preview/` |
+| **Episode 01 preview** (0–44.6 s, 1080×1920, 30 fps): `sh episodes/ep01/build.sh preview` | ✅ v2 in `renders/preview/` (three shots fixed with `tools/patch_render.sh`) — **waiting for approval** |
+| Second half (44.6–66.75 s) staged in `timeline.js` / `main.js` | ✅ stills checked, not rendered; `build.sh full` renders only these 665 frames and appends them to the approved preview |
 | Style saved to `~/lemo-my-styles/mediterranean-low-poly/` | ⏳ after approval (MY-STYLES.md §6) |
 | Full episode | ⏳ after approval of the preview |
 

@@ -14,8 +14,17 @@ cd "$HERE"
 python3 tools/build_lyrics.py
 python3 tools/make_subs.py --end $END --name $NAME
 OUT="$HERE/renders/$MODE/out"; mkdir -p "$OUT"
+PRE="$HERE/renders/preview/out/video_nosound.mp4"
 cd "$LIB"
-node core/render/video.mjs "$HERE" --fps 30 --workers ${WORKERS:-2} --size 1080x1920 --q "app=episodes/ep01&dur=$END" --out "$OUT/video_nosound.mp4"
+if [ "$MODE" = full ] && [ -f "$PRE" ] && [ "${REUSE_PREVIEW:-1}" = 1 ]; then
+  # The approved preview already holds frames 0–1337 (t < 44.6) and nothing before 44.6 changes in the full timeline
+  # (checked: identical scene state at every sampled time), so render only frames 1338–2002 and append them losslessly.
+  node core/render/video.mjs "$HERE" --fps 30 --workers ${WORKERS:-2} --size 1080x1920 --q "app=episodes/ep01&from=44.6&dur=$(python3 -c 'print(2003/30)')" --out "$OUT/rest.mp4"
+  printf "file '%s'\nfile '%s'\n" "$PRE" "$OUT/rest.mp4" > "$OUT/concat.txt"
+  ffmpeg -y -loglevel error -f concat -safe 0 -i "$OUT/concat.txt" -c copy "$OUT/video_nosound.mp4"
+else
+  node core/render/video.mjs "$HERE" --fps 30 --workers ${WORKERS:-2} --size 1080x1920 --q "app=episodes/ep01&dur=$END" --out "$OUT/video_nosound.mp4"
+fi
 ffmpeg -y -loglevel error -i "$OUT/video_nosound.mp4" -t $END -i "$MASTER" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -shortest -movflags +faststart "$HERE/renders/$MODE/paco_milo_${NAME}.mp4"
 cp "$HERE/subtitles/${NAME}_es-it.srt" "$HERE/subtitles/${NAME}_es-it.ass" "$HERE/renders/$MODE/"
 ffprobe -v error -show_entries format=duration:stream=codec_name,width,height,r_frame_rate -of compact "$HERE/renders/$MODE/paco_milo_${NAME}.mp4"

@@ -14,13 +14,14 @@ MODE=$1; shift
 if [ "$MODE" = full ]; then END=66.75; NAME=ep01; else END=44.6; NAME=ep01_preview; fi
 OUT="$HERE/renders/$MODE/out"; BASE="$OUT/video_nosound.mp4"; MASTER="$HERE/audio/master/en_italiano_cantar_s.mp3"
 [ -f "$BASE" ] || { echo "no base render at $BASE: run episodes/ep01/build.sh $MODE first"; exit 1; }
-FPS=30; N=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$BASE")
+FPS=30; N=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$BASE" | tr -dc 0-9)
 frame() { python3 -c "import math; print(math.ceil($1 * $FPS - 1e-6))"; }
 # 1. render the ranges in parallel (one or two workers each, by length)
 PIDS=""; LIST=""
 for R in "$@"; do
   A=$(frame "${R%:*}"); B=$(frame "${R#*:}"); W=1; [ $((B - A)) -gt 90 ] && W=2
   P="$OUT/patch_${A}_${B}.mp4"; LIST="$LIST $A:$B"
+  if [ -f "$P" ] && grep -q "^done" "$P.log" 2>/dev/null; then echo "range $R → $P already rendered"; continue; fi   # delete it to re-render
   (cd "$LIB" && node core/render/video.mjs "$HERE" --fps $FPS --workers $W --size 1080x1920 \
      --q "app=episodes/ep01&from=$(python3 -c "print($A/$FPS)")&dur=$(python3 -c "print($B/$FPS)")" --out "$P" > "$P.log" 2>&1) &
   PIDS="$PIDS $!"; echo "range $R → frames $A–$((B - 1)) ($((B - A)) frames, $W worker(s)) → $P"
@@ -36,7 +37,7 @@ for AB in $LIST; do
 done
 FC="$FC[s$i]trim=start_frame=$PREV:end_frame=$N,setpts=PTS-STARTPTS[b$i];$CAT[b$i]concat=n=$((2 * i + 1)):v=1:a=0[v]"
 ffmpeg -y -loglevel error -i "$BASE" $INPUTS -filter_complex "$FC" -map "[v]" -r $FPS -c:v libx264 -preset medium -crf 14 -pix_fmt yuv420p "$OUT/video_patched.mp4"
-M=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OUT/video_patched.mp4")
+M=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OUT/video_patched.mp4" | tr -dc 0-9)
 [ "$M" = "$N" ] || { echo "frame count changed: $N → $M"; exit 1; }
 mv "$OUT/video_patched.mp4" "$BASE"
 # 3. mux the master again (unaltered: AAC 320 kb/s, no loudness change), as build.sh does
