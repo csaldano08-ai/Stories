@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character Design Lab</title>
+<style>
+@font-face{font-family:Barlow;src:url(../shared/fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Barlow;src:url(../shared/fonts/barlow-condensed-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:Inter;src:url(../shared/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+:root{--bg:#000;--fg:#eeeae2;--mute:#77746d;--line:#1d1d1f;--acc:#e4613f}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:600 13px/1.4 Inter,system-ui,sans-serif}
+button,select{font:inherit;color:var(--fg);background:none;border:1px solid var(--line);border-radius:3px;padding:6px 10px;cursor:pointer}
+button.on{border-color:var(--fg)}select{background:#0b0b0c}
+#app{display:grid;grid-template-columns:200px 1fr;height:100%}
+nav{border-right:1px solid var(--line);padding:22px 0;overflow:auto}
+nav h1{font:800 22px/1 Barlow,sans-serif;letter-spacing:.06em;margin:0 20px 26px}
+nav a{display:block;padding:12px 20px;color:var(--mute);text-decoration:none;cursor:pointer;border-left:2px solid transparent}
+nav a b{display:block;font:800 30px/1 Barlow,sans-serif;color:var(--fg);opacity:.35}nav a span{font:600 15px/1.2 Barlow,sans-serif;letter-spacing:.04em}
+nav a.on{border-left-color:var(--acc);color:var(--fg)}nav a.on b{opacity:1}
+main{display:grid;grid-template-rows:auto 1fr;min-width:0}
+header{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+header .t{font:800 20px/1 Barlow,sans-serif;letter-spacing:.05em;margin-right:auto}
+#stage{position:relative;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:18px}
+#stage img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain}
+#stage iframe{border:0;width:min(56vh,100%);height:calc(100vh - 160px);background:#111}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.col{display:flex;flex-direction:column;align-items:center}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}.cmp .col iframe{width:100%;height:calc(100vh - 210px)}.cmp img{width:100%}
+.info{max-width:760px;font-size:14px;line-height:1.6}.info h2{font:800 30px/1.1 Barlow,sans-serif;margin:0 0 6px}.info dt{color:var(--mute);margin-top:14px}.info dd{margin:2px 0 0}
+@media (max-width:760px){#app{grid-template-columns:1fr;grid-template-rows:auto 1fr}nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}nav h1{display:none}nav a{padding:6px 12px;border-left:0;border-bottom:2px solid transparent}nav a.on{border-bottom-color:var(--acc)}.cmp{grid-template-columns:1fr}}
+</style></head><body>
+<div id="app"><nav id="nav"><h1>CHARACTER<br>DESIGN LAB</h1></nav>
+<main><header id="tabs"></header><section id="stage"></section></main></div>
+<script>
+const C = {
+ A:{name:'Stylized Low Poly',style:'Low-poly Isometric Island',kind:'3D',tech:'three.js · flat shading, 6–10 segmenti · camera ortografica · nessun contorno, niente nero · bocca a morph target + mascella · scheletro IK condiviso'},
+ B:{name:'Memphis Cartoon 3D',style:'Memphis Diorama',kind:'3D',tech:'three.js · shader a 3 toni piatti + mezzatinta viola + pattern procedurali · contorno inchiostro #25214A · morph target bocca/mascella · scheletro IK condiviso'},
+ C:{name:'Animated Sitcom',style:'Sci-Fi Sitcom Toon',kind:'2.5D',tech:'Canvas2D vettoriale · scheletro 3D proiettato · linea 8 px costante con boil · ombre piene · bocca/palpebre/sopracciglia parametriche'},
+ D:{name:'Isometric Character Plus',style:'Isometric People Scene',kind:'3D',tech:'three.js · colore unlit a 3 toni dalla normale · ortografica · nessun contorno · volto aggiunto (deviazione dichiarata)'},
+ E:{name:'Comic Puppet 2.5D',style:'Comic History Cartoon',kind:'2.5D',tech:'Canvas2D · marionetta di carta: bordo cartoncino, ombra per parte, mezzatinta, perni dorati · scheletro 3D proiettato · disegnata in codice (generatore immagini assente)'},
+ F:{name:'Hybrid 3D Toon',style:'Ibrido: Low-poly · Memphis · Sitcom · Comic · Mid-century',kind:'3D',tech:'three.js · cel shading a 3 step · contorno 4 px costante (inverted hull) · morph target bocca ×7 + mascella/guance · palpebre e sopracciglia procedurali · scheletro IK condiviso'},
+};
+const EXPR=['auto','neutro','felice','innamorato','imbarazzato','preoccupato','arrabbiato','sorpreso','confuso','terrorizzato','determinato'];
+let cur='F', tab='scheda', cmp=['F','C'];
+const $=s=>document.querySelector(s), live=(c,cam='full')=>`../character_lab/index.html?c=${c}&mode=live&ss=1`;
+function nav(){ $('#nav').querySelectorAll('a').forEach(a=>a.remove()); for(const k in C){ const a=document.createElement('a'); a.className=k===cur?'on':''; a.innerHTML=`<b>${k}</b><span>${C[k].name}</span>`; a.onclick=()=>{cur=k; if(tab==='confronto')tab='scheda'; render();}; $('#nav').appendChild(a);} }
+function tabs(){ const T=['scheda','espressioni','primo piano','live','info','confronto']; $('#tabs').innerHTML=`<div class="t">${cur} — ${C[cur].name.toUpperCase()}</div>`+T.map(x=>`<button class="${x===tab?'on':''}" data-t="${x}">${x.toUpperCase()}</button>`).join(''); $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();}); }
+function liveBlock(c, id){ return `<div class="col"><iframe id="${id}" src="${live(c)}"></iframe><div class="ctl">
+  <select onchange="post('${id}',{expr:this.value})">${EXPR.map(e=>`<option>${e}</option>`).join('')}</select>
+  <button onclick="tog(this,'${id}','wire')">WIREFRAME</button><button onclick="tog(this,'${id}','rig')">RIG</button>
+  <button onclick="tog(this,'${id}','spin')">ROTAZIONE</button><button onclick="tog(this,'${id}','act',true)" class="on">RECITA</button>
+  <select onchange="post('${id}',{cam:this.value})"><option value="full">FIGURA</option><option value="face">VOLTO</option><option value="hands">MANI</option></select></div></div>`; }
+function post(id,m){ const f=document.getElementById(id); f&&f.contentWindow.postMessage(m,'*'); }
+function tog(b,id,k,def=false){ b.classList.toggle('on'); post(id,{[k]:b.classList.contains('on')}); }
+function render(){ nav(); tabs(); const s=$('#stage'), c=cur;
+  if(tab==='scheda') s.innerHTML=`<img src="../delivery/character_sheets/character_sheet_${c}.jpg" alt="">`;
+  if(tab==='espressioni') s.innerHTML=`<img src="../delivery/expression_sheets/expression_sheet_${c}.jpg" alt="">`;
+  if(tab==='primo piano') s.innerHTML=`<img src="../character_lab/renders/${c}/sheet_4.jpg" alt="">`;
+  if(tab==='live') s.innerHTML=liveBlock(c,'L1')+(C[c].kind==='3D'?'':'');
+  if(tab==='info') s.innerHTML=`<div class="info"><h2>${c} — ${C[c].name}</h2><dl><dt>Stile di riferimento</dt><dd>${C[c].style}</dd><dt>Tipo</dt><dd>${C[c].kind}</dd><dt>Tecnica</dt><dd>${C[c].tech}</dd>
+     <dt>Rig</dt><dd>Scheletro unico per tutti i concept: bacino, 2 segmenti di colonna, collo, testa; IK a due ossa per braccia e gambe (lunghezze costanti, limiti articolari, nessun allungamento); mani a 3 dita + pollice con presa; controlli facciali condivisi (sopracciglia, palpebre, sguardo, pupille, bocca a visemi, guance, effetti).</dd>
+     <dt>Report</dt><dd><a style="color:var(--fg)" href="../reports/CHARACTER_DESIGN_LAB_REPORT.md">CHARACTER_DESIGN_LAB_REPORT.md</a></dd></dl></div>`;
+  if(tab==='confronto'){ const sel=i=>`<select onchange="cmp[${i}]=this.value;render()">${Object.keys(C).map(k=>`<option ${k===cmp[i]?'selected':''}>${k}</option>`).join('')}</select>`;
+     s.innerHTML=`<div class="cmp">${[0,1].map(i=>`<div class="col"><div class="ctl">${sel(i)} <span style="color:var(--mute)">${C[cmp[i]].name}</span></div>${liveBlock(cmp[i],'K'+i).replace('<div class="col">','<div class="col" style="width:100%">')}<img style="margin-top:12px" src="../delivery/expression_sheets/expression_sheet_${cmp[i]}.jpg"></div>`).join('')}</div>`; }
+}
+render();
+</script></body></html>

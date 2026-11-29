@@ -1,0 +1,8 @@
+{
+ "A": {"dir": "concept_A_lowpoly", "title": "STYLIZED LOW POLY", "style": "Rif. Low-poly Isometric Island · three.js · flat shading, nessun contorno · camera ortografica", "palette": "#f1c4a0,#5b3a26,#e0874f,#a9cbe8,#4f7fb8,#93c96c,#fbf3e6"},
+ "B": {"dir": "concept_B_memphis", "title": "MEMPHIS CARTOON 3D", "style": "Rif. Memphis Diorama · three.js · 3 toni piatti + mezzatinta, pattern, contorno inchiostro #25214A", "palette": "#FFD234,#FF7EB3,#5CC8FF,#5EDFB0,#B9A0FF,#2F5BFF,#25214A"},
+ "C": {"dir": "concept_C_sitcom", "title": "ANIMATED SITCOM", "style": "Rif. Sci-Fi Sitcom Toon · Canvas2D vettoriale su scheletro 3D proiettato · linea 7 px con boil", "palette": "#e9b48a,#4b3424,#6f8f5a,#ff4f9a,#b8f03c,#f1e3c6,#1b1422"},
+ "D": {"dir": "concept_D_isometric", "title": "ISOMETRIC CHARACTER PLUS", "style": "Rif. Isometric People Scene · three.js unlit a 3 toni · ortografica, ruotabile · volto aggiunto (deviazione dichiarata)", "palette": "#D9A882,#2A2624,#7F98AE,#3E4450,#D0573A,#F1E8D8,#3D6B59"},
+ "E": {"dir": "concept_E_comic_puppet", "title": "COMIC PUPPET 2.5D", "style": "Rif. Comic History Cartoon · marionetta di carta articolata in Canvas2D · disegnata in codice (generatore immagini non disponibile)", "palette": "#f0c09a,#4a2f1e,#6E93D6,#C8463A,#D9B158,#F1E8D2,#2B2219"},
+ "F": {"dir": "concept_F_hybrid_toon", "title": "HYBRID 3D TOON", "style": "Variante nostra · three.js · cel shading 3 step, contorno 4 px costante, morph target bocca/mascella, IK condiviso", "palette": "#f2bf98,#4a3020,#3d9c95,#3b4766,#efe9dc,#e4613f,#2a1e2c"}
+}

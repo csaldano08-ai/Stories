@@ -1,0 +1,2 @@
+{"MATTEO": {"model": "mtl3", "ref": "../voice_refs/kref_im_nicola.wav", "lang": "it",
+  "params": {"temperature": 0.8, "exaggeration": 0.7, "cfg_weight": 0.4}}}

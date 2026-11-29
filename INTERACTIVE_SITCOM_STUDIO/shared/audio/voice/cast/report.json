@@ -1,0 +1,428 @@
+{
+ "M01": {
+  "character": "MATTEO",
+  "text": "Aspetta... tra quindici giorni?!",
+  "model": "mtl3",
+  "ref": "../voice_refs/kref_im_nicola.wav",
+  "params": {
+   "temperature": 0.8,
+   "exaggeration": 0.7,
+   "cfg_weight": 0.4
+  },
+  "chosen": 3,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/M01_s1.wav",
+    "gen_s": 19.0,
+    "rtf": 7.42,
+    "asr": "Aspetta, tra 15 giorni!",
+    "asr_logprob": -0.443,
+    "word_match": 0.75,
+    "sim": 0.896,
+    "pass": false,
+    "score": 3.246,
+    "words": [
+     [
+      " Aspetta,",
+      0.0,
+      0.78
+     ],
+     [
+      " tra",
+      0.96,
+      1.14
+     ],
+     [
+      " 15",
+      1.14,
+      1.5
+     ],
+     [
+      " giorni!",
+      1.5,
+      2.08
+     ]
+    ],
+    "dur": 2.56,
+    "peak_db": -3.437,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -17.015,
+    "pause_floor_db": -60.189,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.11,
+    "speech_t1": 2.02,
+    "tail_db": -105.052,
+    "truncated": false,
+    "f0_median": 89.95,
+    "f0_spread_st": 11.1
+   },
+   {
+    "seed": 2,
+    "file": "takes/M01_s2.wav",
+    "gen_s": 20.05,
+    "rtf": 9.11,
+    "asr": "Aspetta tra 15 giorni",
+    "asr_logprob": -0.288,
+    "word_match": 0.75,
+    "sim": 0.93,
+    "pass": false,
+    "score": 3.449,
+    "words": [
+     [
+      " Aspetta",
+      0.0,
+      0.64
+     ],
+     [
+      " tra",
+      0.64,
+      0.76
+     ],
+     [
+      " 15",
+      0.76,
+      1.08
+     ],
+     [
+      " giorni",
+      1.08,
+      1.68
+     ]
+    ],
+    "dur": 2.2,
+    "peak_db": -2.33,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -16.962,
+    "pause_floor_db": -76.037,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.08,
+    "speech_t1": 1.66,
+    "tail_db": -78.003,
+    "truncated": false,
+    "f0_median": 85.998,
+    "f0_spread_st": 7.583
+   },
+   {
+    "seed": 3,
+    "file": "takes/M01_s3.wav",
+    "gen_s": 20.31,
+    "rtf": 9.58,
+    "asr": "Aspetta tra 15 giorni",
+    "asr_logprob": -0.197,
+    "word_match": 0.75,
+    "sim": 0.925,
+    "pass": false,
+    "score": 3.579,
+    "words": [
+     [
+      " Aspetta",
+      0.0,
+      0.56
+     ],
+     [
+      " tra",
+      0.56,
+      0.7
+     ],
+     [
+      " 15",
+      0.7,
+      1.04
+     ],
+     [
+      " giorni",
+      1.04,
+      1.62
+     ]
+    ],
+    "dur": 2.12,
+    "peak_db": -1.42,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.33,
+    "pause_floor_db": -80.524,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.08,
+    "speech_t1": 1.61,
+    "tail_db": -81.139,
+    "truncated": false,
+    "f0_median": 91.836,
+    "f0_spread_st": 8.626
+   },
+   {
+    "seed": 4,
+    "file": "takes/M01_s4.wav",
+    "gen_s": 20.66,
+    "rtf": 8.9,
+    "asr": "Aspetta tra 15 giorni",
+    "asr_logprob": -0.254,
+    "word_match": 0.75,
+    "sim": 0.923,
+    "pass": false,
+    "score": 3.041,
+    "words": [
+     [
+      " Aspetta",
+      0.0,
+      0.68
+     ],
+     [
+      " tra",
+      0.68,
+      0.82
+     ],
+     [
+      " 15",
+      0.82,
+      1.16
+     ],
+     [
+      " giorni",
+      1.16,
+      1.84
+     ]
+    ],
+    "dur": 2.32,
+    "peak_db": -5.909,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -17.239,
+    "pause_floor_db": -55.256,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 1.75,
+    "tail_db": -70.479,
+    "truncated": false,
+    "f0_median": 83.547,
+    "f0_spread_st": 30.855
+   }
+  ]
+ },
+ "M02": {
+  "character": "MATTEO",
+  "text": "No, no, no... sono fregato.",
+  "model": "mtl3",
+  "ref": "../voice_refs/kref_im_nicola.wav",
+  "params": {
+   "temperature": 0.8,
+   "exaggeration": 0.7,
+   "cfg_weight": 0.4
+  },
+  "chosen": 4,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/M02_s1.wav",
+    "gen_s": 20.19,
+    "rtf": 9.35,
+    "asr": "No, no, no, sono fregato.",
+    "asr_logprob": -0.429,
+    "word_match": 1.0,
+    "sim": 0.859,
+    "pass": true,
+    "score": 13.025,
+    "words": [
+     [
+      " No,",
+      0.0,
+      0.26
+     ],
+     [
+      " no,",
+      0.36,
+      0.46
+     ],
+     [
+      " no,",
+      0.56,
+      0.68
+     ],
+     [
+      " sono",
+      0.74,
+      0.94
+     ],
+     [
+      " fregato.",
+      0.94,
+      1.52
+     ]
+    ],
+    "dur": 2.16,
+    "peak_db": -4.908,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.378,
+    "pause_floor_db": -72.383,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.09,
+    "speech_t1": 1.6,
+    "tail_db": -69.597,
+    "truncated": false,
+    "f0_median": 90.496,
+    "f0_spread_st": 7.019
+   },
+   {
+    "seed": 2,
+    "file": "takes/M02_s2.wav",
+    "gen_s": 18.37,
+    "rtf": 9.57,
+    "asr": "No, no, no, sono fregato.",
+    "asr_logprob": -0.464,
+    "word_match": 1.0,
+    "sim": 0.855,
+    "pass": true,
+    "score": 13.073,
+    "words": [
+     [
+      " No,",
+      0.0,
+      0.2
+     ],
+     [
+      " no,",
+      0.28,
+      0.32
+     ],
+     [
+      " no,",
+      0.34,
+      0.5
+     ],
+     [
+      " sono",
+      0.6,
+      0.74
+     ],
+     [
+      " fregato.",
+      0.74,
+      1.32
+     ]
+    ],
+    "dur": 1.92,
+    "peak_db": -4.788,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -16.546,
+    "pause_floor_db": -74.94,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 1.4,
+    "tail_db": -69.07,
+    "truncated": false,
+    "f0_median": 94.027,
+    "f0_spread_st": 7.789
+   },
+   {
+    "seed": 3,
+    "file": "takes/M02_s3.wav",
+    "gen_s": 21.45,
+    "rtf": 9.58,
+    "asr": "No, no, no, sono fregato.",
+    "asr_logprob": -0.331,
+    "word_match": 1.0,
+    "sim": 0.83,
+    "pass": true,
+    "score": 12.656,
+    "words": [
+     [
+      " No,",
+      0.0,
+      0.28
+     ],
+     [
+      " no,",
+      0.42,
+      0.48
+     ],
+     [
+      " no,",
+      0.58,
+      0.74
+     ],
+     [
+      " sono",
+      0.86,
+      1.04
+     ],
+     [
+      " fregato.",
+      1.04,
+      1.66
+     ]
+    ],
+    "dur": 2.24,
+    "peak_db": -3.887,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -16.481,
+    "pause_floor_db": -54.961,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.07,
+    "speech_t1": 1.72,
+    "tail_db": -52.664,
+    "truncated": false,
+    "f0_median": 87.366,
+    "f0_spread_st": 34.501
+   },
+   {
+    "seed": 4,
+    "file": "takes/M02_s4.wav",
+    "gen_s": 21.81,
+    "rtf": 10.1,
+    "asr": "No, no, no, sono fregato.",
+    "asr_logprob": -0.329,
+    "word_match": 1.0,
+    "sim": 0.853,
+    "pass": true,
+    "score": 13.231,
+    "words": [
+     [
+      " No,",
+      0.0,
+      0.24
+     ],
+     [
+      " no,",
+      0.44,
+      0.54
+     ],
+     [
+      " no,",
+      0.7,
+      0.8
+     ],
+     [
+      " sono",
+      0.84,
+      1.0
+     ],
+     [
+      " fregato.",
+      1.0,
+      1.6
+     ]
+    ],
+    "dur": 2.16,
+    "peak_db": -3.236,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -16.058,
+    "pause_floor_db": -67.018,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.06,
+    "speech_t1": 1.65,
+    "tail_db": -49.989,
+    "truncated": false,
+    "f0_median": 96.731,
+    "f0_spread_st": 10.524
+   }
+  ]
+ }
+}
