@@ -3,178 +3,178 @@
   "character": "NARRATORE",
   "text": "Questo \u00e8 Matteo. Ventidue anni, campione del mondo di stare seduto.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
    "cfg_weight": 0.45
   },
-  "chosen": 2,
+  "chosen": 1,
   "chosen_pass": false,
   "takes": [
    {
     "seed": 1,
     "file": "takes/P1_01_s1.wav",
-    "gen_s": 27.17,
-    "rtf": 5.52,
-    "asr": "Questo \u00e8 Matteo, 22 anni, campione del mondo di stare seduto.",
-    "asr_logprob": -0.271,
+    "gen_s": 26.1,
+    "rtf": 5.35,
+    "asr": "Questo \u00e8 Matteo, 22 anni, campione del mondo di Stare Seduto.",
+    "asr_logprob": -0.171,
     "word_match": 0.9,
-    "sim": 0.95,
+    "sim": 0.896,
     "pass": false,
-    "score": 3.156,
+    "score": 3.516,
     "words": [
      [
       " Questo",
       0.0,
-      0.32
+      0.44
      ],
      [
       " \u00e8",
-      0.32,
-      0.46
+      0.44,
+      0.68
      ],
      [
       " Matteo,",
-      0.46,
-      1.0
+      0.68,
+      1.2
      ],
      [
       " 22",
-      1.34,
-      1.76
+      1.6,
+      1.96
      ],
      [
       " anni,",
-      1.76,
-      2.28
+      1.96,
+      2.44
      ],
      [
       " campione",
-      2.4,
-      2.8
-     ],
-     [
-      " del",
-      2.8,
-      2.98
-     ],
-     [
-      " mondo",
-      2.98,
-      3.32
-     ],
-     [
-      " di",
-      3.32,
-      3.5
-     ],
-     [
-      " stare",
-      3.5,
-      3.76
-     ],
-     [
-      " seduto.",
-      3.76,
-      4.28
-     ]
-    ],
-    "dur": 4.92,
-    "peak_db": -1.218,
-    "clip_samples": 0,
-    "dc": -0.0,
-    "speech_db": -14.767,
-    "pause_floor_db": -55.772,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.08,
-    "speech_t1": 4.39,
-    "tail_db": -64.213,
-    "truncated": false,
-    "f0_median": 90.312,
-    "f0_spread_st": 9.676
-   },
-   {
-    "seed": 2,
-    "file": "takes/P1_01_s2.wav",
-    "gen_s": 37.43,
-    "rtf": 7.25,
-    "asr": "Questo \u00e8 Matteo, 22 anni campione del mondo di stare seduto.",
-    "asr_logprob": -0.244,
-    "word_match": 0.9,
-    "sim": 0.942,
-    "pass": false,
-    "score": 3.581,
-    "words": [
-     [
-      " Questo",
-      0.0,
-      0.38
-     ],
-     [
-      " \u00e8",
-      0.38,
-      0.62
-     ],
-     [
-      " Matteo,",
-      0.62,
-      1.18
-     ],
-     [
-      " 22",
-      1.56,
-      1.98
-     ],
-     [
-      " anni",
-      1.98,
-      2.46
-     ],
-     [
-      " campione",
-      2.46,
+      2.68,
       3.06
      ],
      [
       " del",
       3.06,
-      3.26
+      3.24
      ],
      [
       " mondo",
-      3.26,
-      3.58
+      3.24,
+      3.56
      ],
      [
       " di",
-      3.58,
-      3.8
+      3.56,
+      3.74
      ],
      [
-      " stare",
-      3.8,
+      " Stare",
+      3.74,
       4.02
      ],
      [
-      " seduto.",
+      " Seduto.",
       4.02,
-      4.52
+      4.44
      ]
     ],
-    "dur": 5.16,
-    "peak_db": -4.523,
+    "dur": 4.88,
+    "peak_db": -0.029,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -16.596,
-    "pause_floor_db": -79.62,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.08,
-    "speech_t1": 4.64,
-    "tail_db": -80.615,
+    "speech_db": -12.024,
+    "pause_floor_db": -81.144,
+    "pause_hf_ratio": 0.092,
+    "speech_t0": 0.1,
+    "speech_t1": 4.49,
+    "tail_db": -72.77,
     "truncated": false,
-    "f0_median": 92.803,
-    "f0_spread_st": 30.748
+    "f0_median": 128.82,
+    "f0_spread_st": 12.527
+   },
+   {
+    "seed": 2,
+    "file": "takes/P1_01_s2.wav",
+    "gen_s": 31.18,
+    "rtf": 6.34,
+    "asr": "Questo \u00e8 Matteo, 22 anni, campione del mondo di stare seduto.",
+    "asr_logprob": -0.207,
+    "word_match": 0.9,
+    "sim": 0.892,
+    "pass": false,
+    "score": 3.296,
+    "words": [
+     [
+      " Questo",
+      0.0,
+      0.4
+     ],
+     [
+      " \u00e8",
+      0.4,
+      0.6
+     ],
+     [
+      " Matteo,",
+      0.6,
+      1.14
+     ],
+     [
+      " 22",
+      1.64,
+      2.0
+     ],
+     [
+      " anni,",
+      2.0,
+      2.48
+     ],
+     [
+      " campione",
+      2.68,
+      3.02
+     ],
+     [
+      " del",
+      3.02,
+      3.22
+     ],
+     [
+      " mondo",
+      3.22,
+      3.48
+     ],
+     [
+      " di",
+      3.48,
+      3.66
+     ],
+     [
+      " stare",
+      3.66,
+      3.86
+     ],
+     [
+      " seduto.",
+      3.86,
+      4.34
+     ]
+    ],
+    "dur": 4.92,
+    "peak_db": -0.169,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -12.832,
+    "pause_floor_db": -81.223,
+    "pause_hf_ratio": 0.025,
+    "speech_t0": 0.09,
+    "speech_t1": 4.41,
+    "tail_db": -80.984,
+    "truncated": false,
+    "f0_median": 128.746,
+    "f0_spread_st": 6.625
    }
   ]
  },
@@ -182,218 +182,218 @@
   "character": "NARRATORE",
   "text": "Dorme poco, si lava ancora meno, e perde a qualsiasi gioco online da tre anni.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
    "cfg_weight": 0.45
   },
-  "chosen": 2,
-  "chosen_pass": true,
+  "chosen": 1,
+  "chosen_pass": false,
   "takes": [
    {
     "seed": 1,
     "file": "takes/P1_02_s1.wav",
-    "gen_s": 37.83,
-    "rtf": 6.26,
-    "asr": "Dorme poco, si lava ancora meno e perde a qualsiasi gioco online da tre anni",
-    "asr_logprob": -0.186,
-    "word_match": 1.0,
-    "sim": 0.905,
-    "pass": true,
-    "score": 13.179,
-    "words": [
-     [
-      " Dorme",
-      0.0,
-      0.48
-     ],
-     [
-      " poco,",
-      0.48,
-      0.74
-     ],
-     [
-      " si",
-      1.22,
-      1.34
-     ],
-     [
-      " lava",
-      1.34,
-      1.6
-     ],
-     [
-      " ancora",
-      1.6,
-      1.94
-     ],
-     [
-      " meno",
-      1.94,
-      2.32
-     ],
-     [
-      " e",
-      2.32,
-      2.78
-     ],
-     [
-      " perde",
-      2.78,
-      3.06
-     ],
-     [
-      " a",
-      3.06,
-      3.22
-     ],
-     [
-      " qualsiasi",
-      3.22,
-      3.7
-     ],
-     [
-      " gioco",
-      3.7,
-      3.98
-     ],
-     [
-      " online",
-      3.98,
-      4.42
-     ],
-     [
-      " da",
-      4.42,
-      4.8
-     ],
-     [
-      " tre",
-      4.8,
-      5.04
-     ],
-     [
-      " anni",
-      5.04,
-      5.36
-     ]
-    ],
-    "dur": 6.04,
-    "peak_db": -1.806,
-    "clip_samples": 0,
-    "dc": -0.0,
-    "speech_db": -14.473,
-    "pause_floor_db": -56.516,
-    "pause_hf_ratio": 0.0,
-    "speech_t0": 0.05,
-    "speech_t1": 5.45,
-    "tail_db": -63.957,
-    "truncated": false,
-    "f0_median": 98.574,
-    "f0_spread_st": 9.62
-   },
-   {
-    "seed": 2,
-    "file": "takes/P1_02_s2.wav",
-    "gen_s": 37.01,
-    "rtf": 6.34,
+    "gen_s": 32.73,
+    "rtf": 6.25,
     "asr": "dorme poco, si lava ancora meno e perde a qualsiasi gioco online da tre anni.",
-    "asr_logprob": -0.209,
+    "asr_logprob": -0.18,
     "word_match": 1.0,
-    "sim": 0.917,
-    "pass": true,
-    "score": 13.468,
+    "sim": 0.884,
+    "pass": false,
+    "score": 13.471,
     "words": [
      [
       " dorme",
       0.0,
-      0.54
+      0.46
      ],
      [
       " poco,",
-      0.54,
-      0.84
+      0.46,
+      0.72
      ],
      [
       " si",
-      1.28,
-      1.4
+      1.18,
+      1.3
      ],
      [
       " lava",
-      1.4,
-      1.62
+      1.3,
+      1.5
      ],
      [
       " ancora",
-      1.62,
-      1.92
+      1.5,
+      1.76
      ],
      [
       " meno",
-      1.92,
-      2.26
+      1.76,
+      2.06
      ],
      [
       " e",
-      2.26,
-      2.76
+      2.06,
+      2.52
      ],
      [
       " perde",
-      2.76,
-      3.06
+      2.52,
+      2.8
      ],
      [
       " a",
-      3.06,
-      3.2
+      2.8,
+      2.92
      ],
      [
       " qualsiasi",
-      3.2,
-      3.72
+      2.92,
+      3.38
      ],
      [
       " gioco",
-      3.72,
-      3.96
+      3.38,
+      3.62
      ],
      [
       " online",
-      3.96,
-      4.38
+      3.62,
+      4.0
      ],
      [
       " da",
-      4.38,
-      4.66
+      4.0,
+      4.16
      ],
      [
       " tre",
-      4.66,
-      4.94
+      4.16,
+      4.36
      ],
      [
       " anni.",
-      4.94,
-      5.22
+      4.36,
+      4.62
      ]
     ],
-    "dur": 5.84,
-    "peak_db": -0.698,
-    "clip_samples": 0,
+    "dur": 5.24,
+    "peak_db": 0.569,
+    "clip_samples": 9,
     "dc": -0.0,
-    "speech_db": -14.601,
-    "pause_floor_db": -59.25,
-    "pause_hf_ratio": 0.0,
+    "speech_db": -12.346,
+    "pause_floor_db": -80.668,
+    "pause_hf_ratio": 0.003,
     "speech_t0": 0.08,
-    "speech_t1": 5.3,
-    "tail_db": -105.062,
+    "speech_t1": 4.7,
+    "tail_db": -77.539,
     "truncated": false,
-    "f0_median": 97.889,
-    "f0_spread_st": 30.767
+    "f0_median": 128.409,
+    "f0_spread_st": 13.67
+   },
+   {
+    "seed": 2,
+    "file": "takes/P1_02_s2.wav",
+    "gen_s": 28.87,
+    "rtf": 5.92,
+    "asr": "dorme poco, si lava ancora meno e perde a qualsiasi gioco online da 3 anni.",
+    "asr_logprob": -0.159,
+    "word_match": 0.933,
+    "sim": 0.875,
+    "pass": false,
+    "score": 3.465,
+    "words": [
+     [
+      " dorme",
+      0.0,
+      0.32
+     ],
+     [
+      " poco,",
+      0.32,
+      0.52
+     ],
+     [
+      " si",
+      0.96,
+      1.1
+     ],
+     [
+      " lava",
+      1.1,
+      1.28
+     ],
+     [
+      " ancora",
+      1.28,
+      1.52
+     ],
+     [
+      " meno",
+      1.52,
+      1.8
+     ],
+     [
+      " e",
+      1.8,
+      2.2
+     ],
+     [
+      " perde",
+      2.2,
+      2.46
+     ],
+     [
+      " a",
+      2.46,
+      2.58
+     ],
+     [
+      " qualsiasi",
+      2.58,
+      3.02
+     ],
+     [
+      " gioco",
+      3.02,
+      3.28
+     ],
+     [
+      " online",
+      3.28,
+      3.64
+     ],
+     [
+      " da",
+      3.64,
+      3.82
+     ],
+     [
+      " 3",
+      3.82,
+      4.04
+     ],
+     [
+      " anni.",
+      4.04,
+      4.26
+     ]
+    ],
+    "dur": 4.88,
+    "peak_db": 0.123,
+    "clip_samples": 2,
+    "dc": -0.0,
+    "speech_db": -11.735,
+    "pause_floor_db": -81.097,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.02,
+    "speech_t1": 4.35,
+    "tail_db": -78.26,
+    "truncated": false,
+    "f0_median": 131.05,
+    "f0_spread_st": 23.763
    }
   ]
  },
@@ -401,7 +401,7 @@
   "character": "NARRATORE",
   "text": "Ma da un mese, nella sua vita, c'\u00e8 Sofia.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
@@ -413,14 +413,14 @@
    {
     "seed": 1,
     "file": "takes/P1_03_s1.wav",
-    "gen_s": 24.58,
-    "rtf": 7.68,
-    "asr": "ma da un mese nella sua vita c'\u00e8 Sofia.",
-    "asr_logprob": -0.263,
+    "gen_s": 22.12,
+    "rtf": 7.09,
+    "asr": "ma da un mese, nella sua vita, c'\u00e8 Sofia.",
+    "asr_logprob": -0.304,
     "word_match": 1.0,
-    "sim": 0.905,
+    "sim": 0.852,
     "pass": false,
-    "score": 13.452,
+    "score": 13.252,
     "words": [
      [
       " ma",
@@ -438,131 +438,131 @@
       0.46
      ],
      [
-      " mese",
+      " mese,",
       0.46,
       0.84
      ],
      [
       " nella",
-      0.84,
-      1.06
+      1.02,
+      1.2
      ],
      [
       " sua",
-      1.06,
-      1.3
+      1.2,
+      1.4
      ],
      [
-      " vita",
-      1.3,
-      1.64
+      " vita,",
+      1.4,
+      1.74
      ],
      [
       " c",
-      1.64,
+      2.0,
       2.06
      ],
      [
       "'\u00e8",
       2.06,
-      2.18
+      2.16
      ],
      [
       " Sofia.",
-      2.18,
-      2.46
+      2.16,
+      2.4
      ]
     ],
-    "dur": 3.2,
-    "peak_db": 0.958,
-    "clip_samples": 8,
-    "dc": 0.0,
-    "speech_db": -16.529,
-    "pause_floor_db": -101.15,
-    "pause_hf_ratio": 0.0,
-    "speech_t0": 0.09,
-    "speech_t1": 2.79,
-    "tail_db": -105.064,
+    "dur": 3.12,
+    "peak_db": 0.835,
+    "clip_samples": 3,
+    "dc": -0.0,
+    "speech_db": -13.903,
+    "pause_floor_db": -81.188,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.1,
+    "speech_t1": 2.59,
+    "tail_db": -82.613,
     "truncated": false,
-    "f0_median": 89.492,
-    "f0_spread_st": 11.753
+    "f0_median": 113.851,
+    "f0_spread_st": 11.693
    },
    {
     "seed": 2,
     "file": "takes/P1_03_s2.wav",
-    "gen_s": 25.87,
-    "rtf": 7.89,
-    "asr": "ma da un mese nella sua vita c'\u00e8 Sofia",
-    "asr_logprob": -0.214,
+    "gen_s": 24.06,
+    "rtf": 7.61,
+    "asr": "ma da un mese nella sua vita c'\u00e8 Sofia.",
+    "asr_logprob": -0.287,
     "word_match": 1.0,
-    "sim": 0.921,
+    "sim": 0.871,
     "pass": true,
-    "score": 13.548,
+    "score": 13.327,
     "words": [
      [
       " ma",
       0.0,
-      0.22
+      0.2
      ],
      [
       " da",
-      0.22,
-      0.36
+      0.2,
+      0.32
      ],
      [
       " un",
-      0.36,
-      0.5
+      0.32,
+      0.46
      ],
      [
       " mese",
-      0.5,
-      0.92
+      0.46,
+      0.86
      ],
      [
       " nella",
-      0.92,
-      1.26
+      0.86,
+      1.14
      ],
      [
       " sua",
-      1.26,
-      1.54
+      1.14,
+      1.4
      ],
      [
       " vita",
-      1.54,
-      1.88
+      1.4,
+      1.72
      ],
      [
       " c",
-      1.88,
-      2.14
+      1.72,
+      2.06
      ],
      [
       "'\u00e8",
-      2.14,
-      2.24
+      2.06,
+      2.16
      ],
      [
-      " Sofia",
-      2.24,
-      2.5
+      " Sofia.",
+      2.16,
+      2.44
      ]
     ],
-    "dur": 3.28,
-    "peak_db": -2.21,
+    "dur": 3.16,
+    "peak_db": -1.181,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -16.092,
-    "pause_floor_db": -76.002,
+    "speech_db": -13.337,
+    "pause_floor_db": -80.813,
     "pause_hf_ratio": 0.001,
     "speech_t0": 0.09,
-    "speech_t1": 2.73,
-    "tail_db": -62.949,
+    "speech_t1": 2.64,
+    "tail_db": -81.415,
     "truncated": false,
-    "f0_median": 93.778,
-    "f0_spread_st": 9.48
+    "f0_median": 116.07,
+    "f0_spread_st": 10.243
    }
   ]
  },
@@ -570,29 +570,126 @@
   "character": "NARRATORE",
   "text": "Si scrivono ogni sera. E Sofia gli chiede sempre la stessa cosa: una foto.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
    "cfg_weight": 0.45
   },
-  "chosen": 2,
+  "chosen": 1,
   "chosen_pass": true,
   "takes": [
    {
     "seed": 1,
     "file": "takes/P1_04_s1.wav",
-    "gen_s": 36.9,
-    "rtf": 6.54,
-    "asr": "Si scrivono ogni sera e Sofia gli chiede sempre la stessa cosa, una foto.",
-    "asr_logprob": -0.203,
+    "gen_s": 31.59,
+    "rtf": 6.22,
+    "asr": "si scrivono ogni sera e Sofia gli chiede sempre la stessa cosa, una foto.",
+    "asr_logprob": -0.182,
     "word_match": 1.0,
-    "sim": 0.921,
+    "sim": 0.901,
     "pass": true,
-    "score": 13.147,
+    "score": 13.521,
     "words": [
      [
-      " Si",
+      " si",
+      0.0,
+      0.2
+     ],
+     [
+      " scrivono",
+      0.2,
+      0.68
+     ],
+     [
+      " ogni",
+      0.68,
+      0.96
+     ],
+     [
+      " sera",
+      0.96,
+      1.3
+     ],
+     [
+      " e",
+      1.3,
+      1.9
+     ],
+     [
+      " Sofia",
+      1.9,
+      2.22
+     ],
+     [
+      " gli",
+      2.22,
+      2.46
+     ],
+     [
+      " chiede",
+      2.46,
+      2.78
+     ],
+     [
+      " sempre",
+      2.78,
+      3.04
+     ],
+     [
+      " la",
+      3.04,
+      3.22
+     ],
+     [
+      " stessa",
+      3.22,
+      3.54
+     ],
+     [
+      " cosa,",
+      3.54,
+      3.86
+     ],
+     [
+      " una",
+      4.1,
+      4.24
+     ],
+     [
+      " foto.",
+      4.24,
+      4.5
+     ]
+    ],
+    "dur": 5.08,
+    "peak_db": -0.881,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -13.427,
+    "pause_floor_db": -81.299,
+    "pause_hf_ratio": 0.178,
+    "speech_t0": 0.09,
+    "speech_t1": 4.61,
+    "tail_db": -77.068,
+    "truncated": false,
+    "f0_median": 128.394,
+    "f0_spread_st": 12.691
+   },
+   {
+    "seed": 2,
+    "file": "takes/P1_04_s2.wav",
+    "gen_s": 30.47,
+    "rtf": 5.73,
+    "asr": "si scrivono ogni sera e Sofia gli chiede sempre la stessa cosa, una foto.",
+    "asr_logprob": -0.157,
+    "word_match": 1.0,
+    "sim": 0.897,
+    "pass": false,
+    "score": 13.533,
+    "words": [
+     [
+      " si",
       0.0,
       0.2
      ],
@@ -604,174 +701,77 @@
      [
       " ogni",
       0.7,
-      0.98
+      0.94
      ],
      [
       " sera",
-      0.98,
-      1.38
+      0.94,
+      1.32
      ],
      [
       " e",
-      1.38,
-      2.12
+      1.32,
+      2.0
      ],
      [
       " Sofia",
-      2.12,
-      2.44
+      2.0,
+      2.32
      ],
      [
       " gli",
-      2.44,
-      2.74
+      2.32,
+      2.54
      ],
      [
       " chiede",
-      2.74,
-      3.1
+      2.54,
+      2.88
      ],
      [
       " sempre",
-      3.1,
-      3.32
+      2.88,
+      3.14
      ],
      [
       " la",
-      3.32,
-      3.56
+      3.14,
+      3.34
      ],
      [
       " stessa",
-      3.56,
-      3.88
-     ],
-     [
-      " cosa,",
-      3.88,
-      4.26
-     ],
-     [
-      " una",
-      4.46,
-      4.62
-     ],
-     [
-      " foto.",
-      4.62,
-      4.96
-     ]
-    ],
-    "dur": 5.64,
-    "peak_db": -1.989,
-    "clip_samples": 0,
-    "dc": -0.0,
-    "speech_db": -13.961,
-    "pause_floor_db": -55.878,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.09,
-    "speech_t1": 5.08,
-    "tail_db": -79.512,
-    "truncated": false,
-    "f0_median": 117.063,
-    "f0_spread_st": 31.989
-   },
-   {
-    "seed": 2,
-    "file": "takes/P1_04_s2.wav",
-    "gen_s": 38.8,
-    "rtf": 6.1,
-    "asr": "si scrivono ogni sera e Sofia gli chiede sempre la stessa cosa, una foto.",
-    "asr_logprob": -0.193,
-    "word_match": 1.0,
-    "sim": 0.918,
-    "pass": true,
-    "score": 13.56,
-    "words": [
-     [
-      " si",
-      0.0,
-      0.22
-     ],
-     [
-      " scrivono",
-      0.22,
-      0.76
-     ],
-     [
-      " ogni",
-      0.76,
-      1.14
-     ],
-     [
-      " sera",
-      1.14,
-      1.54
-     ],
-     [
-      " e",
-      1.54,
-      2.6
-     ],
-     [
-      " Sofia",
-      2.6,
-      2.96
-     ],
-     [
-      " gli",
-      2.96,
-      3.36
-     ],
-     [
-      " chiede",
-      3.36,
+      3.34,
       3.68
      ],
      [
-      " sempre",
+      " cosa,",
       3.68,
       3.98
      ],
      [
-      " la",
-      3.98,
-      4.22
-     ],
-     [
-      " stessa",
-      4.22,
-      4.54
-     ],
-     [
-      " cosa,",
-      4.54,
-      4.96
-     ],
-     [
       " una",
-      5.2,
-      5.36
+      4.26,
+      4.38
      ],
      [
       " foto.",
-      5.36,
-      5.7
+      4.38,
+      4.66
      ]
     ],
-    "dur": 6.36,
-    "peak_db": -2.574,
-    "clip_samples": 0,
+    "dur": 5.32,
+    "peak_db": 0.017,
+    "clip_samples": 1,
     "dc": -0.0,
-    "speech_db": -14.374,
-    "pause_floor_db": -68.537,
-    "pause_hf_ratio": 0.011,
-    "speech_t0": 0.1,
-    "speech_t1": 5.81,
-    "tail_db": -66.935,
+    "speech_db": -14.528,
+    "pause_floor_db": -81.197,
+    "pause_hf_ratio": 0.053,
+    "speech_t0": 0.08,
+    "speech_t1": 4.79,
+    "tail_db": -81.326,
     "truncated": false,
-    "f0_median": 105.022,
-    "f0_spread_st": 22.975
+    "f0_median": 116.396,
+    "f0_spread_st": 17.114
    }
   ]
  },
@@ -779,26 +779,26 @@
   "character": "NARRATORE",
   "text": "Il problema? Le foto che Matteo le manda sono di quattro anni fa.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
    "cfg_weight": 0.45
   },
-  "chosen": 1,
+  "chosen": 2,
   "chosen_pass": true,
   "takes": [
    {
     "seed": 1,
     "file": "takes/P1_05_s1.wav",
-    "gen_s": 34.27,
-    "rtf": 6.75,
+    "gen_s": 28.91,
+    "rtf": 6.51,
     "asr": "Il problema? Le foto che Matteo le manda sono di quattro anni fa.",
-    "asr_logprob": -0.201,
+    "asr_logprob": -0.278,
     "word_match": 1.0,
-    "sim": 0.909,
+    "sim": 0.853,
     "pass": true,
-    "score": 13.526,
+    "score": 13.258,
     "words": [
      [
       " Il",
@@ -808,169 +808,169 @@
      [
       " problema?",
       0.2,
-      0.6
+      0.56
      ],
      [
       " Le",
-      1.52,
-      1.74
+      1.08,
+      1.36
      ],
      [
       " foto",
-      1.74,
-      1.98
+      1.36,
+      1.6
      ],
      [
       " che",
-      1.98,
-      2.22
+      1.6,
+      1.78
      ],
      [
       " Matteo",
-      2.22,
-      2.72
+      1.78,
+      2.22
      ],
      [
       " le",
-      2.72,
-      2.82
+      2.22,
+      2.32
      ],
      [
       " manda",
-      2.82,
-      3.28
+      2.32,
+      2.7
      ],
      [
       " sono",
-      3.28,
-      3.5
+      2.7,
+      2.9
      ],
      [
       " di",
-      3.5,
-      3.68
+      2.9,
+      3.04
      ],
      [
       " quattro",
-      3.68,
-      4.04
+      3.04,
+      3.42
      ],
      [
       " anni",
-      4.04,
-      4.22
+      3.42,
+      3.6
      ],
      [
       " fa.",
-      4.22,
-      4.48
+      3.6,
+      3.84
      ]
     ],
-    "dur": 5.08,
-    "peak_db": -2.521,
+    "dur": 4.44,
+    "peak_db": -0.32,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -15.304,
-    "pause_floor_db": -84.298,
-    "pause_hf_ratio": 0.0,
-    "speech_t0": 0.08,
-    "speech_t1": 4.53,
-    "tail_db": -105.057,
+    "speech_db": -12.384,
+    "pause_floor_db": -81.238,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.1,
+    "speech_t1": 3.91,
+    "tail_db": -80.357,
     "truncated": false,
-    "f0_median": 100.015,
-    "f0_spread_st": 11.661
+    "f0_median": 117.623,
+    "f0_spread_st": 7.819
    },
    {
     "seed": 2,
     "file": "takes/P1_05_s2.wav",
-    "gen_s": 32.09,
-    "rtf": 6.69,
-    "asr": "Il problema? Le foto che Matteo le manda sono di quattro anni fa.",
-    "asr_logprob": -0.227,
+    "gen_s": 31.35,
+    "rtf": 6.03,
+    "asr": "il problema? Le foto che Matteo le manda sono di quattro anni fa.",
+    "asr_logprob": -0.203,
     "word_match": 1.0,
-    "sim": 0.919,
+    "sim": 0.854,
     "pass": true,
-    "score": 13.111,
+    "score": 13.359,
     "words": [
      [
-      " Il",
+      " il",
       0.0,
-      0.24
+      0.26
      ],
      [
       " problema?",
-      0.24,
-      0.66
+      0.26,
+      0.7
      ],
      [
       " Le",
       1.3,
-      1.46
+      1.64
      ],
      [
       " foto",
-      1.46,
-      1.72
-     ],
-     [
-      " che",
-      1.72,
+      1.64,
       1.94
      ],
      [
-      " Matteo",
+      " che",
       1.94,
-      2.42
+      2.16
+     ],
+     [
+      " Matteo",
+      2.16,
+      2.62
      ],
      [
       " le",
-      2.42,
-      2.56
+      2.62,
+      2.72
      ],
      [
       " manda",
-      2.56,
-      2.96
+      2.72,
+      3.18
      ],
      [
       " sono",
-      2.96,
-      3.16
+      3.18,
+      3.48
      ],
      [
       " di",
-      3.16,
-      3.34
+      3.48,
+      3.64
      ],
      [
       " quattro",
-      3.34,
-      3.74
+      3.64,
+      4.08
      ],
      [
       " anni",
-      3.74,
-      3.92
+      4.08,
+      4.3
      ],
      [
       " fa.",
-      3.92,
-      4.18
+      4.3,
+      4.58
      ]
     ],
-    "dur": 4.8,
-    "peak_db": -1.819,
+    "dur": 5.2,
+    "peak_db": -0.211,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -15.278,
-    "pause_floor_db": -57.388,
-    "pause_hf_ratio": 0.0,
+    "speech_db": -12.467,
+    "pause_floor_db": -81.293,
+    "pause_hf_ratio": 0.001,
     "speech_t0": 0.1,
-    "speech_t1": 4.24,
-    "tail_db": -105.055,
+    "speech_t1": 4.65,
+    "tail_db": -79.264,
     "truncated": false,
-    "f0_median": 92.421,
-    "f0_spread_st": 6.745
+    "f0_median": 123.601,
+    "f0_spread_st": 11.494
    }
   ]
  },
@@ -978,168 +978,168 @@
   "character": "NARRATORE",
   "text": "Diciamo che, da allora, sono cambiate un paio di cose.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
    "cfg_weight": 0.45
   },
-  "chosen": 1,
+  "chosen": 2,
   "chosen_pass": true,
   "takes": [
    {
     "seed": 1,
     "file": "takes/P1_06_s1.wav",
-    "gen_s": 29.62,
-    "rtf": 7.71,
-    "asr": "Diciamo che, da allora, sono cambiate un paio di cose.",
-    "asr_logprob": -0.218,
-    "word_match": 1.0,
-    "sim": 0.923,
-    "pass": true,
-    "score": 13.233,
+    "gen_s": 26.93,
+    "rtf": 7.09,
+    "asr": "diciamo che dall'ora sono cambiate un paio di cose.",
+    "asr_logprob": -0.266,
+    "word_match": 0.8,
+    "sim": 0.873,
+    "pass": false,
+    "score": 3.354,
     "words": [
      [
-      " Diciamo",
+      " diciamo",
       0.0,
-      0.46
+      0.48
      ],
      [
-      " che,",
-      0.46,
-      0.72
+      " che",
+      0.48,
+      0.7
      ],
      [
-      " da",
-      1.02,
-      1.1
+      " dall",
+      0.7,
+      1.08
      ],
      [
-      " allora,",
-      1.1,
-      1.46
+      "'ora",
+      1.08,
+      1.5
      ],
      [
       " sono",
-      1.76,
-      1.92
+      1.5,
+      1.94
      ],
      [
       " cambiate",
-      1.92,
+      1.94,
+      2.4
+     ],
+     [
+      " un",
+      2.4,
+      2.52
+     ],
+     [
+      " paio",
+      2.52,
+      2.78
+     ],
+     [
+      " di",
+      2.78,
+      2.88
+     ],
+     [
+      " cose.",
+      2.88,
+      3.18
+     ]
+    ],
+    "dur": 3.8,
+    "peak_db": 0.28,
+    "clip_samples": 1,
+    "dc": -0.0,
+    "speech_db": -13.032,
+    "pause_floor_db": -81.113,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.08,
+    "speech_t1": 3.3,
+    "tail_db": -76.462,
+    "truncated": false,
+    "f0_median": 122.379,
+    "f0_spread_st": 12.696
+   },
+   {
+    "seed": 2,
+    "file": "takes/P1_06_s2.wav",
+    "gen_s": 26.22,
+    "rtf": 6.97,
+    "asr": "diciamo che da allora sono cambiate un paio di cose.",
+    "asr_logprob": -0.27,
+    "word_match": 1.0,
+    "sim": 0.841,
+    "pass": true,
+    "score": 13.254,
+    "words": [
+     [
+      " diciamo",
+      0.0,
+      0.48
+     ],
+     [
+      " che",
+      0.48,
+      0.7
+     ],
+     [
+      " da",
+      0.7,
+      1.06
+     ],
+     [
+      " allora",
+      1.06,
+      1.44
+     ],
+     [
+      " sono",
+      1.44,
+      1.88
+     ],
+     [
+      " cambiate",
+      1.88,
       2.36
      ],
      [
       " un",
       2.36,
-      2.48
+      2.46
      ],
      [
       " paio",
-      2.48,
-      2.74
+      2.46,
+      2.7
      ],
      [
       " di",
-      2.74,
-      2.86
+      2.7,
+      2.8
      ],
      [
       " cose.",
-      2.86,
-      3.18
+      2.8,
+      3.08
      ]
     ],
-    "dur": 3.84,
-    "peak_db": -3.264,
+    "dur": 3.76,
+    "peak_db": -0.364,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -14.323,
-    "pause_floor_db": -56.832,
+    "speech_db": -12.483,
+    "pause_floor_db": -81.07,
     "pause_hf_ratio": 0.001,
-    "speech_t0": 0.07,
-    "speech_t1": 3.32,
-    "tail_db": -66.764,
+    "speech_t0": 0.08,
+    "speech_t1": 3.21,
+    "tail_db": -68.086,
     "truncated": false,
-    "f0_median": 106.234,
-    "f0_spread_st": 14.546
-   },
-   {
-    "seed": 2,
-    "file": "takes/P1_06_s2.wav",
-    "gen_s": 29.9,
-    "rtf": 8.31,
-    "asr": "Diciamo che da allora sono cambiato un paio di cose.",
-    "asr_logprob": -0.284,
-    "word_match": 0.9,
-    "sim": 0.924,
-    "pass": false,
-    "score": 3.488,
-    "words": [
-     [
-      " Diciamo",
-      0.0,
-      0.46
-     ],
-     [
-      " che",
-      0.46,
-      0.64
-     ],
-     [
-      " da",
-      0.64,
-      0.94
-     ],
-     [
-      " allora",
-      0.94,
-      1.38
-     ],
-     [
-      " sono",
-      1.38,
-      1.72
-     ],
-     [
-      " cambiato",
-      1.72,
-      2.16
-     ],
-     [
-      " un",
-      2.16,
-      2.28
-     ],
-     [
-      " paio",
-      2.28,
-      2.56
-     ],
-     [
-      " di",
-      2.56,
-      2.68
-     ],
-     [
-      " cose.",
-      2.68,
-      2.98
-     ]
-    ],
-    "dur": 3.6,
-    "peak_db": -1.799,
-    "clip_samples": 0,
-    "dc": -0.0,
-    "speech_db": -15.675,
-    "pause_floor_db": -105.003,
-    "pause_hf_ratio": 0.0,
-    "speech_t0": 0.09,
-    "speech_t1": 3.08,
-    "tail_db": -105.056,
-    "truncated": false,
-    "f0_median": 96.863,
-    "f0_spread_st": 13.863
+    "f0_median": 128.999,
+    "f0_spread_st": 14.903
    }
   ]
  },
@@ -1147,31 +1147,31 @@
   "character": "NARRATORE",
   "text": "Poi, stasera, arriva questo messaggio.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
    "cfg_weight": 0.45
   },
-  "chosen": 1,
+  "chosen": 2,
   "chosen_pass": true,
   "takes": [
    {
     "seed": 1,
     "file": "takes/P1_07_s1.wav",
-    "gen_s": 24.53,
-    "rtf": 7.96,
+    "gen_s": 22.23,
+    "rtf": 7.72,
     "asr": "Poi, stasera, arriva questo messaggio.",
-    "asr_logprob": -0.266,
+    "asr_logprob": -0.339,
     "word_match": 1.0,
-    "sim": 0.881,
-    "pass": true,
-    "score": 13.377,
+    "sim": 0.865,
+    "pass": false,
+    "score": 13.254,
     "words": [
      [
       " Poi,",
       0.0,
-      0.36
+      0.32
      ],
      [
       " stasera,",
@@ -1181,84 +1181,84 @@
      [
       " arriva",
       1.24,
-      1.62
+      1.54
      ],
      [
       " questo",
-      1.62,
-      1.84
+      1.54,
+      1.74
      ],
      [
       " messaggio.",
-      1.84,
-      2.46
+      1.74,
+      2.3
      ]
     ],
-    "dur": 3.08,
-    "peak_db": -4.55,
-    "clip_samples": 0,
-    "dc": 0.0,
-    "speech_db": -16.99,
-    "pause_floor_db": -82.137,
-    "pause_hf_ratio": 0.002,
-    "speech_t0": 0.08,
-    "speech_t1": 2.57,
-    "tail_db": -57.211,
+    "dur": 2.88,
+    "peak_db": 0.057,
+    "clip_samples": 1,
+    "dc": -0.0,
+    "speech_db": -13.203,
+    "pause_floor_db": -80.982,
+    "pause_hf_ratio": 0.053,
+    "speech_t0": 0.1,
+    "speech_t1": 2.37,
+    "tail_db": -81.681,
     "truncated": false,
-    "f0_median": 96.37,
-    "f0_spread_st": 20.273
+    "f0_median": 128.55,
+    "f0_spread_st": 10.844
    },
    {
     "seed": 2,
     "file": "takes/P1_07_s2.wav",
-    "gen_s": 24.38,
-    "rtf": 8.02,
-    "asr": "Poi stasera arriva questo messaggio.",
-    "asr_logprob": -0.319,
+    "gen_s": 23.88,
+    "rtf": 7.75,
+    "asr": "Poi, stasera, arriva questo messaggio.",
+    "asr_logprob": -0.314,
     "word_match": 1.0,
-    "sim": 0.89,
+    "sim": 0.859,
     "pass": true,
-    "score": 13.35,
+    "score": 13.264,
     "words": [
      [
-      " Poi",
+      " Poi,",
       0.0,
-      0.34
+      0.4
      ],
      [
-      " stasera",
-      0.34,
-      0.92
+      " stasera,",
+      0.58,
+      1.22
      ],
      [
       " arriva",
-      0.92,
-      1.44
+      1.4,
+      1.76
      ],
      [
       " questo",
-      1.44,
-      1.7
+      1.76,
+      1.96
      ],
      [
       " messaggio.",
-      1.7,
-      2.38
+      1.96,
+      2.5
      ]
     ],
-    "dur": 3.04,
-    "peak_db": -1.282,
+    "dur": 3.08,
+    "peak_db": -0.322,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -16.089,
-    "pause_floor_db": -68.345,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.09,
-    "speech_t1": 2.48,
-    "tail_db": -63.638,
+    "speech_db": -14.477,
+    "pause_floor_db": -81.004,
+    "pause_hf_ratio": 0.102,
+    "speech_t0": 0.1,
+    "speech_t1": 2.58,
+    "tail_db": -75.817,
     "truncated": false,
-    "f0_median": 92.256,
-    "f0_spread_st": 31.288
+    "f0_median": 117.72,
+    "f0_spread_st": 16.254
    }
   ]
  },
@@ -1266,103 +1266,103 @@
   "character": "NARRATORE",
   "text": "Quindici giorni. Quindici giorni per diventare il ragazzo delle foto.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
    "cfg_weight": 0.45
   },
-  "chosen": 1,
+  "chosen": 2,
   "chosen_pass": false,
   "takes": [
    {
     "seed": 1,
     "file": "takes/P1_08_s1.wav",
-    "gen_s": 30.39,
-    "rtf": 6.85,
-    "asr": "15 giorni 15 giorni per diventare un ragazzo delle foto",
-    "asr_logprob": -0.183,
-    "word_match": 0.7,
-    "sim": 0.91,
+    "gen_s": 29.48,
+    "rtf": 6.25,
+    "asr": "15 giorni 15 giorni per diventare il ragazzo delle foto",
+    "asr_logprob": -0.247,
+    "word_match": 0.8,
+    "sim": 0.878,
     "pass": false,
-    "score": 3.546,
+    "score": 3.388,
     "words": [
      [
       " 15",
       0.0,
-      0.42
+      0.44
      ],
      [
       " giorni",
-      0.42,
-      1.16
+      0.44,
+      1.42
      ],
      [
       " 15",
-      1.16,
-      1.52
+      1.42,
+      1.84
      ],
      [
       " giorni",
-      1.52,
-      2.3
+      1.84,
+      2.54
      ],
      [
       " per",
-      2.3,
-      2.36
+      2.54,
+      2.68
      ],
      [
       " diventare",
-      2.36,
-      2.92
+      2.68,
+      3.16
      ],
      [
-      " un",
-      2.92,
-      3.02
+      " il",
+      3.16,
+      3.28
      ],
      [
       " ragazzo",
-      3.02,
-      3.48
+      3.28,
+      3.7
      ],
      [
       " delle",
-      3.48,
-      3.64
+      3.7,
+      3.84
      ],
      [
       " foto",
-      3.64,
-      3.94
+      3.84,
+      4.1
      ]
     ],
-    "dur": 4.44,
-    "peak_db": -5.065,
-    "clip_samples": 0,
+    "dur": 4.72,
+    "peak_db": 0.407,
+    "clip_samples": 10,
     "dc": -0.0,
-    "speech_db": -14.87,
-    "pause_floor_db": -92.955,
-    "pause_hf_ratio": 0.005,
+    "speech_db": -12.679,
+    "pause_floor_db": -81.304,
+    "pause_hf_ratio": 0.001,
     "speech_t0": 0.08,
-    "speech_t1": 4.1,
-    "tail_db": -91.256,
+    "speech_t1": 4.23,
+    "tail_db": -81.186,
     "truncated": false,
-    "f0_median": 95.869,
-    "f0_spread_st": 11.41
+    "f0_median": 134.772,
+    "f0_spread_st": 9.703
    },
    {
     "seed": 2,
     "file": "takes/P1_08_s2.wav",
-    "gen_s": 33.07,
-    "rtf": 7.73,
-    "asr": "15 giorni, 15 giorni per diventare il ragazzo delle foto",
-    "asr_logprob": -0.227,
-    "word_match": 0.8,
-    "sim": 0.92,
+    "gen_s": 30.17,
+    "rtf": 7.05,
+    "asr": "15 giorni. 15 giorni per diventare il vagazzo delle foto.",
+    "asr_logprob": -0.271,
+    "word_match": 0.7,
+    "sim": 0.9,
     "pass": false,
-    "score": 3.532,
+    "score": 3.429,
     "words": [
      [
       " 15",
@@ -1370,64 +1370,64 @@
       0.38
      ],
      [
-      " giorni,",
+      " giorni.",
       0.38,
-      1.0
+      1.18
      ],
      [
       " 15",
-      1.04,
-      1.34
+      1.18,
+      1.58
      ],
      [
       " giorni",
-      1.34,
-      1.88
+      1.58,
+      2.1
      ],
      [
       " per",
-      1.88,
-      1.98
+      2.1,
+      2.18
      ],
      [
       " diventare",
-      1.98,
-      2.52
+      2.18,
+      2.72
      ],
      [
       " il",
-      2.52,
-      2.64
+      2.72,
+      2.82
      ],
      [
-      " ragazzo",
-      2.64,
-      3.12
+      " vagazzo",
+      2.82,
+      3.22
      ],
      [
       " delle",
-      3.12,
-      3.28
+      3.22,
+      3.36
      ],
      [
-      " foto",
-      3.28,
-      3.58
+      " foto.",
+      3.36,
+      3.62
      ]
     ],
     "dur": 4.28,
-    "peak_db": -3.715,
+    "peak_db": -0.402,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -14.851,
-    "pause_floor_db": -104.45,
-    "pause_hf_ratio": 0.003,
-    "speech_t0": 0.06,
-    "speech_t1": 3.74,
-    "tail_db": -58.611,
+    "speech_db": -12.135,
+    "pause_floor_db": -81.251,
+    "pause_hf_ratio": 0.037,
+    "speech_t0": 0.11,
+    "speech_t1": 3.73,
+    "tail_db": -75.462,
     "truncated": false,
-    "f0_median": 96.222,
-    "f0_spread_st": 14.314
+    "f0_median": 130.267,
+    "f0_spread_st": 9.987
    }
   ]
  },
@@ -1435,7 +1435,7 @@
   "character": "NARRATORE",
   "text": "Giorno uno. Matteo decide di guardare in faccia la realt\u00e0.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
@@ -1447,156 +1447,156 @@
    {
     "seed": 1,
     "file": "takes/P2_01_s1.wav",
-    "gen_s": 30.93,
-    "rtf": 7.51,
+    "gen_s": 37.46,
+    "rtf": 7.94,
     "asr": "Giorno 1 Matteo decide di guardare in faccia la realt\u00e0.",
-    "asr_logprob": -0.328,
+    "asr_logprob": -0.29,
     "word_match": 0.9,
-    "sim": 0.924,
+    "sim": 0.882,
     "pass": false,
-    "score": 3.443,
+    "score": 3.357,
     "words": [
      [
       " Giorno",
       0.0,
-      0.52
+      0.5
      ],
      [
       " 1",
-      0.52,
-      0.76
+      0.5,
+      0.82
      ],
      [
       " Matteo",
-      0.76,
-      1.9
+      0.82,
+      2.14
      ],
      [
       " decide",
-      1.9,
-      2.16
+      2.14,
+      2.38
      ],
      [
       " di",
-      2.16,
-      2.36
+      2.38,
+      2.64
      ],
      [
       " guardare",
-      2.36,
-      2.74
+      2.64,
+      3.12
      ],
      [
       " in",
-      2.74,
-      2.86
+      3.12,
+      3.26
      ],
      [
       " faccia",
-      2.86,
-      3.14
+      3.26,
+      3.6
      ],
      [
       " la",
-      3.14,
-      3.24
+      3.6,
+      3.72
      ],
      [
       " realt\u00e0.",
-      3.24,
-      3.5
+      3.72,
+      4.04
      ]
     ],
-    "dur": 4.12,
-    "peak_db": -3.798,
-    "clip_samples": 0,
+    "dur": 4.72,
+    "peak_db": 0.066,
+    "clip_samples": 2,
     "dc": -0.0,
-    "speech_db": -15.185,
-    "pause_floor_db": -79.434,
-    "pause_hf_ratio": 0.009,
+    "speech_db": -12.486,
+    "pause_floor_db": -81.16,
+    "pause_hf_ratio": 0.167,
     "speech_t0": 0.07,
-    "speech_t1": 3.71,
-    "tail_db": -81.368,
+    "speech_t1": 4.2,
+    "tail_db": -81.361,
     "truncated": false,
-    "f0_median": 90.948,
-    "f0_spread_st": 10.825
+    "f0_median": 126.799,
+    "f0_spread_st": 8.876
    },
    {
     "seed": 2,
     "file": "takes/P2_01_s2.wav",
-    "gen_s": 31.07,
-    "rtf": 6.07,
-    "asr": "Giorno 1 Matteo decide di guardare in faccia la realt\u00e0.",
-    "asr_logprob": -0.336,
-    "word_match": 0.9,
-    "sim": 0.9,
+    "gen_s": 27.38,
+    "rtf": 6.01,
+    "asr": "Giorno 1. Matteo decide di guardare in faccia la resta.",
+    "asr_logprob": -0.313,
+    "word_match": 0.8,
+    "sim": 0.889,
     "pass": false,
-    "score": 3.363,
+    "score": 3.304,
     "words": [
      [
       " Giorno",
       0.0,
-      0.52
+      0.54
      ],
      [
-      " 1",
-      0.52,
-      0.88
+      " 1.",
+      0.54,
+      0.84
      ],
      [
       " Matteo",
-      0.88,
-      2.46
+      1.46,
+      2.1
      ],
      [
       " decide",
-      2.46,
-      2.72
+      2.1,
+      2.34
      ],
      [
       " di",
-      2.72,
-      3.02
+      2.34,
+      2.58
      ],
      [
       " guardare",
-      3.02,
-      3.48
+      2.58,
+      3.06
      ],
      [
       " in",
-      3.48,
-      3.62
+      3.06,
+      3.18
      ],
      [
       " faccia",
-      3.62,
-      3.94
+      3.18,
+      3.52
      ],
      [
       " la",
-      3.94,
-      4.06
+      3.52,
+      3.62
      ],
      [
-      " realt\u00e0.",
-      4.06,
-      4.38
+      " resta.",
+      3.62,
+      4.02
      ]
     ],
-    "dur": 5.12,
-    "peak_db": -4.666,
+    "dur": 4.56,
+    "peak_db": -0.138,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -16.1,
-    "pause_floor_db": -84.139,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.08,
-    "speech_t1": 4.54,
-    "tail_db": -73.39,
+    "speech_db": -12.026,
+    "pause_floor_db": -105.012,
+    "pause_hf_ratio": 0.017,
+    "speech_t0": 0.09,
+    "speech_t1": 4.04,
+    "tail_db": -79.162,
     "truncated": false,
-    "f0_median": 91.976,
-    "f0_spread_st": 9.474
+    "f0_median": 121.771,
+    "f0_spread_st": 7.597
    }
   ]
  },
@@ -1604,7 +1604,7 @@
   "character": "NARRATORE",
   "text": "Prova a tirare in dentro la pancia.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
@@ -1616,116 +1616,116 @@
    {
     "seed": 1,
     "file": "takes/P2_02_s1.wav",
-    "gen_s": 23.3,
-    "rtf": 8.32,
-    "asr": "Prova a tirare indentro la pancia.",
-    "asr_logprob": -0.185,
+    "gen_s": 38.45,
+    "rtf": 16.57,
+    "asr": "prova a tirare indentro la pancia.",
+    "asr_logprob": -0.249,
     "word_match": 0.714,
-    "sim": 0.907,
+    "sim": 0.855,
     "pass": false,
-    "score": 3.535,
+    "score": 3.316,
     "words": [
      [
-      " Prova",
+      " prova",
       0.0,
-      0.48
+      0.3
      ],
      [
       " a",
-      0.48,
-      0.68
+      0.3,
+      0.44
      ],
      [
       " tirare",
-      0.68,
-      1.08
+      0.44,
+      0.78
      ],
      [
       " indentro",
-      1.08,
-      1.62
+      0.78,
+      1.24
      ],
      [
       " la",
-      1.62,
-      1.74
+      1.24,
+      1.36
      ],
      [
       " pancia.",
-      1.74,
-      2.2
+      1.36,
+      1.74
      ]
     ],
-    "dur": 2.8,
-    "peak_db": -3.204,
+    "dur": 2.32,
+    "peak_db": -0.3,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -14.442,
-    "pause_floor_db": -78.502,
-    "pause_hf_ratio": 0.0,
-    "speech_t0": 0.07,
-    "speech_t1": 2.27,
-    "tail_db": -105.058,
+    "speech_db": -12.674,
+    "pause_floor_db": -81.283,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.09,
+    "speech_t1": 1.8,
+    "tail_db": -81.938,
     "truncated": false,
-    "f0_median": 99.734,
-    "f0_spread_st": 34.422
+    "f0_median": 127.439,
+    "f0_spread_st": 28.403
    },
    {
     "seed": 2,
     "file": "takes/P2_02_s2.wav",
-    "gen_s": 21.6,
-    "rtf": 8.31,
-    "asr": "Prova a tirare indentro la pancia.",
-    "asr_logprob": -0.262,
+    "gen_s": 43.66,
+    "rtf": 19.15,
+    "asr": "prova a tirare indintro la pancia.",
+    "asr_logprob": -0.336,
     "word_match": 0.714,
-    "sim": 0.883,
+    "sim": 0.833,
     "pass": false,
-    "score": 3.388,
+    "score": 2.663,
     "words": [
      [
-      " Prova",
+      " prova",
       0.0,
-      0.42
+      0.36
      ],
      [
       " a",
-      0.42,
-      0.62
+      0.36,
+      0.56
      ],
      [
       " tirare",
-      0.62,
-      0.96
+      0.56,
+      0.84
      ],
      [
-      " indentro",
-      0.96,
-      1.48
+      " indintro",
+      0.84,
+      1.32
      ],
      [
       " la",
-      1.48,
-      1.6
+      1.32,
+      1.44
      ],
      [
       " pancia.",
-      1.6,
-      2.02
+      1.44,
+      1.82
      ]
     ],
-    "dur": 2.6,
-    "peak_db": -3.61,
+    "dur": 2.28,
+    "peak_db": -0.805,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -14.435,
-    "pause_floor_db": -80.242,
+    "speech_db": -13.19,
+    "pause_floor_db": -81.385,
     "pause_hf_ratio": 0.0,
-    "speech_t0": 0.08,
-    "speech_t1": 2.06,
-    "tail_db": -82.933,
+    "speech_t0": 0.1,
+    "speech_t1": 1.88,
+    "tail_db": -81.578,
     "truncated": false,
-    "f0_median": 98.086,
-    "f0_spread_st": 29.307
+    "f0_median": 120.377,
+    "f0_spread_st": 4.0
    }
   ]
  },
@@ -1733,123 +1733,118 @@
   "character": "NARRATORE",
   "text": "La realt\u00e0, per\u00f2, non collabora.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
    "cfg_weight": 0.45
   },
-  "chosen": 2,
+  "chosen": 1,
   "chosen_pass": true,
   "takes": [
    {
     "seed": 1,
     "file": "takes/P2_03_s1.wav",
-    "gen_s": 22.24,
-    "rtf": 9.11,
-    "asr": "l'area sta per\u00f2 non collabora.",
-    "asr_logprob": -0.322,
-    "word_match": 0.6,
-    "sim": 0.832,
-    "pass": false,
-    "score": 2.493,
+    "gen_s": 44.69,
+    "rtf": 18.02,
+    "asr": "La realt\u00e0 per\u00f2 non collabora.",
+    "asr_logprob": -0.312,
+    "word_match": 1.0,
+    "sim": 0.823,
+    "pass": true,
+    "score": 13.158,
     "words": [
      [
-      " l",
+      " La",
       0.0,
-      0.2
+      0.22
      ],
      [
-      "'area",
-      0.2,
-      0.36
-     ],
-     [
-      " sta",
-      0.36,
-      0.58
+      " realt\u00e0",
+      0.22,
+      0.6
      ],
      [
       " per\u00f2",
-      0.58,
+      0.6,
       0.88
      ],
      [
       " non",
       0.88,
-      1.24
+      1.3
      ],
      [
       " collabora.",
-      1.24,
-      1.92
+      1.3,
+      1.98
      ]
     ],
-    "dur": 2.44,
-    "peak_db": -5.358,
+    "dur": 2.48,
+    "peak_db": -0.822,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -16.289,
-    "pause_floor_db": -55.561,
-    "pause_hf_ratio": 0.0,
-    "speech_t0": 0.08,
-    "speech_t1": 1.91,
-    "tail_db": -55.873,
+    "speech_db": -13.588,
+    "pause_floor_db": -81.066,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.1,
+    "speech_t1": 1.95,
+    "tail_db": -73.852,
     "truncated": false,
-    "f0_median": 81.608,
-    "f0_spread_st": 6.095
+    "f0_median": 118.219,
+    "f0_spread_st": 30.122
    },
    {
     "seed": 2,
     "file": "takes/P2_03_s2.wav",
-    "gen_s": 25.28,
-    "rtf": 9.57,
+    "gen_s": 77.96,
+    "rtf": 30.45,
     "asr": "La realt\u00e0 per\u00f2 non collabora.",
-    "asr_logprob": -0.464,
+    "asr_logprob": -0.422,
     "word_match": 1.0,
-    "sim": 0.895,
-    "pass": true,
-    "score": 13.221,
+    "sim": 0.802,
+    "pass": false,
+    "score": 12.985,
     "words": [
      [
       " La",
       0.0,
-      0.26
+      0.22
      ],
      [
       " realt\u00e0",
-      0.26,
-      0.7
+      0.22,
+      0.56
      ],
      [
       " per\u00f2",
-      0.7,
-      1.0
+      0.56,
+      0.88
      ],
      [
       " non",
-      1.0,
-      1.42
+      0.88,
+      1.36
      ],
      [
       " collabora.",
-      1.42,
-      2.12
+      1.36,
+      2.04
      ]
     ],
-    "dur": 2.64,
-    "peak_db": -3.7,
-    "clip_samples": 0,
+    "dur": 2.56,
+    "peak_db": 0.234,
+    "clip_samples": 2,
     "dc": -0.0,
-    "speech_db": -15.294,
-    "pause_floor_db": -61.433,
+    "speech_db": -13.121,
+    "pause_floor_db": -81.058,
     "pause_hf_ratio": 0.0,
-    "speech_t0": 0.07,
-    "speech_t1": 2.1,
-    "tail_db": -60.641,
+    "speech_t0": 0.09,
+    "speech_t1": 2.02,
+    "tail_db": -70.795,
     "truncated": false,
-    "f0_median": 89.398,
-    "f0_spread_st": 31.869
+    "f0_median": 114.95,
+    "f0_spread_st": 8.813
    }
   ]
  },
@@ -1857,7 +1852,7 @@
   "character": "NARRATORE",
   "text": "Controllo olfattivo: la felpa \u00e8 al quarto giorno consecutivo.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
@@ -1869,146 +1864,146 @@
    {
     "seed": 1,
     "file": "takes/P2_04_s1.wav",
-    "gen_s": 29.57,
-    "rtf": 6.66,
+    "gen_s": 80.97,
+    "rtf": 20.04,
     "asr": "controllo olfattivo. La felpa \u00e8 al quarto giorno consecutivo.",
-    "asr_logprob": -0.259,
+    "asr_logprob": -0.301,
     "word_match": 1.0,
-    "sim": 0.89,
+    "sim": 0.829,
     "pass": true,
-    "score": 13.273,
+    "score": 13.185,
     "words": [
      [
       " controllo",
       0.0,
-      0.54
+      0.52
      ],
      [
       " olfattivo.",
-      0.54,
-      1.26
+      0.52,
+      1.1
      ],
      [
       " La",
-      1.56,
-      1.74
+      1.46,
+      1.64
      ],
      [
       " felpa",
-      1.74,
-      2.1
+      1.64,
+      1.96
      ],
      [
       " \u00e8",
-      2.1,
-      2.18
+      1.96,
+      2.04
      ],
      [
       " al",
-      2.18,
-      2.3
+      2.04,
+      2.12
      ],
      [
       " quarto",
-      2.3,
-      2.52
+      2.12,
+      2.34
      ],
      [
       " giorno",
-      2.52,
-      2.88
+      2.34,
+      2.66
      ],
      [
       " consecutivo.",
-      2.88,
-      3.84
+      2.66,
+      3.46
      ]
     ],
-    "dur": 4.44,
-    "peak_db": -2.592,
+    "dur": 4.04,
+    "peak_db": -0.343,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -13.692,
-    "pause_floor_db": -58.608,
-    "pause_hf_ratio": 0.002,
-    "speech_t0": 0.08,
-    "speech_t1": 3.9,
-    "tail_db": -105.054,
+    "speech_db": -12.724,
+    "pause_floor_db": -81.142,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.09,
+    "speech_t1": 3.51,
+    "tail_db": -69.102,
     "truncated": false,
-    "f0_median": 104.947,
-    "f0_spread_st": 10.457
+    "f0_median": 131.312,
+    "f0_spread_st": 26.142
    },
    {
     "seed": 2,
     "file": "takes/P2_04_s2.wav",
-    "gen_s": 32.85,
-    "rtf": 7.02,
-    "asr": "Controllo olfattivo. La felpa \u00e8 al quarto giorno consecutivo.",
-    "asr_logprob": -0.283,
+    "gen_s": 85.7,
+    "rtf": 17.28,
+    "asr": "controllo olfattivo. La felpa \u00e8 al quarto giorno consecutivo.",
+    "asr_logprob": -0.247,
     "word_match": 1.0,
-    "sim": 0.915,
+    "sim": 0.866,
     "pass": true,
-    "score": 13.463,
+    "score": 13.291,
     "words": [
      [
-      " Controllo",
+      " controllo",
       0.0,
-      0.58
+      0.66
      ],
      [
       " olfattivo.",
-      0.58,
-      1.3
+      0.66,
+      1.34
      ],
      [
       " La",
-      1.78,
-      2.0
+      1.88,
+      2.04
      ],
      [
       " felpa",
-      2.0,
-      2.4
+      2.04,
+      2.52
      ],
      [
       " \u00e8",
-      2.4,
-      2.5
+      2.52,
+      2.74
      ],
      [
       " al",
-      2.5,
-      2.6
+      2.74,
+      2.86
      ],
      [
       " quarto",
-      2.6,
-      2.84
+      2.86,
+      3.14
      ],
      [
       " giorno",
-      2.84,
-      3.18
+      3.14,
+      3.54
      ],
      [
       " consecutivo.",
-      3.18,
-      4.08
+      3.54,
+      4.4
      ]
     ],
-    "dur": 4.68,
-    "peak_db": -2.664,
+    "dur": 4.96,
+    "peak_db": -0.607,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -14.776,
-    "pause_floor_db": -67.738,
-    "pause_hf_ratio": 0.082,
-    "speech_t0": 0.09,
-    "speech_t1": 4.11,
-    "tail_db": -74.923,
+    "speech_db": -13.017,
+    "pause_floor_db": -81.225,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.1,
+    "speech_t1": 4.44,
+    "tail_db": -78.994,
     "truncated": false,
-    "f0_median": 99.278,
-    "f0_spread_st": 30.978
+    "f0_median": 112.986,
+    "f0_spread_st": 7.523
    }
   ]
  },
@@ -2016,7 +2011,196 @@
   "character": "NARRATORE",
   "text": "Prova a toccarsi la punta dei piedi. Ci arriva. Alle ginocchia. Quasi.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
+  "params": {
+   "temperature": 0.7,
+   "exaggeration": 0.55,
+   "cfg_weight": 0.45
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/P2_05_s1.wav",
+    "gen_s": 96.74,
+    "rtf": 19.82,
+    "asr": "Prova a toccarsi la punta dei piedi, ci arriva alle ginocchia quasi.",
+    "asr_logprob": -0.287,
+    "word_match": 1.0,
+    "sim": 0.873,
+    "pass": false,
+    "score": 13.332,
+    "words": [
+     [
+      " Prova",
+      0.0,
+      0.38
+     ],
+     [
+      " a",
+      0.38,
+      0.5
+     ],
+     [
+      " toccarsi",
+      0.5,
+      0.96
+     ],
+     [
+      " la",
+      0.96,
+      1.1
+     ],
+     [
+      " punta",
+      1.1,
+      1.4
+     ],
+     [
+      " dei",
+      1.4,
+      1.54
+     ],
+     [
+      " piedi,",
+      1.54,
+      2.26
+     ],
+     [
+      " ci",
+      2.26,
+      2.52
+     ],
+     [
+      " arriva",
+      2.52,
+      2.92
+     ],
+     [
+      " alle",
+      2.92,
+      3.38
+     ],
+     [
+      " ginocchia",
+      3.38,
+      3.96
+     ],
+     [
+      " quasi.",
+      3.96,
+      4.24
+     ]
+    ],
+    "dur": 4.88,
+    "peak_db": 0.053,
+    "clip_samples": 2,
+    "dc": -0.0,
+    "speech_db": -12.414,
+    "pause_floor_db": -81.01,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.1,
+    "speech_t1": 4.42,
+    "tail_db": -78.424,
+    "truncated": false,
+    "f0_median": 125.936,
+    "f0_spread_st": 10.012
+   },
+   {
+    "seed": 2,
+    "file": "takes/P2_05_s2.wav",
+    "gen_s": 89.58,
+    "rtf": 18.06,
+    "asr": "Prova a toccarsi la punta dei piedi, ci alliva, alle ginocchia, quasi.",
+    "asr_logprob": -0.234,
+    "word_match": 0.917,
+    "sim": 0.867,
+    "pass": false,
+    "score": 3.366,
+    "words": [
+     [
+      " Prova",
+      0.0,
+      0.4
+     ],
+     [
+      " a",
+      0.4,
+      0.54
+     ],
+     [
+      " toccarsi",
+      0.54,
+      1.04
+     ],
+     [
+      " la",
+      1.04,
+      1.2
+     ],
+     [
+      " punta",
+      1.2,
+      1.54
+     ],
+     [
+      " dei",
+      1.54,
+      1.66
+     ],
+     [
+      " piedi,",
+      1.66,
+      2.3
+     ],
+     [
+      " ci",
+      2.3,
+      2.62
+     ],
+     [
+      " alliva,",
+      2.62,
+      3.04
+     ],
+     [
+      " alle",
+      3.28,
+      3.42
+     ],
+     [
+      " ginocchia,",
+      3.42,
+      4.0
+     ],
+     [
+      " quasi.",
+      4.18,
+      4.46
+     ]
+    ],
+    "dur": 4.96,
+    "peak_db": 0.232,
+    "clip_samples": 8,
+    "dc": -0.0,
+    "speech_db": -12.785,
+    "pause_floor_db": -80.744,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.1,
+    "speech_t1": 4.61,
+    "tail_db": -80.841,
+    "truncated": false,
+    "f0_median": 129.613,
+    "f0_spread_st": 24.291
+   }
+  ]
+ },
+ "P2_06": {
+  "character": "NARRATORE",
+  "text": "Il piano, quindi, c'\u00e8. Manca solo tutto il resto.",
+  "model": "mtl3",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
@@ -2027,204 +2211,15 @@
   "takes": [
    {
     "seed": 1,
-    "file": "takes/P2_05_s1.wav",
-    "gen_s": 33.08,
-    "rtf": 6.46,
-    "asr": "Prova a toccarsi la punta dei piedi, ci arriva alle ginocchia quasi.",
-    "asr_logprob": -0.23,
-    "word_match": 1.0,
-    "sim": 0.929,
-    "pass": true,
-    "score": 13.556,
-    "words": [
-     [
-      " Prova",
-      0.0,
-      0.42
-     ],
-     [
-      " a",
-      0.42,
-      0.6
-     ],
-     [
-      " toccarsi",
-      0.6,
-      1.12
-     ],
-     [
-      " la",
-      1.12,
-      1.28
-     ],
-     [
-      " punta",
-      1.28,
-      1.6
-     ],
-     [
-      " dei",
-      1.6,
-      1.76
-     ],
-     [
-      " piedi,",
-      1.76,
-      2.24
-     ],
-     [
-      " ci",
-      2.4,
-      2.56
-     ],
-     [
-      " arriva",
-      2.56,
-      3.04
-     ],
-     [
-      " alle",
-      3.04,
-      3.46
-     ],
-     [
-      " ginocchia",
-      3.46,
-      4.06
-     ],
-     [
-      " quasi.",
-      4.06,
-      4.42
-     ]
-    ],
-    "dur": 5.12,
-    "peak_db": -1.628,
-    "clip_samples": 0,
-    "dc": -0.0,
-    "speech_db": -14.745,
-    "pause_floor_db": -78.055,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.08,
-    "speech_t1": 4.59,
-    "tail_db": -105.062,
-    "truncated": false,
-    "f0_median": 101.653,
-    "f0_spread_st": 10.244
-   },
-   {
-    "seed": 2,
-    "file": "takes/P2_05_s2.wav",
-    "gen_s": 35.21,
-    "rtf": 6.82,
-    "asr": "Prova a toccarsi la punta dei piedi, ci arriva alle ginocchia, quasi.",
-    "asr_logprob": -0.251,
-    "word_match": 1.0,
-    "sim": 0.927,
-    "pass": true,
-    "score": 13.53,
-    "words": [
-     [
-      " Prova",
-      0.0,
-      0.4
-     ],
-     [
-      " a",
-      0.4,
-      0.5
-     ],
-     [
-      " toccarsi",
-      0.5,
-      0.94
-     ],
-     [
-      " la",
-      0.94,
-      1.08
-     ],
-     [
-      " punta",
-      1.08,
-      1.44
-     ],
-     [
-      " dei",
-      1.44,
-      1.58
-     ],
-     [
-      " piedi,",
-      1.58,
-      2.3
-     ],
-     [
-      " ci",
-      2.3,
-      2.56
-     ],
-     [
-      " arriva",
-      2.56,
-      3.04
-     ],
-     [
-      " alle",
-      3.04,
-      3.42
-     ],
-     [
-      " ginocchia,",
-      3.42,
-      4.02
-     ],
-     [
-      " quasi.",
-      4.18,
-      4.46
-     ]
-    ],
-    "dur": 5.16,
-    "peak_db": -2.626,
-    "clip_samples": 0,
-    "dc": -0.0,
-    "speech_db": -14.493,
-    "pause_floor_db": -79.612,
-    "pause_hf_ratio": 0.0,
-    "speech_t0": 0.08,
-    "speech_t1": 4.59,
-    "tail_db": -80.075,
-    "truncated": false,
-    "f0_median": 107.518,
-    "f0_spread_st": 10.009
-   }
-  ]
- },
- "P2_06": {
-  "character": "NARRATORE",
-  "text": "Il piano, quindi, c'\u00e8. Manca solo tutto il resto.",
-  "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
-  "params": {
-   "temperature": 0.7,
-   "exaggeration": 0.55,
-   "cfg_weight": 0.45
-  },
-  "chosen": 2,
-  "chosen_pass": true,
-  "takes": [
-   {
-    "seed": 1,
     "file": "takes/P2_06_s1.wav",
-    "gen_s": 33.57,
-    "rtf": 8.39,
-    "asr": "Il piano, quindi, c'\u00e8. Manca solo tutto il resto.",
-    "asr_logprob": -0.29,
+    "gen_s": 77.63,
+    "rtf": 22.57,
+    "asr": "Il piano, quindi, c'\u00e8, manca solo tutto il resto.",
+    "asr_logprob": -0.275,
     "word_match": 1.0,
-    "sim": 0.882,
+    "sim": 0.879,
     "pass": true,
-    "score": 13.166,
+    "score": 13.362,
     "words": [
      [
       " Il",
@@ -2234,41 +2229,118 @@
      [
       " piano,",
       0.2,
-      0.52
+      0.48
      ],
      [
       " quindi,",
-      0.64,
-      0.84
+      0.62,
+      0.78
+     ],
+     [
+      " c",
+      1.04,
+      1.1
+     ],
+     [
+      "'\u00e8,",
+      1.1,
+      1.22
+     ],
+     [
+      " manca",
+      1.62,
+      1.88
+     ],
+     [
+      " solo",
+      1.88,
+      2.1
+     ],
+     [
+      " tutto",
+      2.1,
+      2.32
+     ],
+     [
+      " il",
+      2.32,
+      2.46
+     ],
+     [
+      " resto.",
+      2.46,
+      2.68
+     ]
+    ],
+    "dur": 3.44,
+    "peak_db": -0.57,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -13.096,
+    "pause_floor_db": -81.226,
+    "pause_hf_ratio": 0.055,
+    "speech_t0": 0.1,
+    "speech_t1": 2.91,
+    "tail_db": -80.879,
+    "truncated": false,
+    "f0_median": 133.79,
+    "f0_spread_st": 27.183
+   },
+   {
+    "seed": 2,
+    "file": "takes/P2_06_s2.wav",
+    "gen_s": 83.4,
+    "rtf": 21.28,
+    "asr": "Il piano, quindi, c'\u00e8. Manca solo tutto il resto.",
+    "asr_logprob": -0.31,
+    "word_match": 1.0,
+    "sim": 0.878,
+    "pass": true,
+    "score": 13.325,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.26
+     ],
+     [
+      " piano,",
+      0.26,
+      0.64
+     ],
+     [
+      " quindi,",
+      0.8,
+      1.0
      ],
      [
       " c",
       1.26,
-      1.34
+      1.36
      ],
      [
       "'\u00e8.",
-      1.34,
-      1.48
+      1.36,
+      1.5
      ],
      [
       " Manca",
-      1.86,
-      2.26
+      1.8,
+      2.3
      ],
      [
       " solo",
-      2.26,
-      2.48
+      2.3,
+      2.56
      ],
      [
       " tutto",
-      2.48,
-      2.74
+      2.56,
+      2.76
      ],
      [
       " il",
-      2.74,
+      2.76,
       2.98
      ],
      [
@@ -2277,96 +2349,19 @@
       3.26
      ]
     ],
-    "dur": 4.0,
-    "peak_db": -3.962,
-    "clip_samples": 0,
-    "dc": -0.0,
-    "speech_db": -15.896,
-    "pause_floor_db": -58.1,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.08,
-    "speech_t1": 3.43,
-    "tail_db": -71.599,
-    "truncated": false,
-    "f0_median": 98.58,
-    "f0_spread_st": 32.351
-   },
-   {
-    "seed": 2,
-    "file": "takes/P2_06_s2.wav",
-    "gen_s": 31.32,
-    "rtf": 7.99,
-    "asr": "Il piano, quindi, c'\u00e8, manca solo tutto il resto.",
-    "asr_logprob": -0.181,
-    "word_match": 1.0,
-    "sim": 0.894,
-    "pass": true,
-    "score": 13.5,
-    "words": [
-     [
-      " Il",
-      0.0,
-      0.24
-     ],
-     [
-      " piano,",
-      0.24,
-      0.56
-     ],
-     [
-      " quindi,",
-      0.58,
-      0.84
-     ],
-     [
-      " c",
-      1.2,
-      1.26
-     ],
-     [
-      "'\u00e8,",
-      1.26,
-      1.4
-     ],
-     [
-      " manca",
-      1.78,
-      2.18
-     ],
-     [
-      " solo",
-      2.18,
-      2.42
-     ],
-     [
-      " tutto",
-      2.42,
-      2.68
-     ],
-     [
-      " il",
-      2.68,
-      2.94
-     ],
-     [
-      " resto.",
-      2.94,
-      3.2
-     ]
-    ],
     "dur": 3.92,
-    "peak_db": -4.016,
+    "peak_db": -0.351,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -15.117,
-    "pause_floor_db": -94.057,
-    "pause_hf_ratio": 0.001,
+    "speech_db": -13.618,
+    "pause_floor_db": -81.183,
+    "pause_hf_ratio": 0.008,
     "speech_t0": 0.1,
-    "speech_t1": 3.36,
-    "tail_db": -83.417,
+    "speech_t1": 3.39,
+    "tail_db": -81.762,
     "truncated": false,
-    "f0_median": 102.699,
-    "f0_spread_st": 32.359
+    "f0_median": 129.171,
+    "f0_spread_st": 27.104
    }
   ]
  },
@@ -2374,128 +2369,128 @@
   "character": "NARRATORE",
   "text": "E poi, Sofia scrive di nuovo.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
    "cfg_weight": 0.45
   },
-  "chosen": 2,
+  "chosen": 1,
   "chosen_pass": true,
   "takes": [
    {
     "seed": 1,
     "file": "takes/P2_07_s1.wav",
-    "gen_s": 22.48,
-    "rtf": 8.52,
-    "asr": "e poi Sofia scrive di nuovo.",
-    "asr_logprob": -0.598,
+    "gen_s": 53.95,
+    "rtf": 20.44,
+    "asr": "E poi, Sofia scrive di nuovo.",
+    "asr_logprob": -0.382,
     "word_match": 1.0,
-    "sim": 0.879,
+    "sim": 0.902,
     "pass": true,
-    "score": 13.04,
+    "score": 13.325,
     "words": [
      [
-      " e",
+      " E",
       0.0,
-      0.2
+      0.22
      ],
      [
-      " poi",
-      0.2,
+      " poi,",
+      0.22,
       0.48
      ],
      [
       " Sofia",
-      0.48,
-      1.06
+      0.8,
+      1.22
      ],
      [
       " scrive",
-      1.06,
-      1.56
+      1.22,
+      1.66
      ],
      [
       " di",
-      1.56,
-      1.68
+      1.66,
+      1.78
      ],
      [
       " nuovo.",
-      1.68,
-      1.88
+      1.78,
+      1.98
      ]
     ],
     "dur": 2.64,
-    "peak_db": -2.47,
+    "peak_db": -1.283,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -15.892,
-    "pause_floor_db": -79.342,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.07,
-    "speech_t1": 2.1,
-    "tail_db": -75.198,
+    "speech_db": -13.698,
+    "pause_floor_db": -81.334,
+    "pause_hf_ratio": 0.035,
+    "speech_t0": 0.1,
+    "speech_t1": 2.14,
+    "tail_db": -80.339,
     "truncated": false,
-    "f0_median": 101.827,
-    "f0_spread_st": 9.348
+    "f0_median": 119.96,
+    "f0_spread_st": 18.801
    },
    {
     "seed": 2,
     "file": "takes/P2_07_s2.wav",
-    "gen_s": 24.07,
-    "rtf": 9.12,
-    "asr": "e poi Sofia scrive di nuovo.",
-    "asr_logprob": -0.413,
-    "word_match": 1.0,
-    "sim": 0.868,
-    "pass": true,
-    "score": 13.19,
+    "gen_s": 64.68,
+    "rtf": 24.5,
+    "asr": "e poi, Sophia scrive di nuovo.",
+    "asr_logprob": -0.461,
+    "word_match": 0.833,
+    "sim": 0.903,
+    "pass": false,
+    "score": 3.248,
     "words": [
      [
       " e",
       0.0,
-      0.2
+      0.24
      ],
      [
-      " poi",
-      0.2,
-      0.42
+      " poi,",
+      0.24,
+      0.5
      ],
      [
-      " Sofia",
-      0.42,
-      0.9
+      " Sophia",
+      0.78,
+      1.22
      ],
      [
       " scrive",
-      0.9,
-      1.52
+      1.22,
+      1.74
      ],
      [
       " di",
-      1.52,
-      1.64
+      1.74,
+      1.86
      ],
      [
       " nuovo.",
-      1.64,
-      1.86
+      1.86,
+      2.08
      ]
     ],
     "dur": 2.64,
-    "peak_db": -2.574,
-    "clip_samples": 0,
-    "dc": 0.0,
-    "speech_db": -19.104,
-    "pause_floor_db": -100.131,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.09,
-    "speech_t1": 2.1,
-    "tail_db": -77.824,
+    "peak_db": 0.065,
+    "clip_samples": 1,
+    "dc": -0.0,
+    "speech_db": -14.323,
+    "pause_floor_db": -81.075,
+    "pause_hf_ratio": 0.005,
+    "speech_t0": 0.11,
+    "speech_t1": 2.27,
+    "tail_db": -77.244,
     "truncated": false,
-    "f0_median": 77.142,
-    "f0_spread_st": 32.826
+    "f0_median": 126.337,
+    "f0_spread_st": 15.161
    }
   ]
  },
@@ -2503,7 +2498,7 @@
   "character": "NARRATORE",
   "text": "Videochiamata. Stasera. Con la telecamera accesa.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
@@ -2515,121 +2510,116 @@
    {
     "seed": 1,
     "file": "takes/P3_01_s1.wav",
-    "gen_s": 31.92,
-    "rtf": 7.9,
-    "asr": "Videochiamata stasera con la telecamera accesa.",
-    "asr_logprob": -0.356,
+    "gen_s": 76.17,
+    "rtf": 21.4,
+    "asr": "videochiamata, stasera, con la telecamera accesa.",
+    "asr_logprob": -0.346,
     "word_match": 1.0,
-    "sim": 0.904,
+    "sim": 0.872,
     "pass": true,
-    "score": 13.356,
+    "score": 13.269,
     "words": [
      [
-      " Videochiamata",
+      " videochiamata,",
       0.0,
-      0.98
+      0.94
      ],
      [
-      " stasera",
-      0.98,
-      1.66
+      " stasera,",
+      1.18,
+      1.78
      ],
      [
       " con",
-      1.66,
-      1.9
+      1.98,
+      2.12
      ],
      [
       " la",
-      1.9,
-      2.1
+      2.12,
+      2.26
      ],
      [
       " telecamera",
-      2.1,
-      2.7
+      2.26,
+      2.68
      ],
      [
       " accesa.",
-      2.7,
-      3.48
+      2.68,
+      3.22
      ]
     ],
-    "dur": 4.04,
-    "peak_db": -4.933,
+    "dur": 3.56,
+    "peak_db": -0.043,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -16.335,
-    "pause_floor_db": -71.104,
-    "pause_hf_ratio": 0.002,
-    "speech_t0": 0.09,
-    "speech_t1": 3.48,
-    "tail_db": -82.678,
+    "speech_db": -12.791,
+    "pause_floor_db": -80.944,
+    "pause_hf_ratio": 0.02,
+    "speech_t0": 0.08,
+    "speech_t1": 3.21,
+    "tail_db": -75.664,
     "truncated": false,
-    "f0_median": 90.614,
-    "f0_spread_st": 14.81
+    "f0_median": 131.783,
+    "f0_spread_st": 33.349
    },
    {
     "seed": 2,
     "file": "takes/P3_01_s2.wav",
-    "gen_s": 32.46,
-    "rtf": 7.44,
-    "asr": "video chiamata stasera con la telecamera accesa",
-    "asr_logprob": -0.37,
-    "word_match": 0.667,
-    "sim": 0.908,
+    "gen_s": 84.48,
+    "rtf": 20.91,
+    "asr": "videochiamata, stasera, con la telecamera accesa.",
+    "asr_logprob": -0.314,
+    "word_match": 1.0,
+    "sim": 0.86,
     "pass": false,
-    "score": 3.354,
+    "score": 13.266,
     "words": [
      [
-      " video",
+      " videochiamata,",
       0.0,
-      0.4
+      0.94
      ],
      [
-      " chiamata",
-      0.4,
-      1.1
-     ],
-     [
-      " stasera",
-      1.86,
-      2.32
+      " stasera,",
+      1.28,
+      1.9
      ],
      [
       " con",
-      2.32,
-      2.68
+      2.22,
+      2.36
      ],
      [
       " la",
-      2.68,
-      2.84
+      2.36,
+      2.48
      ],
      [
       " telecamera",
-      2.84,
-      3.3
+      2.48,
+      2.94
      ],
      [
-      " accesa",
-      3.3,
-      3.88
+      " accesa.",
+      2.94,
+      3.48
      ]
     ],
-    "dur": 4.36,
-    "peak_db": -4.665,
-    "clip_samples": 0,
+    "dur": 4.04,
+    "peak_db": 0.187,
+    "clip_samples": 4,
     "dc": -0.0,
-    "speech_db": -17.861,
-    "pause_floor_db": -98.911,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.08,
-    "speech_t1": 3.82,
-    "tail_db": -105.055,
+    "speech_db": -12.525,
+    "pause_floor_db": -81.084,
+    "pause_hf_ratio": 0.014,
+    "speech_t0": 0.09,
+    "speech_t1": 3.48,
+    "tail_db": -80.617,
     "truncated": false,
-    "f0_median": 85.937,
-    "f0_spread_st": 33.373
+    "f0_median": 136.96,
+    "f0_spread_st": 16.541
    }
   ]
  },
@@ -2637,7 +2627,7 @@
   "character": "NARRATORE",
   "text": "Matteo ha tre possibilit\u00e0, e non gliene piace nessuna.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
@@ -2649,14 +2639,86 @@
    {
     "seed": 1,
     "file": "takes/P3_02_s1.wav",
-    "gen_s": 30.91,
-    "rtf": 7.15,
-    "asr": "Matteo ha tre possibilit\u00e0 e non gli ne piace nessuna.",
-    "asr_logprob": -0.23,
-    "word_match": 0.778,
-    "sim": 0.929,
+    "gen_s": 75.09,
+    "rtf": 22.89,
+    "asr": "Matteo ha tre possibilit\u00e0 e non gliene piacere nessuna.",
+    "asr_logprob": -0.252,
+    "word_match": 0.889,
+    "sim": 0.835,
     "pass": false,
-    "score": 3.557,
+    "score": 3.253,
+    "words": [
+     [
+      " Matteo",
+      0.0,
+      0.48
+     ],
+     [
+      " ha",
+      0.48,
+      0.58
+     ],
+     [
+      " tre",
+      0.58,
+      0.74
+     ],
+     [
+      " possibilit\u00e0",
+      0.74,
+      1.46
+     ],
+     [
+      " e",
+      1.46,
+      1.7
+     ],
+     [
+      " non",
+      1.7,
+      1.78
+     ],
+     [
+      " gliene",
+      1.78,
+      1.96
+     ],
+     [
+      " piacere",
+      1.96,
+      2.3
+     ],
+     [
+      " nessuna.",
+      2.3,
+      2.74
+     ]
+    ],
+    "dur": 3.28,
+    "peak_db": -0.871,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -12.62,
+    "pause_floor_db": -80.589,
+    "pause_hf_ratio": 0.008,
+    "speech_t0": 0.01,
+    "speech_t1": 2.8,
+    "tail_db": -82.533,
+    "truncated": false,
+    "f0_median": 127.081,
+    "f0_spread_st": 24.954
+   },
+   {
+    "seed": 2,
+    "file": "takes/P3_02_s2.wav",
+    "gen_s": 85.51,
+    "rtf": 20.96,
+    "asr": "Matteo ha tre possibilit\u00e0 e non gliene piace nessuna.",
+    "asr_logprob": -0.283,
+    "word_match": 1.0,
+    "sim": 0.862,
+    "pass": true,
+    "score": 13.303,
     "words": [
      [
       " Matteo",
@@ -2671,129 +2733,52 @@
      [
       " tre",
       0.84,
-      1.04
+      1.0
      ],
      [
       " possibilit\u00e0",
-      1.04,
-      1.84
+      1.0,
+      1.78
      ],
      [
       " e",
-      1.84,
-      2.34
+      1.78,
+      2.22
      ],
      [
       " non",
-      2.34,
-      2.52
-     ],
-     [
-      " gli",
-      2.52,
-      2.68
-     ],
-     [
-      " ne",
-      2.68,
-      2.8
-     ],
-     [
-      " piace",
-      2.8,
-      3.06
-     ],
-     [
-      " nessuna.",
-      3.06,
-      3.68
-     ]
-    ],
-    "dur": 4.32,
-    "peak_db": -1.805,
-    "clip_samples": 0,
-    "dc": -0.0,
-    "speech_db": -14.368,
-    "pause_floor_db": -80.125,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.09,
-    "speech_t1": 3.75,
-    "tail_db": -69.462,
-    "truncated": false,
-    "f0_median": 99.723,
-    "f0_spread_st": 11.85
-   },
-   {
-    "seed": 2,
-    "file": "takes/P3_02_s2.wav",
-    "gen_s": 28.67,
-    "rtf": 7.55,
-    "asr": "Matteo ha tre possibilit\u00e0 e non gliene piace nessuna.",
-    "asr_logprob": -0.332,
-    "word_match": 1.0,
-    "sim": 0.935,
-    "pass": true,
-    "score": 13.02,
-    "words": [
-     [
-      " Matteo",
-      0.0,
-      0.62
-     ],
-     [
-      " ha",
-      0.62,
-      0.72
-     ],
-     [
-      " tre",
-      0.72,
-      0.92
-     ],
-     [
-      " possibilit\u00e0",
-      0.92,
-      1.66
-     ],
-     [
-      " e",
-      1.66,
-      2.0
-     ],
-     [
-      " non",
-      2.0,
-      2.12
+      2.22,
+      2.38
      ],
      [
       " gliene",
-      2.12,
-      2.32
+      2.38,
+      2.6
      ],
      [
       " piace",
-      2.32,
-      2.62
+      2.6,
+      2.9
      ],
      [
       " nessuna.",
-      2.62,
-      3.18
+      2.9,
+      3.46
      ]
     ],
-    "dur": 3.8,
-    "peak_db": -0.765,
+    "dur": 4.08,
+    "peak_db": -0.36,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -14.537,
-    "pause_floor_db": -55.459,
-    "pause_hf_ratio": 0.0,
+    "speech_db": -13.102,
+    "pause_floor_db": -81.284,
+    "pause_hf_ratio": 0.001,
     "speech_t0": 0.09,
-    "speech_t1": 3.25,
-    "tail_db": -105.068,
+    "speech_t1": 3.54,
+    "tail_db": -81.492,
     "truncated": false,
-    "f0_median": 97.913,
-    "f0_spread_st": 11.293
+    "f0_median": 129.169,
+    "f0_spread_st": 25.513
    }
   ]
  },
@@ -2801,7 +2786,7 @@
   "character": "NARRATORE",
   "text": "Uno: accettare, e farsi vedere cos\u00ec com'\u00e8.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
@@ -2813,81 +2798,76 @@
    {
     "seed": 1,
     "file": "takes/P3_03_s1.wav",
-    "gen_s": 25.63,
-    "rtf": 7.37,
-    "asr": "Uno, accettare e farsi vedere cos\u00ec come \u00e8",
-    "asr_logprob": -0.309,
+    "gen_s": 71.18,
+    "rtf": 21.7,
+    "asr": "uno, accettare e farsi vedere cos\u00ec come.",
+    "asr_logprob": -0.454,
     "word_match": 0.857,
-    "sim": 0.924,
+    "sim": 0.819,
     "pass": false,
-    "score": 3.28,
+    "score": 3.002,
     "words": [
      [
-      " Uno,",
+      " uno,",
       0.0,
       0.36
      ],
      [
       " accettare",
-      0.68,
-      1.3
+      0.6,
+      1.2
      ],
      [
       " e",
-      1.3,
-      1.54
+      1.2,
+      1.5
      ],
      [
       " farsi",
-      1.54,
-      1.86
+      1.5,
+      1.84
      ],
      [
       " vedere",
-      1.86,
-      2.1
+      1.84,
+      2.04
      ],
      [
       " cos\u00ec",
-      2.1,
-      2.48
+      2.04,
+      2.38
      ],
      [
-      " come",
-      2.48,
-      2.84
-     ],
-     [
-      " \u00e8",
-      2.84,
-      2.96
+      " come.",
+      2.38,
+      2.64
      ]
     ],
-    "dur": 3.48,
-    "peak_db": -0.944,
-    "clip_samples": 0,
+    "dur": 3.28,
+    "peak_db": 0.047,
+    "clip_samples": 1,
     "dc": -0.0,
-    "speech_db": -14.328,
-    "pause_floor_db": -58.178,
-    "pause_hf_ratio": 0.007,
-    "speech_t0": 0.08,
-    "speech_t1": 2.96,
-    "tail_db": -78.272,
+    "speech_db": -13.226,
+    "pause_floor_db": -80.956,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.09,
+    "speech_t1": 2.73,
+    "tail_db": -74.02,
     "truncated": false,
-    "f0_median": 97.721,
-    "f0_spread_st": 11.439
+    "f0_median": 129.284,
+    "f0_spread_st": 14.382
    },
    {
     "seed": 2,
     "file": "takes/P3_03_s2.wav",
-    "gen_s": 25.84,
-    "rtf": 7.78,
-    "asr": "uno accettare e farsi vedere cos\u00ec come \u00e8",
-    "asr_logprob": -0.327,
+    "gen_s": 71.43,
+    "rtf": 21.26,
+    "asr": "uno accettare e farsi vedere cos\u00ec come \u00e8.",
+    "asr_logprob": -0.39,
     "word_match": 0.857,
-    "sim": 0.876,
+    "sim": 0.875,
     "pass": false,
-    "score": 3.301,
+    "score": 3.234,
     "words": [
      [
       " uno",
@@ -2897,52 +2877,52 @@
      [
       " accettare",
       0.36,
-      1.18
+      1.2
      ],
      [
       " e",
-      1.18,
-      1.34
+      1.2,
+      1.36
      ],
      [
       " farsi",
-      1.34,
-      1.64
+      1.36,
+      1.7
      ],
      [
       " vedere",
-      1.64,
-      1.86
+      1.7,
+      1.96
      ],
      [
       " cos\u00ec",
-      1.86,
-      2.24
+      1.96,
+      2.36
      ],
      [
       " come",
-      2.24,
-      2.56
+      2.36,
+      2.72
      ],
      [
-      " \u00e8",
-      2.56,
-      2.72
+      " \u00e8.",
+      2.72,
+      2.84
      ]
     ],
-    "dur": 3.32,
-    "peak_db": -4.293,
-    "clip_samples": 0,
+    "dur": 3.36,
+    "peak_db": 0.116,
+    "clip_samples": 2,
     "dc": -0.0,
-    "speech_db": -15.815,
-    "pause_floor_db": -79.474,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.08,
-    "speech_t1": 2.74,
-    "tail_db": -68.958,
+    "speech_db": -12.974,
+    "pause_floor_db": -81.137,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.1,
+    "speech_t1": 2.82,
+    "tail_db": -73.816,
     "truncated": false,
-    "f0_median": 90.37,
-    "f0_spread_st": 8.41
+    "f0_median": 123.9,
+    "f0_spread_st": 25.787
    }
   ]
  },
@@ -2950,7 +2930,7 @@
   "character": "NARRATORE",
   "text": "Due: inventare una scusa. La webcam, guarda caso, si \u00e8 rotta.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
@@ -2962,96 +2942,14 @@
    {
     "seed": 1,
     "file": "takes/P3_04_s1.wav",
-    "gen_s": 29.53,
-    "rtf": 5.95,
-    "asr": "2. Inventare una scusa. La webcam guarda caso si \u00e8 rotta.",
-    "asr_logprob": -0.311,
-    "word_match": 0.9,
-    "sim": 0.913,
-    "pass": false,
-    "score": 3.314,
-    "words": [
-     [
-      " 2.",
-      0.0,
-      0.32
-     ],
-     [
-      " Inventare",
-      0.64,
-      1.14
-     ],
-     [
-      " una",
-      1.14,
-      1.3
-     ],
-     [
-      " scusa.",
-      1.3,
-      1.78
-     ],
-     [
-      " La",
-      2.28,
-      2.48
-     ],
-     [
-      " webcam",
-      2.48,
-      2.84
-     ],
-     [
-      " guarda",
-      2.84,
-      3.42
-     ],
-     [
-      " caso",
-      3.42,
-      3.68
-     ],
-     [
-      " si",
-      3.68,
-      3.96
-     ],
-     [
-      " \u00e8",
-      3.96,
-      4.04
-     ],
-     [
-      " rotta.",
-      4.04,
-      4.4
-     ]
-    ],
-    "dur": 4.96,
-    "peak_db": -2.417,
-    "clip_samples": 0,
-    "dc": -0.0,
-    "speech_db": -14.5,
-    "pause_floor_db": -58.856,
-    "pause_hf_ratio": 0.0,
-    "speech_t0": 0.06,
-    "speech_t1": 4.4,
-    "tail_db": -73.631,
-    "truncated": false,
-    "f0_median": 100.649,
-    "f0_spread_st": 10.092
-   },
-   {
-    "seed": 2,
-    "file": "takes/P3_04_s2.wav",
-    "gen_s": 32.74,
-    "rtf": 6.02,
+    "gen_s": 96.27,
+    "rtf": 19.73,
     "asr": "2. Inventare una scusa. La webcam, guarda caso, si \u00e8 rotta.",
-    "asr_logprob": -0.325,
+    "asr_logprob": -0.287,
     "word_match": 0.9,
-    "sim": 0.92,
+    "sim": 0.908,
     "pass": false,
-    "score": 3.435,
+    "score": 3.437,
     "words": [
      [
       " 2.",
@@ -3060,68 +2958,145 @@
      ],
      [
       " Inventare",
-      0.7,
-      1.12
+      0.62,
+      1.1
      ],
      [
       " una",
-      1.12,
-      1.3
+      1.1,
+      1.24
      ],
      [
       " scusa.",
-      1.3,
-      1.78
+      1.24,
+      1.66
      ],
      [
       " La",
-      2.36,
-      2.56
+      2.12,
+      2.34
      ],
      [
       " webcam,",
-      2.56,
-      2.96
+      2.34,
+      2.66
      ],
      [
       " guarda",
-      3.3,
-      3.7
+      2.96,
+      3.3
      ],
      [
       " caso,",
-      3.7,
-      4.04
+      3.3,
+      3.54
      ],
      [
       " si",
-      4.26,
-      4.4
+      3.76,
+      3.86
      ],
      [
       " \u00e8",
-      4.4,
-      4.5
+      3.86,
+      3.96
      ],
      [
       " rotta.",
-      4.5,
-      4.88
+      3.96,
+      4.34
      ]
     ],
-    "dur": 5.44,
-    "peak_db": -4.275,
-    "clip_samples": 0,
+    "dur": 4.88,
+    "peak_db": 0.222,
+    "clip_samples": 5,
     "dc": -0.0,
-    "speech_db": -15.679,
-    "pause_floor_db": -105.007,
-    "pause_hf_ratio": 0.0,
-    "speech_t0": 0.08,
-    "speech_t1": 4.9,
-    "tail_db": -105.063,
+    "speech_db": -12.791,
+    "pause_floor_db": -80.464,
+    "pause_hf_ratio": 0.003,
+    "speech_t0": 0.09,
+    "speech_t1": 4.34,
+    "tail_db": -78.768,
     "truncated": false,
-    "f0_median": 94.666,
-    "f0_spread_st": 35.701
+    "f0_median": 126.535,
+    "f0_spread_st": 13.711
+   },
+   {
+    "seed": 2,
+    "file": "takes/P3_04_s2.wav",
+    "gen_s": 96.45,
+    "rtf": 18.27,
+    "asr": "2. Inventare una scusa. La webcam guarda caso sia rotta.",
+    "asr_logprob": -0.247,
+    "word_match": 0.8,
+    "sim": 0.918,
+    "pass": false,
+    "score": 3.507,
+    "words": [
+     [
+      " 2.",
+      0.0,
+      0.32
+     ],
+     [
+      " Inventare",
+      0.68,
+      1.28
+     ],
+     [
+      " una",
+      1.28,
+      1.44
+     ],
+     [
+      " scusa.",
+      1.44,
+      1.92
+     ],
+     [
+      " La",
+      2.4,
+      2.66
+     ],
+     [
+      " webcam",
+      2.66,
+      3.0
+     ],
+     [
+      " guarda",
+      3.0,
+      3.7
+     ],
+     [
+      " caso",
+      3.7,
+      3.98
+     ],
+     [
+      " sia",
+      3.98,
+      4.32
+     ],
+     [
+      " rotta.",
+      4.32,
+      4.78
+     ]
+    ],
+    "dur": 5.28,
+    "peak_db": 0.563,
+    "clip_samples": 4,
+    "dc": -0.0,
+    "speech_db": -12.759,
+    "pause_floor_db": -81.16,
+    "pause_hf_ratio": 0.003,
+    "speech_t0": 0.08,
+    "speech_t1": 4.78,
+    "tail_db": -81.373,
+    "truncated": false,
+    "f0_median": 130.053,
+    "f0_spread_st": 23.437
    }
   ]
  },
@@ -3129,7 +3104,7 @@
   "character": "NARRATORE",
   "text": "Tre: dirle la verit\u00e0 sulle foto.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
@@ -3141,14 +3116,14 @@
    {
     "seed": 1,
     "file": "takes/P3_05_s1.wav",
-    "gen_s": 21.38,
-    "rtf": 8.1,
+    "gen_s": 79.81,
+    "rtf": 26.96,
     "asr": "3. Dirle la verit\u00e0 sulle foto",
-    "asr_logprob": -0.362,
+    "asr_logprob": -0.346,
     "word_match": 0.833,
-    "sim": 0.879,
+    "sim": 0.795,
     "pass": false,
-    "score": 3.199,
+    "score": 3.04,
     "words": [
      [
       " 3.",
@@ -3157,100 +3132,100 @@
      ],
      [
       " Dirle",
-      0.62,
-      0.96
+      0.92,
+      1.2
      ],
      [
       " la",
-      0.96,
-      1.14
+      1.2,
+      1.36
      ],
      [
       " verit\u00e0",
-      1.14,
-      1.44
-     ],
-     [
-      " sulle",
-      1.44,
+      1.36,
       1.72
      ],
      [
-      " foto",
+      " sulle",
       1.72,
-      1.96
+      2.02
+     ],
+     [
+      " foto",
+      2.02,
+      2.26
      ]
     ],
-    "dur": 2.64,
-    "peak_db": -3.86,
+    "dur": 2.96,
+    "peak_db": -0.104,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -15.984,
-    "pause_floor_db": -72.347,
-    "pause_hf_ratio": 0.0,
-    "speech_t0": 0.08,
-    "speech_t1": 2.12,
-    "tail_db": -71.523,
+    "speech_db": -12.85,
+    "pause_floor_db": -81.214,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.1,
+    "speech_t1": 2.41,
+    "tail_db": -72.76,
     "truncated": false,
-    "f0_median": 90.069,
-    "f0_spread_st": 7.403
+    "f0_median": 130.835,
+    "f0_spread_st": 26.9
    },
    {
     "seed": 2,
     "file": "takes/P3_05_s2.wav",
-    "gen_s": 22.85,
-    "rtf": 7.83,
+    "gen_s": 76.46,
+    "rtf": 27.31,
     "asr": "3. Dirle la verit\u00e0 sulle foto",
-    "asr_logprob": -0.31,
+    "asr_logprob": -0.382,
     "word_match": 0.833,
-    "sim": 0.893,
+    "sim": 0.823,
     "pass": false,
-    "score": 3.368,
+    "score": 3.088,
     "words": [
      [
       " 3.",
       0.0,
-      0.26
+      0.28
      ],
      [
       " Dirle",
-      0.82,
-      1.12
+      0.86,
+      1.1
      ],
      [
       " la",
-      1.12,
-      1.3
+      1.1,
+      1.24
      ],
      [
       " verit\u00e0",
-      1.3,
-      1.66
+      1.24,
+      1.6
      ],
      [
       " sulle",
-      1.66,
-      1.96
+      1.6,
+      1.88
      ],
      [
       " foto",
-      1.96,
-      2.24
+      1.88,
+      2.12
      ]
     ],
-    "dur": 2.92,
-    "peak_db": -4.325,
-    "clip_samples": 0,
+    "dur": 2.8,
+    "peak_db": 0.386,
+    "clip_samples": 1,
     "dc": -0.0,
-    "speech_db": -16.583,
-    "pause_floor_db": -104.901,
-    "pause_hf_ratio": 0.019,
-    "speech_t0": 0.08,
-    "speech_t1": 2.41,
-    "tail_db": -76.259,
+    "speech_db": -12.733,
+    "pause_floor_db": -81.52,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.1,
+    "speech_t1": 2.28,
+    "tail_db": -80.863,
     "truncated": false,
-    "f0_median": 97.862,
-    "f0_spread_st": 30.456
+    "f0_median": 124.039,
+    "f0_spread_st": 27.853
    }
   ]
  },
@@ -3258,26 +3233,88 @@
   "character": "NARRATORE",
   "text": "Questa volta non decide lui. Decidete voi.",
   "model": "mtl3",
-  "ref": "../../../shared/audio/voice_refs/kref_narratore_im_nicola.wav",
+  "ref": "../../../shared/audio/voice_refs/kref_narratore_am_adam.wav",
   "params": {
    "temperature": 0.7,
    "exaggeration": 0.55,
    "cfg_weight": 0.45
   },
-  "chosen": 2,
+  "chosen": 1,
   "chosen_pass": true,
   "takes": [
    {
     "seed": 1,
     "file": "takes/P3_06_s1.wav",
-    "gen_s": 26.06,
-    "rtf": 7.4,
+    "gen_s": 65.21,
+    "rtf": 18.96,
     "asr": "Questa volta non decide lui. Decidete voi.",
-    "asr_logprob": -0.278,
+    "asr_logprob": -0.238,
     "word_match": 1.0,
-    "sim": 0.883,
+    "sim": 0.864,
     "pass": true,
-    "score": 13.242,
+    "score": 13.354,
+    "words": [
+     [
+      " Questa",
+      0.0,
+      0.36
+     ],
+     [
+      " volta",
+      0.36,
+      0.56
+     ],
+     [
+      " non",
+      0.56,
+      0.82
+     ],
+     [
+      " decide",
+      0.82,
+      1.16
+     ],
+     [
+      " lui.",
+      1.16,
+      1.44
+     ],
+     [
+      " Decidete",
+      2.0,
+      2.56
+     ],
+     [
+      " voi.",
+      2.56,
+      2.8
+     ]
+    ],
+    "dur": 3.44,
+    "peak_db": -0.506,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -13.198,
+    "pause_floor_db": -80.555,
+    "pause_hf_ratio": 0.006,
+    "speech_t0": 0.08,
+    "speech_t1": 2.87,
+    "tail_db": -78.866,
+    "truncated": false,
+    "f0_median": 125.385,
+    "f0_spread_st": 10.738
+   },
+   {
+    "seed": 2,
+    "file": "takes/P3_06_s2.wav",
+    "gen_s": 73.03,
+    "rtf": 23.71,
+    "asr": "Questa volta non decide lui. Decidete voi.",
+    "asr_logprob": -0.313,
+    "word_match": 1.0,
+    "sim": 0.848,
+    "pass": true,
+    "score": 13.232,
     "words": [
      [
       " Questa",
@@ -3287,109 +3324,47 @@
      [
       " volta",
       0.34,
-      0.58
+      0.56
      ],
      [
       " non",
-      0.58,
-      0.86
-     ],
-     [
-      " decide",
-      0.86,
-      1.26
-     ],
-     [
-      " lui.",
-      1.26,
-      1.6
-     ],
-     [
-      " Decidete",
-      2.0,
-      2.58
-     ],
-     [
-      " voi.",
-      2.58,
-      2.86
-     ]
-    ],
-    "dur": 3.52,
-    "peak_db": -4.009,
-    "clip_samples": 0,
-    "dc": -0.0,
-    "speech_db": -16.246,
-    "pause_floor_db": -58.702,
-    "pause_hf_ratio": 0.001,
-    "speech_t0": 0.08,
-    "speech_t1": 2.95,
-    "tail_db": -95.725,
-    "truncated": false,
-    "f0_median": 90.335,
-    "f0_spread_st": 30.91
-   },
-   {
-    "seed": 2,
-    "file": "takes/P3_06_s2.wav",
-    "gen_s": 23.55,
-    "rtf": 7.09,
-    "asr": "Questa volta non decide lui, decidete voi.",
-    "asr_logprob": -0.277,
-    "word_match": 1.0,
-    "sim": 0.889,
-    "pass": true,
-    "score": 13.389,
-    "words": [
-     [
-      " Questa",
-      0.0,
-      0.32
-     ],
-     [
-      " volta",
-      0.32,
-      0.54
-     ],
-     [
-      " non",
-      0.54,
+      0.56,
       0.8
      ],
      [
       " decide",
       0.8,
-      1.14
+      1.12
      ],
      [
-      " lui,",
-      1.14,
-      1.48
+      " lui.",
+      1.12,
+      1.4
      ],
      [
-      " decidete",
-      1.8,
-      2.4
+      " Decidete",
+      1.74,
+      2.26
      ],
      [
       " voi.",
-      2.4,
-      2.68
+      2.26,
+      2.5
      ]
     ],
-    "dur": 3.32,
-    "peak_db": -3.514,
+    "dur": 3.08,
+    "peak_db": -1.605,
     "clip_samples": 0,
     "dc": -0.0,
-    "speech_db": -14.844,
-    "pause_floor_db": -82.461,
-    "pause_hf_ratio": 0.003,
-    "speech_t0": 0.08,
-    "speech_t1": 2.77,
-    "tail_db": -79.032,
+    "speech_db": -12.785,
+    "pause_floor_db": -81.355,
+    "pause_hf_ratio": 0.074,
+    "speech_t0": 0.1,
+    "speech_t1": 2.58,
+    "tail_db": -82.829,
     "truncated": false,
-    "f0_median": 96.759,
-    "f0_spread_st": 8.243
+    "f0_median": 130.173,
+    "f0_spread_st": 10.621
    }
   ]
  }
