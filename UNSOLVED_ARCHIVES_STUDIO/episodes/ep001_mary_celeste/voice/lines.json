@@ -1,0 +1,133 @@
+[
+ {
+  "id": "L01a",
+  "scene": "S01",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Una nave ancora in grado di navigare.",
+  "sub": "Una nave ancora in grado di navigare."
+ },
+ {
+  "id": "L01b",
+  "scene": "S01",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Provviste a bordo. Un carico quasi intatto.",
+  "sub": "Provviste a bordo. Un carico quasi intatto."
+ },
+ {
+  "id": "L01c",
+  "scene": "S01",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Ma nessuna traccia delle dieci persone che viaggiavano con lei.",
+  "sub": "Ma nessuna traccia delle dieci persone che viaggiavano con lei."
+ },
+ {
+  "id": "L02a",
+  "scene": "S02",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Il sette novembre milleottocentosettantadue, la Mary Celeste salpò da New York, diretta a Genova.",
+  "sub": "Il 7 novembre 1872, la Mary Celeste salpò da New York, diretta a Genova.",
+  "asr": "Il 7 novembre 1872, la Mary Celeste salpò da New York, diretta a Genova."
+ },
+ {
+  "id": "L02b",
+  "scene": "S02",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "A bordo c'erano il capitano Benjamin Briggs, sua moglie, la loro bambina e sette membri dell'equipaggio.",
+  "sub": "A bordo c'erano il capitano Benjamin Briggs, sua moglie, la loro bambina e sette membri dell'equipaggio."
+ },
+ {
+  "id": "L03a",
+  "scene": "S03",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Il quattro dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvistò la Mary Celeste nell'Atlantico, tra le Azzorre e il Portogallo.",
+  "sub": "Il 4 dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvistò la Mary Celeste nell'Atlantico, tra le Azzorre e il Portogallo.",
+  "asr": "Il 4 dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvistò la Mary Celeste nell'Atlantico, tra le Azzorre e il Portogallo."
+ },
+ {
+  "id": "L03b",
+  "scene": "S03",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+  "sub": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta."
+ },
+ {
+  "id": "L04a",
+  "scene": "S04",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Il carico era di millesettecentouno barili di alcol per uso industriale.",
+  "sub": "Il carico era di 1.701 barili di alcol per uso industriale.",
+  "asr": "Il carico era di 1701 barili di alcol per uso industriale."
+ },
+ {
+  "id": "L04b",
+  "scene": "S04",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "A bordo erano rimaste provviste per circa sei mesi.",
+  "sub": "A bordo erano rimaste provviste per circa sei mesi."
+ },
+ {
+  "id": "L04c",
+  "scene": "S04",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Ma mancavano l'unica lancia della nave, e alcuni strumenti di navigazione.",
+  "sub": "Ma mancavano l'unica lancia della nave e alcuni strumenti di navigazione."
+ },
+ {
+  "id": "L05a",
+  "scene": "S05",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Una delle ipotesi sostiene che il capitano temesse un'esplosione, causata dai vapori dell'alcol.",
+  "sub": "Una delle ipotesi sostiene che il capitano temesse un'esplosione causata dai vapori dell'alcol."
+ },
+ {
+  "id": "L05b",
+  "scene": "S05",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Un'altra ipotesi parte da tre elementi: una pompa fuori uso, il mare grosso, e forse un cronometro impreciso.",
+  "sub": "Un'altra ipotesi parte da tre elementi: una pompa fuori uso, il mare grosso e forse un cronometro impreciso."
+ },
+ {
+  "id": "L05c",
+  "scene": "S05",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Insieme, potrebbero averlo convinto che la nave stesse imbarcando troppa acqua.",
+  "sub": "Insieme, potrebbero averlo convinto che la nave stesse imbarcando troppa acqua."
+ },
+ {
+  "id": "L06a",
+  "scene": "S06",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Ma nessuna teoria è riuscita a spiegare, definitivamente, ciò che accadde.",
+  "sub": "Ma nessuna teoria è riuscita a spiegare definitivamente ciò che accadde."
+ },
+ {
+  "id": "L06b",
+  "scene": "S06",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "Le dieci persone a bordo non furono mai ritrovate.",
+  "sub": "Le dieci persone a bordo non furono mai ritrovate."
+ },
+ {
+  "id": "L06c",
+  "scene": "S06",
+  "character": "NARRATORE",
+  "takes": 2,
+  "text": "E il loro destino rimane uno dei grandi misteri della storia marittima.",
+  "sub": "E il loro destino rimane uno dei grandi misteri della storia marittima."
+ }
+]

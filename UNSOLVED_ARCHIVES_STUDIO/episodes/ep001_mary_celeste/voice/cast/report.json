@@ -1,0 +1,3141 @@
+{
+ "L01a": {
+  "character": "NARRATORE",
+  "text": "Una nave ancora in grado di navigare.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L01a_s1.wav",
+    "gen_s": 17.21,
+    "rtf": 6.06,
+    "asr": "una nave ancora in grado di navigare.",
+    "asr_logprob": -0.31,
+    "word_match": 1.0,
+    "sim": 0.89,
+    "pass": true,
+    "score": 13.36,
+    "words": [
+     [
+      " una",
+      0.0,
+      0.28
+     ],
+     [
+      " nave",
+      0.28,
+      0.6
+     ],
+     [
+      " ancora",
+      0.6,
+      0.92
+     ],
+     [
+      " in",
+      0.92,
+      1.18
+     ],
+     [
+      " grado",
+      1.18,
+      1.52
+     ],
+     [
+      " di",
+      1.52,
+      1.68
+     ],
+     [
+      " navigare.",
+      1.68,
+      2.24
+     ]
+    ],
+    "dur": 2.84,
+    "peak_db": -5.663,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.937,
+    "pause_floor_db": -80.197,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.08,
+    "speech_t1": 2.29,
+    "tail_db": -81.856,
+    "truncated": false,
+    "f0_median": 86.698,
+    "f0_spread_st": 9.526
+   },
+   {
+    "seed": 2,
+    "file": "takes/L01a_s2.wav",
+    "gen_s": 21.92,
+    "rtf": 7.41,
+    "asr": "una nave ancora in grado di navigare.",
+    "asr_logprob": -0.333,
+    "word_match": 1.0,
+    "sim": 0.899,
+    "pass": true,
+    "score": 13.23,
+    "words": [
+     [
+      " una",
+      0.0,
+      0.3
+     ],
+     [
+      " nave",
+      0.3,
+      0.6
+     ],
+     [
+      " ancora",
+      0.6,
+      1.08
+     ],
+     [
+      " in",
+      1.08,
+      1.3
+     ],
+     [
+      " grado",
+      1.3,
+      1.64
+     ],
+     [
+      " di",
+      1.64,
+      1.8
+     ],
+     [
+      " navigare.",
+      1.8,
+      2.42
+     ]
+    ],
+    "dur": 2.96,
+    "peak_db": -7.081,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -16.796,
+    "pause_floor_db": -105.027,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.08,
+    "speech_t1": 2.46,
+    "tail_db": -105.056,
+    "truncated": false,
+    "f0_median": 89.002,
+    "f0_spread_st": 6.926
+   }
+  ]
+ },
+ "L01b": {
+  "character": "NARRATORE",
+  "text": "Provviste a bordo. Un carico quasi intatto.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L01b_s1.wav",
+    "gen_s": 25.81,
+    "rtf": 7.87,
+    "asr": "Provviste a bordo, un carico quasi intatto.",
+    "asr_logprob": -0.193,
+    "word_match": 1.0,
+    "sim": 0.907,
+    "pass": true,
+    "score": 13.514,
+    "words": [
+     [
+      " Provviste",
+      0.0,
+      0.58
+     ],
+     [
+      " a",
+      0.58,
+      0.78
+     ],
+     [
+      " bordo,",
+      0.78,
+      1.16
+     ],
+     [
+      " un",
+      1.44,
+      1.56
+     ],
+     [
+      " carico",
+      1.56,
+      1.98
+     ],
+     [
+      " quasi",
+      1.98,
+      2.22
+     ],
+     [
+      " intatto.",
+      2.22,
+      2.82
+     ]
+    ],
+    "dur": 3.28,
+    "peak_db": -2.288,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.117,
+    "pause_floor_db": -59.845,
+    "pause_hf_ratio": 0.004,
+    "speech_t0": 0.07,
+    "speech_t1": 2.89,
+    "tail_db": -83.562,
+    "truncated": false,
+    "f0_median": 93.442,
+    "f0_spread_st": 31.17
+   },
+   {
+    "seed": 2,
+    "file": "takes/L01b_s2.wav",
+    "gen_s": 25.15,
+    "rtf": 6.99,
+    "asr": "Provviste a bordo, un carico quasi intatto.",
+    "asr_logprob": -0.255,
+    "word_match": 1.0,
+    "sim": 0.891,
+    "pass": true,
+    "score": 13.417,
+    "words": [
+     [
+      " Provviste",
+      0.0,
+      0.52
+     ],
+     [
+      " a",
+      0.52,
+      0.7
+     ],
+     [
+      " bordo,",
+      0.7,
+      1.06
+     ],
+     [
+      " un",
+      1.42,
+      1.62
+     ],
+     [
+      " carico",
+      1.62,
+      2.12
+     ],
+     [
+      " quasi",
+      2.12,
+      2.38
+     ],
+     [
+      " intatto.",
+      2.38,
+      2.94
+     ]
+    ],
+    "dur": 3.6,
+    "peak_db": -1.914,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.548,
+    "pause_floor_db": -79.346,
+    "pause_hf_ratio": 0.004,
+    "speech_t0": 0.08,
+    "speech_t1": 3.05,
+    "tail_db": -89.786,
+    "truncated": false,
+    "f0_median": 98.198,
+    "f0_spread_st": 31.812
+   }
+  ]
+ },
+ "L01c": {
+  "character": "NARRATORE",
+  "text": "Ma nessuna traccia delle dieci persone che viaggiavano con lei.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L01c_s1.wav",
+    "gen_s": 27.85,
+    "rtf": 6.89,
+    "asr": "ma nessuna traccia delle dieci persone che viaggiavano con lei.",
+    "asr_logprob": -0.209,
+    "word_match": 1.0,
+    "sim": 0.93,
+    "pass": true,
+    "score": 13.017,
+    "words": [
+     [
+      " ma",
+      0.0,
+      0.2
+     ],
+     [
+      " nessuna",
+      0.2,
+      0.6
+     ],
+     [
+      " traccia",
+      0.6,
+      1.02
+     ],
+     [
+      " delle",
+      1.02,
+      1.24
+     ],
+     [
+      " dieci",
+      1.24,
+      1.62
+     ],
+     [
+      " persone",
+      1.62,
+      2.06
+     ],
+     [
+      " che",
+      2.06,
+      2.28
+     ],
+     [
+      " viaggiavano",
+      2.28,
+      2.9
+     ],
+     [
+      " con",
+      2.9,
+      3.1
+     ],
+     [
+      " lei.",
+      3.1,
+      3.34
+     ]
+    ],
+    "dur": 4.04,
+    "peak_db": -4.884,
+    "clip_samples": 0,
+    "dc": 0.0,
+    "speech_db": -15.61,
+    "pause_floor_db": -54.819,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.09,
+    "speech_t1": 3.49,
+    "tail_db": -52.672,
+    "truncated": false,
+    "f0_median": 83.07,
+    "f0_spread_st": 7.633
+   },
+   {
+    "seed": 2,
+    "file": "takes/L01c_s2.wav",
+    "gen_s": 26.87,
+    "rtf": 7.3,
+    "asr": "ma nessuna traccia delle dieci persone che viaggiavano con lei.",
+    "asr_logprob": -0.223,
+    "word_match": 1.0,
+    "sim": 0.948,
+    "pass": true,
+    "score": 13.619,
+    "words": [
+     [
+      " ma",
+      0.0,
+      0.2
+     ],
+     [
+      " nessuna",
+      0.2,
+      0.6
+     ],
+     [
+      " traccia",
+      0.6,
+      1.02
+     ],
+     [
+      " delle",
+      1.02,
+      1.22
+     ],
+     [
+      " dieci",
+      1.22,
+      1.56
+     ],
+     [
+      " persone",
+      1.56,
+      1.96
+     ],
+     [
+      " che",
+      1.96,
+      2.16
+     ],
+     [
+      " viaggiavano",
+      2.16,
+      2.68
+     ],
+     [
+      " con",
+      2.68,
+      2.86
+     ],
+     [
+      " lei.",
+      2.86,
+      3.1
+     ]
+    ],
+    "dur": 3.68,
+    "peak_db": -2.398,
+    "clip_samples": 0,
+    "dc": 0.0,
+    "speech_db": -15.146,
+    "pause_floor_db": -105.04,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.1,
+    "speech_t1": 3.21,
+    "tail_db": -105.06,
+    "truncated": false,
+    "f0_median": 90.342,
+    "f0_spread_st": 11.702
+   }
+  ]
+ },
+ "L02a": {
+  "character": "NARRATORE",
+  "text": "Il sette novembre milleottocentosettantadue, la Mary Celeste salp\u00f2 da New York, diretta a Genova.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L02a_s1.wav",
+    "gen_s": 38.41,
+    "rtf": 5.52,
+    "asr": "il 7 novembre 1872, l'Ammeri Celeste salp\u00f2 da New York, diretta a Genova.",
+    "asr_logprob": -0.308,
+    "word_match": 0.857,
+    "sim": 0.936,
+    "pass": false,
+    "score": 3.499,
+    "words": [
+     [
+      " il",
+      0.0,
+      0.24
+     ],
+     [
+      " 7",
+      0.24,
+      0.48
+     ],
+     [
+      " novembre",
+      0.48,
+      1.12
+     ],
+     [
+      " 1872,",
+      1.12,
+      2.8
+     ],
+     [
+      " l",
+      3.16,
+      3.34
+     ],
+     [
+      "'Ammeri",
+      3.34,
+      3.72
+     ],
+     [
+      " Celeste",
+      3.72,
+      4.14
+     ],
+     [
+      " salp\u00f2",
+      4.14,
+      4.66
+     ],
+     [
+      " da",
+      4.66,
+      4.72
+     ],
+     [
+      " New",
+      4.72,
+      4.92
+     ],
+     [
+      " York,",
+      4.92,
+      5.28
+     ],
+     [
+      " diretta",
+      5.42,
+      5.92
+     ],
+     [
+      " a",
+      5.92,
+      5.98
+     ],
+     [
+      " Genova.",
+      5.98,
+      6.38
+     ]
+    ],
+    "dur": 6.96,
+    "peak_db": -0.109,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -13.851,
+    "pause_floor_db": -86.507,
+    "pause_hf_ratio": 0.005,
+    "speech_t0": 0.1,
+    "speech_t1": 6.42,
+    "tail_db": -105.068,
+    "truncated": false,
+    "f0_median": 95.745,
+    "f0_spread_st": 10.317
+   },
+   {
+    "seed": 2,
+    "file": "takes/L02a_s2.wav",
+    "gen_s": 37.81,
+    "rtf": 5.46,
+    "asr": "Il 7 novembre 1872, l'Ameri Celeste salp\u00f2 da New York, diretta a Genova.",
+    "asr_logprob": -0.312,
+    "word_match": 0.857,
+    "sim": 0.934,
+    "pass": false,
+    "score": 3.023,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.24
+     ],
+     [
+      " 7",
+      0.24,
+      0.48
+     ],
+     [
+      " novembre",
+      0.48,
+      1.06
+     ],
+     [
+      " 1872,",
+      1.06,
+      2.58
+     ],
+     [
+      " l",
+      3.04,
+      3.24
+     ],
+     [
+      "'Ameri",
+      3.24,
+      3.58
+     ],
+     [
+      " Celeste",
+      3.58,
+      3.98
+     ],
+     [
+      " salp\u00f2",
+      3.98,
+      4.52
+     ],
+     [
+      " da",
+      4.52,
+      4.6
+     ],
+     [
+      " New",
+      4.6,
+      4.78
+     ],
+     [
+      " York,",
+      4.78,
+      5.16
+     ],
+     [
+      " diretta",
+      5.4,
+      5.86
+     ],
+     [
+      " a",
+      5.86,
+      5.96
+     ],
+     [
+      " Genova.",
+      5.96,
+      6.34
+     ]
+    ],
+    "dur": 6.92,
+    "peak_db": 0.848,
+    "clip_samples": 4,
+    "dc": -0.0,
+    "speech_db": -14.95,
+    "pause_floor_db": -55.328,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.09,
+    "speech_t1": 6.37,
+    "tail_db": -55.65,
+    "truncated": false,
+    "f0_median": 96.515,
+    "f0_spread_st": 28.946
+   }
+  ]
+ },
+ "L02b": {
+  "character": "NARRATORE",
+  "text": "A bordo c'erano il capitano Benjamin Briggs, sua moglie, la loro bambina e sette membri dell'equipaggio.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L02b_s1.wav",
+    "gen_s": 37.1,
+    "rtf": 5.42,
+    "asr": "A bordo c'erano il capitano Benjamin Briggs, sua moglie, la loro bambina e 7 membri dell'equipaggio.",
+    "asr_logprob": -0.117,
+    "word_match": 0.938,
+    "sim": 0.956,
+    "pass": false,
+    "score": 3.752,
+    "words": [
+     [
+      " A",
+      0.0,
+      0.22
+     ],
+     [
+      " bordo",
+      0.22,
+      0.58
+     ],
+     [
+      " c",
+      0.58,
+      0.78
+     ],
+     [
+      "'erano",
+      0.78,
+      1.04
+     ],
+     [
+      " il",
+      1.04,
+      1.14
+     ],
+     [
+      " capitano",
+      1.14,
+      1.64
+     ],
+     [
+      " Benjamin",
+      1.64,
+      2.04
+     ],
+     [
+      " Briggs,",
+      2.04,
+      2.68
+     ],
+     [
+      " sua",
+      2.88,
+      3.04
+     ],
+     [
+      " moglie,",
+      3.04,
+      3.48
+     ],
+     [
+      " la",
+      3.66,
+      3.76
+     ],
+     [
+      " loro",
+      3.76,
+      3.94
+     ],
+     [
+      " bambina",
+      3.94,
+      4.56
+     ],
+     [
+      " e",
+      4.56,
+      4.72
+     ],
+     [
+      " 7",
+      4.72,
+      5.04
+     ],
+     [
+      " membri",
+      5.04,
+      5.52
+     ],
+     [
+      " dell",
+      5.52,
+      5.62
+     ],
+     [
+      "'equipaggio.",
+      5.62,
+      6.24
+     ]
+    ],
+    "dur": 6.84,
+    "peak_db": -1.45,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -13.432,
+    "pause_floor_db": -79.281,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.11,
+    "speech_t1": 6.32,
+    "tail_db": -99.005,
+    "truncated": false,
+    "f0_median": 100.808,
+    "f0_spread_st": 9.009
+   },
+   {
+    "seed": 2,
+    "file": "takes/L02b_s2.wav",
+    "gen_s": 37.77,
+    "rtf": 5.59,
+    "asr": "A bordo c'erano il capitano Benjamin Briggs, sua moglie, la loro bambina e 7 membri dell'equipaggio.",
+    "asr_logprob": -0.142,
+    "word_match": 0.938,
+    "sim": 0.933,
+    "pass": false,
+    "score": 3.594,
+    "words": [
+     [
+      " A",
+      0.0,
+      0.18
+     ],
+     [
+      " bordo",
+      0.18,
+      0.5
+     ],
+     [
+      " c",
+      0.5,
+      0.72
+     ],
+     [
+      "'erano",
+      0.72,
+      0.96
+     ],
+     [
+      " il",
+      0.96,
+      1.08
+     ],
+     [
+      " capitano",
+      1.08,
+      1.5
+     ],
+     [
+      " Benjamin",
+      1.5,
+      1.98
+     ],
+     [
+      " Briggs,",
+      1.98,
+      2.74
+     ],
+     [
+      " sua",
+      2.98,
+      3.2
+     ],
+     [
+      " moglie,",
+      3.2,
+      3.62
+     ],
+     [
+      " la",
+      3.72,
+      3.82
+     ],
+     [
+      " loro",
+      3.82,
+      3.96
+     ],
+     [
+      " bambina",
+      3.96,
+      4.54
+     ],
+     [
+      " e",
+      4.54,
+      4.7
+     ],
+     [
+      " 7",
+      4.7,
+      4.96
+     ],
+     [
+      " membri",
+      4.96,
+      5.42
+     ],
+     [
+      " dell",
+      5.42,
+      5.52
+     ],
+     [
+      "'equipaggio.",
+      5.52,
+      6.14
+     ]
+    ],
+    "dur": 6.76,
+    "peak_db": -0.972,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.87,
+    "pause_floor_db": -60.39,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.08,
+    "speech_t1": 6.23,
+    "tail_db": -82.022,
+    "truncated": false,
+    "f0_median": 97.141,
+    "f0_spread_st": 7.507
+   }
+  ]
+ },
+ "L03a": {
+  "character": "NARRATORE",
+  "text": "Il quattro dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvist\u00f2 la Mary Celeste nell'Atlantico, tra le Azzorre e il Portogallo.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L03a_s1.wav",
+    "gen_s": 47.6,
+    "rtf": 5.46,
+    "asr": "Il 4 dicembre, quasi un mese dopo, un'altra nave, la dei Gratia, abist\u00f2 l'ammari celeste nell'Atlantico, tra le Azzorre e il Portogallo",
+    "asr_logprob": -0.25,
+    "word_match": 0.87,
+    "sim": 0.944,
+    "pass": false,
+    "score": 3.26,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.18
+     ],
+     [
+      " 4",
+      0.18,
+      0.46
+     ],
+     [
+      " dicembre,",
+      0.46,
+      1.12
+     ],
+     [
+      " quasi",
+      1.16,
+      1.32
+     ],
+     [
+      " un",
+      1.32,
+      1.5
+     ],
+     [
+      " mese",
+      1.5,
+      1.7
+     ],
+     [
+      " dopo,",
+      1.7,
+      2.02
+     ],
+     [
+      " un",
+      2.18,
+      2.3
+     ],
+     [
+      "'altra",
+      2.3,
+      2.5
+     ],
+     [
+      " nave,",
+      2.5,
+      2.88
+     ],
+     [
+      " la",
+      3.0,
+      3.1
+     ],
+     [
+      " dei",
+      3.1,
+      3.26
+     ],
+     [
+      " Gratia,",
+      3.26,
+      3.78
+     ],
+     [
+      " abist\u00f2",
+      4.02,
+      4.44
+     ],
+     [
+      " l",
+      4.44,
+      4.56
+     ],
+     [
+      "'ammari",
+      4.56,
+      4.8
+     ],
+     [
+      " celeste",
+      4.8,
+      5.24
+     ],
+     [
+      " nell",
+      5.24,
+      5.42
+     ],
+     [
+      "'Atlantico,",
+      5.42,
+      6.18
+     ],
+     [
+      " tra",
+      6.4,
+      6.56
+     ],
+     [
+      " le",
+      6.56,
+      6.72
+     ],
+     [
+      " Azzorre",
+      6.72,
+      7.22
+     ],
+     [
+      " e",
+      7.22,
+      7.34
+     ],
+     [
+      " il",
+      7.34,
+      7.42
+     ],
+     [
+      " Portogallo",
+      7.42,
+      8.1
+     ]
+    ],
+    "dur": 8.72,
+    "peak_db": -0.865,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.153,
+    "pause_floor_db": -56.787,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 8.17,
+    "tail_db": -80.333,
+    "truncated": false,
+    "f0_median": 100.634,
+    "f0_spread_st": 11.352
+   },
+   {
+    "seed": 2,
+    "file": "takes/L03a_s2.wav",
+    "gen_s": 51.12,
+    "rtf": 5.26,
+    "asr": "Il 4 dicembre, quasi un mese dopo, un'altra nave, la Deigratia, abist\u00f2 l'americe leste nell'Atlantico, tra le Azore e il Portogallo.",
+    "asr_logprob": -0.232,
+    "word_match": 0.696,
+    "sim": 0.947,
+    "pass": false,
+    "score": 3.062,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.22
+     ],
+     [
+      " 4",
+      0.22,
+      0.46
+     ],
+     [
+      " dicembre,",
+      0.46,
+      1.2
+     ],
+     [
+      " quasi",
+      1.44,
+      1.66
+     ],
+     [
+      " un",
+      1.66,
+      1.88
+     ],
+     [
+      " mese",
+      1.88,
+      2.1
+     ],
+     [
+      " dopo,",
+      2.1,
+      2.46
+     ],
+     [
+      " un",
+      2.8,
+      2.94
+     ],
+     [
+      "'altra",
+      2.94,
+      3.16
+     ],
+     [
+      " nave,",
+      3.16,
+      3.58
+     ],
+     [
+      " la",
+      3.94,
+      4.06
+     ],
+     [
+      " Deigratia,",
+      4.06,
+      4.74
+     ],
+     [
+      " abist\u00f2",
+      5.02,
+      5.44
+     ],
+     [
+      " l",
+      5.44,
+      5.54
+     ],
+     [
+      "'americe",
+      5.54,
+      5.9
+     ],
+     [
+      " leste",
+      5.9,
+      6.24
+     ],
+     [
+      " nell",
+      6.24,
+      6.42
+     ],
+     [
+      "'Atlantico,",
+      6.42,
+      7.12
+     ],
+     [
+      " tra",
+      7.34,
+      7.5
+     ],
+     [
+      " le",
+      7.5,
+      7.64
+     ],
+     [
+      " Azore",
+      7.64,
+      8.08
+     ],
+     [
+      " e",
+      8.08,
+      8.3
+     ],
+     [
+      " il",
+      8.3,
+      8.4
+     ],
+     [
+      " Portogallo.",
+      8.4,
+      9.1
+     ]
+    ],
+    "dur": 9.72,
+    "peak_db": 0.333,
+    "clip_samples": 5,
+    "dc": -0.0,
+    "speech_db": -14.071,
+    "pause_floor_db": -54.533,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.1,
+    "speech_t1": 9.17,
+    "tail_db": -80.347,
+    "truncated": false,
+    "f0_median": 100.391,
+    "f0_spread_st": 11.309
+   }
+  ]
+ },
+ "L03b": {
+  "character": "NARRATORE",
+  "text": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L03b_s1.wav",
+    "gen_s": 35.13,
+    "rtf": 5.74,
+    "asr": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+    "asr_logprob": -0.118,
+    "word_match": 1.0,
+    "sim": 0.942,
+    "pass": true,
+    "score": 13.707,
+    "words": [
+     [
+      " Quando",
+      0.0,
+      0.3
+     ],
+     [
+      " il",
+      0.3,
+      0.5
+     ],
+     [
+      " primo",
+      0.5,
+      0.72
+     ],
+     [
+      " ufficiale",
+      0.72,
+      1.46
+     ],
+     [
+      " e",
+      1.46,
+      1.58
+     ],
+     [
+      " alcuni",
+      1.58,
+      1.92
+     ],
+     [
+      " uomini",
+      1.92,
+      2.34
+     ],
+     [
+      " salirono",
+      2.34,
+      2.9
+     ],
+     [
+      " a",
+      2.9,
+      2.96
+     ],
+     [
+      " bordo,",
+      2.96,
+      3.42
+     ],
+     [
+      " la",
+      3.54,
+      3.64
+     ],
+     [
+      " trovarono",
+      3.64,
+      4.24
+     ],
+     [
+      " completamente",
+      4.24,
+      4.7
+     ],
+     [
+      " deserta.",
+      4.7,
+      5.64
+     ]
+    ],
+    "dur": 6.12,
+    "peak_db": -2.662,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.455,
+    "pause_floor_db": -104.955,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 5.63,
+    "tail_db": -105.057,
+    "truncated": false,
+    "f0_median": 99.172,
+    "f0_spread_st": 9.765
+   },
+   {
+    "seed": 2,
+    "file": "takes/L03b_s2.wav",
+    "gen_s": 37.51,
+    "rtf": 5.79,
+    "asr": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+    "asr_logprob": -0.155,
+    "word_match": 1.0,
+    "sim": 0.948,
+    "pass": true,
+    "score": 13.562,
+    "words": [
+     [
+      " Quando",
+      0.0,
+      0.32
+     ],
+     [
+      " il",
+      0.32,
+      0.52
+     ],
+     [
+      " primo",
+      0.52,
+      0.72
+     ],
+     [
+      " ufficiale",
+      0.72,
+      1.42
+     ],
+     [
+      " e",
+      1.42,
+      1.52
+     ],
+     [
+      " alcuni",
+      1.52,
+      1.86
+     ],
+     [
+      " uomini",
+      1.86,
+      2.26
+     ],
+     [
+      " salirono",
+      2.26,
+      2.84
+     ],
+     [
+      " a",
+      2.84,
+      2.9
+     ],
+     [
+      " bordo,",
+      2.9,
+      3.38
+     ],
+     [
+      " la",
+      3.54,
+      3.88
+     ],
+     [
+      " trovarono",
+      3.88,
+      4.54
+     ],
+     [
+      " completamente",
+      4.54,
+      5.0
+     ],
+     [
+      " deserta.",
+      5.0,
+      5.94
+     ]
+    ],
+    "dur": 6.48,
+    "peak_db": -2.176,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.637,
+    "pause_floor_db": -58.742,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.07,
+    "speech_t1": 5.94,
+    "tail_db": -105.056,
+    "truncated": false,
+    "f0_median": 90.152,
+    "f0_spread_st": 9.648
+   }
+  ]
+ },
+ "L04a": {
+  "character": "NARRATORE",
+  "text": "Il carico era di millesettecentouno barili di alcol per uso industriale.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 2,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L04a_s1.wav",
+    "gen_s": 44.87,
+    "rtf": 8.63,
+    "asr": "Il carico era di 1.701 barili di alcol per uso industriale.",
+    "asr_logprob": -0.187,
+    "word_match": 0.818,
+    "sim": 0.952,
+    "pass": false,
+    "score": 3.579,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.24
+     ],
+     [
+      " carico",
+      0.24,
+      0.64
+     ],
+     [
+      " era",
+      0.64,
+      0.92
+     ],
+     [
+      " di",
+      0.92,
+      1.12
+     ],
+     [
+      " 1",
+      1.12,
+      1.34
+     ],
+     [
+      ".701",
+      1.34,
+      2.4
+     ],
+     [
+      " barili",
+      2.4,
+      2.84
+     ],
+     [
+      " di",
+      2.84,
+      3.02
+     ],
+     [
+      " alcol",
+      3.02,
+      3.42
+     ],
+     [
+      " per",
+      3.42,
+      3.68
+     ],
+     [
+      " uso",
+      3.68,
+      3.84
+     ],
+     [
+      " industriale.",
+      3.84,
+      4.6
+     ]
+    ],
+    "dur": 5.2,
+    "peak_db": -0.867,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.686,
+    "pause_floor_db": -78.794,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.09,
+    "speech_t1": 4.66,
+    "tail_db": -67.709,
+    "truncated": false,
+    "f0_median": 88.838,
+    "f0_spread_st": 7.271
+   },
+   {
+    "seed": 2,
+    "file": "takes/L04a_s2.wav",
+    "gen_s": 33.62,
+    "rtf": 6.14,
+    "asr": "Il carico era di 1.701 barili di alcol per uso industriale.",
+    "asr_logprob": -0.181,
+    "word_match": 0.818,
+    "sim": 0.947,
+    "pass": false,
+    "score": 3.661,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.24
+     ],
+     [
+      " carico",
+      0.24,
+      0.72
+     ],
+     [
+      " era",
+      0.72,
+      1.02
+     ],
+     [
+      " di",
+      1.02,
+      1.22
+     ],
+     [
+      " 1",
+      1.22,
+      1.34
+     ],
+     [
+      ".701",
+      1.34,
+      2.54
+     ],
+     [
+      " barili",
+      2.54,
+      3.06
+     ],
+     [
+      " di",
+      3.06,
+      3.46
+     ],
+     [
+      " alcol",
+      3.46,
+      3.78
+     ],
+     [
+      " per",
+      3.78,
+      4.02
+     ],
+     [
+      " uso",
+      4.02,
+      4.16
+     ],
+     [
+      " industriale.",
+      4.16,
+      4.9
+     ]
+    ],
+    "dur": 5.48,
+    "peak_db": -0.132,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.348,
+    "pause_floor_db": -75.854,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.1,
+    "speech_t1": 4.93,
+    "tail_db": -75.375,
+    "truncated": false,
+    "f0_median": 97.203,
+    "f0_spread_st": 8.394
+   }
+  ]
+ },
+ "L04b": {
+  "character": "NARRATORE",
+  "text": "A bordo erano rimaste provviste per circa sei mesi.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L04b_s1.wav",
+    "gen_s": 25.63,
+    "rtf": 6.96,
+    "asr": "a bordo erano rimaste provviste per circa sei mesi",
+    "asr_logprob": -0.28,
+    "word_match": 1.0,
+    "sim": 0.903,
+    "pass": true,
+    "score": 13.3,
+    "words": [
+     [
+      " a",
+      0.0,
+      0.22
+     ],
+     [
+      " bordo",
+      0.22,
+      0.6
+     ],
+     [
+      " erano",
+      0.6,
+      1.0
+     ],
+     [
+      " rimaste",
+      1.0,
+      1.38
+     ],
+     [
+      " provviste",
+      1.38,
+      2.0
+     ],
+     [
+      " per",
+      2.0,
+      2.22
+     ],
+     [
+      " circa",
+      2.22,
+      2.46
+     ],
+     [
+      " sei",
+      2.46,
+      2.74
+     ],
+     [
+      " mesi",
+      2.74,
+      3.16
+     ]
+    ],
+    "dur": 3.68,
+    "peak_db": -3.195,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.991,
+    "pause_floor_db": -64.555,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.11,
+    "speech_t1": 3.14,
+    "tail_db": -63.107,
+    "truncated": false,
+    "f0_median": 87.692,
+    "f0_spread_st": 6.963
+   },
+   {
+    "seed": 2,
+    "file": "takes/L04b_s2.wav",
+    "gen_s": 34.69,
+    "rtf": 9.23,
+    "asr": "A bordo erano rimaste probbiste per circa sei mesi.",
+    "asr_logprob": -0.373,
+    "word_match": 0.889,
+    "sim": 0.905,
+    "pass": false,
+    "score": 3.343,
+    "words": [
+     [
+      " A",
+      0.0,
+      0.22
+     ],
+     [
+      " bordo",
+      0.22,
+      0.56
+     ],
+     [
+      " erano",
+      0.56,
+      1.02
+     ],
+     [
+      " rimaste",
+      1.02,
+      1.38
+     ],
+     [
+      " probbiste",
+      1.38,
+      1.98
+     ],
+     [
+      " per",
+      1.98,
+      2.22
+     ],
+     [
+      " circa",
+      2.22,
+      2.48
+     ],
+     [
+      " sei",
+      2.48,
+      2.76
+     ],
+     [
+      " mesi.",
+      2.76,
+      3.24
+     ]
+    ],
+    "dur": 3.76,
+    "peak_db": 0.18,
+    "clip_samples": 2,
+    "dc": -0.0,
+    "speech_db": -13.723,
+    "pause_floor_db": -88.864,
+    "pause_hf_ratio": 0.005,
+    "speech_t0": 0.08,
+    "speech_t1": 3.19,
+    "tail_db": -73.127,
+    "truncated": false,
+    "f0_median": 98.024,
+    "f0_spread_st": 9.636
+   }
+  ]
+ },
+ "L04c": {
+  "character": "NARRATORE",
+  "text": "Ma mancavano l'unica lancia della nave, e alcuni strumenti di navigazione.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L04c_s1.wav",
+    "gen_s": 37.9,
+    "rtf": 7.29,
+    "asr": "ma mancavano l'unica lancia della nave e alcuni strumenti di navigazione.",
+    "asr_logprob": -0.128,
+    "word_match": 1.0,
+    "sim": 0.951,
+    "pass": true,
+    "score": 13.538,
+    "words": [
+     [
+      " ma",
+      0.0,
+      0.22
+     ],
+     [
+      " mancavano",
+      0.22,
+      0.86
+     ],
+     [
+      " l",
+      0.86,
+      1.0
+     ],
+     [
+      "'unica",
+      1.0,
+      1.24
+     ],
+     [
+      " lancia",
+      1.24,
+      1.64
+     ],
+     [
+      " della",
+      1.64,
+      1.86
+     ],
+     [
+      " nave",
+      1.86,
+      2.26
+     ],
+     [
+      " e",
+      2.26,
+      2.74
+     ],
+     [
+      " alcuni",
+      2.74,
+      3.12
+     ],
+     [
+      " strumenti",
+      3.12,
+      3.7
+     ],
+     [
+      " di",
+      3.7,
+      3.76
+     ],
+     [
+      " navigazione.",
+      3.76,
+      4.48
+     ]
+    ],
+    "dur": 5.2,
+    "peak_db": -5.364,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.788,
+    "pause_floor_db": -67.015,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.09,
+    "speech_t1": 4.64,
+    "tail_db": -65.519,
+    "truncated": false,
+    "f0_median": 87.168,
+    "f0_spread_st": 6.501
+   },
+   {
+    "seed": 2,
+    "file": "takes/L04c_s2.wav",
+    "gen_s": 48.46,
+    "rtf": 9.25,
+    "asr": "ma mancavano l'unica lancia della nave e alcuni strumenti di navigazione.",
+    "asr_logprob": -0.106,
+    "word_match": 1.0,
+    "sim": 0.939,
+    "pass": true,
+    "score": 13.711,
+    "words": [
+     [
+      " ma",
+      0.0,
+      0.22
+     ],
+     [
+      " mancavano",
+      0.22,
+      0.88
+     ],
+     [
+      " l",
+      0.88,
+      1.02
+     ],
+     [
+      "'unica",
+      1.02,
+      1.26
+     ],
+     [
+      " lancia",
+      1.26,
+      1.66
+     ],
+     [
+      " della",
+      1.66,
+      1.86
+     ],
+     [
+      " nave",
+      1.86,
+      2.26
+     ],
+     [
+      " e",
+      2.26,
+      2.8
+     ],
+     [
+      " alcuni",
+      2.8,
+      3.22
+     ],
+     [
+      " strumenti",
+      3.22,
+      3.8
+     ],
+     [
+      " di",
+      3.8,
+      3.88
+     ],
+     [
+      " navigazione.",
+      3.88,
+      4.58
+     ]
+    ],
+    "dur": 5.24,
+    "peak_db": -4.601,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.398,
+    "pause_floor_db": -66.727,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.08,
+    "speech_t1": 4.71,
+    "tail_db": -91.268,
+    "truncated": false,
+    "f0_median": 90.661,
+    "f0_spread_st": 9.612
+   }
+  ]
+ },
+ "L05a": {
+  "character": "NARRATORE",
+  "text": "Una delle ipotesi sostiene che il capitano temesse un'esplosione, causata dai vapori dell'alcol.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L05a_s1.wav",
+    "gen_s": 45.66,
+    "rtf": 7.18,
+    "asr": "Una delle ipotesi sostiene che il capitano temesse un'esplosione, causata dai vaporei dell'alcol.",
+    "asr_logprob": -0.191,
+    "word_match": 0.923,
+    "sim": 0.946,
+    "pass": false,
+    "score": 3.646,
+    "words": [
+     [
+      " Una",
+      0.0,
+      0.3
+     ],
+     [
+      " delle",
+      0.3,
+      0.48
+     ],
+     [
+      " ipotesi",
+      0.48,
+      1.12
+     ],
+     [
+      " sostiene",
+      1.12,
+      1.62
+     ],
+     [
+      " che",
+      1.62,
+      1.82
+     ],
+     [
+      " il",
+      1.82,
+      1.92
+     ],
+     [
+      " capitano",
+      1.92,
+      2.38
+     ],
+     [
+      " temesse",
+      2.38,
+      2.82
+     ],
+     [
+      " un",
+      2.82,
+      2.96
+     ],
+     [
+      "'esplosione,",
+      2.96,
+      3.66
+     ],
+     [
+      " causata",
+      3.98,
+      4.44
+     ],
+     [
+      " dai",
+      4.44,
+      4.64
+     ],
+     [
+      " vaporei",
+      4.64,
+      5.14
+     ],
+     [
+      " dell",
+      5.14,
+      5.24
+     ],
+     [
+      "'alcol.",
+      5.24,
+      5.66
+     ]
+    ],
+    "dur": 6.36,
+    "peak_db": -1.818,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.876,
+    "pause_floor_db": -68.287,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 5.82,
+    "tail_db": -79.97,
+    "truncated": false,
+    "f0_median": 90.238,
+    "f0_spread_st": 8.811
+   },
+   {
+    "seed": 2,
+    "file": "takes/L05a_s2.wav",
+    "gen_s": 43.62,
+    "rtf": 6.95,
+    "asr": "Una delle ipotesi sostiene che il capitano temesse un'esplosione causata dai dapori dell'alcol.",
+    "asr_logprob": -0.203,
+    "word_match": 0.923,
+    "sim": 0.944,
+    "pass": false,
+    "score": 3.63,
+    "words": [
+     [
+      " Una",
+      0.0,
+      0.3
+     ],
+     [
+      " delle",
+      0.3,
+      0.48
+     ],
+     [
+      " ipotesi",
+      0.48,
+      1.16
+     ],
+     [
+      " sostiene",
+      1.16,
+      1.68
+     ],
+     [
+      " che",
+      1.68,
+      1.88
+     ],
+     [
+      " il",
+      1.88,
+      2.02
+     ],
+     [
+      " capitano",
+      2.02,
+      2.48
+     ],
+     [
+      " temesse",
+      2.48,
+      2.94
+     ],
+     [
+      " un",
+      2.94,
+      3.08
+     ],
+     [
+      "'esplosione",
+      3.08,
+      3.8
+     ],
+     [
+      " causata",
+      3.8,
+      4.36
+     ],
+     [
+      " dai",
+      4.36,
+      4.56
+     ],
+     [
+      " dapori",
+      4.56,
+      4.94
+     ],
+     [
+      " dell",
+      4.94,
+      5.14
+     ],
+     [
+      "'alcol.",
+      5.14,
+      5.6
+     ]
+    ],
+    "dur": 6.28,
+    "peak_db": -2.542,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.5,
+    "pause_floor_db": -65.359,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 5.74,
+    "tail_db": -105.059,
+    "truncated": false,
+    "f0_median": 91.758,
+    "f0_spread_st": 8.123
+   }
+  ]
+ },
+ "L05b": {
+  "character": "NARRATORE",
+  "text": "Un'altra ipotesi parte da tre elementi: una pompa fuori uso, il mare grosso, e forse un cronometro impreciso.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 2,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L05b_s1.wav",
+    "gen_s": 48.89,
+    "rtf": 6.75,
+    "asr": "Un'altra ipotesi parte da tre elementi, una pompa fuoriuso, il mare grosso e forse un cronometro impreciso",
+    "asr_logprob": -0.106,
+    "word_match": 0.889,
+    "sim": 0.929,
+    "pass": false,
+    "score": 3.345,
+    "words": [
+     [
+      " Un",
+      0.0,
+      0.22
+     ],
+     [
+      "'altra",
+      0.22,
+      0.46
+     ],
+     [
+      " ipotesi",
+      0.46,
+      1.1
+     ],
+     [
+      " parte",
+      1.1,
+      1.34
+     ],
+     [
+      " da",
+      1.34,
+      1.62
+     ],
+     [
+      " tre",
+      1.62,
+      1.8
+     ],
+     [
+      " elementi,",
+      1.8,
+      2.42
+     ],
+     [
+      " una",
+      2.6,
+      2.76
+     ],
+     [
+      " pompa",
+      2.76,
+      3.12
+     ],
+     [
+      " fuoriuso,",
+      3.12,
+      3.74
+     ],
+     [
+      " il",
+      3.88,
+      4.0
+     ],
+     [
+      " mare",
+      4.0,
+      4.18
+     ],
+     [
+      " grosso",
+      4.18,
+      4.7
+     ],
+     [
+      " e",
+      4.7,
+      5.0
+     ],
+     [
+      " forse",
+      5.0,
+      5.3
+     ],
+     [
+      " un",
+      5.3,
+      5.44
+     ],
+     [
+      " cronometro",
+      5.44,
+      6.02
+     ],
+     [
+      " impreciso",
+      6.02,
+      6.62
+     ]
+    ],
+    "dur": 7.24,
+    "peak_db": -1.959,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.596,
+    "pause_floor_db": -56.631,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.08,
+    "speech_t1": 6.71,
+    "tail_db": -105.056,
+    "truncated": false,
+    "f0_median": 96.91,
+    "f0_spread_st": 8.235
+   },
+   {
+    "seed": 2,
+    "file": "takes/L05b_s2.wav",
+    "gen_s": 48.01,
+    "rtf": 6.35,
+    "asr": "Un'altra ipotesi parte da tre elementi, una pompa fuoriuso, il mare grosso e forse un cronometro impreciso.",
+    "asr_logprob": -0.11,
+    "word_match": 0.889,
+    "sim": 0.947,
+    "pass": false,
+    "score": 3.441,
+    "words": [
+     [
+      " Un",
+      0.0,
+      0.24
+     ],
+     [
+      "'altra",
+      0.24,
+      0.48
+     ],
+     [
+      " ipotesi",
+      0.48,
+      1.12
+     ],
+     [
+      " parte",
+      1.12,
+      1.36
+     ],
+     [
+      " da",
+      1.36,
+      1.64
+     ],
+     [
+      " tre",
+      1.64,
+      1.84
+     ],
+     [
+      " elementi,",
+      1.84,
+      2.54
+     ],
+     [
+      " una",
+      2.8,
+      2.96
+     ],
+     [
+      " pompa",
+      2.96,
+      3.36
+     ],
+     [
+      " fuoriuso,",
+      3.36,
+      4.0
+     ],
+     [
+      " il",
+      4.18,
+      4.28
+     ],
+     [
+      " mare",
+      4.28,
+      4.52
+     ],
+     [
+      " grosso",
+      4.52,
+      5.1
+     ],
+     [
+      " e",
+      5.1,
+      5.26
+     ],
+     [
+      " forse",
+      5.26,
+      5.6
+     ],
+     [
+      " un",
+      5.6,
+      5.72
+     ],
+     [
+      " cronometro",
+      5.72,
+      6.32
+     ],
+     [
+      " impreciso.",
+      6.32,
+      6.94
+     ]
+    ],
+    "dur": 7.56,
+    "peak_db": -2.6,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.871,
+    "pause_floor_db": -57.112,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.09,
+    "speech_t1": 7.01,
+    "tail_db": -105.057,
+    "truncated": false,
+    "f0_median": 96.826,
+    "f0_spread_st": 11.829
+   }
+  ]
+ },
+ "L05c": {
+  "character": "NARRATORE",
+  "text": "Insieme, potrebbero averlo convinto che la nave stesse imbarcando troppa acqua.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L05c_s1.wav",
+    "gen_s": 29.99,
+    "rtf": 5.95,
+    "asr": "Insieme, potrebbero averlo convinto che la nave stesse imbarcando troppa acqua.",
+    "asr_logprob": -0.155,
+    "word_match": 1.0,
+    "sim": 0.916,
+    "pass": true,
+    "score": 13.594,
+    "words": [
+     [
+      " Insieme,",
+      0.0,
+      0.6
+     ],
+     [
+      " potrebbero",
+      0.78,
+      1.26
+     ],
+     [
+      " averlo",
+      1.26,
+      1.64
+     ],
+     [
+      " convinto",
+      1.64,
+      2.14
+     ],
+     [
+      " che",
+      2.14,
+      2.3
+     ],
+     [
+      " la",
+      2.3,
+      2.42
+     ],
+     [
+      " nave",
+      2.42,
+      2.64
+     ],
+     [
+      " stesse",
+      2.64,
+      3.06
+     ],
+     [
+      " imbarcando",
+      3.06,
+      3.66
+     ],
+     [
+      " troppa",
+      3.66,
+      4.08
+     ],
+     [
+      " acqua.",
+      4.08,
+      4.5
+     ]
+    ],
+    "dur": 5.04,
+    "peak_db": -1.47,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.03,
+    "pause_floor_db": -77.318,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.09,
+    "speech_t1": 4.5,
+    "tail_db": -74.399,
+    "truncated": false,
+    "f0_median": 98.594,
+    "f0_spread_st": 8.795
+   },
+   {
+    "seed": 2,
+    "file": "takes/L05c_s2.wav",
+    "gen_s": 32.88,
+    "rtf": 5.87,
+    "asr": "Insieme, potrebbero averlo convinto che la nave stesse, imbarcando troppa acqua",
+    "asr_logprob": -0.137,
+    "word_match": 1.0,
+    "sim": 0.922,
+    "pass": true,
+    "score": 13.63,
+    "words": [
+     [
+      " Insieme,",
+      0.0,
+      0.66
+     ],
+     [
+      " potrebbero",
+      0.84,
+      1.34
+     ],
+     [
+      " averlo",
+      1.34,
+      1.72
+     ],
+     [
+      " convinto",
+      1.72,
+      2.28
+     ],
+     [
+      " che",
+      2.28,
+      2.46
+     ],
+     [
+      " la",
+      2.46,
+      2.6
+     ],
+     [
+      " nave",
+      2.6,
+      2.82
+     ],
+     [
+      " stesse,",
+      2.82,
+      3.36
+     ],
+     [
+      " imbarcando",
+      3.56,
+      4.16
+     ],
+     [
+      " troppa",
+      4.16,
+      4.62
+     ],
+     [
+      " acqua",
+      4.62,
+      5.06
+     ]
+    ],
+    "dur": 5.6,
+    "peak_db": -0.199,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.158,
+    "pause_floor_db": -69.505,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.09,
+    "speech_t1": 5.05,
+    "tail_db": -66.923,
+    "truncated": false,
+    "f0_median": 100.725,
+    "f0_spread_st": 9.75
+   }
+  ]
+ },
+ "L06a": {
+  "character": "NARRATORE",
+  "text": "Ma nessuna teoria \u00e8 riuscita a spiegare, definitivamente, ci\u00f2 che accadde.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L06a_s1.wav",
+    "gen_s": 32.33,
+    "rtf": 6.57,
+    "asr": "ma nessuna teoria \u00e8 riuscita a spiegare definitivamente ci\u00f2 che accadde.",
+    "asr_logprob": -0.171,
+    "word_match": 1.0,
+    "sim": 0.94,
+    "pass": true,
+    "score": 13.648,
+    "words": [
+     [
+      " ma",
+      0.0,
+      0.2
+     ],
+     [
+      " nessuna",
+      0.2,
+      0.62
+     ],
+     [
+      " teoria",
+      0.62,
+      1.1
+     ],
+     [
+      " \u00e8",
+      1.1,
+      1.34
+     ],
+     [
+      " riuscita",
+      1.34,
+      1.78
+     ],
+     [
+      " a",
+      1.78,
+      1.86
+     ],
+     [
+      " spiegare",
+      1.86,
+      2.4
+     ],
+     [
+      " definitivamente",
+      2.4,
+      3.28
+     ],
+     [
+      " ci\u00f2",
+      3.28,
+      3.74
+     ],
+     [
+      " che",
+      3.74,
+      3.82
+     ],
+     [
+      " accadde.",
+      3.82,
+      4.4
+     ]
+    ],
+    "dur": 4.92,
+    "peak_db": -4.183,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -16.876,
+    "pause_floor_db": -105.012,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 4.4,
+    "tail_db": -105.055,
+    "truncated": false,
+    "f0_median": 84.021,
+    "f0_spread_st": 11.572
+   },
+   {
+    "seed": 2,
+    "file": "takes/L06a_s2.wav",
+    "gen_s": 31.28,
+    "rtf": 6.57,
+    "asr": "ma nessuna teoria \u00e8 riuscita a spiegare definitivamente ci\u00f2 che accadde.",
+    "asr_logprob": -0.201,
+    "word_match": 1.0,
+    "sim": 0.929,
+    "pass": true,
+    "score": 13.585,
+    "words": [
+     [
+      " ma",
+      0.0,
+      0.2
+     ],
+     [
+      " nessuna",
+      0.2,
+      0.6
+     ],
+     [
+      " teoria",
+      0.6,
+      1.0
+     ],
+     [
+      " \u00e8",
+      1.0,
+      1.22
+     ],
+     [
+      " riuscita",
+      1.22,
+      1.64
+     ],
+     [
+      " a",
+      1.64,
+      1.74
+     ],
+     [
+      " spiegare",
+      1.74,
+      2.32
+     ],
+     [
+      " definitivamente",
+      2.32,
+      3.4
+     ],
+     [
+      " ci\u00f2",
+      3.4,
+      3.7
+     ],
+     [
+      " che",
+      3.7,
+      3.8
+     ],
+     [
+      " accadde.",
+      3.8,
+      4.32
+     ]
+    ],
+    "dur": 4.76,
+    "peak_db": -3.217,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -16.77,
+    "pause_floor_db": -78.802,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 4.32,
+    "tail_db": -81.539,
+    "truncated": false,
+    "f0_median": 86.332,
+    "f0_spread_st": 30.976
+   }
+  ]
+ },
+ "L06b": {
+  "character": "NARRATORE",
+  "text": "Le dieci persone a bordo non furono mai ritrovate.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L06b_s1.wav",
+    "gen_s": 27.75,
+    "rtf": 7.38,
+    "asr": "Le dieci persone a bordo non furono mai ritrovate.",
+    "asr_logprob": -0.295,
+    "word_match": 1.0,
+    "sim": 0.928,
+    "pass": true,
+    "score": 13.43,
+    "words": [
+     [
+      " Le",
+      0.0,
+      0.22
+     ],
+     [
+      " dieci",
+      0.22,
+      0.58
+     ],
+     [
+      " persone",
+      0.58,
+      1.02
+     ],
+     [
+      " a",
+      1.02,
+      1.2
+     ],
+     [
+      " bordo",
+      1.2,
+      1.58
+     ],
+     [
+      " non",
+      1.58,
+      1.86
+     ],
+     [
+      " furono",
+      1.86,
+      2.28
+     ],
+     [
+      " mai",
+      2.28,
+      2.48
+     ],
+     [
+      " ritrovate.",
+      2.48,
+      3.1
+     ]
+    ],
+    "dur": 3.76,
+    "peak_db": -2.026,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.91,
+    "pause_floor_db": -59.407,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.11,
+    "speech_t1": 3.2,
+    "tail_db": -58.615,
+    "truncated": false,
+    "f0_median": 99.079,
+    "f0_spread_st": 10.496
+   },
+   {
+    "seed": 2,
+    "file": "takes/L06b_s2.wav",
+    "gen_s": 24.43,
+    "rtf": 6.57,
+    "asr": "Le dieci persone a bordo non furono mai ritrovate.",
+    "asr_logprob": -0.295,
+    "word_match": 1.0,
+    "sim": 0.944,
+    "pass": true,
+    "score": 13.109,
+    "words": [
+     [
+      " Le",
+      0.0,
+      0.22
+     ],
+     [
+      " dieci",
+      0.22,
+      0.58
+     ],
+     [
+      " persone",
+      0.58,
+      1.0
+     ],
+     [
+      " a",
+      1.0,
+      1.2
+     ],
+     [
+      " bordo",
+      1.2,
+      1.6
+     ],
+     [
+      " non",
+      1.6,
+      1.86
+     ],
+     [
+      " furono",
+      1.86,
+      2.28
+     ],
+     [
+      " mai",
+      2.28,
+      2.46
+     ],
+     [
+      " ritrovate.",
+      2.46,
+      3.1
+     ]
+    ],
+    "dur": 3.72,
+    "peak_db": -3.577,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.161,
+    "pause_floor_db": -55.735,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.07,
+    "speech_t1": 3.21,
+    "tail_db": -58.552,
+    "truncated": false,
+    "f0_median": 89.684,
+    "f0_spread_st": 10.947
+   }
+  ]
+ },
+ "L06c": {
+  "character": "NARRATORE",
+  "text": "E il loro destino rimane uno dei grandi misteri della storia marittima.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L06c_s1.wav",
+    "gen_s": 29.43,
+    "rtf": 5.98,
+    "asr": "e il loro destino rimane uno dei grandi misteri della storia Maripima.",
+    "asr_logprob": -0.239,
+    "word_match": 0.917,
+    "sim": 0.932,
+    "pass": false,
+    "score": 3.428,
+    "words": [
+     [
+      " e",
+      0.0,
+      0.18
+     ],
+     [
+      " il",
+      0.18,
+      0.32
+     ],
+     [
+      " loro",
+      0.32,
+      0.44
+     ],
+     [
+      " destino",
+      0.44,
+      1.1
+     ],
+     [
+      " rimane",
+      1.1,
+      1.56
+     ],
+     [
+      " uno",
+      1.56,
+      1.82
+     ],
+     [
+      " dei",
+      1.82,
+      2.0
+     ],
+     [
+      " grandi",
+      2.0,
+      2.34
+     ],
+     [
+      " misteri",
+      2.34,
+      3.04
+     ],
+     [
+      " della",
+      3.04,
+      3.28
+     ],
+     [
+      " storia",
+      3.28,
+      3.74
+     ],
+     [
+      " Maripima.",
+      3.74,
+      4.3
+     ]
+    ],
+    "dur": 4.92,
+    "peak_db": -3.421,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.833,
+    "pause_floor_db": -84.158,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.08,
+    "speech_t1": 4.39,
+    "tail_db": -65.319,
+    "truncated": false,
+    "f0_median": 81.151,
+    "f0_spread_st": 6.975
+   },
+   {
+    "seed": 2,
+    "file": "takes/L06c_s2.wav",
+    "gen_s": 41.59,
+    "rtf": 8.19,
+    "asr": "e il loro destino rimane uno dei grandi misteri della storia marittima.",
+    "asr_logprob": -0.191,
+    "word_match": 1.0,
+    "sim": 0.928,
+    "pass": true,
+    "score": 13.386,
+    "words": [
+     [
+      " e",
+      0.0,
+      0.2
+     ],
+     [
+      " il",
+      0.2,
+      0.36
+     ],
+     [
+      " loro",
+      0.36,
+      0.5
+     ],
+     [
+      " destino",
+      0.5,
+      1.2
+     ],
+     [
+      " rimane",
+      1.2,
+      1.62
+     ],
+     [
+      " uno",
+      1.62,
+      1.9
+     ],
+     [
+      " dei",
+      1.9,
+      2.1
+     ],
+     [
+      " grandi",
+      2.1,
+      2.46
+     ],
+     [
+      " misteri",
+      2.46,
+      3.18
+     ],
+     [
+      " della",
+      3.18,
+      3.36
+     ],
+     [
+      " storia",
+      3.36,
+      3.86
+     ],
+     [
+      " marittima.",
+      3.86,
+      4.44
+     ]
+    ],
+    "dur": 5.08,
+    "peak_db": -2.278,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.631,
+    "pause_floor_db": -66.287,
+    "pause_hf_ratio": 0.008,
+    "speech_t0": 0.09,
+    "speech_t1": 4.52,
+    "tail_db": -62.55,
+    "truncated": false,
+    "f0_median": 91.484,
+    "f0_spread_st": 6.337
+   }
+  ]
+ }
+}

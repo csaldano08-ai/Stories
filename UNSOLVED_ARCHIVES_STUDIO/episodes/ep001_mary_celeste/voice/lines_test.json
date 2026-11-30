@@ -1,0 +1,34 @@
+[
+ {
+  "id": "ADAM_L03b",
+  "scene": "S03",
+  "character": "ADAM",
+  "takes": 2,
+  "text": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+  "sub": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta."
+ },
+ {
+  "id": "ADAM_L05b",
+  "scene": "S05",
+  "character": "ADAM",
+  "takes": 2,
+  "text": "Un'altra suggerisce che una pompa fuori uso, il mare grosso e forse un cronometro impreciso, possano averlo convinto che la nave stesse imbarcando troppa acqua.",
+  "sub": "Un'altra suggerisce che una pompa fuori uso, il mare grosso e forse un cronometro impreciso possano averlo convinto che la nave stesse imbarcando troppa acqua."
+ },
+ {
+  "id": "NICOLA_L03b",
+  "scene": "S03",
+  "character": "NICOLA",
+  "takes": 2,
+  "text": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+  "sub": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta."
+ },
+ {
+  "id": "NICOLA_L05b",
+  "scene": "S05",
+  "character": "NICOLA",
+  "takes": 2,
+  "text": "Un'altra suggerisce che una pompa fuori uso, il mare grosso e forse un cronometro impreciso, possano averlo convinto che la nave stesse imbarcando troppa acqua.",
+  "sub": "Un'altra suggerisce che una pompa fuori uso, il mare grosso e forse un cronometro impreciso possano averlo convinto che la nave stesse imbarcando troppa acqua."
+ }
+]

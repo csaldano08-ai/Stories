@@ -1,0 +1,309 @@
+{
+ "meshes": {
+  "hull": {
+   "triangles": 6492,
+   "open_edges": 8,
+   "inconsistent_winding": 0,
+   "signed_volume_m3": 97.9198,
+   "open_edge_at": [
+    [
+     -15.7,
+     -2.5,
+     -0.08
+    ],
+    [
+     -15.7,
+     2.77,
+     -2.02
+    ],
+    [
+     15.67,
+     -0.49,
+     -0.04
+    ],
+    [
+     -15.7,
+     -2.5,
+     -0.08
+    ],
+    [
+     -15.7,
+     -2.85,
+     0.08
+    ],
+    [
+     -15.7,
+     2.77,
+     -2.02
+    ],
+    [
+     15.67,
+     -0.49,
+     -0.04
+    ],
+    [
+     15.67,
+     1.16,
+     -0.14
+    ]
+   ]
+  },
+  "deck": {
+   "triangles": 544,
+   "open_edges": 0,
+   "inconsistent_winding": 0,
+   "signed_volume_m3": 23.9907
+  },
+  "cabin": {
+   "triangles": 12,
+   "open_edges": 0,
+   "inconsistent_winding": 0,
+   "signed_volume_m3": 34.1
+  },
+  "forward_house": {
+   "triangles": 12,
+   "open_edges": 0,
+   "inconsistent_winding": 0,
+   "signed_volume_m3": 18.24
+  },
+  "hold_water": {
+   "triangles": 1800,
+   "open_edges": 0,
+   "inconsistent_winding": 0,
+   "signed_volume_m3": 80.4363
+  },
+  "pump0_tube": {
+   "triangles": 40,
+   "open_edges": 0,
+   "inconsistent_winding": 0,
+   "signed_volume_m3": 0.0497
+  },
+  "pump0_well": {
+   "triangles": 32,
+   "open_edges": 0,
+   "inconsistent_winding": 0,
+   "signed_volume_m3": 0.1495
+  },
+  "pump1_tube": {
+   "triangles": 40,
+   "open_edges": 0,
+   "inconsistent_winding": 0,
+   "signed_volume_m3": 0.0497
+  },
+  "pump1_well": {
+   "triangles": 32,
+   "open_edges": 0,
+   "inconsistent_winding": 0,
+   "signed_volume_m3": 0.1495
+  }
+ },
+ "barrels": {
+  "placed": 1320,
+  "slots_available": 1320,
+  "documented_cargo": 1701,
+  "min_clearance_to_inner_hull_m": 0.0604,
+  "min_clearance_to_keel_m": 0.12,
+  "min_gap_between_barrels_m": 0.0072,
+  "overlapping_pairs": 0
+ },
+ "water": {
+  "vertices": 902,
+  "max_outside_inner_hull_m": -0.01,
+  "level_above_keel_m": 1.07
+ },
+ "figures": [
+  {
+   "role": "captain",
+   "x": -12.5,
+   "z": 0.2,
+   "sole_minus_deck_m": -0.0013,
+   "ik_max_err_m": 0,
+   "ik_clamped": false,
+   "inside_bulwarks": true
+  },
+  {
+   "role": "woman",
+   "x": -10.6,
+   "z": 2.2,
+   "sole_minus_deck_m": -0.0012,
+   "ik_max_err_m": 0,
+   "ik_clamped": false,
+   "inside_bulwarks": true
+  },
+  {
+   "role": "child",
+   "x": -10,
+   "z": 2.7,
+   "sole_minus_deck_m": 0.0008,
+   "ik_max_err_m": 0,
+   "ik_clamped": false,
+   "inside_bulwarks": true
+  },
+  {
+   "role": "mate",
+   "x": -4,
+   "z": -1.5,
+   "sole_minus_deck_m": -0.0013,
+   "ik_max_err_m": 0,
+   "ik_clamped": false,
+   "inside_bulwarks": true
+  },
+  {
+   "role": "sailor2",
+   "x": 1,
+   "z": 2.6,
+   "sole_minus_deck_m": -0.0013,
+   "ik_max_err_m": 0,
+   "ik_clamped": false,
+   "inside_bulwarks": true
+  },
+  {
+   "role": "steward",
+   "x": 6.4,
+   "z": -1.2,
+   "sole_minus_deck_m": -0.0012,
+   "ik_max_err_m": 0,
+   "ik_clamped": false,
+   "inside_bulwarks": true
+  },
+  {
+   "role": "sailor",
+   "x": 9.6,
+   "z": 2.4,
+   "sole_minus_deck_m": -0.0013,
+   "ik_max_err_m": 0,
+   "ik_clamped": false,
+   "inside_bulwarks": true
+  },
+  {
+   "role": "sailor2",
+   "x": 11.8,
+   "z": -1.8,
+   "sole_minus_deck_m": -0.0013,
+   "ik_max_err_m": 0,
+   "ik_clamped": false,
+   "inside_bulwarks": true
+  },
+  {
+   "role": "sailor",
+   "x": 3,
+   "z": -2.8,
+   "sole_minus_deck_m": -0.0013,
+   "ik_max_err_m": 0,
+   "ik_clamped": false,
+   "inside_bulwarks": true
+  },
+  {
+   "role": "mate",
+   "x": -6.4,
+   "z": 2.6,
+   "sole_minus_deck_m": -0.0013,
+   "ik_max_err_m": 0,
+   "ik_clamped": false,
+   "inside_bulwarks": true
+  }
+ ],
+ "rowers": [
+  {
+   "seat": 0,
+   "phase": 0,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 1,
+   "phase": 0,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 0,
+   "phase": 0.8,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 1,
+   "phase": 0.8,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 0,
+   "phase": 1.6,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 1,
+   "phase": 1.6,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 0,
+   "phase": 2.4,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 1,
+   "phase": 2.4,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 0,
+   "phase": 3.2,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 1,
+   "phase": 3.2,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 0,
+   "phase": 4,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 1,
+   "phase": 4,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 0,
+   "phase": 4.8,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 1,
+   "phase": 4.8,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 0,
+   "phase": 5.6,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  },
+  {
+   "seat": 1,
+   "phase": 5.6,
+   "ik_max_err_m": 0,
+   "ik_clamped": false
+  }
+ ],
+ "glb": {
+  "mary_celeste": "mary_celeste.glb (0.58 MB)",
+  "yawl": "yawl.glb (0.04 MB)",
+  "figures": "figures.glb (0.90 MB)"
+ }
+}

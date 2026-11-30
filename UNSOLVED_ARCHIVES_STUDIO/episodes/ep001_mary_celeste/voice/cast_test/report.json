@@ -1,0 +1,1073 @@
+{
+ "ADAM_L03b": {
+  "character": "ADAM",
+  "text": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_am_adam.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/ADAM_L03b_s1.wav",
+    "gen_s": 29.88,
+    "rtf": 5.08,
+    "asr": "quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+    "asr_logprob": -0.133,
+    "word_match": 1.0,
+    "sim": 0.892,
+    "pass": false,
+    "score": 13.542,
+    "words": [
+     [
+      " quando",
+      0.0,
+      0.3
+     ],
+     [
+      " il",
+      0.3,
+      0.46
+     ],
+     [
+      " primo",
+      0.46,
+      0.7
+     ],
+     [
+      " ufficiale",
+      0.7,
+      1.38
+     ],
+     [
+      " e",
+      1.38,
+      1.46
+     ],
+     [
+      " alcuni",
+      1.46,
+      1.84
+     ],
+     [
+      " uomini",
+      1.84,
+      2.26
+     ],
+     [
+      " salirono",
+      2.26,
+      2.82
+     ],
+     [
+      " a",
+      2.82,
+      2.86
+     ],
+     [
+      " bordo,",
+      2.86,
+      3.3
+     ],
+     [
+      " la",
+      3.54,
+      3.72
+     ],
+     [
+      " trovarono",
+      3.72,
+      4.3
+     ],
+     [
+      " completamente",
+      4.3,
+      4.7
+     ],
+     [
+      " deserta.",
+      4.7,
+      5.54
+     ]
+    ],
+    "dur": 5.88,
+    "peak_db": 0.227,
+    "clip_samples": 7,
+    "dc": -0.0,
+    "speech_db": -12.658,
+    "pause_floor_db": -80.54,
+    "pause_hf_ratio": 0.005,
+    "speech_t0": 0.08,
+    "speech_t1": 5.54,
+    "tail_db": -78.144,
+    "truncated": false,
+    "f0_median": 124.351,
+    "f0_spread_st": 15.867
+   },
+   {
+    "seed": 2,
+    "file": "takes/ADAM_L03b_s2.wav",
+    "gen_s": 32.41,
+    "rtf": 5.44,
+    "asr": "quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+    "asr_logprob": -0.143,
+    "word_match": 1.0,
+    "sim": 0.885,
+    "pass": false,
+    "score": 13.513,
+    "words": [
+     [
+      " quando",
+      0.0,
+      0.32
+     ],
+     [
+      " il",
+      0.32,
+      0.48
+     ],
+     [
+      " primo",
+      0.48,
+      0.7
+     ],
+     [
+      " ufficiale",
+      0.7,
+      1.34
+     ],
+     [
+      " e",
+      1.34,
+      1.5
+     ],
+     [
+      " alcuni",
+      1.5,
+      1.86
+     ],
+     [
+      " uomini",
+      1.86,
+      2.26
+     ],
+     [
+      " salirono",
+      2.26,
+      2.84
+     ],
+     [
+      " a",
+      2.84,
+      2.86
+     ],
+     [
+      " bordo,",
+      2.86,
+      3.26
+     ],
+     [
+      " la",
+      3.42,
+      3.66
+     ],
+     [
+      " trovarono",
+      3.66,
+      4.22
+     ],
+     [
+      " completamente",
+      4.22,
+      4.6
+     ],
+     [
+      " deserta.",
+      4.6,
+      5.42
+     ]
+    ],
+    "dur": 5.96,
+    "peak_db": 0.521,
+    "clip_samples": 12,
+    "dc": -0.0,
+    "speech_db": -12.67,
+    "pause_floor_db": -81.451,
+    "pause_hf_ratio": 0.116,
+    "speech_t0": 0.1,
+    "speech_t1": 5.42,
+    "tail_db": -81.333,
+    "truncated": false,
+    "f0_median": 124.307,
+    "f0_spread_st": 8.645
+   }
+  ]
+ },
+ "ADAM_L05b": {
+  "character": "ADAM",
+  "text": "Un'altra suggerisce che una pompa fuori uso, il mare grosso e forse un cronometro impreciso, possano averlo convinto che la nave stesse imbarcando troppa acqua.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_am_adam.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 2,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/ADAM_L05b_s1.wav",
+    "gen_s": 48.88,
+    "rtf": 5.27,
+    "asr": "Un'altra suggerisceakesche che una pompa fuoriuso, il mare grosso e forse un cronometro impreciso, possano averlo convinto che la nave stessa embarcando troppa acqua.",
+    "asr_logprob": -0.661,
+    "word_match": 0.8,
+    "sim": 0.892,
+    "pass": false,
+    "score": 3.014,
+    "words": [
+     [
+      " Un",
+      0.0,
+      0.24
+     ],
+     [
+      "'altra",
+      0.24,
+      0.48
+     ],
+     [
+      " suggerisceakesche",
+      0.48,
+      1.18
+     ],
+     [
+      " che",
+      1.18,
+      1.28
+     ],
+     [
+      " una",
+      1.28,
+      1.4
+     ],
+     [
+      " pompa",
+      1.4,
+      1.78
+     ],
+     [
+      " fuoriuso,",
+      1.78,
+      2.4
+     ],
+     [
+      " il",
+      2.62,
+      2.74
+     ],
+     [
+      " mare",
+      2.74,
+      2.9
+     ],
+     [
+      " grosso",
+      2.9,
+      3.46
+     ],
+     [
+      " e",
+      3.46,
+      3.56
+     ],
+     [
+      " forse",
+      3.56,
+      3.9
+     ],
+     [
+      " un",
+      3.9,
+      4.0
+     ],
+     [
+      " cronometro",
+      4.0,
+      4.54
+     ],
+     [
+      " impreciso,",
+      4.54,
+      5.12
+     ],
+     [
+      " possano",
+      5.5,
+      5.84
+     ],
+     [
+      " averlo",
+      5.84,
+      6.12
+     ],
+     [
+      " convinto",
+      6.12,
+      6.62
+     ],
+     [
+      " che",
+      6.62,
+      6.78
+     ],
+     [
+      " la",
+      6.78,
+      6.92
+     ],
+     [
+      " nave",
+      6.92,
+      7.1
+     ],
+     [
+      " stessa",
+      7.1,
+      7.42
+     ],
+     [
+      " embarcando",
+      7.42,
+      8.02
+     ],
+     [
+      " troppa",
+      8.02,
+      8.4
+     ],
+     [
+      " acqua.",
+      8.4,
+      8.76
+     ]
+    ],
+    "dur": 9.28,
+    "peak_db": -0.039,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -12.245,
+    "pause_floor_db": -64.998,
+    "pause_hf_ratio": 0.068,
+    "speech_t0": 0.1,
+    "speech_t1": 8.76,
+    "tail_db": -79.913,
+    "truncated": false,
+    "f0_median": 120.965,
+    "f0_spread_st": 10.338
+   },
+   {
+    "seed": 2,
+    "file": "takes/ADAM_L05b_s2.wav",
+    "gen_s": 53.48,
+    "rtf": 5.31,
+    "asr": "Un'altra suggerisceasione che una pompa fuoriuso, il mare grosso e forse un cronometro impreciso possano averlo convinto che la nave stesse imbarcando troppo acqua.",
+    "asr_logprob": -0.33,
+    "word_match": 0.84,
+    "sim": 0.904,
+    "pass": false,
+    "score": 3.381,
+    "words": [
+     [
+      " Un",
+      0.0,
+      0.22
+     ],
+     [
+      "'altra",
+      0.22,
+      0.52
+     ],
+     [
+      " suggerisceasione",
+      0.52,
+      1.34
+     ],
+     [
+      " che",
+      1.34,
+      1.48
+     ],
+     [
+      " una",
+      1.48,
+      1.64
+     ],
+     [
+      " pompa",
+      1.64,
+      2.04
+     ],
+     [
+      " fuoriuso,",
+      2.04,
+      2.68
+     ],
+     [
+      " il",
+      2.94,
+      3.08
+     ],
+     [
+      " mare",
+      3.08,
+      3.26
+     ],
+     [
+      " grosso",
+      3.26,
+      3.86
+     ],
+     [
+      " e",
+      3.86,
+      4.0
+     ],
+     [
+      " forse",
+      4.0,
+      4.34
+     ],
+     [
+      " un",
+      4.34,
+      4.44
+     ],
+     [
+      " cronometro",
+      4.44,
+      4.98
+     ],
+     [
+      " impreciso",
+      4.98,
+      5.58
+     ],
+     [
+      " possano",
+      5.58,
+      6.26
+     ],
+     [
+      " averlo",
+      6.26,
+      6.56
+     ],
+     [
+      " convinto",
+      6.56,
+      7.08
+     ],
+     [
+      " che",
+      7.08,
+      7.32
+     ],
+     [
+      " la",
+      7.32,
+      7.46
+     ],
+     [
+      " nave",
+      7.46,
+      7.68
+     ],
+     [
+      " stesse",
+      7.68,
+      8.12
+     ],
+     [
+      " imbarcando",
+      8.12,
+      8.78
+     ],
+     [
+      " troppo",
+      8.78,
+      9.14
+     ],
+     [
+      " acqua.",
+      9.14,
+      9.56
+     ]
+    ],
+    "dur": 10.08,
+    "peak_db": 0.09,
+    "clip_samples": 2,
+    "dc": -0.0,
+    "speech_db": -12.156,
+    "pause_floor_db": -80.347,
+    "pause_hf_ratio": 0.02,
+    "speech_t0": 0.1,
+    "speech_t1": 9.54,
+    "tail_db": -81.15,
+    "truncated": false,
+    "f0_median": 123.181,
+    "f0_spread_st": 14.87
+   }
+  ]
+ },
+ "NICOLA_L03b": {
+  "character": "NICOLA",
+  "text": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/NICOLA_L03b_s1.wav",
+    "gen_s": 34.19,
+    "rtf": 5.59,
+    "asr": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+    "asr_logprob": -0.118,
+    "word_match": 1.0,
+    "sim": 0.942,
+    "pass": true,
+    "score": 13.707,
+    "words": [
+     [
+      " Quando",
+      0.0,
+      0.3
+     ],
+     [
+      " il",
+      0.3,
+      0.5
+     ],
+     [
+      " primo",
+      0.5,
+      0.72
+     ],
+     [
+      " ufficiale",
+      0.72,
+      1.46
+     ],
+     [
+      " e",
+      1.46,
+      1.58
+     ],
+     [
+      " alcuni",
+      1.58,
+      1.92
+     ],
+     [
+      " uomini",
+      1.92,
+      2.34
+     ],
+     [
+      " salirono",
+      2.34,
+      2.9
+     ],
+     [
+      " a",
+      2.9,
+      2.96
+     ],
+     [
+      " bordo,",
+      2.96,
+      3.42
+     ],
+     [
+      " la",
+      3.54,
+      3.64
+     ],
+     [
+      " trovarono",
+      3.64,
+      4.24
+     ],
+     [
+      " completamente",
+      4.24,
+      4.7
+     ],
+     [
+      " deserta.",
+      4.7,
+      5.64
+     ]
+    ],
+    "dur": 6.12,
+    "peak_db": -2.662,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.455,
+    "pause_floor_db": -104.955,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 5.63,
+    "tail_db": -105.057,
+    "truncated": false,
+    "f0_median": 99.172,
+    "f0_spread_st": 9.765
+   },
+   {
+    "seed": 2,
+    "file": "takes/NICOLA_L03b_s2.wav",
+    "gen_s": 37.16,
+    "rtf": 5.73,
+    "asr": "Quando il primo ufficiale e alcuni uomini salirono a bordo, la trovarono completamente deserta.",
+    "asr_logprob": -0.155,
+    "word_match": 1.0,
+    "sim": 0.948,
+    "pass": true,
+    "score": 13.562,
+    "words": [
+     [
+      " Quando",
+      0.0,
+      0.32
+     ],
+     [
+      " il",
+      0.32,
+      0.52
+     ],
+     [
+      " primo",
+      0.52,
+      0.72
+     ],
+     [
+      " ufficiale",
+      0.72,
+      1.42
+     ],
+     [
+      " e",
+      1.42,
+      1.52
+     ],
+     [
+      " alcuni",
+      1.52,
+      1.86
+     ],
+     [
+      " uomini",
+      1.86,
+      2.26
+     ],
+     [
+      " salirono",
+      2.26,
+      2.84
+     ],
+     [
+      " a",
+      2.84,
+      2.9
+     ],
+     [
+      " bordo,",
+      2.9,
+      3.38
+     ],
+     [
+      " la",
+      3.54,
+      3.88
+     ],
+     [
+      " trovarono",
+      3.88,
+      4.54
+     ],
+     [
+      " completamente",
+      4.54,
+      5.0
+     ],
+     [
+      " deserta.",
+      5.0,
+      5.94
+     ]
+    ],
+    "dur": 6.48,
+    "peak_db": -2.176,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -15.637,
+    "pause_floor_db": -58.742,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.07,
+    "speech_t1": 5.94,
+    "tail_db": -105.056,
+    "truncated": false,
+    "f0_median": 90.152,
+    "f0_spread_st": 9.648
+   }
+  ]
+ },
+ "NICOLA_L05b": {
+  "character": "NICOLA",
+  "text": "Un'altra suggerisce che una pompa fuori uso, il mare grosso e forse un cronometro impreciso, possano averlo convinto che la nave stesse imbarcando troppa acqua.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/NICOLA_L05b_s1.wav",
+    "gen_s": 53.0,
+    "rtf": 5.39,
+    "asr": "Un'altra suggeriscebrigere che una pompa fuoli uso, il mare grosso e forse un cronometro impreciso, possano averlo convinto che la nave stessa imbarcando troppa acqua.",
+    "asr_logprob": -0.376,
+    "word_match": 0.88,
+    "sim": 0.947,
+    "pass": false,
+    "score": 3.19,
+    "words": [
+     [
+      " Un",
+      0.0,
+      0.24
+     ],
+     [
+      "'altra",
+      0.24,
+      0.56
+     ],
+     [
+      " suggeriscebrigere",
+      0.56,
+      1.38
+     ],
+     [
+      " che",
+      1.38,
+      1.5
+     ],
+     [
+      " una",
+      1.5,
+      1.68
+     ],
+     [
+      " pompa",
+      1.68,
+      2.04
+     ],
+     [
+      " fuoli",
+      2.04,
+      2.38
+     ],
+     [
+      " uso,",
+      2.38,
+      2.64
+     ],
+     [
+      " il",
+      3.04,
+      3.22
+     ],
+     [
+      " mare",
+      3.22,
+      3.42
+     ],
+     [
+      " grosso",
+      3.42,
+      3.9
+     ],
+     [
+      " e",
+      3.9,
+      3.98
+     ],
+     [
+      " forse",
+      3.98,
+      4.26
+     ],
+     [
+      " un",
+      4.26,
+      4.36
+     ],
+     [
+      " cronometro",
+      4.36,
+      4.9
+     ],
+     [
+      " impreciso,",
+      4.9,
+      5.5
+     ],
+     [
+      " possano",
+      5.88,
+      6.2
+     ],
+     [
+      " averlo",
+      6.2,
+      6.52
+     ],
+     [
+      " convinto",
+      6.52,
+      7.0
+     ],
+     [
+      " che",
+      7.0,
+      7.18
+     ],
+     [
+      " la",
+      7.18,
+      7.32
+     ],
+     [
+      " nave",
+      7.32,
+      7.54
+     ],
+     [
+      " stessa",
+      7.54,
+      7.94
+     ],
+     [
+      " imbarcando",
+      7.94,
+      8.48
+     ],
+     [
+      " troppa",
+      8.48,
+      8.9
+     ],
+     [
+      " acqua.",
+      8.9,
+      9.34
+     ]
+    ],
+    "dur": 9.84,
+    "peak_db": -2.425,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.816,
+    "pause_floor_db": -57.248,
+    "pause_hf_ratio": 0.014,
+    "speech_t0": 0.07,
+    "speech_t1": 9.31,
+    "tail_db": -103.772,
+    "truncated": false,
+    "f0_median": 92.973,
+    "f0_spread_st": 8.893
+   },
+   {
+    "seed": 2,
+    "file": "takes/NICOLA_L05b_s2.wav",
+    "gen_s": 52.19,
+    "rtf": 5.53,
+    "asr": "Un'altra suggerisce applies che una pompa fuori uso, il mare grosso e forse un cronometro impreciso, possano averlo convinto che la nave stessa imbaccando troppo acqua.",
+    "asr_logprob": -0.552,
+    "word_match": 0.84,
+    "sim": 0.948,
+    "pass": false,
+    "score": 2.995,
+    "words": [
+     [
+      " Un",
+      0.0,
+      0.22
+     ],
+     [
+      "'altra",
+      0.22,
+      0.44
+     ],
+     [
+      " suggerisce",
+      0.44,
+      1.06
+     ],
+     [
+      " applies",
+      1.06,
+      1.06
+     ],
+     [
+      " che",
+      1.06,
+      1.24
+     ],
+     [
+      " una",
+      1.24,
+      1.4
+     ],
+     [
+      " pompa",
+      1.4,
+      1.82
+     ],
+     [
+      " fuori",
+      1.82,
+      2.16
+     ],
+     [
+      " uso,",
+      2.16,
+      2.48
+     ],
+     [
+      " il",
+      2.64,
+      2.76
+     ],
+     [
+      " mare",
+      2.76,
+      2.94
+     ],
+     [
+      " grosso",
+      2.94,
+      3.44
+     ],
+     [
+      " e",
+      3.44,
+      3.52
+     ],
+     [
+      " forse",
+      3.52,
+      3.84
+     ],
+     [
+      " un",
+      3.84,
+      3.96
+     ],
+     [
+      " cronometro",
+      3.96,
+      4.56
+     ],
+     [
+      " impreciso,",
+      4.56,
+      5.18
+     ],
+     [
+      " possano",
+      5.46,
+      5.78
+     ],
+     [
+      " averlo",
+      5.78,
+      6.1
+     ],
+     [
+      " convinto",
+      6.1,
+      6.64
+     ],
+     [
+      " che",
+      6.64,
+      6.82
+     ],
+     [
+      " la",
+      6.82,
+      6.96
+     ],
+     [
+      " nave",
+      6.96,
+      7.14
+     ],
+     [
+      " stessa",
+      7.14,
+      7.52
+     ],
+     [
+      " imbaccando",
+      7.52,
+      8.04
+     ],
+     [
+      " troppo",
+      8.04,
+      8.42
+     ],
+     [
+      " acqua.",
+      8.42,
+      8.88
+     ]
+    ],
+    "dur": 9.44,
+    "peak_db": -2.344,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.592,
+    "pause_floor_db": -57.015,
+    "pause_hf_ratio": 0.006,
+    "speech_t0": 0.08,
+    "speech_t1": 8.88,
+    "tail_db": -105.07,
+    "truncated": false,
+    "f0_median": 94.934,
+    "f0_spread_st": 9.011
+   }
+  ]
+ }
+}

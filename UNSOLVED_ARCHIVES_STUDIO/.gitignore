@@ -1,0 +1,10 @@
+node_modules
+episodes/*/out_*/
+episodes/*/render_*.log
+episodes/*/audio/stems/
+episodes/*/audio/*.wav
+episodes/*/voice/cast*/**
+!episodes/*/voice/cast*/report.json
+!episodes/*/voice/cast*/report.md
+episodes/*/voice/*.log
+tools/.venv-geo/

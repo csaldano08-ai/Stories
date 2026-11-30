@@ -1,0 +1,754 @@
+{
+ "L02aA": {
+  "character": "NARRATORE",
+  "text": "Il sette novembre milleottocentosettantadue, la nave Mary Celeste salp\u00f2 da New York, diretta a Genova.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 2,
+  "chosen_pass": true,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L02aA_s1.wav",
+    "gen_s": 48.72,
+    "rtf": 7.0,
+    "asr": "Il 7 novembre 1872, la nave Mery Celeste salp\u00f2 da New York, diretta a Genova.",
+    "asr_logprob": -0.353,
+    "word_match": 0.933,
+    "sim": 0.945,
+    "pass": false,
+    "score": 3.068,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.22
+     ],
+     [
+      " 7",
+      0.22,
+      0.42
+     ],
+     [
+      " novembre",
+      0.42,
+      0.98
+     ],
+     [
+      " 1872,",
+      0.98,
+      2.56
+     ],
+     [
+      " la",
+      2.96,
+      3.2
+     ],
+     [
+      " nave",
+      3.2,
+      3.42
+     ],
+     [
+      " Mery",
+      3.42,
+      3.74
+     ],
+     [
+      " Celeste",
+      3.74,
+      4.16
+     ],
+     [
+      " salp\u00f2",
+      4.16,
+      4.66
+     ],
+     [
+      " da",
+      4.66,
+      4.7
+     ],
+     [
+      " New",
+      4.7,
+      4.92
+     ],
+     [
+      " York,",
+      4.92,
+      5.32
+     ],
+     [
+      " diretta",
+      5.52,
+      5.96
+     ],
+     [
+      " a",
+      5.96,
+      6.0
+     ],
+     [
+      " Genova.",
+      6.0,
+      6.36
+     ]
+    ],
+    "dur": 6.96,
+    "peak_db": 1.067,
+    "clip_samples": 9,
+    "dc": -0.0,
+    "speech_db": -14.992,
+    "pause_floor_db": -55.854,
+    "pause_hf_ratio": 0.0,
+    "speech_t0": 0.09,
+    "speech_t1": 6.4,
+    "tail_db": -105.058,
+    "truncated": false,
+    "f0_median": 95.985,
+    "f0_spread_st": 30.275
+   },
+   {
+    "seed": 2,
+    "file": "takes/L02aA_s2.wav",
+    "gen_s": 40.26,
+    "rtf": 5.72,
+    "asr": "Il 7 novembre 1872, la nave Mary Celeste salp\u00f2 da New York, diretta a Genova.",
+    "asr_logprob": -0.301,
+    "word_match": 1.0,
+    "sim": 0.943,
+    "pass": true,
+    "score": 13.213,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.26
+     ],
+     [
+      " 7",
+      0.26,
+      0.48
+     ],
+     [
+      " novembre",
+      0.48,
+      1.06
+     ],
+     [
+      " 1872,",
+      1.06,
+      2.56
+     ],
+     [
+      " la",
+      2.92,
+      3.14
+     ],
+     [
+      " nave",
+      3.14,
+      3.34
+     ],
+     [
+      " Mary",
+      3.34,
+      3.66
+     ],
+     [
+      " Celeste",
+      3.66,
+      4.18
+     ],
+     [
+      " salp\u00f2",
+      4.18,
+      4.68
+     ],
+     [
+      " da",
+      4.68,
+      4.76
+     ],
+     [
+      " New",
+      4.76,
+      5.0
+     ],
+     [
+      " York,",
+      5.0,
+      5.38
+     ],
+     [
+      " diretta",
+      5.64,
+      6.1
+     ],
+     [
+      " a",
+      6.1,
+      6.18
+     ],
+     [
+      " Genova.",
+      6.18,
+      6.6
+     ]
+    ],
+    "dur": 7.04,
+    "peak_db": -1.174,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.638,
+    "pause_floor_db": -56.857,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.09,
+    "speech_t1": 6.63,
+    "tail_db": -80.379,
+    "truncated": false,
+    "f0_median": 98.676,
+    "f0_spread_st": 11.932
+   }
+  ]
+ },
+ "L02aB": {
+  "character": "NARRATORE",
+  "text": "Il sette novembre milleottocentosettantadue, la nave Meri Celeste salp\u00f2 da New York, diretta a Genova.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L02aB_s1.wav",
+    "gen_s": 39.97,
+    "rtf": 5.78,
+    "asr": "Il 7 novembre 1872, la nave Merice Leste salp\u00f2 da New York, diretta a Genova.",
+    "asr_logprob": -0.316,
+    "word_match": 0.867,
+    "sim": 0.941,
+    "pass": false,
+    "score": 3.508,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.2
+     ],
+     [
+      " 7",
+      0.2,
+      0.44
+     ],
+     [
+      " novembre",
+      0.44,
+      1.04
+     ],
+     [
+      " 1872,",
+      1.04,
+      2.54
+     ],
+     [
+      " la",
+      3.0,
+      3.2
+     ],
+     [
+      " nave",
+      3.2,
+      3.42
+     ],
+     [
+      " Merice",
+      3.42,
+      3.82
+     ],
+     [
+      " Leste",
+      3.82,
+      4.16
+     ],
+     [
+      " salp\u00f2",
+      4.16,
+      4.64
+     ],
+     [
+      " da",
+      4.64,
+      4.7
+     ],
+     [
+      " New",
+      4.7,
+      4.88
+     ],
+     [
+      " York,",
+      4.88,
+      5.24
+     ],
+     [
+      " diretta",
+      5.44,
+      5.86
+     ],
+     [
+      " a",
+      5.86,
+      5.92
+     ],
+     [
+      " Genova.",
+      5.92,
+      6.3
+     ]
+    ],
+    "dur": 6.92,
+    "peak_db": 0.574,
+    "clip_samples": 3,
+    "dc": -0.0,
+    "speech_db": -14.634,
+    "pause_floor_db": -60.682,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.09,
+    "speech_t1": 6.33,
+    "tail_db": -64.786,
+    "truncated": false,
+    "f0_median": 97.222,
+    "f0_spread_st": 11.354
+   },
+   {
+    "seed": 2,
+    "file": "takes/L02aB_s2.wav",
+    "gen_s": 38.7,
+    "rtf": 5.83,
+    "asr": "Il 7 novembre 1872, la nave merice leste salp\u00f2 da New York, diretta a Genova.",
+    "asr_logprob": -0.348,
+    "word_match": 0.867,
+    "sim": 0.943,
+    "pass": false,
+    "score": 2.886,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.24
+     ],
+     [
+      " 7",
+      0.24,
+      0.48
+     ],
+     [
+      " novembre",
+      0.48,
+      1.06
+     ],
+     [
+      " 1872,",
+      1.06,
+      2.52
+     ],
+     [
+      " la",
+      2.74,
+      2.82
+     ],
+     [
+      " nave",
+      2.82,
+      3.02
+     ],
+     [
+      " merice",
+      3.02,
+      3.42
+     ],
+     [
+      " leste",
+      3.42,
+      3.74
+     ],
+     [
+      " salp\u00f2",
+      3.74,
+      4.22
+     ],
+     [
+      " da",
+      4.22,
+      4.32
+     ],
+     [
+      " New",
+      4.32,
+      4.52
+     ],
+     [
+      " York,",
+      4.52,
+      4.88
+     ],
+     [
+      " diretta",
+      5.18,
+      5.64
+     ],
+     [
+      " a",
+      5.64,
+      5.68
+     ],
+     [
+      " Genova.",
+      5.68,
+      6.06
+     ]
+    ],
+    "dur": 6.64,
+    "peak_db": 1.248,
+    "clip_samples": 10,
+    "dc": -0.0,
+    "speech_db": -14.449,
+    "pause_floor_db": -56.489,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.09,
+    "speech_t1": 6.09,
+    "tail_db": -105.056,
+    "truncated": false,
+    "f0_median": 96.773,
+    "f0_spread_st": 6.057
+   }
+  ]
+ },
+ "L03aA": {
+  "character": "NARRATORE",
+  "text": "Il quattro dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvist\u00f2 la nave Mary Celeste, nell'Atlantico, tra le Azzorre e il Portogallo.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 1,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L03aA_s1.wav",
+    "gen_s": 59.03,
+    "rtf": 6.07,
+    "asr": "Il 4 dicembre, quasi un mese dopo un'altra nave, l'Adeigratia, abist\u00f2 la nave Meri Celeste nell'Atlantico tra le Azzorre e il Portogallo.",
+    "asr_logprob": -0.223,
+    "word_match": 0.792,
+    "sim": 0.947,
+    "pass": false,
+    "score": 3.531,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.22
+     ],
+     [
+      " 4",
+      0.22,
+      0.46
+     ],
+     [
+      " dicembre,",
+      0.46,
+      1.12
+     ],
+     [
+      " quasi",
+      1.18,
+      1.38
+     ],
+     [
+      " un",
+      1.38,
+      1.6
+     ],
+     [
+      " mese",
+      1.6,
+      1.82
+     ],
+     [
+      " dopo",
+      1.82,
+      2.18
+     ],
+     [
+      " un",
+      2.18,
+      2.46
+     ],
+     [
+      "'altra",
+      2.46,
+      2.68
+     ],
+     [
+      " nave,",
+      2.68,
+      3.08
+     ],
+     [
+      " l",
+      3.32,
+      3.38
+     ],
+     [
+      "'Adeigratia,",
+      3.38,
+      4.14
+     ],
+     [
+      " abist\u00f2",
+      4.48,
+      4.96
+     ],
+     [
+      " la",
+      4.96,
+      5.06
+     ],
+     [
+      " nave",
+      5.06,
+      5.26
+     ],
+     [
+      " Meri",
+      5.26,
+      5.62
+     ],
+     [
+      " Celeste",
+      5.62,
+      6.12
+     ],
+     [
+      " nell",
+      6.12,
+      6.4
+     ],
+     [
+      "'Atlantico",
+      6.4,
+      7.12
+     ],
+     [
+      " tra",
+      7.12,
+      7.52
+     ],
+     [
+      " le",
+      7.52,
+      7.68
+     ],
+     [
+      " Azzorre",
+      7.68,
+      8.22
+     ],
+     [
+      " e",
+      8.22,
+      8.36
+     ],
+     [
+      " il",
+      8.36,
+      8.46
+     ],
+     [
+      " Portogallo.",
+      8.46,
+      9.1
+     ]
+    ],
+    "dur": 9.72,
+    "peak_db": 0.19,
+    "clip_samples": 2,
+    "dc": -0.0,
+    "speech_db": -13.738,
+    "pause_floor_db": -59.138,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.1,
+    "speech_t1": 9.17,
+    "tail_db": -66.921,
+    "truncated": false,
+    "f0_median": 103.628,
+    "f0_spread_st": 12.292
+   },
+   {
+    "seed": 2,
+    "file": "takes/L03aA_s2.wav",
+    "gen_s": 59.39,
+    "rtf": 5.99,
+    "asr": "I 4 dicembre, quasi un mese dopo, un'altra nave, la Deigratia, abist\u00f2 la nave mericelleste nell'Atlantico, tra le Azzorre e il Portogallo.",
+    "asr_logprob": -0.222,
+    "word_match": 0.75,
+    "sim": 0.951,
+    "pass": false,
+    "score": 3.18,
+    "words": [
+     [
+      " I",
+      0.0,
+      0.22
+     ],
+     [
+      " 4",
+      0.22,
+      0.44
+     ],
+     [
+      " dicembre,",
+      0.44,
+      1.2
+     ],
+     [
+      " quasi",
+      1.38,
+      1.66
+     ],
+     [
+      " un",
+      1.66,
+      1.86
+     ],
+     [
+      " mese",
+      1.86,
+      2.1
+     ],
+     [
+      " dopo,",
+      2.1,
+      2.44
+     ],
+     [
+      " un",
+      2.74,
+      2.86
+     ],
+     [
+      "'altra",
+      2.86,
+      3.06
+     ],
+     [
+      " nave,",
+      3.06,
+      3.46
+     ],
+     [
+      " la",
+      3.72,
+      3.82
+     ],
+     [
+      " Deigratia,",
+      3.82,
+      4.54
+     ],
+     [
+      " abist\u00f2",
+      4.88,
+      5.3
+     ],
+     [
+      " la",
+      5.3,
+      5.42
+     ],
+     [
+      " nave",
+      5.42,
+      5.62
+     ],
+     [
+      " mericelleste",
+      5.62,
+      6.42
+     ],
+     [
+      " nell",
+      6.42,
+      6.62
+     ],
+     [
+      "'Atlantico,",
+      6.62,
+      7.34
+     ],
+     [
+      " tra",
+      7.54,
+      7.74
+     ],
+     [
+      " le",
+      7.74,
+      7.88
+     ],
+     [
+      " Azzorre",
+      7.88,
+      8.38
+     ],
+     [
+      " e",
+      8.38,
+      8.54
+     ],
+     [
+      " il",
+      8.54,
+      8.64
+     ],
+     [
+      " Portogallo.",
+      8.64,
+      9.3
+     ]
+    ],
+    "dur": 9.92,
+    "peak_db": -0.951,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.231,
+    "pause_floor_db": -55.483,
+    "pause_hf_ratio": 0.002,
+    "speech_t0": 0.09,
+    "speech_t1": 9.36,
+    "tail_db": -71.825,
+    "truncated": false,
+    "f0_median": 97.112,
+    "f0_spread_st": 9.661
+   }
+  ]
+ }
+}

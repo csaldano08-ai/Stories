@@ -1,0 +1,2 @@
+{"ADAM": {"model": "mtl3", "ref": "refs/kref_narratore_am_adam.wav", "lang": "it", "params": {"temperature": 0.65, "exaggeration": 0.45, "cfg_weight": 0.5}},
+ "NICOLA": {"model": "mtl3", "ref": "refs/kref_narratore_im_nicola.wav", "lang": "it", "params": {"temperature": 0.65, "exaggeration": 0.45, "cfg_weight": 0.5}}}
