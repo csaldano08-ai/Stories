@@ -38,6 +38,7 @@ Independent production folder for **Paco & Milo — Italiano Cantando**, in the 
 | `audio/` | ep01: `master/`, `analysis/`; ep02: `ep02/master/`, `ep02/analysis/` (masters untouched, not committed); `AUDIO_NOTES.md` |
 | `subtitles/` | SRT / ASS (episode) |
 | `episodes/ep02/` | `timeline.js`, `main.js`, `lyrics_timeline.json`, `build.sh` (draft/full) — Aprende Italiano |
+| `avatars/` | `main.js` (square portrait scene, `?app=avatars&v=a|b`) + `out/` — social profile pictures 1080×1080 |
 | `episodes/ep01/` | `TREATMENT.md`, `timeline.js` (acting, props, shots), `act.js` (pose/walk/groove/gaze/blink/lip-sync), `main.js` (scene, cameras, karaoke), `lyrics.json`, `build.sh` |
 | `renders/` | `concepts/`, `final/` |
 | `engine/` | `facet.js` (faceted geometry kit), `palette.js` |
