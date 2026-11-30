@@ -41,7 +41,7 @@ export function placeBlock(size, candidates, obstacles, safe) {
 }
 
 export function makeKinetic({ g, W, H, SC }) {
-  const L = { line: 80 * SC, lineMin: 56 * SC, tr: 38 * SC, hero: 168 * SC, heroSrc: 46 * SC, gap: 16 * SC };
+  const L = { line: 94 * SC, lineMin: 66 * SC, tr: 42 * SC, hero: 176 * SC, heroSrc: 50 * SC, gap: 14 * SC };
 
   function font(kind, px, weight) { return `${weight} ${px}px ${kind === 'line' ? KFONT.line : KFONT.hero}`; }
   function setShadow(on) { if (on) { g.shadowColor = KPAL.shadow; g.shadowBlur = 14 * SC; g.shadowOffsetY = 3 * SC; } else { g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0; } }
@@ -113,7 +113,7 @@ export function makeKinetic({ g, W, H, SC }) {
     if (t < hero.t0 - .05 || t > hero.t1 + .2) return;
     const s = t - hero.t0, outU = clamp((t - hero.t1) / .16), alphaOut = 1 - outU;
     const dur = hero.inDur ?? .22, u = clamp(s / dur);
-    let x = pos.x, y = pos.y + m.h / 2 - m.px * .45, sc = 1, rot = hero.tilt ?? 0, a = easeOut(clamp(s / .1)), clipU = 1;
+    let x = pos.x, y = pos.y + m.h / 2 - m.px * .06, sc = 1, rot = hero.tilt ?? 0, a = easeOut(clamp(s / .1)), clipU = 1;
     switch (hero.style) {
       case 'pop': sc = .2 + .8 * backOut(u, 2.6); rot += (1 - easeOut(u)) * -8; break;
       case 'slide': x += (1 - backOut(u, 1.2)) * (hero.from === 'right' ? 1 : -1) * W * .55; break;

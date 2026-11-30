@@ -54,6 +54,26 @@ export function pathAt(P, t) {
 }
 const add = (P, k, d) => { const a = P[k] ? [...P[k]] : [...(REST[k] || [0, 0, 0])]; d.forEach((v, i) => a[i] = (a[i] || 0) + v); P[k] = a; };
 
+// two-bone arm IK by coordinate descent on the rig's own angles (shoulder XZY + elbow), starting from the keyed pose, so
+// the solution stays close to the acting; deterministic (fixed iterations). w blends keyed -> solved.
+const _gv = new THREE.Vector3();
+export function solveArm(C, side, grip, target, w = 1) {
+  const sh = C.J['sh' + side], el = C.J['el' + side];
+  const p0 = [sh.rotation.x, sh.rotation.y, sh.rotation.z, el.rotation.x];
+  const apply = p => { sh.rotation.set(p[0], p[1], p[2], 'XZY'); el.rotation.x = p[3]; sh.updateWorldMatrix(false, true); };
+  const cost = p => { apply(p); const d = grip.getWorldPosition(_gv).distanceToSquared(target); return d + .0004 * ((p[0] - p0[0]) ** 2 + (p[1] - p0[1]) ** 2 + (p[2] - p0[2]) ** 2) + (p[3] > -.05 ? (p[3] + .05) ** 2 * 4 : 0) + (p[3] < -2.6 ? (p[3] + 2.6) ** 2 * 4 : 0); };
+  const p = [...p0]; let best = cost(p);
+  for (const st of [.4, .2, .1, .05, .025, .012, .006, .003]) {
+    for (let it = 0; it < 6; it++) {
+      let moved = false;
+      for (let i = 0; i < 4; i++) for (const d of [st, -st]) { p[i] += d; const c = cost(p); if (c < best) { best = c; moved = true; } else p[i] -= d; }
+      if (!moved) break;
+    }
+  }
+  apply(p0.map((v, i) => v + (p[i] - v) * w));
+  return Math.sqrt(best);
+}
+
 export function makeActor(C, A, ctx) {
   // A: { path, facing, poses, faces, gaze, fx, seed, stride, singer }
   const seed = A.seed ?? 1;
@@ -67,7 +87,7 @@ export function makeActor(C, A, ctx) {
       const w = pathAt(A.path, t), stride = A.stride ?? .9, speed = clamp(w.v / 1.0);
       const fac = trackAt(A.facing, t, (a, b, u) => ({ ry: lerp(a.ry, b.ry, u) })).ry;
       let ry = fac;
-      if (speed > .02 && w.dir !== null) ry = lerp(fac, w.dir / DEG, clamp(speed * 3));
+      if (speed > .02 && w.dir !== null) ry = A.wrapFacing ? fac + ((((w.dir / DEG - fac) % 360) + 540) % 360 - 180) * clamp(speed * 3) : lerp(fac, w.dir / DEG, clamp(speed * 3));
       if (speed > .01) {
         // beatWalk: one step per measured beat (walks land on the music); otherwise phase follows distance
         const ph = A.beatWalk && ctx.btAt ? ctx.btAt(t) * Math.PI + (A.beatWalkPhase ?? 0) : w.s / stride * Math.PI * 2, k = clamp(speed * 1.6);
@@ -135,6 +155,13 @@ export function makeActor(C, A, ctx) {
         look = [clamp((yaw - hy * 1.25) / 28, -1, 1), clamp((pitch + hpch) / 24, -1, 1)];
       }
       C.pose(P); groundFeet(C);
+      // 7. arm IK (episode 3+): the hand's grip point lands exactly on a target (a hanger on the rack, shoes on a table,
+      //    a hat on its stand, a lapel); blended in and out so the arm moves there through the keyed pose
+      for (const k of A.ik || []) {
+        const wgt = sstep(k.t0, k.t0 + (k.in ?? .3), t) * (1 - sstep(k.t1 - (k.out ?? .3), k.t1, t));
+        if (wgt <= 0) continue;
+        const tg = ctx.ikTarget(k.target, t, A.who); if (tg) solveArm(C, k.side, ctx.grip(A.who, k.side), tg, wgt);
+      }
       // face
       let F = trackAt(A.faces.map(k => ({ ...k, v: normFace(k.v) })), t, mixFace);
       F = JSON.parse(JSON.stringify(F));

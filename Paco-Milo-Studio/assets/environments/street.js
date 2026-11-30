@@ -99,7 +99,8 @@ function rack(seed) {
   const bar = M(tube({ rings: [{ y: 0, rx: .016, rz: .016 }, { y: L + .04, rx: .016, rz: .016 }], seg: 5, color: '#c9c4bb', seed }), -L / 2 - .02, Y, 0); bar.rotation.z = -90 * DEG; g.add(bar);
   // hung items, facing +z (toward the street). The hero T-shirt and trousers are separate objects (see anchors).
   const items = [['t', '#F6EFE0'], ['t', '#5EC8F2'], ['p', '#C9772F'], ['p', '#3B4756'], ['t', '#E86A6A']];
-  items.forEach(([k, c], i) => { const o = k === 't' ? tshirt(c, seed + 10 + i) : trousers(c, seed + 10 + i); o.position.set(-.62 + i * .155 + (i > 1 ? .45 : 0), Y + .065, -.02 * i); o.rotation.y = -62 * DEG; g.add(o); });
+  const XS = [-.1, 0, .1, .66, .72];   // side-on items clustered between the two face-out hero pieces (maglietta x -.52, pantaloni x +.4)
+  items.forEach(([k, c], i) => { const o = k === 't' ? tshirt(c, seed + 10 + i) : trousers(c, seed + 10 + i); o.position.set(XS[i], Y + .065, 0); o.rotation.y = -62 * DEG; g.add(o); });
   return g;
 }
 
@@ -115,9 +116,11 @@ function shoeTable(seed) {
 function hatStand(seed) {
   const g = new THREE.Group();
   g.add(M(disc({ r: .2, seg: 8, depth: .04, color: '#7E5C38', seed }), 0, .02, 0).rotateX(-Math.PI / 2));
-  g.add(M(tube({ rings: [{ y: 0, rx: .03, rz: .03 }, { y: 1.62, rx: .025, rz: .025 }], seg: 6, color: '#9A7247', seed }), 0, 0, 0));
-  const pegs = [[0, 1.62, 0, '#3B4756'], [-.16, 1.4, .02, '#C9772F'], [.16, 1.32, .04, '#F6EFE0']];
+  g.add(M(tube({ rings: [{ y: 0, rx: .03, rz: .03 }, { y: 1.33, rx: .025, rz: .025 }], seg: 6, color: '#9A7247', seed }), 0, 0, 0));
+  // the top of the pole is left free: the hero hat (violet) rests there (rest.cappello)
+  const pegs = [[0, 1.33, 0, null], [-.16, 1.18, .02, '#C9772F'], [.16, 1.1, .04, '#3B4756']];
   pegs.forEach(([x, y, z, c], i) => {
+    if (!c) return;
     if (i) { const p = M(tube({ rings: [{ y: 0, rx: .013, rz: .013 }, { y: .17, rx: .012, rz: .012 }], seg: 4, color: '#9A7247', seed: seed + i }), 0, y - .1, 0); p.rotation.z = (x < 0 ? 1 : -1) * 62 * DEG; g.add(p); }
     const h = hat(c, seed + 10 + i); h.position.set(x * 1.05, y + .01, z); h.rotation.z = x * 1.2; g.add(h);
   });
@@ -131,7 +134,7 @@ function glassesTower(seed) {
   g.add(M(tube({ rings: [{ y: 0, rx: .12, rz: .12 }, { y: .1, rx: .12, rz: .12 }], seg: 6, color: WORD_COL.occhiali, seed: seed + 2 }), 0, 1.5, 0));
   const cols = ['#3B4756', '#FFD23F', '#5EC8F2', '#A77BF3', '#F6EFE0', '#E86A6A'];
   for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) {
-    if (r === 1 && k === 0) continue;   // the empty slot: the hero pair is a separate object (anchors.glasses)
+    if (r === 1 && (k === 1 || k === 3)) continue;   // the two empty slots: the hero pairs are separate objects (rest.glassesA/B)
     const a = k * Math.PI / 2 + r * .4, s = sunglasses({ sep: .1, lw: .07, lh: .05, arm: .1, color: cols[(k + r * 2) % 6], seed: seed + 10 + k + r * 4 });
     s.position.set(Math.sin(a) * .14, .75 + r * .25, Math.cos(a) * .14); s.rotation.y = a; g.add(s);
   }
@@ -194,22 +197,26 @@ export function buildStreet(scene) {
   ];
   front.forEach(b => { const s = shop(b); s.position.set(b.x, 0, 5.2); s.rotation.y = Math.PI; G.add(s); });
   // street furniture
-  [[-5.05, .75], [-.35, .75], [3.6, .78], [6.95, .75]].forEach(([x, z], i) => { const l = lamp(200 + i); l.position.set(x, 0, z); G.add(l); });
+  [[-6.6, .75], [7.4, .75]].forEach(([x, z], i) => { const l = lamp(200 + i); l.position.set(x, 0, z); G.add(l); });
   [[-2.25, 4.25], [2.45, 4.25]].forEach(([x, z], i) => { const l = lamp(210 + i); l.position.set(x, 0, z); G.add(l); });
   G.add(planter(220, -5.4, -1.85)); G.add(planter(222, 7.0, -1.85)); G.add(planter(224, -0.35, 4.6)); G.add(planter(226, 5.8, 4.6));
 
   // —— stations ——
   const R = rack(300); R.position.set(-3.9, 0, -1.5); G.add(R);
-  const T = shoeTable(320); T.position.set(-0.6, 0, -1.55); G.add(T);
-  const HS = hatStand(340); HS.position.set(1.15, 0, -1.6); G.add(HS);
-  const GT = glassesTower(360); GT.position.set(4.35, 0, -1.6); G.add(GT);
+  const ST = { shoes: [-1.5, -1.55], hats: [-0.45, -1.55], mirror: [0.35, -1.45], glasses: [1.55, -1.55] };
+  const T = shoeTable(320); T.position.set(ST.shoes[0], 0, ST.shoes[1]); G.add(T);
+  const HS = hatStand(340); HS.position.set(ST.hats[0], 0, ST.hats[1]); G.add(HS);
+  const GT = glassesTower(360); GT.position.set(ST.glasses[0], 0, ST.glasses[1]); G.add(GT);
   // the standing mirror, angled to the sidewalk; a real planar reflection (Reflector), switched on only when seen
-  const mirror = new THREE.Group(); mirror.position.set(2.55, 0, -1.5); mirror.rotation.y = 18 * DEG; G.add(mirror);
+  const mirror = new THREE.Group(); mirror.position.set(ST.mirror[0], 0, ST.mirror[1]); mirror.rotation.y = 12 * DEG; G.add(mirror);
   const MW = .62, MH = 1.55;
   mirror.add(M(fbox(MW + .12, MH + .12, .06, '#C9A24E', { seg: [1, 1, 1], seed: 380 }), 0, .2 + MH / 2, -.03));
   for (const sx of [-1, 1]) { const leg = M(tube({ rings: [{ y: 0, rx: .025, rz: .025 }, { y: .5, rx: .02, rz: .02 }], seg: 4, color: '#C9A24E', seed: 381 }), sx * MW * .4, 0, -.12); leg.rotation.x = -14 * DEG; mirror.add(leg); }
   const refl = new Reflector(new THREE.PlaneGeometry(MW, MH), { textureWidth: 512, textureHeight: 1280, color: '#d9dde0', clipBias: .003 });
   refl.position.set(0, .2 + MH / 2, .005); mirror.add(refl);
+  // static glass behind the reflector: what the mirror shows when the (costly) live reflection is switched off
+  const glassBack = new THREE.Mesh(new THREE.PlaneGeometry(MW, MH), new THREE.MeshStandardMaterial({ color: '#c9d6dc', roughness: .15, metalness: .6, emissive: '#7d8f99', emissiveIntensity: .25 }));
+  glassBack.position.set(0, .2 + MH / 2, .001); mirror.add(glassBack);
 
   // hero items (moved by the carry system; positions here are their rest poses)
   const heroes = {
@@ -219,18 +226,20 @@ export function buildStreet(scene) {
     cappello: hat(WORD_COL.cappello, 430),
   };
   for (const k in heroes) G.add(heroes[k]);
+  const Mx = (p, ry = 0) => new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry * DEG), new THREE.Vector3(1, 1, 1));
+  const slot = (k) => { const a = k * Math.PI / 2 + .4; return Mx([ST.glasses[0] + Math.sin(a) * .14, 1.0, ST.glasses[1] + Math.cos(a) * .14], a / DEG); };
+  // rest poses: hanger items by the top of the hook (on the rail, y = 1.32 + .065), shoes on the table, the hat on the pole
   const rest = {
-    maglietta: new THREE.Matrix4().compose(new THREE.Vector3(-4.42, 1.385, -1.5), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -10 * DEG, 0)), new THREE.Vector3(1, 1, 1)),
-    pantaloni: new THREE.Matrix4().compose(new THREE.Vector3(-3.55, 1.385, -1.52), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 8 * DEG, 0)), new THREE.Vector3(1, 1, 1)),
-    scarpe: new THREE.Matrix4().compose(new THREE.Vector3(-0.6, .77, -1.5), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0)), new THREE.Vector3(1, 1, 1)),
-    cappello: new THREE.Matrix4().compose(new THREE.Vector3(1.15 + .16 * 1.05 * 0, 1.63, -1.6), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1)),
-    glasses: new THREE.Matrix4().compose(new THREE.Vector3(4.35, 1.0, -1.6 + .145), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1)),
+    maglietta: Mx([-4.42, 1.385, -1.5], -6), pantaloni: Mx([-3.5, 1.385, -1.5], 6),
+    scarpe: Mx([ST.shoes[0], .77, ST.shoes[1] + .03]), cappello: Mx([ST.hats[0], 1.345, ST.hats[1]], 20),
+    glassesA: slot(1), glassesB: slot(3),   // the cat takes the right-hand slot, the mouse the left-hand one
   };
+  const mirrorN = new THREE.Vector3(Math.sin(12 * DEG), 0, Math.cos(12 * DEG));
   scene.fog = new THREE.Fog('#efe2c9', 26, 90);
   G.traverse(o => { if (o.isMesh && o !== refl) { o.receiveShadow = true; } });
   return {
-    group: G, mirror, refl, heroes, rest,
-    anchors: { rack: new THREE.Vector3(-3.9, 1.2, -1.5), shoes: new THREE.Vector3(-0.6, .85, -1.5), hats: new THREE.Vector3(1.15, 1.5, -1.6), mirror: new THREE.Vector3(2.55, 1.2, -1.5), glasses: new THREE.Vector3(4.35, 1.0, -1.45), window: new THREE.Vector3(5.15, 1.3, -2.4) },
+    group: G, mirror, refl, mirrorN, heroes, rest, ST,
+    anchors: { rack: new THREE.Vector3(-3.9, 1.2, -1.5), shoes: new THREE.Vector3(ST.shoes[0], .85, ST.shoes[1]), hats: new THREE.Vector3(ST.hats[0], 1.4, ST.hats[1]), mirror: new THREE.Vector3(ST.mirror[0], 1.2, ST.mirror[1]), glasses: new THREE.Vector3(ST.glasses[0], 1.0, ST.glasses[1]) },
     update(t) {},
   };
 }

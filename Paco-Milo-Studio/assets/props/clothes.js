@@ -49,16 +49,17 @@ export function trousers(color = WORD_COL.pantaloni, seed = 620) {
   return g;
 }
 
-function sneaker(color, seed) {
+function sneaker(color, seed) {   // side profile reads as a shoe: long sole, low toe, high heel collar with a dark opening
   const g = new THREE.Group();
-  const sole = mesh(blob({ detail: 1, r: [.05, .018, .11], color: '#F7F3EA', seed, jitter: .03, cj: .02 })); sole.position.y = .018; g.add(sole);
-  const up = mesh(blob({ detail: 1, r: [.046, .045, .095], color, seed: seed + 1, jitter: .05, cj: .03,
-    shape: (q, n) => { if (n.z > .2) q.y *= 1 - .45 * n.z; if (n.z < -.5) q.y *= 1.15; } }));
-  up.position.set(0, .05, -.008); g.add(up);
-  const lace = mesh(plate({ pts: [[-.025, 0], [.025, 0], [.02, -.07], [-.02, -.07]], depth: .008, color: CREAM, cj: .02, seed: seed + 2 }));
-  lace.rotation.x = -62 * DEG; lace.position.set(0, .086, .03); g.add(lace);
-  const stripe = mesh(plate({ pts: [[0, 0], [.07, .02], [.07, .005], [0, -.012]], depth: .1, color: CREAM, cj: .02, seed: seed + 3 }));
-  stripe.rotation.y = 90 * DEG; stripe.position.set(.05, .055, .02); g.add(stripe);
+  const sole = mesh(blob({ detail: 1, r: [.048, .016, .112], color: '#F7F3EA', seed, jitter: .02, cj: .02 })); sole.position.y = .016; g.add(sole);
+  const up = mesh(blob({ detail: 1, r: [.044, .048, .1], color, seed: seed + 1, jitter: .03, cj: .03,
+    shape: (q, n) => { if (n.z > 0) q.y *= 1 - .62 * n.z; else q.y *= 1 + .12 * -n.z; if (n.y < 0) q.y *= .5; } }));
+  up.position.set(0, .046, -.004); g.add(up);
+  const toe = mesh(blob({ detail: 1, r: [.04, .022, .04], color: '#F7F3EA', seed: seed + 4, jitter: .02, cj: .02 })); toe.position.set(0, .03, .075); g.add(toe);
+  const collar = mesh(disc({ r: .03, sx: 1, sy: 1.35, seg: 7, depth: .01, color: '#2f2a26', seed: seed + 5 })); collar.rotation.x = -82 * DEG; collar.position.set(0, .094, -.05); g.add(collar);
+  for (let k = 0; k < 3; k++) { const l = mesh(plate({ pts: [[-.022, 0], [.022, 0], [.022, -.008], [-.022, -.008]], depth: .006, color: CREAM, cj: .02, seed: seed + 6 + k })); l.rotation.x = -58 * DEG; l.position.set(0, .078 - k * .011, .002 + k * .02); g.add(l); }
+  const stripe = mesh(plate({ pts: [[-.05, .0], [.04, .025], [.045, .01], [-.045, -.012]], depth: .092, color: CREAM, cj: .02, seed: seed + 3 }));
+  stripe.rotation.y = 90 * DEG; stripe.position.set(0, .05, 0); g.add(stripe);
   return g;
 }
 // a pair, side by side, origin under the pair's centre

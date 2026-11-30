@@ -38,7 +38,7 @@ export function makeCarry(resolve) {
         // world -> parent space
         const par = obj.parent; par.updateMatrixWorld(true);
         obj.matrix.copy(par.matrixWorld).invert().multiply(M);
-        obj.matrixWorldNeedsUpdate = true;
+        obj.matrixWorldNeedsUpdate = true; obj.updateMatrixWorld(true);   // later items may hang from this one
       }
     },
   };
