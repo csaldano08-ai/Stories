@@ -28,7 +28,7 @@ export function makeFinish(renderer, { W, H, ss = 1.5, samples = 4 }) {
       vec3 a = sampleA(vUv), b = texture2D(tB, vUv).rgb, c = a;
       if (mode < .5) c = mix(a, b, blend);                                                   // dissolve
       else if (mode < 1.5) { float d = distance(vUv * vec2(res.x / res.y, 1.), maskC * vec2(res.x / res.y, 1.)); c = mix(b, a, smoothstep(maskR, maskR + .02, d)); }   // iris / object mask: B inside the circle
-      else { c = mix(a, b, smoothstep(blend - .08, blend + .08, 1. - vUv.y)); }               // vertical wipe (fog front)
+      else { c = mix(b, a, smoothstep(blend - .08, blend + .08, 1. - vUv.y)); }               // vertical wipe (fog front): A at blend 0, B at blend 1
       c += lift; float v = distance(vUv, vec2(.5)); c *= 1. - vign * smoothstep(.35, .85, v);
       c += (h(gl_FragCoord.xy) - .5) * grain;
       gl_FragColor = vec4(c, 1.);

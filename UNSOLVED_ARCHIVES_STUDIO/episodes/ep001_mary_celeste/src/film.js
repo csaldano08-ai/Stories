@@ -82,7 +82,7 @@ export async function run(Q) {
   // S01 — the empty ship: from the waves to the rail, along the deck, then the crane up to the top view and the title
   shot(0, S1e, 'sea', (t) => { const st = SEA.st; st.mcX = t * 1.2; st.mcHeading = 0; st.dgPos.set(-900, 0, -900); st.boatPos = null; st.yawl = null; st.cutZ = 50; st.vapour = 0; st.holdLight = 0; st.fog = [60, 700]; st.wind = .8;
     const X = st.mcX, k = [[0, [70, 1.0, 46, 6, 4, 0]], [4.2, [34, 1.8, 24, 2, 4.4, -1]], [T.L01b.t + .8, [9, 4.2, 9.5, -1, 2.6, -1]], [T.L01c.t + 1.2, [-6, 5.0, 7, -7, 2.2, 0]], [T.L01c.e, [-2, 30, 8, 0, 0, 0]], [S1e, [0, 85, 1.5, 0, 0, 0]]];
-    const c = keys(k, t); cam.position.set(X + c[0], c[1], c[2]); cam.up.set(t > T.L01c.e - .5 ? -1 : 0, t > T.L01c.e - .5 ? 0 : 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(38, 30);
+    const c = keys(k, t); cam.position.set(X + c[0], c[1], c[2]); { const ku = ez((t - (T.L01c.e - 1.6)) / 1.4); cam.up.set(-ku, 1 - ku, 0).normalize(); }   /* the 'up' turns smoothly as the crane reaches the top view (no sudden roll) */ cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(38, 30);
     FN.U.focus.value = 30; FN.U.aperture.value = 0; });
   // S02a — ocean → map: top view over the encounter point, zoom out to the Atlantic, glide to New York
   shot(S2.map0, S2.port0 + .6, 'map', (t) => { const u = (t - S2.map0) / (S2.port0 - S2.map0);
@@ -115,11 +115,11 @@ export async function run(Q) {
   // S04 hold — down through the open fore hatch; then the section opens and the camera pulls out to show the cargo and the water
   shot(S4.hold0, S4.desk0 + .4, 'sea', (t) => { const st = SEA.st, u = (t - S4.hold0) / (S4.desk0 - S4.hold0); st.mcX = 300 + t * .6; st.boatPos = null; st.holdLight = 1 - ez((u - .45) / .2); st.wind = .8; st.fog = [80, 900];
     st.cutZ = lerp(50, 0, ez((u - .22) / .18)); const X = st.mcX;
-    const c = keys([[0, [10.4, 5.6, .3, 10.3, 0, .2]], [.2, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.4, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.62, [3, 1.2, 20, 0, -.8, 0]], [.86, [-1, .2, 9, -2, -1.4, -.6]], [1, [-1.2, -1.0, 2.6, -1.2, -1.5, -.6]]], u);
+    const c = keys([[0, [10.4, 5.6, .3, 10.3, 0, .2]], [.2, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.4, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.62, [3, 1.2, 20, 0, -.8, 0]], [.86, [-1, 1.4, 5.5, -2, -1.2, -.6]], [.93, [-1.2, 1.2, 3.0, -1.6, -1.4, -.6]], [1, [-1.2, -1.0, 2.6, -1.2, -1.5, -.6]]   /* stays above the waves until it is inside the hull footprint (no dive through the sea surface) */], u);
     cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(44, 36); FN.U.aperture.value = u > .86 ? .002 : 0; FN.U.focus.value = 2.2; });
   // S04 desk — match cut: the barrel becomes a photograph; the evidence board builds card by card
   shot(S4.desk0, S5.a0 + .6, 'desk', (t) => { const u = (t - S4.desk0) / (S5.a0 - S4.desk0);
-    const c = keys([[0, [-.27, .34, -.33, -.27, 0, -.36]], [.12, [-.2, .9, -.05, -.1, 0, -.12]], [.8, [0, 1.35, .38, 0, 0, .05]], [.87, [-.26, 1.75, .42, -.18, 0, .0]], [1, [-.28, 1.6, .3, -.2, 0, -.02]]], u);
+    const c = keys([[0, [-.27, .34, -.33, -.27, 0, -.36]], [.12, [-.2, .9, -.05, -.1, 0, -.12]], [.8, [0, 1.35, .38, 0, 0, .05]], [.9, [-.26, 1.75, .42, -.18, 0, .0]], [1, [-.28, 1.6, .3, -.2, 0, -.02]]], u);
     cam.position.set(c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(c[3], c[4], c[5]); cam.fov = fovFor(40, 30); deskState(t); FN.U.aperture.value = 0; });
   // S05 — the folder opens on two hypotheses; each photograph becomes its reconstruction
   shot(S5.a0, S5.b0 + .2, 'sea', (t) => { const st = SEA.st, u = (t - S5.a0) / (S5.b0 - S5.a0); st.mcX = 300 + t * .6; st.cutZ = 0; st.vapour = ez(u * 3); st.holdLight = 0; st.wind = .8; st.fog = [80, 900]; st.boatPos = null; const X = st.mcX;
@@ -127,12 +127,12 @@ export async function run(Q) {
   shot(S5.b0, S6.s0 + .2, 'sea', (t) => { const st = SEA.st, u = (t - S5.b0) / (S6.s0 - S5.b0); st.mcX = 300 + t * .6; st.cutZ = .9; st.vapour = 0; st.holdLight = 0; st.wind = 1.2; st.fog = [70, 700]; const X = st.mcX;
     const c = keys([[0, [1.0, 6.2, 6.4, -3.6, .8, .2]], [1, [-6.5, 5.6, 7.2, -3.6, .6, .2]]], u); cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(40, 32); });
   // S06 — the yawl alone (hypothesis), the camera pulls away; fog; the ship fades into it; CASO IRRISOLTO
-  shot(S6.s0, END, 'sea', (t) => { const st = SEA.st, u = (t - S6.s0) / (END - S6.s0); st.mcX = 300 + t * .6; st.cutZ = 50; st.vapour = 0; st.holdLight = 0; st.boatPos = null; st.wind = .7;
-    const fogK = ez((t - T.L06c.t + 1) / 5); st.fog = [lerp(50, 8, fogK), lerp(520, 140, fogK)];
-    const yx = st.mcX + 900; st.yawl = t < T.L06b.e + .8 ? { x: yx, z: 400, h: 2.2 } : null;
-    let c; if (st.yawl) c = keys([[S6.s0, [yx + 8, 2.2, 412, yx, .4, 400]], [T.L06b.e + .8, [yx + 60, 70, 470, yx, 0, 400]]], t);
-    else c = keys([[T.L06b.e + .8, [st.mcX - 40, 6, 60, st.mcX, 5, 0]], [END, [st.mcX - 70, 8, 95, st.mcX, 6, 0]]], t);
-    cam.position.set(c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(c[3], c[4], c[5]); cam.fov = fovFor(38, 30); });
+  const S6f = T.L06b.e + .8, s6 = (t) => { const st = SEA.st; st.mcX = 300 + t * .6; st.cutZ = 50; st.vapour = 0; st.holdLight = 0; st.boatPos = null; st.wind = .7;
+    const fogK = ez((t - T.L06c.t + 1) / 5); st.fog = [lerp(50, 8, fogK), lerp(520, 140, fogK)]; return st; };
+  shot(S6.s0, S6f + .9, 'sea', (t) => { const st = s6(t), yx = st.mcX + 900; st.yawl = { x: yx, z: 400, h: 2.2 };   // the yawl alone (hypothesis), camera cranes away
+    const c = keys([[S6.s0, [yx + 8, 2.2, 412, yx, .4, 400]], [S6f, [yx + 60, 70, 470, yx, 0, 400]], [S6f + .9, [yx + 66, 78, 476, yx, 0, 400]]], t); cam.position.set(c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(c[3], c[4], c[5]); cam.fov = fovFor(38, 30); });
+  shot(S6f, END, 'sea', (t) => { const st = s6(t); st.yawl = null;   // fog wipe → the empty ship, fading into the fog; CASO IRRISOLTO
+    const c = keys([[S6f - .9, [st.mcX - 36, 5.8, 55, st.mcX, 5, 0]], [S6f, [st.mcX - 40, 6, 60, st.mcX, 5, 0]], [END, [st.mcX - 70, 8, 95, st.mcX, 6, 0]]], t); cam.position.set(c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(c[3], c[4], c[5]); cam.fov = fovFor(38, 30); });
   // transitions between consecutive shots: [time, duration, type, maskCentre]
   const TR = [[S2.map0, 1.0, 'dissolve'], [S2.port0, .8, 'dissolve'], [S2.route0, .8, 'dissolve'], [S3.sea0, .9, 'dissolve'], [S4.hold0, .3, 'cut'], [S4.desk0, .45, 'iris'], [S5.a0, .9, 'iris'], [S5.b0, .6, 'dissolve'], [S6.s0, 1.1, 'dissolve'], [T.L06b.e + .8, 1.6, 'fog']];
   function setMarkers(on) { const d = cam.position.distanceTo(MAP.F.toLocal(PL.encounter.lon, PL.encounter.lat, 0)); for (const [id, m] of Object.entries(MAP.markers)) { const u = on[id] ?? 0; m.g.visible = u > 0; m.ring.material.opacity = u; m.dot.scale.setScalar(.35 + .65 * u); m.g.scale.setScalar(Math.min(m.r, .006 * Math.max(d, 50))); } }   // screen-constant size
@@ -152,7 +152,7 @@ export async function run(Q) {
     // red threads from the ship photo to each pinned card (drawn as they arrive)
     for (const [id, t0] of Object.entries(deskT)) { if (!threads[id] && t > t0 + .55) { const th = makeThread(V(0, .012, -.02), cards[id].userData.home.pos.clone().add(V(0, .012, -.13))); D.scene.add(th); threads[id] = th; } if (threads[id]) threads[id].visible = t > t0 + .55; }
     // highlighter on the water figure, typed lines on the instruments card are part of the card art
-    const fu = ez((t - (S5.a0 - .9)) / .9); folder.visible = t > S5.a0 - 1.4; folder.userData.pivot.rotation.z = Math.PI * .97 * fu; hypA.visible = hypB.visible = fu > .6;
+    const fu = ez((t - (S5.a0 - .9)) / .9); const fin = ez3((t - (S5.a0 - 2.15)) / .9); folder.visible = fin > 0; folder.position.x = .02 + (1 - fin) * .9; folder.rotation.y = (1 - fin) * -.25; folder.userData.pivot.rotation.z = Math.PI * .97 * fu;   /* slides in from the edge of the desk, then opens */ hypA.visible = hypB.visible = fu > .6;
   }
   // photo prints: render the reconstruction once into each print (they are illustrations of the 3D world)
   function bakePhotos() {
