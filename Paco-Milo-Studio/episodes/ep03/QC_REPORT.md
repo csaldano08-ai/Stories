@@ -36,3 +36,29 @@ sull'ultimo suono, come chiede il brief ("concludi immediatamente dopo l'ultima 
 ## Revisioni del regista applicate
 - **Testa del topo −10 %** (`assets/characters/models/paco.js`, `s` 1,06 → 0,95): ora in proporzione con quella del gatto e comoda nei primi piani. È una modifica al modello della serie: un eventuale nuovo render degli episodi 1–2 la userà.
 - **Sottotitoli rifatti**: niente pillole, riquadri, fumetti o barre; kinetic typography con Barlow Condensed ExtraBold (righe) e Montserrat Black (parole protagoniste).
+
+## Anteprima completa e correzioni (prima del render finale)
+Bozza integrale 540×960 (`renders/ep03_draft/`): 60,000 s, zero fotogrammi neri, loudness **−14,2 LUFS = master −14,2 LUFS**.
+Rivista a 2 fotogrammi/s (120 fotogrammi) più fogli mirati. Difetti trovati e corretti:
+
+| Momento | Difetto | Correzione |
+|---|---|---|
+| 9,2 s (drop) | il dolly-out partiva da un torso senza testa | parte dal volto del gatto e si apre in campo largo dal basso |
+| 12,3 / 16,8 / 30,5 s | la parola protagonista copriva un volto | volti come zona vietata (peso 20); il solutore controlla **ogni inquadratura** attraversata da una scritta; se non c'è spazio la parola si riduce (100→82→68→56 %); ogni scritta esce al primo taglio dopo la battuta |
+| 16,8 / 21 / 26 s | riga cantata sovrapposta alla parola grande | parola + riga impaginate come un unico blocco (spagnolo piccolo sopra, italiano grande, riga cantata sotto) |
+| 26 s | «GIACCA» copriva la giacca | il busto del gatto è un ostacolo per quella scritta |
+| 27,7–29 s | il topo cantava di spalle mentre prendeva il cappello | prende il cappello, si gira e lo indossa guardando in camera |
+| 29,5–31,8 s | specchio poco leggibile | ripresa alta sopra la spalla del topo: riflesso reale del topo col cappello nello specchio, il gatto canta accanto alla cornice |
+| 31,9–34 s | chi canta (il topo) ripreso di spalle | camera dal lato opposto |
+| 26 s, 51 s | lampioni davanti ai personaggi | lampioni spostati ai margini della strada |
+| prime prove | sneakers lette come dischetti; occhiali del topo troppo alti | sneakers ridisegnate e mostrate di profilo; occhiali abbassati sugli occhi |
+
+Lip-sync numerico ripetuto dopo le correzioni: **20/20**.
+
+## Sistemi riutilizzabili creati con questo episodio
+- `engine/kinetic.js` — **sistema tipografico** dei prossimi episodi (righe parola per parola, parola protagonista con 6 stili di entrata, impulso sulle ripetizioni, accenti, solutore di posizione con safe area social)
+- `engine/carry.js` — oggetti che passano tra appoggio, mano e testa senza scatti
+- `engine/act.js` — IK del braccio (`solveArm`), pattern rap step-touch e spalle, camminata a tempo, rotazioni "verso X" con svolta più breve
+- `tools/forced_align.py` — tempi parola per parola dal copione verificato
+- `tools/qa_lipsync.mjs` (`EP=epNN`) e `tools/probe.mjs` — controlli numerici e misure sui modelli
+- `tools/patch_render.sh` (`EP=ep02|ep03…`) — ri-render di soli intervalli

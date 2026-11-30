@@ -18,6 +18,7 @@ Independent production folder for **Paco & Milo — Italiano Cantando**, in the 
 | Style saved to `~/lemo-my-styles/mediterranean-low-poly/` | ⏳ after approval (MY-STYLES.md §6) |
 | Full episode 01 | ⏳ after approval of the preview |
 | **Episode 02 — Aprende Italiano** (61.06 s): audio pipeline, lyric timeline (copione verified), market + gelateria set, 6 hand-held food props, rap staging on the measured beat grid, strict per-singer lip-sync (numeric QC per line) | ✅ final 1080×1920 delivered → `renders/ep02_full/paco_milo_ep02.mp4` (git-ignored) + `subtitles/ep02_es-it.{srt,ass}` + `episodes/ep02/QC_REPORT.md` |
+| **Episode 03 — La Ropa** (60.0 s): forced-aligned timeline, shopping street, clothes props with IK grabs + carry system, mirror with live reflection, new kinetic typography (`engine/kinetic.js`), mouse head −10 % | 🟡 final 1080×1920 rendering → `renders/ep03_full/` |
 
 ## Concept round 1
 
@@ -38,6 +39,7 @@ Independent production folder for **Paco & Milo — Italiano Cantando**, in the 
 | `audio/` | ep01: `master/`, `analysis/`; ep02: `ep02/master/`, `ep02/analysis/` (masters untouched, not committed); `AUDIO_NOTES.md` |
 | `subtitles/` | SRT / ASS (episode) |
 | `episodes/ep02/` | `timeline.js`, `main.js`, `lyrics_timeline.json`, `build.sh` (draft/full) — Aprende Italiano |
+| `episodes/ep03/` | `timeline.js`, `main.js`, `lyrics_timeline.json`, `build.sh`, `QC_REPORT.md` — La Ropa |
 | `avatars/` | `main.js` (square portrait scene, `?app=avatars&v=a|b`) + `out/` — social profile pictures 1080×1080 |
 | `episodes/ep01/` | `TREATMENT.md`, `timeline.js` (acting, props, shots), `act.js` (pose/walk/groove/gaze/blink/lip-sync), `main.js` (scene, cameras, karaoke), `lyrics.json`, `build.sh` |
 | `renders/` | `concepts/`, `final/` |
