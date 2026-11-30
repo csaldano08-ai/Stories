@@ -32,7 +32,7 @@ export async function run(Q) {
   const ln = {}; let tc = 2.2; for (const L of LINES) { const d = DUR[L.id] || L.sub.length / 15; ln[L.id] = { t: tc, d, e: tc + d, sub: L.sub }; tc += d + (gapAfter[L.id] ?? .45); }
   const END = tc + 3.6;   // end card hold
   // —— worlds ——
-  const SEA = buildSea(), PORT = buildPort(), D = buildDeskScene();
+  const SEA = buildSea(), PORT = buildPort(), D = buildDeskScene(); if (Q.get('noocean')) SEA.ocean.mesh.visible = false;   // debug switch (QA)
   const mapData = await (await fetch('engine/data/atlantic.json')).json();
   const MAP = makeMap({ lon0: -35, lat0: 39, data: mapData, layers: [{ bbox: [-82, 14, 22, 62] }, { bbox: [-31, 33, -4, 42.5], w: 4096, h: 1474 }, { bbox: [-75.5, 39.4, -72.5, 41.6], w: 2048, h: 1500 }] });
   const mapScene = new THREE.Scene(); mapScene.background = new THREE.Color(PAL.ink); mapScene.add(MAP.group);
@@ -124,7 +124,7 @@ export async function run(Q) {
   // S05 — the folder opens on two hypotheses; each photograph becomes its reconstruction
   shot(S5.a0, S5.b0 + .2, 'sea', (t) => { const st = SEA.st, u = (t - S5.a0) / (S5.b0 - S5.a0); st.mcX = 300 + t * .6; st.cutZ = 0; st.vapour = ez(u * 3); st.holdLight = 0; st.wind = .8; st.fog = [80, 900]; st.boatPos = null; const X = st.mcX;
     const c = keys([[0, [3, 2.8, 10.5, -.5, -.3, 0]], [1, [-3.5, 3.2, 12, -1.5, -.1, 0]]], u); cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(44, 34); });
-  shot(S5.b0, S6.s0 + .2, 'sea', (t) => { const st = SEA.st, u = (t - S5.b0) / (S6.s0 - S5.b0); st.mcX = 300 + t * .6; st.cutZ = .9; st.vapour = 0; st.holdLight = 0; st.wind = 1.2; st.fog = [70, 700]; const X = st.mcX;
+  shot(S5.b0, S6.s0 + .2, 'sea', (t) => { const st = SEA.st, u = (t - S5.b0) / (S6.s0 - S5.b0); st.mcX = 300 + t * .6; st.cutZ = +(Q.get('cutb') || .9); st.vapour = 0; st.holdLight = 0; st.wind = 1.2; st.fog = [70, 700]; const X = st.mcX;
     const c = keys([[0, [1.0, 6.2, 6.4, -3.6, .8, .2]], [1, [-6.5, 5.6, 7.2, -3.6, .6, .2]]], u); cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(40, 32); });
   // S06 — the yawl alone (hypothesis), the camera pulls away; fog; the ship fades into it; CASO IRRISOLTO
   const S6f = T.L06b.e + .8, s6 = (t) => { const st = SEA.st; st.mcX = 300 + t * .6; st.cutZ = 50; st.vapour = 0; st.holdLight = 0; st.boatPos = null; st.wind = .7;
@@ -143,16 +143,16 @@ export async function run(Q) {
     for (const [id, t0] of Object.entries(deskT)) { const c = cards[id], h = c.userData.home, u = ez3((t - t0) / .5);
       if (t < t0) { c.visible = false; pins[id].visible = false; continue; } c.visible = true;
       if (id === 'cargo') set(c, h.pos.clone().add(V((1 - u) * .7, 0, 0)), h.rot);                                   // slides in from the edge
-      else if (id === 'food') set(c, h.pos, h.rot + (1 - u) * .6, (1 - u) * .35);                                         // drops and settles
+      else if (id === 'food') set(c, h.pos.clone().add(V((1 - u) * -1.0, 0, 0)), h.rot + (1 - u) * .6, (1 - u) * .35);   // drops in from the left edge                                         // drops and settles
       else if (id === 'boat') { set(c, h.pos, h.rot); c.rotation.z = (1 - u) * Math.PI; c.position.y += Math.sin(u * Math.PI) * .06; }   // flips over
       else if (id === 'instr') set(c, h.pos.clone().add(V(0, 0, (1 - u) * .5)), h.rot);                                   // pushed up from below
-      else if (id === 'water') { set(c, h.pos, h.rot, (1 - u) * .2); }
+      else if (id === 'water') { set(c, h.pos.clone().add(V(0, 0, (1 - u) * 1.1)), h.rot - (1 - u) * .2); }   // slides up from the bottom edge
       else set(c, h.pos.clone().add(V((1 - u) * 1.4, 0, (1 - u) * .3)), h.rot + (1 - u) * .3);   // slides in from beyond the frame edge
       pins[id].visible = t > t0 + .45; pins[id].position.copy(h.pos).add(V(0, .012, -.13)); }
     // red threads from the ship photo to each pinned card (drawn as they arrive)
     for (const [id, t0] of Object.entries(deskT)) { if (!threads[id] && t > t0 + .55) { const th = makeThread(V(0, .012, -.02), cards[id].userData.home.pos.clone().add(V(0, .012, -.13))); D.scene.add(th); threads[id] = th; } if (threads[id]) threads[id].visible = t > t0 + .55; }
     // highlighter on the water figure, typed lines on the instruments card are part of the card art
-    const fu = ez((t - (S5.a0 - .9)) / .9); const fin = ez3((t - (S5.a0 - 2.15)) / .9); folder.visible = fin > 0; folder.position.x = .02 + (1 - fin) * .9; folder.rotation.y = (1 - fin) * -.25; folder.userData.pivot.rotation.z = Math.PI * .97 * fu;   /* slides in from the edge of the desk, then opens */ hypA.visible = hypB.visible = fu > .6;
+    const fu = ez((t - (S5.a0 - 1.25)) / 1.25);   /* the cover opens over 1.25 s (a slower sweep: no flash) */ const fin = ez3((t - (S5.a0 - 2.15)) / .9); folder.visible = fin > 0; folder.position.x = .02 + (1 - fin) * .9; folder.rotation.y = (1 - fin) * -.25; folder.userData.pivot.rotation.z = Math.PI * .97 * fu;   /* slides in from the edge of the desk, then opens */ hypA.visible = hypB.visible = fu > .6;
   }
   // photo prints: render the reconstruction once into each print (they are illustrations of the 3D world)
   function bakePhotos() {
@@ -165,7 +165,7 @@ export async function run(Q) {
     shotP(RT.barrel, V(-1.2, 1.8, 2.9), V(-1.2, -1.3, -.6), () => { st.mcX = X; st.cutZ = 0; st.holdLight = 1; });   // (hold lamp on: a print needs exposure) = last frame of the hold shot (match cut)
     shotP(RT.chocks, V(6, 5, 5), V(2.7, 1.8, 0), () => { st.cutZ = 50; });
     shotP(RT.hold, V(2, .6, 13), V(0, -.8, 0), () => { st.cutZ = 0; st.vapour = 1; });
-    shotP(RT.pump, V(1.0, 6.2, 6.4), V(-3.6, .8, .2), () => { st.cutZ = .9; st.vapour = 0; });   // = the hypothesis B shot
+    shotP(RT.pump, V(1.0, 6.2, 6.4), V(-3.6, .8, .2), () => { st.cutZ = +(Q.get('cutb') || .9); st.vapour = 0; });   // = the hypothesis B shot
     renderer.setRenderTarget(null);
   }
   bakePhotos();
@@ -216,7 +216,7 @@ export async function run(Q) {
   // —— sound events (for the score and the effects), straight from the timeline ——
   const EV = [{ t: 0, s: 'scene', name: 'S01' }, { t: S2.map0, s: 'scene', name: 'S02' }, { t: S3.sea0, s: 'scene', name: 'S03' }, { t: S4.hold0, s: 'scene', name: 'S04' }, { t: S5.a0, s: 'scene', name: 'S05' }, { t: S6.s0, s: 'scene', name: 'S06' }, { t: END - 3.0, s: 'endcard' },
     { t: S2.map0, s: 'map_in' }, { t: S2.port0, s: 'port_in' }, { t: S2.route0, s: 'map_in' }, { t: S3.sea0, s: 'sea_in' }, { t: S4.hold0, s: 'hatch' }, { t: S4.hold0 + (S4.desk0 - S4.hold0) * .3, s: 'section' }, { t: S4.desk0, s: 'photo' },
-    ...Object.entries(deskT).map(([id, t]) => ({ t, s: 'card', id })), { t: S5.a0 - .9, s: 'folder' }, { t: S5.b0, s: 'pump' }, { t: T.L06b.e + .8, s: 'fog' }];
+    ...Object.entries(deskT).map(([id, t]) => ({ t, s: 'card', id })), { t: S5.a0 - 1.25, s: 'folder' }, { t: S5.b0, s: 'pump' }, { t: T.L06b.e + .8, s: 'fog' }];
   for (const L of LINES) EV.push({ t: ln[L.id].t, s: 'line', id: L.id, d: ln[L.id].d });
   if (SEA.st) for (let t = T.L03b.t - 1.2; t < T.L03b.e + 1; t += Math.PI * 2 / 2.6) EV.push({ t: +t.toFixed(3), s: 'oar' });
   EV.sort((a, b) => a.t - b.t);

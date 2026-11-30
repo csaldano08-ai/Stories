@@ -2,10 +2,10 @@
 // is built by mapsys.js. Each builder returns { scene, update(t, cam, state), ... } and never depends on the format.
 import * as THREE from 'three';
 import { PAL, mat } from './palette.js';
-import { buildShip, setSailPlan, updateSails, makeBoat, SHIP_DIM } from './ship.js';
+import { buildShip, setSailPlan, updateSails, makeBoat, SHIP_DIM, sectionCaps } from './ship.js';
 import { makeOcean, makeSky, floatPose } from './ocean.js';
 import { makeFigure, poseRower, poseStand } from './figures.js';
-import { makeCut } from './cutaway.js';
+import { makeCut, capMaterial } from './cutaway.js';
 
 const shadowify = o => o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
 
@@ -31,8 +31,14 @@ export function buildSea() {
   const yawl = new THREE.Group(); yawl.add(makeBoat({ L: 4.6, B: 1.55 })); const shapes = []; for (let i = 0; i < 6; i++) { const f = makeFigure(i === 2 ? 'woman' : i === 3 ? 'child' : 'sailor'); yawl.add(f.root); shapes.push(f); } scene.add(yawl); shadowify(yawl); yawl.visible = false;
   // section planes for cutaways (hull, deck, cabin, water body): stencil caps from cutaway.js
   const plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 50);
-  const P = MC.P, cutParts = [{ mesh: P.hull, cap: PAL.grey }, { mesh: P.deck, cap: PAL.deckD }, { mesh: P.cabin, cap: PAL.beigeD }, { mesh: P.house, cap: PAL.beigeD }, { mesh: P.water, cap: PAL.waterCap }, ...P.pumps.flatMap(pm => [{ mesh: pm.tube, cap: PAL.iron }, { mesh: pm.below, cap: PAL.iron }])];
+  const P = MC.P, cutParts = [{ mesh: P.deck, cap: PAL.deckD }, { mesh: P.cabin, cap: PAL.beigeD }, { mesh: P.house, cap: PAL.beigeD }, ...P.pumps.flatMap(pm => [{ mesh: pm.tube, cap: PAL.iron }, { mesh: pm.below, cap: PAL.iron }])];
   const cut = makeCut(scene, plane, cutParts, { size: 120, order: 10 });
+  // hull shell and hold water: exact geometric caps in the ship frame (the stencil count flickered on the thin shell)
+  for (const m of [P.hull, P.water]) { const mm = Array.isArray(m.material) ? m.material : [m.material]; mm.forEach(x => { x.clippingPlanes = [plane]; x.clipShadows = true; }); }
+  const capHullM = capMaterial(PAL.grey), capWaterM = capMaterial(PAL.waterCap); for (const m of [capHullM, capWaterM]) { m.stencilWrite = false; m.side = THREE.DoubleSide; }
+  const capHull = new THREE.Mesh(new THREE.BufferGeometry(), capHullM), capWater = new THREE.Mesh(new THREE.BufferGeometry(), capWaterM); MC.root.add(capHull, capWater); let capZ = null;
+  function geoCaps(c) { const on = c < SHIP_DIM.B / 2 + .2; capHull.visible = capWater.visible = on; if (!on || c === capZ) return; capZ = c;
+    const g = sectionCaps(MC.F, c - .003, P.waterSpec.level, P.waterSpec.x0, P.waterSpec.x1); capHull.geometry.dispose(); capWater.geometry.dispose(); capHull.geometry = g.hull; capWater.geometry = g.water; }
   for (const m of [...P.sails]) m.material.clippingPlanes = [plane];
   P.barrels.mesh.material.clippingPlanes = [plane]; for (const pm of P.pumps) pm.g.traverse(o => { if (o.isMesh) o.material = o.material.clone(); });
   // vapour (hypothesis A): soft wisps rising off the barrels, inside the hold only
@@ -40,7 +46,7 @@ export function buildSea() {
   const vapour = new THREE.Points(vg, new THREE.PointsMaterial({ color: '#e8dcc0', size: 1.4, map: softDot(), transparent: true, opacity: 0, depthWrite: false, sizeAttenuation: true, clippingPlanes: [plane] })); MC.root.add(vapour); vapour.frustumCulled = false;
   const st = { mcX: 0, mcHeading: 0, dgPos: new THREE.Vector3(200, 0, -60), dgHeading: .35, boatPos: null, boatHeading: 0, row: 0, cutZ: 50, vapour: 0, holdLight: 0, fog: [70, 900], wind: 1, waves: 1, yawl: null };
   function place(S, x, z, heading, t) { const f = floatPose(x, z, heading, SHIP_DIM.L, SHIP_DIM.B, t); S.root.position.set(x, f.y, z); S.root.rotation.set(0, 0, 0); S.root.rotateY(heading); S.root.rotateX(f.roll); S.root.rotateZ(f.pitch); }
-  const _v = new THREE.Vector3();
+  const _v = new THREE.Vector3(), _n = new THREE.Vector3(), _p = new THREE.Vector3();
   function update(t, cam) {
     place(MC, st.mcX, 0, st.mcHeading, t); place(DG, st.dgPos.x, st.dgPos.z, st.dgHeading, t);
     updateSails(MC.P.sails, t, st.wind); updateSails(DG.P.sails, t, st.wind);
@@ -57,7 +63,10 @@ export function buildSea() {
     } else { boat.visible = false; [...rowers, cox].forEach(f => f.root.position.set(0, -1e4, 0)); oars.flat().forEach(o => o.position.set(0, -1e4, 0)); }
     if (st.yawl) { yawl.visible = true; const f = floatPose(st.yawl.x, st.yawl.z, st.yawl.h, 4.6, 1.55, t); yawl.position.set(st.yawl.x, f.y + .25, st.yawl.z); yawl.rotation.set(f.roll, st.yawl.h, f.pitch, 'YXZ');
       shapes.forEach((s, i) => { s.root.position.set(-1.6 + i * .62, -.62 + (i === 3 ? .3 : 0), (i % 2 ? .25 : -.25)); s.root.rotation.y = Math.PI / 2; s.pelvis.position.y = s.B.hipY * .55; s.legs.forEach(l => { l.a.rotation.x = -1.4; l.b.rotation.x = 1.4; }); }); } else yawl.visible = false;
-    plane.constant = st.cutZ; cut.update(); MC.P.water.visible = true;
+    // the section plane is fixed to the SHIP (local z = cutZ), so it rolls and heaves with the hull and the caps never
+    // slide against the geometry they close; matrices are refreshed first (cut.update reads matrixWorld)
+    MC.root.updateMatrixWorld(true); _n.set(0, 0, -1).transformDirection(MC.root.matrixWorld); _p.set(0, 0, st.cutZ).applyMatrix4(MC.root.matrixWorld);
+    plane.normal.copy(_n); plane.constant = -_n.dot(_p); cut.update(); geoCaps(st.cutZ); MC.P.water.visible = true;
     // vapour wisps: stateless, rising from the barrel tops, confined to the hold (clamped below the deck)
     const vm = vapour.material; vm.opacity = .38 * st.vapour; if (st.vapour > 0) for (let i = 0; i < NV; i++) { const h1 = Math.sin(i * 12.9898) * 43758.5453 % 1, h2 = Math.sin(i * 78.233) * 12543.2 % 1, ph = ((t * .12 + Math.abs(h1)) % 1);
       const x = -11 + Math.abs(h2) * 22, z = (Math.abs(h1 * 7.1 % 1) - .5) * 5.2 * (1 - Math.abs(x) / 16), y = -1.2 + ph * 2.4; vp[i * 3] = x + Math.sin(t * .6 + i) * .3; vp[i * 3 + 1] = Math.min(y, SHIP_DIM.deck - .4); vp[i * 3 + 2] = z; } vg.attributes.position.needsUpdate = true;

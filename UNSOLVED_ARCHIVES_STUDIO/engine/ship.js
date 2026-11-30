@@ -46,6 +46,23 @@ export function holdWaterGeometry(F, yw, x0, x1, S = 40, K = 10) {
     rings.push({ x, pts }); }
   return loftRings(rings);
 }
+// —— geometric section caps (exact, no stencil): the hull shell and the hold water cut by the plane z = c (ship frame).
+// For each station x: the shell occupies y from the lowest point where the OUTER half-breadth reaches c up to the lowest
+// point where the INNER (water) half-breadth reaches c; the water occupies from there up to the water level.
+export function sectionCaps(F, c, waterLevel, x0w, x1w, S = 160) {
+  const { D, hL } = F, inner = (x, y) => { const hb = F.halfB(x, y); return hb - D.shell > .03 ? hb - D.shell : hb * .5; }, wet = (x, y) => Math.max(.02, F.halfB(x, y) - D.shell - .01);
+  const lowest = (x, f, lo, hi) => { if (f(x, hi) < c) return null; if (f(x, lo) >= c) return lo; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (f(x, m) >= c) hi = m; else lo = m; } return hi; };
+  const hull = [], water = [];
+  for (let i = 0; i <= S; i++) { const x = -hL + (D.L * .999) * i / S, ky = F.keelY(x), ty = F.topY(x), yo = lowest(x, F.halfB, ky, ty);
+    if (yo === null) { hull.push(null); water.push(null); continue; }
+    const yw = lowest(x, wet, ky + D.shell, ty), yi = yw === null ? ty : yw; hull.push([x, yo, Math.max(yo, Math.min(yi, ty))]);
+    water.push(yw !== null && x >= x0w && x <= x1w && waterLevel !== null && yw < waterLevel ? [x, yw, waterLevel] : null); }
+  const strip = rows => { const pos = [], idx = []; let n = 0;
+    for (let i = 0; i < rows.length - 1; i++) { const a = rows[i], b = rows[i + 1]; if (!a || !b || (a[2] - a[1] < 1e-4 && b[2] - b[1] < 1e-4)) continue;
+      pos.push(a[0], a[1], c, b[0], b[1], c, b[0], b[2], c, a[0], a[2], c); idx.push(n, n + 1, n + 2, n, n + 2, n + 3); n += 4; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; };
+  return { hull: strip(hull), water: strip(water) };
+}
 // —— deck slab with hatch openings, following the sheer ——
 function deckSlab(F, hatches) {
   const { D, hL } = F, sh = new THREE.Shape(), N = 60, inner = x => F.halfB(x, F.deckY(x)) - D.shell;
@@ -169,7 +186,7 @@ export function buildShip({ dims = SHIP_DIM, barrels = 1701, waterLevel = null, 
   slots.sort((a, b) => a[1] - b[1] || Math.abs(a[2]) - Math.abs(b[2]));
   const nB = Math.min(barrels, slots.length), bm = new THREE.InstancedMesh(bg, M.barrel, nB), mm = new THREE.Matrix4();
   for (let i = 0; i < nB; i++) { mm.makeTranslation(...slots[i]); bm.setMatrixAt(i, mm); } hold.add(bm); P.barrels = { mesh: bm, count: nB, slots: slots.length, R: bR, len: bLn, pos: slots.slice(0, nB) };
-  if (waterLevel !== null) { const w = new THREE.Mesh(holdWaterGeometry(F, waterLevel, -F.hL + .6, F.hL - 2.4), M.water); root.add(w); P.water = w; }
+  if (waterLevel !== null) { const w = new THREE.Mesh(holdWaterGeometry(F, waterLevel, -F.hL + .6, F.hL - 2.4), M.water); root.add(w); P.water = w; P.waterSpec = { level: waterLevel, x0: -F.hL + .6, x1: F.hL - 2.4 }; }
   if (boatAboard) { const b = makeBoat(); b.position.set(2.7, F.deckY(2.7) + .75, 0); root.add(b); P.boat = b; }
   return { root, P, F, M };
 }
