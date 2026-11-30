@@ -1,8 +1,8 @@
 {
  "frames": 3079,
  "fps": 30.0,
- "mad_median": 2.237,
- "mad_p99": 23.779,
+ "mad_median": 2.165,
+ "mad_p99": 23.416,
  "pops_unplanned": [
   {
    "t": 14.2,
@@ -23,33 +23,69 @@
    "planned_cut": false
   },
   {
-   "t": 50.267,
-   "mad": 31.91,
-   "neighbour_median": 6.27,
+   "t": 50.9,
+   "mad": 23.01,
+   "neighbour_median": 5.38,
    "planned_cut": false
   },
   {
-   "t": 50.3,
-   "mad": 41.49,
-   "neighbour_median": 6.27,
+   "t": 58.4,
+   "mad": 6.64,
+   "neighbour_median": 1.15,
    "planned_cut": false
   },
   {
-   "t": 61.7,
-   "mad": 51.39,
-   "neighbour_median": 11.82,
+   "t": 58.433,
+   "mad": 8.69,
+   "neighbour_median": 1.12,
    "planned_cut": false
   },
   {
-   "t": 61.733,
-   "mad": 54.68,
-   "neighbour_median": 11.82,
+   "t": 58.467,
+   "mad": 7.03,
+   "neighbour_median": 1.09,
    "planned_cut": false
   },
   {
-   "t": 61.767,
-   "mad": 47.88,
-   "neighbour_median": 11.82,
+   "t": 61.467,
+   "mad": 33.54,
+   "neighbour_median": 6.33,
+   "planned_cut": false
+  },
+  {
+   "t": 61.5,
+   "mad": 44.91,
+   "neighbour_median": 6.92,
+   "planned_cut": false
+  },
+  {
+   "t": 61.533,
+   "mad": 50.15,
+   "neighbour_median": 7.21,
+   "planned_cut": false
+  },
+  {
+   "t": 61.567,
+   "mad": 44.01,
+   "neighbour_median": 9.13,
+   "planned_cut": false
+  },
+  {
+   "t": 62.0,
+   "mad": 29.46,
+   "neighbour_median": 7.18,
+   "planned_cut": false
+  },
+  {
+   "t": 62.033,
+   "mad": 28.46,
+   "neighbour_median": 6.19,
+   "planned_cut": false
+  },
+  {
+   "t": 62.067,
+   "mad": 22.92,
+   "neighbour_median": 5.4,
    "planned_cut": false
   }
  ],
@@ -61,6 +97,6 @@
    "planned_cut": true
   }
  ],
- "brightness_reversals_gt_1.5": 129,
- "flicker_share": 0.0419
+ "brightness_reversals_gt_1.5": 5,
+ "flicker_share": 0.0016
 }

@@ -1,0 +1,12 @@
+LICENSE-barlow-condensed
+LICENSE-ibm-plex-mono
+LICENSE-inter
+LICENSE-lilita-one
+barlow-condensed-latin-500-normal.woff2
+barlow-condensed-latin-600-normal.woff2
+barlow-condensed-latin-800-normal.woff2
+ibm-plex-mono-latin-400-normal.woff2
+ibm-plex-mono-latin-600-normal.woff2
+inter-latin-600-normal.woff2
+inter-latin-800-normal.woff2
+lilita-one-latin-400-normal.woff2

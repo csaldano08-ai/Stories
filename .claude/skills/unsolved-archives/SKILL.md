@@ -52,7 +52,7 @@ cd $LIB && node core/render/still.mjs <abs episode dir> 12 40.5 --size 540x960 -
    transitions table `TR`; overlay; `EV` event list (scenes, map, hatch, section, cards, folder, pump, oars, lines…) →
 7. voice: `cbx_tts.py voices.json lines.json cast` (Chatterbox Multilingual, Italian, 2–3 seeds per line, ASR
    word match + speaker similarity); pick by reading the transcripts; re-phrase lines the model mispronounces
-   (e.g. «la Mary» → «la nave Mary Celeste»); `voice/prep.sh` cleans and writes `dur.json` →
+   (e.g. «la Mary» → «la nave Mary Celeste», and «Meri» in the spoken text where the model still mangles it); `voice/prep.sh` cleans and writes `dur.json` →
 8. stills review at key times (`still.mjs`) after every camera change →
 9. model QA: `node tools/qa_models.mjs <ep> qa/models.json models/` (closure/winding/volume of cuttable parts,
    barrels vs hull and each other, water inside the skin, soles vs deck, IK errors) + GLB export →
@@ -73,3 +73,11 @@ cd $LIB && node core/render/still.mjs <abs episode dir> 12 40.5 --size 540x960 -
 - Earcut caps can come out with either winding: always run `orientConsistently` before the volume flip.
 - Chatterbox produces garbage after long clauses: split long lines; numbers spoken as words; check every transcript.
 - Short waves alias into streaks seen from high cameras: fade them with distance in the vertex shader.
+- Stencil-counted section caps flickered on thin shells (hull, deck) from frame to frame: every ship cap is now an exact
+  geometric cap computed from the hull profile (`sectionCaps` in ship.js, box/cylinder rectangles in worlds.js), with
+  the cut plane fixed to the ship frame. Use the same approach for any new model with thin walls.
+- Render targets that show sections need `stencilBuffer: true`; print cameras go in the model's frame, not world.
+- Never let a camera key cross the sea surface or a wave crest outside the hull footprint (you see the sky below).
+- Run `tools/qa_temporal.py` on the joined render before encoding: it found 16 real jumps and a 120-frame flicker in
+  EP001 that the stills had not shown. Check every flag frame by frame; motion of a large object is not a defect.
+- The light animated grain makes CRF encodes huge (1.2 GB at CRF 16): deliver with a 2-pass ~6.4 Mbit/s encode.

@@ -1,0 +1,26 @@
+{
+ "file": "mix_master.wav",
+ "integrated_LUFS": -14.0,
+ "loudness_range_LU": 3.1,
+ "true_peak_dBTP": -1.5,
+ "sample_rate": 48000,
+ "duration_s": 103.13,
+ "samples_at_or_over_0.999": 0,
+ "dc_offset": [
+  -9e-06,
+  -9e-06
+ ],
+ "hum_peak_over_neighbours_dB": {
+  "50": -1.9,
+  "60": -0.5,
+  "100": 2.4,
+  "120": -0.4,
+  "150": -0.6,
+  "180": -1.1
+ },
+ "quietest_second": {
+  "start_s": 102.0,
+  "rms_dBFS": -30.9,
+  "hf_flatness_6_16k": 0.322
+ }
+}

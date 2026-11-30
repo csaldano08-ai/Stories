@@ -1,0 +1,45 @@
+{
+ "file": "EP001_MARY_CELESTE.mp4",
+ "width": 1080,
+ "height": 1920,
+ "fps": "30/1",
+ "frames": 3079,
+ "duration_s": 102.633,
+ "integrated_LUFS": -14.1,
+ "true_peak_dBTP": -1.3,
+ "black_segments": [],
+ "frozen_segments": [],
+ "frozen_open_at_end": false,
+ "narration": {
+  "script_words": 207,
+  "heard_words": 205,
+  "word_match_ratio": 0.966,
+  "differences": [
+   {
+    "script": "sette",
+    "heard": "7"
+   },
+   {
+    "script": "il",
+    "heard": "i"
+   },
+   {
+    "script": "per uso",
+    "heard": "peruso"
+   },
+   {
+    "script": "sei",
+    "heard": "6"
+   },
+   {
+    "script": "fuori uso",
+    "heard": "fuoriuso"
+   },
+   {
+    "script": "accadde",
+    "heard": "accatte"
+   }
+  ]
+ },
+ "contact_sheet": "EP001_MARY_CELESTE_contact.jpg"
+}

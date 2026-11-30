@@ -23,7 +23,7 @@
 | Tratteggiata | indicativa | New York → Azzorre; rotta della Dei Gratia |
 | Puntinata rossa | sconosciuta | deriva dalla lavagna del 25 novembre al punto dell'incontro (nessuno sa cosa sia successo) |
 
-La legenda è scritta a schermo nella scena («TRATTEGGIO: ROTTA INDICATIVA · PUNTINI ROSSI: PERCORSO NON DOCUMENTATO»).
+La legenda è scritta a schermo nella scena («TRATTEGGIO = INDICATIVO · PUNTINI ROSSI = IGNOTO»).
 
 **Dalla mappa al 3D.** Il segnalino della nave sulla mappa è lo stesso modello 3D usato nelle scene in mare: scala in metri, adattata alla distanza della camera in km. Nella picchiata finale cresce e il film dissolve sullo stesso punto in mare.
 

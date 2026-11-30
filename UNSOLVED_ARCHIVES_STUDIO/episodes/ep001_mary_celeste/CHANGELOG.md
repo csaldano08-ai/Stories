@@ -35,6 +35,17 @@ Ogni voce dice cosa era sbagliato, come è stato visto e cosa è cambiato.
 - Sottotitolo di L03a troncato alla terza riga: le frasi lunghe ora si dividono in due parti alla virgola più vicina al centro, con tempi proporzionali.
 - Scritte a schermo ricontrollate sul registro: la pompa fuori uso era etichettata «documentato», ma risulta dalla testimonianza di Deveau, ora «testimonianza»; la legenda della mappa diceva «tratteggiato rosso» per la deriva, che è disegnata a puntini rossi.
 
+## Trovati dal QA temporale sul film esportato (`tools/qa_temporal.py`)
+- 11,6 s: la camera ruotava di colpo di 90° quando la gru arrivava alla vista zenitale (il vettore «su» cambiava in un fotogramma). Ora ruota con continuità in 1,4 s.
+- 49,4 s e 50,3 s: entrando nella sezione della stiva la camera passava sotto la superficie del mare e sotto le creste delle onde (si vedeva il cielo al posto del mare). Ora resta sopra le onde finché è dentro l'impronta dello scafo.
+- 60,8 s: la cartella IPOTESI compariva dal nulla sul tavolo. Ora entra scivolando dal bordo e si apre in 1,25 s. Le schede «acqua» e «pompe», che comparivano già in posizione, ora entrano dal bordo dell'inquadratura e arrivano prima della cartella.
+- 93,9–94,7 s: il finale era un'unica inquadratura con un cambio interno, e la transizione a nebbia sfumava dall'inquadratura sbagliata (la pompa dell'ipotesi B). Ora sono due inquadrature distinte. Corretto anche il verso della tendina nello shader (mostrava già l'inquadratura di arrivo all'inizio).
+- 70–85 s: la sezione dell'ipotesi B sfarfallava (in 120 fotogrammi il colore della stiva alternava acqua, scafo e vuoto): il conteggio stencil delle cappe falliva sul guscio sottile dello scafo. Ora il piano di sezione è solidale con la nave e le cappe di scafo e acqua sono geometrie esatte, calcolate dal profilo dello scafo.
+- 70,3 s: un fotogramma con la cappa del ponte sbagliata (stesso difetto del conteggio stencil). Ora tutte le cappe della nave (ponte, tughe, pompe) sono geometriche: il metodo a stencil non è più usato per la nave.
+- Stampe sul tavolo: la foto del barile (match cut) era un rettangolo ciano uniforme, perché la stampa era renderizzata senza stencil buffer e la cappa dell'acqua copriva tutto. Ora le stampe hanno lo stencil buffer, la camera nel sistema di riferimento della nave e la luce della stiva accesa.
+- Incontro: la lancia della Dei Gratia non si vedeva mai mentre attraversava. Ora c'è uno stacco motivato (azione parallela) su una camera che segue la lancia fino alla murata.
+- Etichette: tenute sotto il blocco badge e titolo, spostate dall'altro lato se uscirebbero dall'inquadratura, nascoste se il loro punto è fuori campo.
+
 ## Audio
 - Musica originale sotto la soglia utile (−40 LUFS): ribilanciata a circa −27 LUFS integrati, con ducking di circa 8 dB sotto la voce.
 - Master finale: −14,0 LUFS integrati, true peak −1,5 dBTP, nessun campione in clipping.
