@@ -40,7 +40,7 @@ function camera(t) {
   const R = { p: [X + rel.p[0], rel.p[1], rel.p[2]], t: [X + rel.t[0], rel.t[1], rel.t[2]] };
   let u = ez((t - 2.8) / 2.4); let p = lerp(w0.p, R.p, u), tg = lerp(w0.t, R.t, u);
   // S7: the camera lets the train go and rises over the valley
-  if (t > 37) { const X37 = trainX(37), v = ez((t - 37) / 5); const end = [X37 + 6, 15, 58]; p = lerp(R.p.map((x, i) => i === 0 ? X37 + rel.p[0] : x), end, v); tg = [X + 1 + v * 2, 2.2 + v * 1.5, 0]; }
+  if (t > 37) { const X37 = trainX(37), v = ez((t - 37) / 5); const end = [X37 + 6, 15, 58]; p = lerp(R.p.map((x, i) => i === 0 ? X37 + rel.p[0] : x), end, v); tg = [X + rel.t[0] + v * 3, rel.t[1] + v * 1.5, 0]; /* continuous with the relative target at 37 s (was a 1 m jump) */ }
   return { p, t: tg };
 }
 // section planes: main (longitudinal, z) and cylinder (through the near cylinder axis)
