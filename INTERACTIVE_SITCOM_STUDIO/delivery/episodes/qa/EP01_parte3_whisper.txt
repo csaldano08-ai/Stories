@@ -1,7 +1,7 @@
-  0.69-  4.69 Video chiamata stasera con la telecamera accesa
-  5.69-  9.69 Matteo ha tre possibilità e non gliene piacere nessuna
-  9.69- 13.69 Uno, accettare e farsi vedere così com'è
- 13.69- 15.69 Due, inventare una scusa
- 15.69- 19.69 La webcam, guarda caso, si è rotta
- 19.69- 22.69 Tre, dirle la verità sulle foto
- 22.69- 26.69 Questa volta non decide lui, decidete voi
+  0.69-  4.69 Videochiamata, stasera, con la telecamera accesa.
+  5.69-  9.69 Matteo ha tre possibilità e non gliene piace nessuna.
+  9.69- 13.69 Uno, accettare e farsi vedere così com'è.
+ 13.69- 15.69 Due, inventare una scusa.
+ 15.69- 18.69 La webcam, guarda caso, si è rotta.
+ 18.69- 21.69 Tre, dirle la verità sulle foto.
+ 22.69- 25.69 Questa volta non decide lui. Decidete voi.

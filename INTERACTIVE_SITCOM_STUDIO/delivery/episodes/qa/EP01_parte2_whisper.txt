@@ -1,9 +1,5 @@
-  0.85-  4.85 Giorno 1 Matteo decide di guardare in faccia la realtà
-  4.85-  7.85 Prova a tirare indentro la pancia
-  7.85- 10.85 La realtà però non collabora
- 10.85- 12.85 Controllo olfattivo
- 12.85- 15.85 La felpa è al quarto giorno consecutivo
- 15.85- 18.85 Prova a toccarsi la punta dei piedi
- 18.85- 21.85 Ci arriva, alle ginocchia, quasi
- 21.85- 25.85 Il piano quindi c'è, manca solo tutto il resto
- 25.85- 28.85 E poi Sofia scrive di nuovo
+  0.78-  7.78 Giorno 1. Matteo decide di guardare in faccia la realtà. Prova a tirare indentro la pancia.
+  7.78- 15.78 La realtà però non collabora. Controllo olfattivo. La felpa è al quarto giorno consecutivo.
+ 15.78- 21.78 Prova a toccarsi la punta dei piedi. Ci arriva. Alle ginocchia. Quasi.
+ 21.78- 25.78 Il piano quindi c'è. Manca solo tutto il resto.
+ 25.78- 28.78 E poi Sofia scrive di nuovo.

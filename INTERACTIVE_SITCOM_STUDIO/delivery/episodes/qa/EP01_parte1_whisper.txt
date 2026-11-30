@@ -1,7 +1,9 @@
-  0.62-  5.62 Questo è Matteo, 22 anni campione del mondo di stare seduto
-  5.62- 11.62 dorme poco, si lava ancora meno e perde a qualsiasi gioco online da tre anni
- 11.62- 17.62 ma da un mese nella sua vita c'è Sofia, si scrivono ogni sera
- 17.62- 21.62 e Sofia gli chiede sempre la stessa cosa, una foto
- 21.62- 27.62 il problema? Le foto che Matteo le manda sono di quattro anni fa
- 27.62- 31.62 diciamo che da allora sono cambiate un paio di cose
- 31.62- 45.77 poi stasera arriva questo messaggio, 15 giorni, 15 giorni per diventare il ragazzo delle foto
+  0.59-  5.59 Questo è Matteo, 22 anni, campione del mondo di stare seduto.
+  5.59- 10.59 Dorme poco, si lava ancora meno e perda qualsiasi gioco online da tre anni.
+ 11.59- 14.59 Ma da un mese nella sua vita c'è Sofia.
+ 14.59- 19.59 Si scrivono ogni sera e Sofia gli chiede sempre la stessa cosa, una foto.
+ 20.59- 25.59 Il problema? Le foto che Matteo le manda sono di quattro anni fa.
+ 25.59- 29.59 Diciamo che da allora sono cambiate un paio di cose.
+ 30.59- 33.59 Poi, stasera, arriva questo messaggio.
+ 33.59- 41.42 15 giorni.
+ 41.42- 44.42 15 giorni per diventare il ragazzo delle foto.

@@ -3,21 +3,25 @@
  "width": 1080,
  "height": 1920,
  "fps": "30/1",
- "frames": 1481,
- "duration_s": 49.367,
- "integrated_LUFS": -14.0,
- "true_peak_dBTP": -1.6,
+ "frames": 1426,
+ "duration_s": 47.533,
+ "integrated_LUFS": -14.1,
+ "true_peak_dBTP": -1.5,
  "black_segments": [],
  "frozen_segments": [],
  "frozen_open_at_end": true,
  "narration": {
   "script_words": 88,
-  "heard_words": 88,
-  "word_match_ratio": 0.966,
+  "heard_words": 87,
+  "word_match_ratio": 0.949,
   "differences": [
    {
     "script": "ventidue",
     "heard": "22"
+   },
+   {
+    "script": "perde a",
+    "heard": "perda"
    },
    {
     "script": "quindici",
