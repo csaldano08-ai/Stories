@@ -115,7 +115,7 @@ export async function run(Q) {
   // S04 hold — down through the open fore hatch; then the section opens and the camera pulls out to show the cargo and the water
   shot(S4.hold0, S4.desk0 + .4, 'sea', (t) => { const st = SEA.st, u = (t - S4.hold0) / (S4.desk0 - S4.hold0); st.mcX = 300 + t * .6; st.boatPos = null; st.holdLight = 1 - ez((u - .45) / .2); st.wind = .8; st.fog = [80, 900];
     st.cutZ = lerp(50, 0, ez((u - .22) / .18)); const X = st.mcX;
-    const c = keys([[0, [10.4, 5.6, .3, 10.3, 0, .2]], [.2, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.4, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.62, [3, 1.2, 20, 0, -.8, 0]], [.86, [-1, 1.4, 5.5, -2, -1.2, -.6]], [.93, [-1.2, 1.2, 3.0, -1.6, -1.4, -.6]], [1, [-1.2, -1.0, 2.6, -1.2, -1.5, -.6]]   /* stays above the waves until it is inside the hull footprint (no dive through the sea surface) */], u);
+    const c = keys([[0, [10.4, 5.6, .3, 10.3, 0, .2]], [.2, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.4, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.62, [3, 1.2, 20, 0, -.8, 0]], [.86, [-1, 2.5, 5.5, -2, -1.2, -.6]], [.93, [-1.2, 2.1, 3.1, -1.4, -1.2, -.6]], [1, [-1.2, 1.8, 2.9, -1.2, -1.3, -.6]]   /* stays above the waves until it is inside the hull footprint (no dive through the sea surface) */], u);
     cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(44, 36); FN.U.aperture.value = u > .86 ? .002 : 0; FN.U.focus.value = 2.2; });
   // S04 desk — match cut: the barrel becomes a photograph; the evidence board builds card by card
   shot(S4.desk0, S5.a0 + .6, 'desk', (t) => { const u = (t - S4.desk0) / (S5.a0 - S4.desk0);
@@ -137,7 +137,7 @@ export async function run(Q) {
   const TR = [[S2.map0, 1.0, 'dissolve'], [S2.port0, .8, 'dissolve'], [S2.route0, .8, 'dissolve'], [S3.sea0, .9, 'dissolve'], [S4.hold0, .3, 'cut'], [S4.desk0, .45, 'iris'], [S5.a0, .9, 'iris'], [S5.b0, .6, 'dissolve'], [S6.s0, 1.1, 'dissolve'], [T.L06b.e + .8, 1.6, 'fog']];
   function setMarkers(on) { const d = cam.position.distanceTo(MAP.F.toLocal(PL.encounter.lon, PL.encounter.lat, 0)); for (const [id, m] of Object.entries(MAP.markers)) { const u = on[id] ?? 0; m.g.visible = u > 0; m.ring.material.opacity = u; m.dot.scale.setScalar(.35 + .65 * u); m.g.scale.setScalar(Math.min(m.r, .006 * Math.max(d, 50))); } }   // screen-constant size
   // —— desk choreography: each evidence card arrives with its own transition ——
-  const deskT = { cargo: T.L04a.e - .3, food: T.L04b.t + .2, boat: T.L04c.t + .1, instr: T.L04c.t + 1.3, water: T.L04c.e + .3, pump: T.L04c.e + 1.2 };
+  const deskT = { cargo: T.L04a.e - .3, food: T.L04b.t + .2, boat: T.L04c.t + .1, instr: T.L04c.t + 1.3, water: T.L04c.t + 2.5, pump: T.L04c.t + 3.5 };   // all on the desk before the folder arrives
   function deskState(t) {
     const set = (c, p, r, y = 0) => { c.position.copy(p); c.position.y += y; c.rotation.set(0, r, 0); };
     for (const [id, t0] of Object.entries(deskT)) { const c = cards[id], h = c.userData.home, u = ez3((t - t0) / .5);
@@ -147,7 +147,7 @@ export async function run(Q) {
       else if (id === 'boat') { set(c, h.pos, h.rot); c.rotation.z = (1 - u) * Math.PI; c.position.y += Math.sin(u * Math.PI) * .06; }   // flips over
       else if (id === 'instr') set(c, h.pos.clone().add(V(0, 0, (1 - u) * .5)), h.rot);                                   // pushed up from below
       else if (id === 'water') { set(c, h.pos, h.rot, (1 - u) * .2); }
-      else set(c, h.pos.clone().add(V((1 - u) * .6, 0, (1 - u) * .2)), h.rot + (1 - u) * .3);
+      else set(c, h.pos.clone().add(V((1 - u) * 1.4, 0, (1 - u) * .3)), h.rot + (1 - u) * .3);   // slides in from beyond the frame edge
       pins[id].visible = t > t0 + .45; pins[id].position.copy(h.pos).add(V(0, .012, -.13)); }
     // red threads from the ship photo to each pinned card (drawn as they arrive)
     for (const [id, t0] of Object.entries(deskT)) { if (!threads[id] && t > t0 + .55) { const th = makeThread(V(0, .012, -.02), cards[id].userData.home.pos.clone().add(V(0, .012, -.13))); D.scene.add(th); threads[id] = th; } if (threads[id]) threads[id].visible = t > t0 + .55; }
@@ -162,7 +162,7 @@ export async function run(Q) {
     const shotP = (rt, pos, look, setup, local = true) => { setup(); SEA.update(20, pc); const R = SEA.MC.root; R.updateMatrixWorld(true);
       pc.position.copy(local ? R.localToWorld(pos.clone()) : pos); pc.lookAt(local ? R.localToWorld(look.clone()) : look); pc.updateMatrixWorld(); SEA.update(20, pc); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(SEA.scene, pc); };
     shotP(RT.ship, V(X + 40, 8, 34), V(X, 6, 0), () => { st.mcX = X; st.cutZ = 50; st.vapour = 0; st.boatPos = null; st.yawl = null; st.holdLight = 0; }, false);
-    shotP(RT.barrel, V(-1.2, -1.0, 2.6), V(-1.2, -1.5, -.6), () => { st.mcX = X; st.cutZ = 0; st.holdLight = 1; });   // (hold lamp on: a print needs exposure) = last frame of the hold shot (match cut)
+    shotP(RT.barrel, V(-1.2, 1.8, 2.9), V(-1.2, -1.3, -.6), () => { st.mcX = X; st.cutZ = 0; st.holdLight = 1; });   // (hold lamp on: a print needs exposure) = last frame of the hold shot (match cut)
     shotP(RT.chocks, V(6, 5, 5), V(2.7, 1.8, 0), () => { st.cutZ = 50; });
     shotP(RT.hold, V(2, .6, 13), V(0, -.8, 0), () => { st.cutZ = 0; st.vapour = 1; });
     shotP(RT.pump, V(1.0, 6.2, 6.4), V(-3.6, .8, .2), () => { st.cutZ = .9; st.vapour = 0; });   // = the hypothesis B shot
