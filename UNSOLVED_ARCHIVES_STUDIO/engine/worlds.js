@@ -31,14 +31,25 @@ export function buildSea() {
   const yawl = new THREE.Group(); yawl.add(makeBoat({ L: 4.6, B: 1.55 })); const shapes = []; for (let i = 0; i < 6; i++) { const f = makeFigure(i === 2 ? 'woman' : i === 3 ? 'child' : 'sailor'); yawl.add(f.root); shapes.push(f); } scene.add(yawl); shadowify(yawl); yawl.visible = false;
   // section planes for cutaways (hull, deck, cabin, water body): stencil caps from cutaway.js
   const plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 50);
-  const P = MC.P, cutParts = [{ mesh: P.deck, cap: PAL.deckD }, { mesh: P.cabin, cap: PAL.beigeD }, { mesh: P.house, cap: PAL.beigeD }, ...P.pumps.flatMap(pm => [{ mesh: pm.tube, cap: PAL.iron }, { mesh: pm.below, cap: PAL.iron }])];
+  const P = MC.P, cutParts = [];   // every cap of the ship is geometric now (see geoCaps): no stencil counting
   const cut = makeCut(scene, plane, cutParts, { size: 120, order: 10 });
   // hull shell and hold water: exact geometric caps in the ship frame (the stencil count flickered on the thin shell)
-  for (const m of [P.hull, P.water]) { const mm = Array.isArray(m.material) ? m.material : [m.material]; mm.forEach(x => { x.clippingPlanes = [plane]; x.clipShadows = true; }); }
+  const clipMeshes = [P.hull, P.water, P.deck, P.cabin, P.house, ...P.pumps.flatMap(pm => [pm.tube, pm.below])];
+  for (const m of clipMeshes) { const mm = Array.isArray(m.material) ? m.material : [m.material]; mm.forEach(x => { x.clippingPlanes = [plane]; x.clipShadows = true; }); }
   const capHullM = capMaterial(PAL.grey), capWaterM = capMaterial(PAL.waterCap); for (const m of [capHullM, capWaterM]) { m.stencilWrite = false; m.side = THREE.DoubleSide; }
-  const capHull = new THREE.Mesh(new THREE.BufferGeometry(), capHullM), capWater = new THREE.Mesh(new THREE.BufferGeometry(), capWaterM); MC.root.add(capHull, capWater); let capZ = null;
-  function geoCaps(c) { const on = c < SHIP_DIM.B / 2 + .2; capHull.visible = capWater.visible = on; if (!on || c === capZ) return; capZ = c;
-    const g = sectionCaps(MC.F, c - .003, P.waterSpec.level, P.waterSpec.x0, P.waterSpec.x1); capHull.geometry.dispose(); capWater.geometry.dispose(); capHull.geometry = g.hull; capWater.geometry = g.water; }
+  const capDeckM = capMaterial(PAL.deckD), capHouseM = capMaterial(PAL.beigeD), capIronM = capMaterial(PAL.iron); for (const m of [capDeckM, capHouseM, capIronM]) { m.stencilWrite = false; m.side = THREE.DoubleSide; }
+  const mk = m => { const x = new THREE.Mesh(new THREE.BufferGeometry(), m); MC.root.add(x); return x; };
+  const capHull = mk(capHullM), capWater = mk(capWaterM), capDeck = mk(capDeckM), capHouse = mk(capHouseM), capIron = mk(capIronM); let capZ = null;
+  // rectangles of boxes / cylinders (axis vertical) cut by the plane z = c, in the ship frame
+  const rects = (meshes, c) => { const pos = [], idx = []; let n = 0; const v = new THREE.Vector3();
+    for (const m of meshes) { const g = m.geometry.parameters; MC.root.updateMatrixWorld(true); m.getWorldPosition(v); MC.root.worldToLocal(v);
+      let hw, hh; if (g.depth !== undefined) { if (Math.abs(c - v.z) >= g.depth / 2) continue; hw = g.width / 2; hh = g.height / 2; }
+      else { const r = Math.max(g.radiusTop, g.radiusBottom), d = c - v.z; if (Math.abs(d) >= r) continue; hw = Math.sqrt(r * r - d * d); hh = g.height / 2; }
+      pos.push(v.x - hw, v.y - hh, c, v.x + hw, v.y - hh, c, v.x + hw, v.y + hh, c, v.x - hw, v.y + hh, c); idx.push(n, n + 1, n + 2, n, n + 2, n + 3); n += 4; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return g; };
+  function geoCaps(c) { const on = c < SHIP_DIM.B / 2 + .2; for (const x of [capHull, capWater, capDeck, capHouse, capIron]) x.visible = on; if (!on || c === capZ) return; capZ = c;
+    const cc = c - .003, g = sectionCaps(MC.F, cc, P.waterSpec.level, P.waterSpec.x0, P.waterSpec.x1, 160, P.hatches);
+    for (const [m, ng] of [[capHull, g.hull], [capWater, g.water], [capDeck, g.deck], [capHouse, rects([P.cabin, P.house], cc)], [capIron, rects(P.pumps.flatMap(pm => [pm.tube, pm.below]), cc)]]) { m.geometry.dispose(); m.geometry = ng; } }
   for (const m of [...P.sails]) m.material.clippingPlanes = [plane];
   P.barrels.mesh.material.clippingPlanes = [plane]; for (const pm of P.pumps) pm.g.traverse(o => { if (o.isMesh) o.material = o.material.clone(); });
   // vapour (hypothesis A): soft wisps rising off the barrels, inside the hold only
