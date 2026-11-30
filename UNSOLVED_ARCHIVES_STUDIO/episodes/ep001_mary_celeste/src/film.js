@@ -73,6 +73,10 @@ export async function run(Q) {
   // —— the shot list: [start, end, world, setup(t, u, cam)] ——
   const T = {}; for (const k in ln) T[k] = ln[k];
   const S1e = T.L01c.e + 1.4, S2 = { map0: S1e - 1.0, port0: T.L02a.e - .3, route0: T.L02b.e + .5 }, S3 = { sea0: T.L03a.t + T.L03a.d * .72 }, S4 = { hold0: T.L03b.e + 1.0, desk0: T.L04a.e + .55 }, S5 = { a0: T.L05a.t - .9, b0: T.L05b.t - .5 }, S6 = { s0: T.L05c.e + 1.0 };
+  // long lines are shown in two parts (max 2–3 lines on screen), split at the comma nearest the middle, timed by length
+  function subPart(L, t) { const s = L.sub; if (s.length <= 95) return s; let best = -1;
+    for (let i = s.indexOf(','); i >= 0; i = s.indexOf(',', i + 1)) if (best < 0 || Math.abs(i - s.length / 2) < Math.abs(best - s.length / 2)) best = i;
+    if (best < 0) return s; const a = s.slice(0, best + 1), b = s.slice(best + 2); return t < L.t + L.d * (a.length / s.length) ? a : b; }
   const SHOTS = [];
   const shot = (a, b, world, fn) => SHOTS.push({ a, b, world, fn });
   // S01 — the empty ship: from the waves to the rail, along the deck, then the crane up to the top view and the title
@@ -86,8 +90,8 @@ export async function run(Q) {
     geoCamera(MAP.F, cam, { lon: c[0], lat: c[1], d: Math.exp(c[2]), tilt: c[3], heading: 0 }); cam.near = Math.exp(c[2]) * .01; cam.far = Math.exp(c[2]) * 8 + 9000; cam.fov = fovFor(32, 26);
     for (const r of Object.values(MAP.routes)) r.mesh.material.uniforms.prog.value = 0; token.root.visible = false; setMarkers({ newyork: win(t, T.L02a.t + .6, 1e9), genova: win(t, T.L02a.t + 1.6, 1e9) }); });
   // S02b — New York, November 1872 (illustrative): the people aboard; slow dolly along the ship
-  shot(S2.port0, S2.route0 + .6, 'port', (t) => { const u = (t - S2.port0) / (S2.route0 - S2.port0); const c = keys([[0, [-34, 22, -40, -2, 2.5, 6]], [.15, [-18, 5.6, -5, -11.2, 2.4, 1.2]], [.45, [-15.5, 5.2, -5.5, -10.5, 2.4, 1.6]], [.75, [-2, 6.5, -8, 3, 2.2, 0]], [1, [3, 6.8, -9, 7, 2.2, .5]]], u);
-    cam.position.set(c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(c[3], c[4], c[5]); cam.fov = fovFor(30, 24); PORT.MC.root.position.x = Math.max(0, (t - T.L02b.e + .5)) * -1.2; FN.U.aperture.value = .00012; FN.U.focus.value = 30; });
+  shot(S2.port0, S2.route0 + .6, 'port', (t) => { const u = (t - S2.port0) / (S2.route0 - S2.port0); const c = keys([[0, [-34, 22, -40, -2, 2.5, 6]], [.15, [-15.6, 5.3, 2.2, -12.4, 2.0, 2.5]], [.45, [-15.4, 5.6, 3.5, -12.2, 2.0, 2.6]], [.56, [-14.2, 4.6, 1.6, -6, 2.8, 3.2]], [.75, [-3.5, 5.0, 1.2, 6, 2.2, 3.6]], [1, [2, 5.0, 1.2, 9, 2.2, 3.6]]], u);
+    cam.position.set(c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(c[3], c[4], c[5]); cam.fov = fovFor(40, 30); PORT.MC.root.position.x = Math.max(0, (t - T.L02b.e + .5)) * -1.2; FN.U.aperture.value = .00012; FN.U.focus.value = 30; });
   // S02c / S03 map — the voyage: indicative route, the last log entry (25 Nov), the undocumented drift, the Dei Gratia, the encounter
   shot(S2.route0, S3.sea0 + .6, 'map', (t) => { const u = (t - S2.route0) / (S3.sea0 - S2.route0);
     const c = keys([[0, [-73.6, 40.4, Math.log(900), 30]], [.35, [-48, 39, Math.log(5200), 18]], [.62, [-25, 37.8, Math.log(2400), 22]], [.86, [-19, 38.2, Math.log(900), 30]], [1, [PL.encounter.lon, PL.encounter.lat, Math.log(120), 52]]], u);
@@ -102,12 +106,12 @@ export async function run(Q) {
   shot(S3.sea0, S4.hold0 + .3, 'sea', (t) => { const st = SEA.st, u = (t - S3.sea0) / (S4.hold0 - S3.sea0); st.mcX = 300 + t * .6; st.mcHeading = 0; st.yawl = null; st.cutZ = 50; st.vapour = 0; st.fog = [80, 900]; st.wind = .8;
     const X = st.mcX; st.dgPos.set(X - 120 + u * 70, 0, -70 + u * 30); st.dgHeading = .25;
     const bu = ez((t - T.L03b.t + .6) / (T.L03b.d + .8)); st.boatPos = t > T.L03b.t - 1.2 ? V(lerp(st.dgPos.x + 14, X - 2, bu), 0, lerp(st.dgPos.z + 10, -9.5, bu)) : null; st.boatHeading = Math.atan2(-((-9.5) - (st.dgPos.z + 10)), (X - 2) - (st.dgPos.x + 14)); st.row = t * 2.6;
-    const c = keys([[0, [45, 7, 58, -50, 7, -40]], [.38, [22, 3.4, 34, -30, 3, -25]], [.62, [10, 2.6, -24, -20, 1.5, -12]], [.82, [16, 4.6, 2.6, 6, 2.2, -.5]], [1, [10.4, 4.6, .3, 10.3, 0, .2]]], u);
+    const c = keys([[0, [45, 7, 58, -50, 7, -40]], [.36, [22, 3.4, 34, -30, 3, -25]], [.5, [40, 3.2, 0, -20, 2, -20]], [.64, [6, 2.2, -24, -6, 2, -6]], [.8, [-1, 4.8, -7.5, 4, 2.4, 0]], [.9, [3.5, 6.4, -2.2, 10, 1.8, 0]], [1, [10.4, 5.6, .3, 10.3, 0, .2]]], u);   /* round the bow at a distance (never through the bowsprit), behind the boat, over the port rail, along the deck to the fore hatch */
     cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(40, 32); FN.U.aperture.value = 0; });
   // S04 hold — down through the open fore hatch; then the section opens and the camera pulls out to show the cargo and the water
   shot(S4.hold0, S4.desk0 + .4, 'sea', (t) => { const st = SEA.st, u = (t - S4.hold0) / (S4.desk0 - S4.hold0); st.mcX = 300 + t * .6; st.boatPos = null; st.holdLight = 1 - ez((u - .45) / .2); st.wind = .8; st.fog = [80, 900];
     st.cutZ = lerp(50, 0, ez((u - .22) / .18)); const X = st.mcX;
-    const c = keys([[0, [10.4, 4.6, .3, 10.3, 0, .2]], [.2, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.4, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.62, [3, 1.2, 20, 0, -.8, 0]], [.86, [-1, .2, 9, -2, -1.4, -.6]], [1, [-1.2, -1.0, 2.6, -1.2, -1.5, -.6]]], u);
+    const c = keys([[0, [10.4, 5.6, .3, 10.3, 0, .2]], [.2, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.4, [10.3, 1.05, .1, 5.5, -.5, -1.2]], [.62, [3, 1.2, 20, 0, -.8, 0]], [.86, [-1, .2, 9, -2, -1.4, -.6]], [1, [-1.2, -1.0, 2.6, -1.2, -1.5, -.6]]], u);
     cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(44, 36); FN.U.aperture.value = u > .86 ? .002 : 0; FN.U.focus.value = 2.2; });
   // S04 desk — match cut: the barrel becomes a photograph; the evidence board builds card by card
   shot(S4.desk0, S5.a0 + .6, 'desk', (t) => { const u = (t - S4.desk0) / (S5.a0 - S4.desk0);
@@ -179,14 +183,14 @@ export async function run(Q) {
   // —— overlay: subtitles, status badges, labels, title, end card ——
   function drawOverlay(t) {
     OV.clear(); const s = shotAt(t);
-    const L = Object.values(ln).find(l => t >= l.t - .1 && t < l.e + .25); if (L && t < END - 3.2) OV.subtitle(L.sub.replace(/(1\.701|7 novembre 1872|4 dicembre|dieci persone|Dei Gratia|IPOTESI)/g, '*$1*'), win(t, L.t - .1, L.e + .25, .15, .2));
+    const L = Object.values(ln).find(l => t >= l.t - .1 && t < l.e + .25); if (L && t < END - 3.2) OV.subtitle(subPart(L, t).replace(/(1\.701|7 novembre 1872|4 dicembre|dieci persone|Dei Gratia|IPOTESI)/g, '*$1*'), win(t, L.t - .1, L.e + .25, .15, .2));
     // in-scene title over the open water of the top view
     OV.title('MARY CELESTE', '1872', win(t, T.L01c.e - .2, S1e - .2, .8, .5), (vert ? 90 : 160) * OV.k, (vert ? 1250 : 840) * OV.k, vert ? 120 : 130);
     if (s.world === 'map') { const pj = (k, alt = 1) => MAP.F.toLocal(PL[k].lon, PL[k].lat, alt);
       OV.mapLabel(cam, pj('newyork'), 'NEW YORK', win(t, T.L02a.t + .6, S3.sea0)); OV.mapLabel(cam, pj('genova'), 'GENOVA · DESTINAZIONE', win(t, T.L02a.t + 1.6, S2.route0 + 3));
       OV.mapLabel(cam, pj('slate'), '25 NOV · ULTIMA ANNOTAZIONE', win(t, S2.route0 + (S3.sea0 - S2.route0) * .4, S3.sea0 - .6), { mono: true, size: 22, dy: 28 });
       OV.mapLabel(cam, pj('encounter'), '4 DIC 1872 · 38°20′N 17°15′W', win(t, S2.route0 + (S3.sea0 - S2.route0) * .68, S3.sea0 + .2), { mono: true, size: 22, color: PAL.beige });
-      OV.badge('ROTTE INDICATIVE · TRATTO TRATTEGGIATO ROSSO: PERCORSO NON DOCUMENTATO', 'doc', win(t, S2.route0 + 1, S3.sea0 - .3)); }
+      OV.badge('TRATTEGGIO: ROTTA INDICATIVA · PUNTINI ROSSI: PERCORSO NON DOCUMENTATO', 'ill', win(t, S2.route0 + 1, S3.sea0 - .3)); }
     OV.stamp('7 NOVEMBRE 1872', 'NEW YORK → GENOVA', win(t, T.L02a.t + .2, T.L02a.e + .6));
     if (s.world === 'port') { OV.badge('RICOSTRUZIONE ILLUSTRATIVA · NEW YORK, NOV 1872', 'ill', win(t, S2.port0 + .3, S2.route0)); const f = PORT.figs, wp = i => f[i].head.getWorldPosition(new THREE.Vector3());
       OV.pinLabel(cam, wp(0), 'BENJAMIN BRIGGS', 'capitano', win(t, T.L02b.t + .6, S2.route0), -1); OV.pinLabel(cam, wp(1), 'SARAH BRIGGS', 'moglie', win(t, T.L02b.t + 1.6, S2.route0), 1);
@@ -195,9 +199,9 @@ export async function run(Q) {
     if (s.world === 'sea' && t > S3.sea0 && t < S4.desk0) { OV.badge('RICOSTRUZIONE ILLUSTRATIVA · VELE COME DESCRITTE AL RITROVAMENTO', 'ill', win(t, S3.sea0 + .4, S4.hold0)); OV.badge('INTERNI: RICOSTRUZIONE ILLUSTRATIVA', 'ill', win(t, S4.hold0 + .3, S4.desk0)); }
     if (s.world === 'sea' && t > S4.hold0) OV.pinLabel(cam, SEA.MC.root.localToWorld(V(-6, -1.6, 0)), '1.701 BARILI', 'carico documentato', win(t, T.L04a.t + .3, S4.desk0), 1, PAL.beige);
     if (s.world === 'sea' && t > S4.hold0 + (S4.desk0 - S4.hold0) * .5) OV.pinLabel(cam, SEA.MC.root.localToWorld(V(3, -2.1, 1.5)), '~1 m D\'ACQUA', 'testimonianza', win(t, T.L04a.t + 1.4, S4.desk0), -1);
-    if (t > S5.a0 && t < S6.s0) { OV.badge('IPOTESI — NON CONFERMATA', 'hyp', win(t, S5.a0 + .5, S6.s0)); OV.stamp(t < S5.b0 ? 'IPOTESI A · VAPORI D\'ALCOL' : 'IPOTESI B · POMPE, MARE, CRONOMETRO', t < S5.b0 ? 'visualizzazione illustrativa, non un evento accertato' : 'una pompa fuori uso è documentata; il resto è ipotesi', win(t, t < S5.b0 ? S5.a0 + .6 : S5.b0 + .4, t < S5.b0 ? S5.b0 : S6.s0)); }
-    if (s.world === 'sea' && t > S5.b0 && t < S6.s0) { OV.pinLabel(cam, SEA.MC.root.localToWorld(V(-3.6, 2.6, .9)), 'POMPA FUORI USO', 'documentato', win(t, T.L05b.t + 1.6, S6.s0), 1, PAL.beige); OV.pinLabel(cam, SEA.MC.root.localToWorld(V(-6.5, -1.3, .9)), 'ACQUA NELLA STIVA', 'testimonianza · ~1 m', win(t, T.L05c.t, S6.s0), -1); }
-    if (t > S6.s0) { OV.badge('IPOTESI — LA LANCIA NON FU MAI RITROVATA', 'hyp', win(t, S6.s0 + .4, T.L06b.e + .8)); }
+    if (t > S5.a0 && t < S6.s0) { OV.badge('IPOTESI — NON CONFERMATA', 'hyp', win(t, S5.a0 + .5, S6.s0)); OV.stamp(t < S5.b0 ? 'IPOTESI A · VAPORI D\'ALCOL' : 'IPOTESI B · POMPE, MARE, CRONOMETRO', t < S5.b0 ? 'visualizzazione illustrativa, non un evento accertato' : 'la pompa fuori uso è una testimonianza; il resto è ipotesi', win(t, t < S5.b0 ? S5.a0 + .6 : S5.b0 + .4, t < S5.b0 ? S5.b0 : S6.s0)); }
+    if (s.world === 'sea' && t > S5.b0 && t < S6.s0) { OV.pinLabel(cam, SEA.MC.root.localToWorld(V(-3.6, 2.6, .9)), 'POMPA FUORI USO', 'testimonianza', win(t, T.L05b.t + 1.6, S6.s0), 1, PAL.beige); OV.pinLabel(cam, SEA.MC.root.localToWorld(V(-6.5, -1.3, .9)), 'ACQUA NELLA STIVA', 'testimonianza · ~1 m', win(t, T.L05c.t, S6.s0), -1); }
+    if (t > S6.s0) { OV.badge('IPOTESI — NON CONFERMATA · LA LANCIA NON FU MAI RITROVATA', 'hyp', win(t, S6.s0 + .4, T.L06b.e + .8)); }
     OV.endCard(win(t, END - 3.0, END + 5, .9, .1));
     OV.source(vert ? 'Fonti: Fay 1942; atti di Gibilterra 1872–73; Smithsonian 2007; RMG · mappe: Natural Earth' : 'Fonti: Fay 1942; atti di Gibilterra 1872–73; Smithsonian 2007; Royal Museums Greenwich · cartografia: Natural Earth (pubblico dominio)', win(t, END - 3.0, END + 5, .9, .1));
   }

@@ -154,7 +154,7 @@ for e in every('section'):   # the section slides open + latch
 put(sfx, lp(X.brown(2.4), 300) * bell(2.4) * .5, fog0 + FR, .7)   # fog closes in
 put(sfx, lp(X.brown(1.6), 200) * bell(1.6) * .35, END, .6)
 
-stems = {'voice': voice, 'music': music * .62, 'ambience': amb * .55, 'foley': fol * .9, 'sfx': sfx * .8}
+stems = {'voice': voice, 'music': music * 2.9, 'ambience': amb * .45, 'foley': fol * .9, 'sfx': sfx * .8}
 DCB = butter(2, 25, 'high', fs=SR, output='sos'); stems = {k: sosfilt(DCB, v, axis=0) for k, v in stems.items()}
 os.makedirs(f'{H}/stems', exist_ok=True)
 for k, v in stems.items(): sf.write(f'{H}/stems/{k}.wav', v.astype(np.float32), SR, subtype='FLOAT')

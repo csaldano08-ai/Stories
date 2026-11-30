@@ -1,0 +1,28 @@
+{
+ "in": "cast2/takes/L03aB_s2.wav",
+ "out": "clean/L03a.wav",
+ "trim_s": [
+  0.05,
+  9.595
+ ],
+ "clicks_repaired": 0,
+ "before": {
+  "dur": 9.92,
+  "peak_dbfs": -1.03,
+  "dc": -0.00015797049848623174,
+  "speech_db": -14.6,
+  "pause_floor_db": -56.7,
+  "clip_samples": 0,
+  "hf_above_10k_pct": 0.013
+ },
+ "after": {
+  "dur": 9.545,
+  "peak_dbfs": -0.9,
+  "dc": 5.6426597300741905e-09,
+  "speech_db": -14.7,
+  "pause_floor_db": -64.3,
+  "clip_samples": 0,
+  "hf_above_10k_pct": 0.015
+ },
+ "chain": "DC removal; HP 75 Hz (Butterworth 2, zero-phase); click repair; trim pre 0.04s / post 0.22s; fades 8/60 ms; soxr VHQ \u2192 48 kHz"
+}

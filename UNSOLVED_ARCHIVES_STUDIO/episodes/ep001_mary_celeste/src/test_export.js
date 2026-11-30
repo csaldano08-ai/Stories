@@ -38,7 +38,7 @@ export async function run() {
   { const p = P.water.geometry.attributes.position; let worst = -1e9; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); worst = Math.max(worst, Math.abs(z) - inner(x, y)); }
     OUT.water = { vertices: p.count, max_outside_inner_hull_m: +worst.toFixed(4), level_above_keel_m: 1.07 }; }
   // 4) figures standing on the deck (port positions): sole height vs deck, IK error
-  const people = [['captain', -12.5, .2], ['woman', -10.6, 2.2], ['child', -10.0, 2.7], ['mate', -4.0, -1.5], ['sailor2', 1.0, 2.6], ['steward', 6.4, -1.2], ['sailor', 9.6, 2.4], ['sailor2', 11.8, -1.8], ['sailor', 3.0, -2.8], ['mate', -6.4, 2.6]];
+  const people = [['captain', -13.6, -.9], ['woman', -12.7, -1.4], ['child', -12.35, -1.05], ['mate', -4.0, -1.5], ['sailor2', 1.0, 2.6], ['steward', 6.4, -1.2], ['sailor', 9.6, 2.4], ['sailor2', 11.8, -1.8], ['sailor', 3.0, -2.8], ['mate', -6.4, 2.6]];
   for (const [r, x, z] of people) { const f = makeFigure(r); MC.root.add(f.root); const gy = F.deckY(x); const res = poseStand(f, { at: new THREE.Vector3(x, 0, z), ground: gy }); f.root.updateMatrixWorld(true);
     const bb = new THREE.Box3(); f.legs.forEach(l => l.e.traverse(o => { if (o.isMesh) bb.expandByObject(o); }));
     const inside = Math.abs(z) + .2 < F.halfB(x, gy) - D.shell;

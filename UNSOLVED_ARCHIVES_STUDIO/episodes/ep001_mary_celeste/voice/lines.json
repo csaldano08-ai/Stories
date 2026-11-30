@@ -28,9 +28,9 @@
   "scene": "S02",
   "character": "NARRATORE",
   "takes": 2,
-  "text": "Il sette novembre milleottocentosettantadue, la Mary Celeste salpò da New York, diretta a Genova.",
-  "sub": "Il 7 novembre 1872, la Mary Celeste salpò da New York, diretta a Genova.",
-  "asr": "Il 7 novembre 1872, la Mary Celeste salpò da New York, diretta a Genova."
+  "text": "Il sette novembre milleottocentosettantadue, la nave Mary Celeste salpò da New York, diretta a Genova.",
+  "sub": "Il 7 novembre 1872, la nave Mary Celeste salpò da New York, diretta a Genova.",
+  "asr": "Il 7 novembre 1872, la nave Mary Celeste salpò da New York, diretta a Genova."
  },
  {
   "id": "L02b",
@@ -45,9 +45,9 @@
   "scene": "S03",
   "character": "NARRATORE",
   "takes": 2,
-  "text": "Il quattro dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvistò la Mary Celeste nell'Atlantico, tra le Azzorre e il Portogallo.",
-  "sub": "Il 4 dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvistò la Mary Celeste nell'Atlantico, tra le Azzorre e il Portogallo.",
-  "asr": "Il 4 dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvistò la Mary Celeste nell'Atlantico, tra le Azzorre e il Portogallo."
+  "text": "Il quattro dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvistò la nave Meri Celeste, nell'Atlantico, tra le Azzorre e il Portogallo.",
+  "sub": "Il 4 dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvistò la nave Mary Celeste nell'Atlantico, tra le Azzorre e il Portogallo.",
+  "asr": "Il 4 dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, avvistò la nave Mary Celeste nell'Atlantico, tra le Azzorre e il Portogallo."
  },
  {
   "id": "L03b",

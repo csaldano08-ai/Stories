@@ -88,7 +88,7 @@ export function buildPort() {
   const other = buildShip({ barrels: 0 }); for (const s of other.P.sails) s.visible = false; for (const f of Object.values(other.P.furls)) f.visible = true; other.root.position.set(-48, 0, 2); scene.add(other.root); other.P.hold.visible = false;
   const gang = new THREE.Mesh(new THREE.BoxGeometry(.8, .08, 4.2), mat('#7d6e5c')); gang.position.set(-6, 2.2, 6.4); gang.rotation.x = .18; scene.add(gang);
   // the ten people aboard (reconstruction: faceless, positions illustrative)
-  const F = MC.F, people = [['captain', -12.5, .2], ['woman', -10.6, 2.2], ['child', -10.0, 2.7], ['mate', -4.0, -1.5], ['sailor2', 1.0, 2.6], ['steward', 6.4, -1.2], ['sailor', 9.6, 2.4], ['sailor2', 11.8, -1.8], ['sailor', 3.0, -2.8], ['mate', -6.4, 2.6]];
+  const F = MC.F, people = [['captain', -13.6, -.9], ['woman', -12.7, -1.4], ['child', -12.35, -1.05], ['mate', -4.0, -1.5], ['sailor2', 1.0, 2.6], ['steward', 6.4, -1.2], ['sailor', 9.6, 2.4], ['sailor2', 11.8, -1.8], ['sailor', 3.0, -2.8], ['mate', -6.4, 2.6]];
   const figs = people.map(([r, x, z], i) => { const f = makeFigure(r, { seed: i }); MC.root.add(f.root); f.home = { x, z, yaw: (i * 1.7) % 6.28 }; return f; });
   shadowify(scene);
   function update(t) { MC.root.position.x = 0; MC.root.updateMatrixWorld(true);

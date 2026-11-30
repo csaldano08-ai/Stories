@@ -1,0 +1,473 @@
+{
+ "L03aC": {
+  "character": "NARRATORE",
+  "text": "Il quattro dicembre, quasi un mese dopo, un'altra nave, la Dei Gratia, incontr\u00f2 la nave Mary Celeste nell'Atlantico, tra le Azzorre e il Portogallo.",
+  "model": "mtl3",
+  "ref": "refs/kref_narratore_im_nicola.wav",
+  "params": {
+   "temperature": 0.65,
+   "exaggeration": 0.45,
+   "cfg_weight": 0.5
+  },
+  "chosen": 3,
+  "chosen_pass": false,
+  "takes": [
+   {
+    "seed": 1,
+    "file": "takes/L03aC_s1.wav",
+    "gen_s": 42.56,
+    "rtf": 4.61,
+    "asr": "Il 4 dicembre, quasi un mese dopo, un'altra nave, l'Adegratia, incontr\u00f2 la nave Mery Celeste nell'Atlantico, tra le Azzorre e il Portogallo.",
+    "asr_logprob": -0.213,
+    "word_match": 0.833,
+    "sim": 0.953,
+    "pass": false,
+    "score": 3.256,
+    "words": [
+     [
+      " Il",
+      0.0,
+      0.2
+     ],
+     [
+      " 4",
+      0.2,
+      0.48
+     ],
+     [
+      " dicembre,",
+      0.48,
+      1.12
+     ],
+     [
+      " quasi",
+      1.16,
+      1.36
+     ],
+     [
+      " un",
+      1.36,
+      1.56
+     ],
+     [
+      " mese",
+      1.56,
+      1.74
+     ],
+     [
+      " dopo,",
+      1.74,
+      2.06
+     ],
+     [
+      " un",
+      2.24,
+      2.4
+     ],
+     [
+      "'altra",
+      2.4,
+      2.6
+     ],
+     [
+      " nave,",
+      2.6,
+      2.98
+     ],
+     [
+      " l",
+      3.16,
+      3.24
+     ],
+     [
+      "'Adegratia,",
+      3.24,
+      3.92
+     ],
+     [
+      " incontr\u00f2",
+      4.16,
+      4.62
+     ],
+     [
+      " la",
+      4.62,
+      4.76
+     ],
+     [
+      " nave",
+      4.76,
+      4.96
+     ],
+     [
+      " Mery",
+      4.96,
+      5.28
+     ],
+     [
+      " Celeste",
+      5.28,
+      5.76
+     ],
+     [
+      " nell",
+      5.76,
+      5.92
+     ],
+     [
+      "'Atlantico,",
+      5.92,
+      6.66
+     ],
+     [
+      " tra",
+      6.9,
+      7.02
+     ],
+     [
+      " le",
+      7.02,
+      7.16
+     ],
+     [
+      " Azzorre",
+      7.16,
+      7.7
+     ],
+     [
+      " e",
+      7.7,
+      7.88
+     ],
+     [
+      " il",
+      7.88,
+      7.98
+     ],
+     [
+      " Portogallo.",
+      7.98,
+      8.62
+     ]
+    ],
+    "dur": 9.24,
+    "peak_db": -1.478,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.788,
+    "pause_floor_db": -56.104,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 8.69,
+    "tail_db": -73.802,
+    "truncated": false,
+    "f0_median": 93.854,
+    "f0_spread_st": 11.446
+   },
+   {
+    "seed": 2,
+    "file": "takes/L03aC_s2.wav",
+    "gen_s": 57.17,
+    "rtf": 5.63,
+    "asr": "I 4 dicembre, quasi un mese dopo, un'altra nave, l'adegratia, incontr\u00f2 la nave Melice Leste nell'Atlantico, tra le Azzorbe e il Portogallo",
+    "asr_logprob": -0.161,
+    "word_match": 0.708,
+    "sim": 0.944,
+    "pass": false,
+    "score": 3.22,
+    "words": [
+     [
+      " I",
+      0.0,
+      0.22
+     ],
+     [
+      " 4",
+      0.22,
+      0.44
+     ],
+     [
+      " dicembre,",
+      0.44,
+      1.2
+     ],
+     [
+      " quasi",
+      1.38,
+      1.66
+     ],
+     [
+      " un",
+      1.66,
+      1.88
+     ],
+     [
+      " mese",
+      1.88,
+      2.1
+     ],
+     [
+      " dopo,",
+      2.1,
+      2.46
+     ],
+     [
+      " un",
+      2.8,
+      2.94
+     ],
+     [
+      "'altra",
+      2.94,
+      3.16
+     ],
+     [
+      " nave,",
+      3.16,
+      3.58
+     ],
+     [
+      " l",
+      3.84,
+      3.9
+     ],
+     [
+      "'adegratia,",
+      3.9,
+      4.58
+     ],
+     [
+      " incontr\u00f2",
+      4.92,
+      5.46
+     ],
+     [
+      " la",
+      5.46,
+      5.6
+     ],
+     [
+      " nave",
+      5.6,
+      5.78
+     ],
+     [
+      " Melice",
+      5.78,
+      6.28
+     ],
+     [
+      " Leste",
+      6.28,
+      6.68
+     ],
+     [
+      " nell",
+      6.68,
+      6.86
+     ],
+     [
+      "'Atlantico,",
+      6.86,
+      7.6
+     ],
+     [
+      " tra",
+      7.8,
+      7.98
+     ],
+     [
+      " le",
+      7.98,
+      8.12
+     ],
+     [
+      " Azzorbe",
+      8.12,
+      8.64
+     ],
+     [
+      " e",
+      8.64,
+      8.8
+     ],
+     [
+      " il",
+      8.8,
+      8.88
+     ],
+     [
+      " Portogallo",
+      8.88,
+      9.56
+     ]
+    ],
+    "dur": 10.16,
+    "peak_db": -0.344,
+    "clip_samples": 0,
+    "dc": -0.0,
+    "speech_db": -14.581,
+    "pause_floor_db": -55.469,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.09,
+    "speech_t1": 9.6,
+    "tail_db": -77.047,
+    "truncated": false,
+    "f0_median": 94.349,
+    "f0_spread_st": 8.539
+   },
+   {
+    "seed": 3,
+    "file": "takes/L03aC_s3.wav",
+    "gen_s": 51.03,
+    "rtf": 5.57,
+    "asr": "I 4 dicembre, quasi un mese dopo, una stranave la di Gratia, incontr\u00f2 la nave Meri Celeste nell'Atlantico, tra le Azzorre e il Portogallo.",
+    "asr_logprob": -0.229,
+    "word_match": 0.792,
+    "sim": 0.943,
+    "pass": false,
+    "score": 3.358,
+    "words": [
+     [
+      " I",
+      0.0,
+      0.2
+     ],
+     [
+      " 4",
+      0.2,
+      0.36
+     ],
+     [
+      " dicembre,",
+      0.36,
+      1.06
+     ],
+     [
+      " quasi",
+      1.14,
+      1.32
+     ],
+     [
+      " un",
+      1.32,
+      1.52
+     ],
+     [
+      " mese",
+      1.52,
+      1.72
+     ],
+     [
+      " dopo,",
+      1.72,
+      2.02
+     ],
+     [
+      " una",
+      2.2,
+      2.36
+     ],
+     [
+      " stranave",
+      2.36,
+      2.94
+     ],
+     [
+      " la",
+      2.94,
+      3.08
+     ],
+     [
+      " di",
+      3.08,
+      3.22
+     ],
+     [
+      " Gratia,",
+      3.22,
+      3.76
+     ],
+     [
+      " incontr\u00f2",
+      3.98,
+      4.58
+     ],
+     [
+      " la",
+      4.58,
+      4.7
+     ],
+     [
+      " nave",
+      4.7,
+      4.94
+     ],
+     [
+      " Meri",
+      4.94,
+      5.24
+     ],
+     [
+      " Celeste",
+      5.24,
+      5.72
+     ],
+     [
+      " nell",
+      5.72,
+      5.9
+     ],
+     [
+      "'Atlantico,",
+      5.9,
+      6.62
+     ],
+     [
+      " tra",
+      6.86,
+      7.04
+     ],
+     [
+      " le",
+      7.04,
+      7.2
+     ],
+     [
+      " Azzorre",
+      7.2,
+      7.7
+     ],
+     [
+      " e",
+      7.7,
+      7.84
+     ],
+     [
+      " il",
+      7.84,
+      7.94
+     ],
+     [
+      " Portogallo.",
+      7.94,
+      8.56
+     ]
+    ],
+    "dur": 9.16,
+    "peak_db": 0.217,
+    "clip_samples": 4,
+    "dc": -0.0,
+    "speech_db": -14.011,
+    "pause_floor_db": -57.581,
+    "pause_hf_ratio": 0.001,
+    "speech_t0": 0.08,
+    "speech_t1": 8.63,
+    "tail_db": -63.191,
+    "truncated": false,
+    "f0_median": 98.229,
+    "f0_spread_st": 9.901
+   }
+  ]
+ }
+}

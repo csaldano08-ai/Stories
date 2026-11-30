@@ -1,0 +1,28 @@
+{
+ "in": "cast2/takes/L02aA_s2.wav",
+ "out": "clean/L02a.wav",
+ "trim_s": [
+  0.05,
+  6.85
+ ],
+ "clicks_repaired": 0,
+ "before": {
+  "dur": 7.04,
+  "peak_dbfs": -1.17,
+  "dc": -0.00010689107108522545,
+  "speech_db": -14.7,
+  "pause_floor_db": -56.5,
+  "clip_samples": 0,
+  "hf_above_10k_pct": 0.011
+ },
+ "after": {
+  "dur": 6.8,
+  "peak_dbfs": -1.26,
+  "dc": 6.339571664339112e-09,
+  "speech_db": -15.1,
+  "pause_floor_db": -66.6,
+  "clip_samples": 0,
+  "hf_above_10k_pct": 0.011
+ },
+ "chain": "DC removal; HP 75 Hz (Butterworth 2, zero-phase); click repair; trim pre 0.04s / post 0.22s; fades 8/60 ms; soxr VHQ \u2192 48 kHz"
+}

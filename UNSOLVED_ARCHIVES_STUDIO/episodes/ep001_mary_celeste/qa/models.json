@@ -114,8 +114,8 @@
  "figures": [
   {
    "role": "captain",
-   "x": -12.5,
-   "z": 0.2,
+   "x": -13.6,
+   "z": -0.9,
    "sole_minus_deck_m": -0.0013,
    "ik_max_err_m": 0,
    "ik_clamped": false,
@@ -123,8 +123,8 @@
   },
   {
    "role": "woman",
-   "x": -10.6,
-   "z": 2.2,
+   "x": -12.7,
+   "z": -1.4,
    "sole_minus_deck_m": -0.0012,
    "ik_max_err_m": 0,
    "ik_clamped": false,
@@ -132,8 +132,8 @@
   },
   {
    "role": "child",
-   "x": -10,
-   "z": 2.7,
+   "x": -12.35,
+   "z": -1.05,
    "sole_minus_deck_m": 0.0008,
    "ik_max_err_m": 0,
    "ik_clamped": false,

@@ -1,0 +1,66 @@
+{
+ "L01a": {
+  "take": "cast/L01a.wav",
+  "dur": 2.5
+ },
+ "L01b": {
+  "take": "cast/L01b.wav",
+  "dur": 3.09
+ },
+ "L01c": {
+  "take": "cast/L01c.wav",
+  "dur": 3.39
+ },
+ "L02a": {
+  "take": "cast2/takes/L02aA_s2.wav",
+  "dur": 6.8
+ },
+ "L02b": {
+  "take": "cast/L02b.wav",
+  "dur": 6.5
+ },
+ "L03a": {
+  "take": "cast2/takes/L03aB_s2.wav",
+  "dur": 9.545
+ },
+ "L03b": {
+  "take": "cast/L03b.wav",
+  "dur": 5.82
+ },
+ "L04a": {
+  "take": "cast/L04a.wav",
+  "dur": 5.12
+ },
+ "L04b": {
+  "take": "cast/L04b.wav",
+  "dur": 3.3
+ },
+ "L04c": {
+  "take": "cast/L04c.wav",
+  "dur": 4.91
+ },
+ "L05a": {
+  "take": "cast2/takes/L05a_s3.wav",
+  "dur": 6.02
+ },
+ "L05b": {
+  "take": "cast/L05b.wav",
+  "dur": 7.21
+ },
+ "L05c": {
+  "take": "cast/L05c.wav",
+  "dur": 5.24
+ },
+ "L06a": {
+  "take": "cast/L06a.wav",
+  "dur": 4.59
+ },
+ "L06b": {
+  "take": "cast/L06b.wav",
+  "dur": 3.38
+ },
+ "L06c": {
+  "take": "cast/takes/L06c_s2.wav",
+  "dur": 4.715
+ }
+}

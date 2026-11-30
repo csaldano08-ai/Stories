@@ -1,0 +1,28 @@
+{
+ "in": "cast2/takes/L05a_s3.wav",
+ "out": "clean/L05a.wav",
+ "trim_s": [
+  0.03,
+  6.05
+ ],
+ "clicks_repaired": 0,
+ "before": {
+  "dur": 6.4,
+  "peak_dbfs": -2.06,
+  "dc": -0.0001609188395862778,
+  "speech_db": -15.2,
+  "pause_floor_db": -64.1,
+  "clip_samples": 0,
+  "hf_above_10k_pct": 0.016
+ },
+ "after": {
+  "dur": 6.02,
+  "peak_dbfs": -2.3,
+  "dc": -8.522025940196753e-11,
+  "speech_db": -15.5,
+  "pause_floor_db": -64.7,
+  "clip_samples": 0,
+  "hf_above_10k_pct": 0.02
+ },
+ "chain": "DC removal; HP 75 Hz (Butterworth 2, zero-phase); click repair; trim pre 0.04s / post 0.22s; fades 8/60 ms; soxr VHQ \u2192 48 kHz"
+}
