@@ -48,7 +48,7 @@ export async function run(Q) {
   MAP.update(new THREE.Vector2(W, H));
   // —— desk set: case folder, evidence cards, photos rendered from the 3D reconstruction ——
   const desk = makeDesk(); D.scene.add(desk);
-  const photoRT = k => new THREE.WebGLRenderTarget(768, 576, { samples: 4 });
+  const photoRT = k => new THREE.WebGLRenderTarget(768, 576, { samples: 4, stencilBuffer: true });   // stencil needed by the section caps
   const RT = { ship: photoRT(), barrel: photoRT(), chocks: photoRT(), hold: photoRT(), pump: photoRT() };
   const cards = {}; const addCard = (id, o, pos, rot = 0) => { const c = o; c.position.copy(pos); c.rotation.y = rot; D.scene.add(c); c.userData.home = { pos: pos.clone(), rot }; cards[id] = c; return c; };
   addCard('ship', makePhoto({ w: .34, h: .255, texture: RT.ship.texture, caption: 'MARY CELESTE · RICOSTRUZIONE ILLUSTRATIVA' }), V(0, .003, -.02), .02);
@@ -106,7 +106,11 @@ export async function run(Q) {
   shot(S3.sea0, S4.hold0 + .3, 'sea', (t) => { const st = SEA.st, u = (t - S3.sea0) / (S4.hold0 - S3.sea0); st.mcX = 300 + t * .6; st.mcHeading = 0; st.yawl = null; st.cutZ = 50; st.vapour = 0; st.fog = [80, 900]; st.wind = .8;
     const X = st.mcX; st.dgPos.set(X - 120 + u * 70, 0, -70 + u * 30); st.dgHeading = .25;
     const bu = ez((t - T.L03b.t + .6) / (T.L03b.d + .8)); st.boatPos = t > T.L03b.t - 1.2 ? V(lerp(st.dgPos.x + 14, X - 2, bu), 0, lerp(st.dgPos.z + 10, -9.5, bu)) : null; st.boatHeading = Math.atan2(-((-9.5) - (st.dgPos.z + 10)), (X - 2) - (st.dgPos.x + 14)); st.row = t * 2.6;
-    const c = keys([[0, [45, 7, 58, -50, 7, -40]], [.36, [22, 3.4, 34, -30, 3, -25]], [.5, [40, 3.2, 0, -20, 2, -20]], [.64, [6, 2.2, -24, -6, 2, -6]], [.8, [-1, 4.8, -7.5, 4, 2.4, 0]], [.9, [3.5, 6.4, -2.2, 10, 1.8, 0]], [1, [10.4, 5.6, .3, 10.3, 0, .2]]], u);   /* round the bow at a distance (never through the bowsprit), behind the boat, over the port rail, along the deck to the fore hatch */
+    // A (u < .46): wide — the Dei Gratia closes in, her boat is lowered. CUT (parallel action) → B: the camera follows the
+    // boat across to the Mary Celeste, then rises over her port rail and travels along the empty deck to the fore hatch.
+    let c; if (u < .46) c = keys([[0, [45, 7, 58, -50, 7, -40]], [.46, [26, 3.6, 36, -30, 3, -25]]], u);
+    else { const bp = st.boatPos ? [st.boatPos.x - X, st.boatPos.z] : [-2, -9.5], follow = [bp[0] - 7.5, 2.1, bp[1] - 5.5, bp[0] * .35, 2.0, bp[1] * .35];
+      c = u < .74 ? follow : keys([[.74, follow], [.86, [-1, 4.8, -7.5, 4, 2.4, 0]], [.93, [3.5, 6.4, -2.2, 10, 1.8, 0]], [1, [10.4, 5.6, .3, 10.3, 0, .2]]], u); }
     cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(40, 32); FN.U.aperture.value = 0; });
   // S04 hold — down through the open fore hatch; then the section opens and the camera pulls out to show the cargo and the water
   shot(S4.hold0, S4.desk0 + .4, 'sea', (t) => { const st = SEA.st, u = (t - S4.hold0) / (S4.desk0 - S4.hold0); st.mcX = 300 + t * .6; st.boatPos = null; st.holdLight = 1 - ez((u - .45) / .2); st.wind = .8; st.fog = [80, 900];
@@ -153,12 +157,15 @@ export async function run(Q) {
   // photo prints: render the reconstruction once into each print (they are illustrations of the 3D world)
   function bakePhotos() {
     const pc = new THREE.PerspectiveCamera(34, 4 / 3, .1, 3000), st = SEA.st, X = 300;
-    const shotP = (rt, pos, look, setup) => { setup(); SEA.update(20, pc); pc.position.copy(pos); pc.lookAt(look); pc.updateMatrixWorld(); SEA.update(20, pc); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(SEA.scene, pc); };
-    shotP(RT.ship, V(X + 40, 8, 34), V(X, 6, 0), () => { st.mcX = X; st.cutZ = 50; st.vapour = 0; st.boatPos = null; st.yawl = null; });
-    shotP(RT.barrel, V(X - 1.2, -1.0, 2.6), V(X - 1.2, -1.5, -.6), () => { st.mcX = X; st.cutZ = 0; });
-    shotP(RT.chocks, V(X + 6, 5, 5), V(X + 2.7, 1.8, 0), () => { st.cutZ = 50; });
-    shotP(RT.hold, V(X + 2, .6, 13), V(X, -.8, 0), () => { st.cutZ = 0; st.vapour = 1; });
-    shotP(RT.pump, V(X - 1.5, 1.8, 9), V(X - 3.6, -.8, .9), () => { st.cutZ = .9; st.vapour = 0; });
+    // cameras are given in the SHIP's frame (the hull heaves and pitches: world coordinates taken from another moment can
+    // end up under the water cap), so each print shows exactly the composition of the shot it is cut from
+    const shotP = (rt, pos, look, setup, local = true) => { setup(); SEA.update(20, pc); const R = SEA.MC.root; R.updateMatrixWorld(true);
+      pc.position.copy(local ? R.localToWorld(pos.clone()) : pos); pc.lookAt(local ? R.localToWorld(look.clone()) : look); pc.updateMatrixWorld(); SEA.update(20, pc); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(SEA.scene, pc); };
+    shotP(RT.ship, V(X + 40, 8, 34), V(X, 6, 0), () => { st.mcX = X; st.cutZ = 50; st.vapour = 0; st.boatPos = null; st.yawl = null; st.holdLight = 0; }, false);
+    shotP(RT.barrel, V(-1.2, -1.0, 2.6), V(-1.2, -1.5, -.6), () => { st.mcX = X; st.cutZ = 0; st.holdLight = 1; });   // (hold lamp on: a print needs exposure) = last frame of the hold shot (match cut)
+    shotP(RT.chocks, V(6, 5, 5), V(2.7, 1.8, 0), () => { st.cutZ = 50; });
+    shotP(RT.hold, V(2, .6, 13), V(0, -.8, 0), () => { st.cutZ = 0; st.vapour = 1; });
+    shotP(RT.pump, V(1.0, 6.2, 6.4), V(-3.6, .8, .2), () => { st.cutZ = .9; st.vapour = 0; });   // = the hypothesis B shot
     renderer.setRenderTarget(null);
   }
   bakePhotos();
@@ -190,7 +197,7 @@ export async function run(Q) {
       OV.mapLabel(cam, pj('newyork'), 'NEW YORK', win(t, T.L02a.t + .6, S3.sea0)); OV.mapLabel(cam, pj('genova'), 'GENOVA · DESTINAZIONE', win(t, T.L02a.t + 1.6, S2.route0 + 3));
       OV.mapLabel(cam, pj('slate'), '25 NOV · ULTIMA ANNOTAZIONE', win(t, S2.route0 + (S3.sea0 - S2.route0) * .4, S3.sea0 - .6), { mono: true, size: 22, dy: 28 });
       OV.mapLabel(cam, pj('encounter'), '4 DIC 1872 · 38°20′N 17°15′W', win(t, S2.route0 + (S3.sea0 - S2.route0) * .68, S3.sea0 + .2), { mono: true, size: 22, color: PAL.beige });
-      OV.badge('TRATTEGGIO: ROTTA INDICATIVA · PUNTINI ROSSI: PERCORSO NON DOCUMENTATO', 'ill', win(t, S2.route0 + 1, S3.sea0 - .3)); }
+      OV.badge('TRATTEGGIO = INDICATIVO · PUNTINI ROSSI = IGNOTO', 'ill', win(t, S2.route0 + 1, S3.sea0 - .3)); }
     OV.stamp('7 NOVEMBRE 1872', 'NEW YORK → GENOVA', win(t, T.L02a.t + .2, T.L02a.e + .6));
     if (s.world === 'port') { OV.badge('RICOSTRUZIONE ILLUSTRATIVA · NEW YORK, NOV 1872', 'ill', win(t, S2.port0 + .3, S2.route0)); const f = PORT.figs, wp = i => f[i].head.getWorldPosition(new THREE.Vector3());
       OV.pinLabel(cam, wp(0), 'BENJAMIN BRIGGS', 'capitano', win(t, T.L02b.t + .6, S2.route0), -1); OV.pinLabel(cam, wp(1), 'SARAH BRIGGS', 'moglie', win(t, T.L02b.t + 1.6, S2.route0), 1);

@@ -35,7 +35,7 @@ export function makeOverlay(cv, W, H) {
       if (sub) { g.font = font(400, 22, 'IBM Plex Mono'); g.fillStyle = '#c9cfd0'; g.strokeText(sub, lx + side * 32 * k, ly + 40 * k); g.fillText(sub, lx + side * 32 * k, ly + 40 * k); }
       g.textAlign = 'left'; g.restore(); },
     stamp(text, sub, u = 1, y = .2) {   // a date line (e.g. "7 NOVEMBRE 1872") set flush left in the top safe area
-      if (u <= 0) return; g.save(); g.globalAlpha = E(u); const x = S.x0 * k, yy = (S.top + 80) * k + y * 0;
+      if (u <= 0) return; g.save(); g.globalAlpha = E(u); const x = S.x0 * k, yy = (S.top + 112) * k + y * 0;   // below the category badge (top … top+44), never touching it
       g.fillStyle = PAL.red; g.fillRect(x, yy - 36 * k, 6 * k, 46 * k * E(u));
       g.font = font(800, 46, 'Barlow Condensed'); g.fillStyle = '#f4f1ea'; g.lineWidth = 4 * k; g.strokeStyle = 'rgba(8,10,12,.6)'; g.strokeText(text, x + 20 * k, yy); g.fillText(text, x + 20 * k, yy);
       if (sub) { g.font = font(400, 24, 'IBM Plex Mono'); g.fillStyle = '#c9cfd0'; g.strokeText(sub, x + 20 * k, yy + 34 * k); g.fillText(sub, x + 20 * k, yy + 34 * k); } g.restore(); },
