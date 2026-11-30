@@ -18,7 +18,7 @@
    "examples": []
   },
   "fire": {
-   "checked": 437320,
+   "checked": 166518,
    "outside": 0,
    "examples": []
   },
@@ -34,6 +34,11 @@
   },
   "bubbles (firebox)": {
    "checked": 100920,
+   "outside": 0,
+   "examples": []
+  },
+  "primary air (under the grate)": {
+   "checked": 84100,
    "outside": 0,
    "examples": []
   },

@@ -12,10 +12,12 @@ It runs on the Lemo-Opuscar library (`$LIB`: render tools, sampler, mux) and nev
 
 | Path | What it is |
 |---|---|
-| `engine/pixel.js` | The pipeline: scene → internal target (art × 2, depth + stencil) → box downsample to art resolution → 1-px depth-edge ink outline (optional OKLab palette snap) → nearest ×k upscale. Labels are drawn afterwards at full resolution. |
+| `engine/pixel.js` | The pipeline: scene → internal target (art × ss, depth + stencil) → downsample to art resolution (`pick: true` keeps ONE real sample per art pixel, the one nearest the cell mean: hard edges, no blended colours, stable in time) → 1-px depth-edge ink outline (`inkK: 1` = full ink; optional OKLab palette snap) → nearest ×k upscale. Labels are drawn afterwards at full resolution. |
 | `engine/cutaway.js` | Real sections: clipping plane + stencil caps (back +1 / front −1, depth test off) with world-space 45° hatching. **Each cap is centred on its own part** (a travelling model leaves an origin-centred cap behind). |
 | `engine/kinematics.js` | Planar linkage solver: crank pin, exact slider-crank, circle–circle joints, Walschaerts valve gear (combination-lever fixed point), `verify()` link lengths, double-acting admission state. |
 | `engine/particles.js` | Stateless hash-based particles (any frame renders identically in any worker), per-material clip plane, `pathFlow(... { linear: true })` for ducts. |
+| `engine/puffs.js` | 3-tone cel puffs (clouds, smoke) and the stateless smoke trail: one puff per exhaust beat, left behind as the train moves. |
+| `engine/flames.js` | Posterised noise flames on sheets inside the firebox (5 tones, flowing up). |
 | `engine/materials.js` | Functional palette (structure dark, moving parts warm/bright, energy colour-coded) + 3-step cel ramp. |
 | `engine/locomotive.js`, `engine/world.js` | EP001's model (FS 740 proportions) and sunset valley — examples of closed-solid modelling. |
 | `tools/render_chunks.sh`, `render_long.mjs` | Resumable chunked render at any fps (`FPS=60`). |
@@ -23,6 +25,7 @@ It runs on the Lemo-Opuscar library (`$LIB`: render tools, sampler, mux) and nev
 | `tools/qa_meshes.mjs` | Every cuttable mesh: open edges, inconsistent winding, signed volume (caps leak otherwise). |
 | `tools/qa_particles.mjs` | Renders the page at sampled times, reads every particle back and tests it against the volume it belongs to. |
 | `tools/qa_audio.py` | Loudness / true peak, clipping, DC, hum spikes, hiss in the quietest second, per-stem levels, SFX onset vs event time. |
+| `tools/final_encode.sh` | The single picture encode (x264 crf 10, `-tune animation`) from near-lossless chunks (`RENDER_CRF=4`), audio from mux.sh. |
 | `tools/export_model.mjs` | GLB of the built model with named parts + per-frame mechanism CSV. |
 | `examples/ep001_steam/` | The whole first episode: page, film timeline, labels, audio script, events. Copy it to start a new one. |
 
@@ -74,3 +77,11 @@ rewrite the volume table in `qa_particles.mjs` for the new machine's ducts.
 * Pulse-wave synth voices are not zero-mean → −0.029 DC on the music stem.
 * Ordered dither on a cel ramp → line artefacts; leave dither at 0.
 * SwiftShader draws size-0 points as 1 px → park hidden particles far away.
+* (v2) Averaging samples per art pixel + two lossy encodes = soft, smeared edges that read as "aliasing" → pick-downsample
+  and encode the picture once.
+* (v2) With a full-ink outline, every 1-px particle in front of its surroundings becomes a black dot → particles must not
+  write depth (draw them last, still depth-tested).
+* (v2) A `//` comment pasted mid-line can swallow a closing brace in these one-line-heavy files → `/* */` only, and run
+  `node --check` before rendering.
+* (v2) Matching a reference look: measure its pixel pitch first (dither period / stair steps) before changing resolution —
+  the reference's look came from edges, palette, sky dither, puff smoke and shape flames, not from bigger pixels.

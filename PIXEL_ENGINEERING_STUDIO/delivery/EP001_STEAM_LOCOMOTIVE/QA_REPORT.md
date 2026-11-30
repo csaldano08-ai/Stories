@@ -3,14 +3,14 @@
 Every number below was produced by a tool in `tools/` run on the final code and/or the delivered file. Raw outputs are in
 `qa/`. Where something could not be checked, it says so.
 
-## Delivered file
+## Delivered file (v2)
 
-`EP001_come_funziona_una_locomotiva_a_vapore.mp4` — H.264 1080×1920, **60 fps, 2520 frames, 42.000 s**, 6.3 Mbit/s,
-AAC 48 kHz stereo, 34.6 MB. Audio and video both start at 0.000 s; the delivered audio is offset −3 ms from the
-premaster (limiter look-ahead / AAC priming), less than a fifth of one frame. No narrator, no call to action, no logo.
+`EP001_come_funziona_una_locomotiva_a_vapore.mp4` — H.264 1080×1920, **60 fps, 2520 frames, 42.000 s**, 13.2 Mbit/s
+(one encode, x264 crf 10 `-tune animation`, from near-lossless chunks), AAC 48 kHz stereo, 70.9 MB. Audio and video
+both start at 0.000 s. No narrator, no call to action, no logo.
 
-Render: 11 chunks of 240 frames, 2352 s in total on a shared 4-core machine (0.93 s per frame of wall time, two
-workers, other renders running alongside).
+Render: 9 samples per art pixel (810×1440 internal), 14 chunk runs, 3053 s in total on a shared 4-core machine
+(including the re-render of the last two chunks after the camera fix below; other renders ran alongside).
 
 ## Results
 
@@ -32,13 +32,30 @@ workers, other renders running alongside).
 | Rolling without slip | idem | ΔX − R·Δθ ≤ 3.4·10⁻¹⁴ m; time monotonic | ✅ |
 | Steam acts on the pushing side | idem | 5013/5038 frame pairs; the 25 others are exactly at dead centre (stroke fraction ≤ 0.001, the reversal frame) | ✅ |
 | Cut parts are closed solids | `qa_meshes.mjs` | 61 parts: 0 open edges, 0 inconsistent windings, all volumes > 0 | ✅ |
-| **Particles never cross walls** | `qa_particles.mjs`, page rendered every 0.05 s (841 samples) | **2 581 721** particle positions checked against their volume (gas in firebox/tubes/smokebox/chimney, steam in steam space/dome/dry pipe/header/steam pipes/chest, exhaust, fire, sparks, bubbles in water, cylinder) — **0 outside** | ✅ |
+| **Particles never cross walls** | `qa_particles.mjs`, page rendered every 0.05 s (841 samples) | **2 395 019** particle positions checked against their volume (gas in firebox/tubes/smokebox/chimney, steam in steam space/dome/dry pipe/header/steam pipes/chest, exhaust, fire, embers, bubbles in water, primary air under the grate, cylinder) — **0 outside** | ✅ |
 | Black frames | ffmpeg blackdetect | none | ✅ |
 | Frozen picture ≥ 1 s | ffmpeg freezedetect | none | ✅ |
-| Single-frame pops / flicker | luma change per frame (signalstats YDIF) | mean 4.75, p99 12.1; **0** frames above 4× their neighbours | ✅ |
-| Scenes, labels, sections | contact sheet (1 frame/s) + full frames at 1.0, 2.4, 8.4, 26.0, 33.5, 40.5 s, viewed | all 7 scenes present, labels legible, caps hatched | ✅ |
+| Single-frame pops / flicker | luma change per frame (signalstats YDIF) | mean 6.77, p99 15.9 (v2 has more fine detail: smoke, flames, dither); **0** frames above 4× their neighbours | ✅ |
+| Scenes, labels, sections | contact sheet (1 frame/s) + storyboard frames at 3.0, 7.0, 12.0, 18.5, 26.4, 33.5, 40.0 s, viewed | all 7 scenes present, labels and title legible over smoke, caps hatched | ✅ |
+| Pixel edges (the "aliasing") | 2×-zoom crops of the delivered file (piston, firebox) | hard 4×4 blocks, flat colours, full-ink outline; no blended edge pixels, no codec smear | ✅ (by eye) |
 
-## Problems found by QA and fixed before the final render
+## v2: problems found and fixed
+
+1. **Soft, smeared edges** (what the user saw as aliasing): 2×2 averaging blended every edge, then two lossy encodes
+   (crf 14 + crf 19) smeared the 4×4 blocks. Now: pick-downsampling of 3×3 samples, full-ink outline, near-lossless
+   chunks and a single crf 10 encode.
+2. **Black dots on flames, water and steam**: with the full-ink outline every 1-px particle nearer than its surroundings
+   was inked. Particles now stay out of the depth buffer (drawn last, still depth-tested).
+3. **Dark specks in the fire and tubes**: the gas colour ramp ended in dark grey and the old fire particles in dark red.
+   Gas stays bright orange in the tubes; the fire is the flame shader, plus only bright embers.
+4. **Title unreadable over the white smoke**: pixel drop shadow and dark outline on the title.
+5. **One-frame camera jump at 37.02 s** (found by the pop check; also present, less visibly, in v1): the final scene's
+   look-at point started 1 m away from the previous one. Now continuous; the last two chunks were re-rendered and the
+   check reports 0 pops.
+6. **Syntax slip during the fix** (a `//` comment swallowed a closing brace): the page refused to load and the chunk
+   render stopped at once; caught by the render log, fixed, re-rendered.
+
+## v1: problems found by QA and fixed before the final render
 
 1. **Valve spool off-centre (0.27 m)** in its steam chest, poking out of the chest's rear end. The spool's offset on the
    spindle had been guessed; it is now computed from the solved valve travel (mid-travel = chest centre). Clearance now
@@ -68,4 +85,6 @@ workers, other renders running alongside).
   135 + 21), and several dimensions are estimates — all listed in `ENGINEERING_SOURCES.md` §2 and §4.
 * The quality of motion, framing and readability on a phone was judged by eye on the contact sheet and stills; no tool
   measures it.
-* The reference video mentioned in the brief was not available in this environment, so it was not compared.
+* The reference reel (a 9.7 s screen recording shared by the user) was compared by eye and by one measurement: its art
+  pixel is 4 screen pixels on a 1080-wide frame (ordered-dither period 8 px), the same as ours. The look (palette, sky
+  dither, smoke, flames, outlines, opening angle) was matched by eye; it is not, and is not meant to be, a frame copy.

@@ -31,11 +31,12 @@ const inBore = (x, y, z) => x >= cx0 && x <= cx0 + cl && Math.hypot(y - D.yc, Ma
 const inBlast = (x, y, z) => Math.hypot(x - D.chimneyX, z) < .05 && y >= D.boilerY - .55 && y <= D.boilerY + .2;
 const inWater = (x, y, z) => (x >= FB.x1 + .05 && x <= D.barrel[1] && y < D.waterY && boilerIn(y, z) && !TUBES.some(t => Math.hypot(y - t.y, z - t.z) < t.r + .003))
   || (x >= FB.x0 - .16 && x <= FB.x1 && y < D.waterY && Math.abs(z) < .61 && !(Math.abs(z) < FB.w + .03 && y < FB.y1 + .03 && y > FB.y0 - .03));   // water legs + over the crown
+const belowGrate = (x, y, z) => x >= FB.x0 && x <= -.3 && y >= .45 && y <= FB.y0 + .13 && Math.abs(z) < .5;   // open space under the grate, between the frames
 const GROUPS = [   // [name, from, to, allowed volumes]
   ['combustion gas', 0, 700, [inFirebox, inTube, inSmokebox, inChimney, aboveChimney, inBlast]],
   ['steam (boiler → cylinders)', 700, 1120, [inSteamSpace, inDome, inDryPipe, inHeader, inSteamPipe, inSaddle, inChest]],
   ['exhaust (cylinders → chimney)', 1120, 1380, [inChest, inSaddle, inSmokebox, inBlast, inChimney, aboveChimney]],
-  ['fire', 1380, 1900, [inFirebox]], ['sparks', 1900, 1960, [inFirebox]], ['bubbles (barrel)', 1960, 2380, [inWater]], ['bubbles (firebox)', 2380, 2500, [inWater]]];
+  ['fire', 1380, 1900, [inFirebox]], ['sparks', 1900, 1960, [inFirebox]], ['bubbles (barrel)', 1960, 2380, [inWater]], ['bubbles (firebox)', 2380, 2500, [inWater]], ['primary air (under the grate)', 2500, 2600, [belowGrate, inFirebox]]];
 const CYG = [['cylinder steam/exhaust', 0, 600, [inBore]], ['valve-chest steam', 600, 700, [inChest]]];
 const { browser, page } = await openDemo(dir, { w: 270, h: 480, q: 'aw=270' });
 const stats = {}, worstAt = {}; let samples = 0;

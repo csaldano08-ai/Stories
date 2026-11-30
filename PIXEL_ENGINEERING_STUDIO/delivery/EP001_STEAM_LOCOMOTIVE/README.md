@@ -2,7 +2,7 @@
 
 | Path | Contents |
 |---|---|
-| `EP001_come_funziona_una_locomotiva_a_vapore.mp4` | The film: 1080×1920, 60 fps, 42 s, −14.0 LUFS / −2.0 dBTP. Not published anywhere. |
+| `EP001_come_funziona_una_locomotiva_a_vapore.mp4` | The film, **v2** (reference-reel look, crisp pixels): 1080×1920, 60 fps, 42 s, −14.0 LUFS / −2.0 dBTP, 13 Mbit/s. Not published anywhere. v1 is in the git history. |
 | `storyboard/` | `STORYBOARD.md` (7 scenes), one frame per scene from the final film, the strip, the art-resolution test |
 | `contact_sheet.jpg` | One frame per second (42 frames) |
 | `model/locomotive_FS740_style.glb` | The locomotive as built by the film's code, named parts |

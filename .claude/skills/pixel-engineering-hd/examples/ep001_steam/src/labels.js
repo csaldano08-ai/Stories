@@ -27,7 +27,10 @@ export function makeLabels(cv, W, H, cam) {
     g.clearRect(0, 0, W, H);
     // opening title (Swiss: flush left, big, clip-reveal)
     if (t > .5 && t < 4.6) { const u = Math.min((t - .5) / .5, (4.6 - t) / .4, 1); g.save(); g.beginPath(); g.rect(0, 170 * k, W, 360 * k); g.clip(); g.translate(0, (1 - E(u)) * 120 * k);
-      g.fillStyle = '#ffffff'; g.font = `800 ${92 * k}px Barlow, sans-serif`; g.fillText('Come funziona', 72 * k, 300 * k); g.fillText('una locomotiva', 72 * k, 392 * k); g.fillText('a vapore?', 72 * k, 484 * k); g.restore();
+      g.font = `800 ${92 * k}px Barlow, sans-serif`; g.lineJoin = 'miter';
+      for (const [txt, y] of [['Come funziona', 300], ['una locomotiva', 392], ['a vapore?', 484]]) {   // pixel drop shadow + dark outline: readable over smoke and sky
+        g.fillStyle = '#1c1530'; g.fillText(txt, 72 * k + 8 * k, y * k + 8 * k); g.strokeStyle = '#1c1530'; g.lineWidth = 10 * k; g.strokeText(txt, 72 * k, y * k); g.fillStyle = '#ffffff'; g.fillText(txt, 72 * k, y * k); }
+      g.restore();
       g.fillStyle = '#ffffff'; g.fillRect(72 * k, 180 * k, 90 * k * E(u), 8 * k); }
     for (const [t0, t1, text, chip, anchor, dir] of LABELS) { if (t < t0 || t > t1) continue; const u = Math.min((t - t0) / .3, (t1 - t) / .25, 1);
       const a = typeof anchor === 'function' ? anchor(ctx) : anchor; const [ax, ay, az] = proj(a, ctx.X); if (az > 1) continue;
