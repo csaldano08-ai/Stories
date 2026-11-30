@@ -1,0 +1,67 @@
+decoded /home/user/Stories/Paco-Milo-Studio/audio/ep03/analysis/master_48k.wav
+2026-11-30 18:18:37.175 - INFO - cli - Separator version 0.48.0 beginning with input path(s): /home/user/Stories/Paco-Milo-Studio/audio/ep03/analysis/master_48k.wav
+2026-11-30 18:19:02.393 - INFO - separator - Separator version 0.48.0 instantiating with output_dir: /home/user/Stories/Paco-Milo-Studio/audio/ep03/analysis/stems, output_format: FLAC
+2026-11-30 18:19:02.394 - INFO - separator - Using model directory from model_file_dir parameter: /home/user/Stories/Paco-Milo-Studio/tools/models
+2026-11-30 18:19:02.394 - INFO - separator - Operating System: Linux #1 SMP PREEMPT_DYNAMIC @0
+2026-11-30 18:19:02.394 - INFO - separator - System: Linux Node: vm Release: 6.18.44-fc-v880 Machine: x86_64 Proc: x86_64
+2026-11-30 18:19:02.394 - INFO - separator - Python Version: 3.12.3
+2026-11-30 18:19:02.394 - INFO - separator - PyTorch Version: 2.5.1+cpu
+2026-11-30 18:19:02.444 - INFO - separator - FFmpeg installed: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+2026-11-30 18:19:02.445 - INFO - separator - ONNX Runtime CPU package installed with version: 1.32.0
+2026-11-30 18:19:02.447 - INFO - separator - No hardware acceleration could be configured, running in CPU mode
+2026-11-30 18:19:02.447 - INFO - separator - Loading model UVR-MDX-NET-Voc_FT.onnx...
+2026-11-30 18:19:05.521 - INFO - separator - Hash of model file /home/user/Stories/Paco-Milo-Studio/tools/models/UVR-MDX-NET-Voc_FT.onnx is 77d07b2667ddf05b9e3175941b4454a0
+2026-11-30 18:19:10.789 - INFO - separator - Load model duration: 00:00:08
+2026-11-30 18:19:10.789 - INFO - separator - Processing file: /home/user/Stories/Paco-Milo-Studio/audio/ep03/analysis/master_48k.wav
+2026-11-30 18:19:10.789 - INFO - separator - Starting separation process for audio_file_path: /home/user/Stories/Paco-Milo-Studio/audio/ep03/analysis/master_48k.wav
+2026-11-30 18:19:10.791 - INFO - common_separator - Input audio subtype: PCM_24
+2026-11-30 18:19:10.791 - INFO - common_separator - Detected input bit depth: 24-bit
+  0%|          | 0/15 [00:00<?, ?it/s]  7%|▋         | 1/15 [00:03<00:49,  3.57s/it] 13%|█▎        | 2/15 [00:06<00:43,  3.32s/it] 20%|██        | 3/15 [00:09<00:34,  2.87s/it] 27%|██▋       | 4/15 [00:11<00:31,  2.83s/it] 33%|███▎      | 5/15 [00:14<00:29,  2.92s/it] 40%|████      | 6/15 [00:17<00:25,  2.80s/it] 47%|████▋     | 7/15 [00:20<00:23,  2.91s/it] 53%|█████▎    | 8/15 [00:23<00:19,  2.82s/it] 60%|██████    | 9/15 [00:25<00:16,  2.71s/it] 67%|██████▋   | 10/15 [00:28<00:13,  2.65s/it] 73%|███████▎  | 11/15 [00:31<00:10,  2.70s/it] 80%|████████  | 12/15 [00:33<00:08,  2.68s/it] 87%|████████▋ | 13/15 [00:36<00:05,  2.73s/it] 93%|█████████▎| 14/15 [00:39<00:02,  2.80s/it]100%|██████████| 15/15 [00:42<00:00,  2.72s/it]100%|██████████| 15/15 [00:42<00:00,  2.80s/it]
+  0%|          | 0/11 [00:00<?, ?it/s] 18%|█▊        | 2/11 [00:00<00:00,  9.45it/s] 27%|██▋       | 3/11 [00:00<00:00,  8.93it/s] 36%|███▋      | 4/11 [00:00<00:00,  8.62it/s] 45%|████▌     | 5/11 [00:00<00:00,  8.13it/s] 55%|█████▍    | 6/11 [00:00<00:00,  8.12it/s] 64%|██████▎   | 7/11 [00:00<00:00,  8.12it/s] 73%|███████▎  | 8/11 [00:00<00:00,  7.95it/s] 82%|████████▏ | 9/11 [00:01<00:00,  8.04it/s] 91%|█████████ | 10/11 [00:01<00:00,  7.69it/s]100%|██████████| 11/11 [00:01<00:00,  7.74it/s]100%|██████████| 11/11 [00:01<00:00,  8.08it/s]
+2026-11-30 18:20:02.296 - INFO - mdx_separator - Saving Instrumental stem to master_48k_(Instrumental)_UVR-MDX-NET-Voc_FT.flac...
+2026-11-30 18:20:02.297 - INFO - common_separator - Audio duration is 0.02 hours (62.55 seconds).
+2026-11-30 18:20:02.297 - INFO - common_separator - Using pydub for writing.
+2026-11-30 18:20:02.302 - INFO - common_separator - Writing output with 24-bit depth
+2026-11-30 18:20:02.776 - INFO - mdx_separator - Saving Vocals stem to master_48k_(Vocals)_UVR-MDX-NET-Voc_FT.flac...
+2026-11-30 18:20:02.777 - INFO - common_separator - Audio duration is 0.02 hours (62.55 seconds).
+2026-11-30 18:20:02.777 - INFO - common_separator - Using pydub for writing.
+2026-11-30 18:20:02.782 - INFO - common_separator - Writing output with 24-bit depth
+2026-11-30 18:20:03.406 - INFO - common_separator - Clearing input audio file paths, sources and stems...
+2026-11-30 18:20:03.406 - INFO - separator - Separation duration: 00:00:52
+2026-11-30 18:20:03.406 - INFO - cli - Separation complete! Output file(s): master_48k_(Instrumental)_UVR-MDX-NET-Voc_FT.flac master_48k_(Vocals)_UVR-MDX-NET-Voc_FT.flac
+stem separated in 88s
+vocal_env.json written, 1878 frames
+voiced spans: [[2.43, 3.27], [4.07, 5.13], [5.67, 6.8], [7.27, 8.1], [9.33, 22.9], [23.43, 28.97], [29.57, 45.63]]
+== es ==
+    2.18-  3.06 lp -0.15 ns 0.17 | ¿Qué@2.18(0.92) te@2.48(1.00) vas@2.52(1.00) a@2.68(1.00) poner?@2.78(1.00)
+    3.82-  5.00 lp -0.14 ns 0.17 | Quiero@3.82(0.90) vestir@4.12(0.99) a@4.42(1.00) la@4.48(1.00) italiana.@4.52(1.00)
+    5.42-  6.54 lp -0.11 ns 0.07 | ¿Me@5.42(0.96) enseñas@5.66(0.99) algunas@5.96(1.00) palabras?@6.12(1.00)
+    7.02-  7.86 lp -0.69 ns 0.24 | Gracias,@7.02(0.30) mucho.@7.64(0.68)
+    9.08- 13.52 lp -0.12 ns 0.31 | ¿Cómo@9.08(0.75) se@9.46(1.00) dice?@9.60(1.00) Camiseta,@10.40(1.00) maglieta,@11.18(0.98) maglieta,@11.78(1.00) una@12.32(1.00) bella@12.40(1.00) maglieta.@12.84(1.00)
+   13.52- 17.96 lp -0.12 ns 0.31 | ¿Y@13.52(0.78) cómo@13.60(1.00) se@13.98(1.00) dice?@14.16(1.00) Pantalones,@14.88(1.00) pantalones,@15.64(0.84) pantalones,@16.20(1.00) sin@16.82(0.99) complicaciones.@17.12(1.00)
+   18.04- 22.30 lp -0.12 ns 0.31 | Y@18.04(0.45) si@18.24(0.98) necesito@18.42(1.00) unos@19.22(0.97) zapatos,@19.70(1.00) Scarpe,@20.50(0.71) Scarpe,@21.12(1.00) Scarpe@21.68(1.00) 9.@22.20(0.73)
+   23.18- 28.86 lp -0.13 ns 0.26 | Y@23.18(0.52) como@23.46(0.93) se@23.64(1.00) dice,@23.86(1.00) chaqueta,@24.26(1.00) yaca,@24.96(0.99) yaca,@25.54(1.00) una@26.10(1.00) bella@26.40(1.00) yaca,@26.78(1.00) y@27.28(0.91) si@27.60(1.00) me@27.68(1.00) pongo@27.88(1.00) un@28.22(1.00) sombrero.@28.34(1.00)
+   29.32- 31.72 lp -0.25 ns 0.14 | Capelo,@29.32(0.86) capello,@30.02(0.99) qué@30.70(0.50) elegante@31.04(1.00)
+   31.72- 33.86 lp -0.25 ns 0.14 | Y@31.72(0.08) cómo@31.86(0.65) se@32.16(1.00) dicen,@32.44(0.77) gafas@32.98(1.00) de@33.52(1.00) sol@33.58(1.00)
+   33.86- 36.22 lp -0.25 ns 0.14 | Oxali@33.86(0.57) da@34.46(0.71) sol,@34.74(0.99) sotto@35.22(0.63) il@35.76(0.99) sole@35.94(1.00)
+   36.22- 37.84 lp -0.25 ns 0.14 | Ya@36.22(0.95) tengo@36.48(1.00) mi@36.76(1.00) estilo@36.98(1.00) italiano@37.30(1.00)
+   37.84- 40.52 lp -0.25 ns 0.14 | Soy@37.84(0.49) elegante,@38.84(1.00) sembré@39.74(0.90) un@40.10(1.00) italiano@40.18(0.99)
+   40.52- 42.56 lp -0.25 ns 0.14 | ¿Y@40.52(0.75) cuánto@41.08(1.00) cuesta@41.48(1.00) todo@41.88(1.00) esto?@42.08(1.00)
+   43.80- 45.46 lp -0.25 ns 0.14 | En@43.80(0.10) medio@44.44(0.89) no@44.74(0.93) saberlo@44.86(0.94)
+== it ==
+    2.18-  3.06 lp -0.32 ns 0.17 | Che@2.18(0.55) te@2.46(0.51) vas@2.52(0.92) a@2.68(0.99) poner?@2.80(0.89)
+    3.82-  4.96 lp -0.31 ns 0.17 | Voglio@3.82(0.55) vestire@4.16(0.96) l@4.44(0.84) 'italiana.@4.48(0.98)
+    5.42-  6.48 lp -0.27 ns 0.07 | Mi@5.42(0.60) insegni@5.66(0.94) alcune@5.90(0.95) parole?@6.24(0.99)
+    7.02-  7.96 lp -0.48 ns 0.24 | Grazie,@7.02(0.86) ucce.@7.80(0.59)
+    9.08- 13.52 lp -0.19 ns 0.31 | Come@9.08(0.48) si@9.40(0.99) dice?@9.60(0.98) Camiseta,@10.44(0.73) maglietta,@11.18(0.99) maglietta,@11.76(1.00) una@12.32(1.00) bella@12.40(1.00) maglietta.@12.84(1.00)
+   13.52- 17.90 lp -0.19 ns 0.31 | E@13.52(0.90) come@13.58(1.00) si@13.96(1.00) dice?@14.18(1.00) Pantaloni,@14.88(0.95) pantaloni,@15.60(1.00) pantaloni,@16.20(1.00) senza@16.82(0.79) complicazioni.@17.14(0.85)
+   18.10- 22.58 lp -0.19 ns 0.31 | E@18.10(0.59) se@18.22(0.99) ho@18.42(0.39) bisogno@18.60(0.99) di@19.22(0.93) un@19.64(0.57) sacco@19.64(0.79) di@19.96(0.92) scarpetti,@20.30(0.53) scarpetti,@21.18(0.97) scarpetti@21.70(0.98) nuovi.@22.22(0.81)
+   23.18- 24.92 lp -0.29 ns 0.26 | e@23.18(0.30) come@23.46(0.99) si@23.66(0.98) dice@23.88(0.99) in@24.24(0.09) chacchetta@24.34(0.64)
+   24.92- 27.28 lp -0.29 ns 0.26 | giacca,@24.92(0.60) giacca,@25.56(1.00) una@26.14(1.00) bella@26.40(1.00) giacca@26.78(1.00)
+   27.28- 28.84 lp -0.29 ns 0.26 | e@27.28(0.97) se@27.58(1.00) mi@27.68(0.94) metto@27.88(0.81) un@28.06(0.98) sombrero@28.32(0.95)
+   29.32- 36.22 lp -0.26 ns 0.14 | Capelo@29.32(0.44) capello,@30.02(0.90) che@30.70(1.00) elegante,@31.04(1.00) e@31.78(0.95) come@31.86(0.99) si@32.16(0.88) dice,@32.46(0.99) gaffas@32.98(0.86) de@33.50(0.81) sol,@33.58(0.85) occiali@34.00(0.60) da@34.64(0.99) sol,@34.70(0.94) sotto@35.22(0.99) il@35.74(1.00) sole.@35.94(1.00)
+   36.36- 42.60 lp -0.26 ns 0.14 | Io@36.36(0.36) ho@36.46(0.93) il@36.56(0.95) mio@36.92(1.00) stile@37.04(0.96) italiano,@37.38(1.00) sei@38.20(0.99) elegante,@38.88(1.00) sembri@39.72(0.99) un@40.06(0.99) italiano,@40.18(0.99) e@40.94(0.99) quanto@41.02(1.00) costa@41.32(0.94) tutto@41.92(1.00) questo?@42.08(0.98)
+   43.56- 45.46 lp -0.26 ns 0.14 | È@43.56(0.17) meglio@44.16(0.99) non@44.76(1.00) saperlo.@44.90(1.00)
+beats: 103.4 BPM, 104 beats, phase 0, music low-end from 9.17s
+pipeline done
+EXIT 0

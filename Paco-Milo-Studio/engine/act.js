@@ -69,7 +69,8 @@ export function makeActor(C, A, ctx) {
       let ry = fac;
       if (speed > .02 && w.dir !== null) ry = lerp(fac, w.dir / DEG, clamp(speed * 3));
       if (speed > .01) {
-        const ph = w.s / stride * Math.PI * 2, k = clamp(speed * 1.6);
+        // beatWalk: one step per measured beat (walks land on the music); otherwise phase follows distance
+        const ph = A.beatWalk && ctx.btAt ? ctx.btAt(t) * Math.PI + (A.beatWalkPhase ?? 0) : w.s / stride * Math.PI * 2, k = clamp(speed * 1.6);
         for (const [S, o] of [['L', 0], ['R', Math.PI]]) {
           const s = Math.sin(ph + o), c = Math.cos(ph + o);
           add(P, 'hip' + S, [-24 * s * k, 0, 0]); add(P, 'kn' + S, [(8 + 38 * Math.max(0, c) ** 1.4) * k]);
@@ -81,14 +82,29 @@ export function makeActor(C, A, ctx) {
         P.tail = { ...(P.tail || REST.tail), wave: 10 * k, phase: ph };
       }
       // 3. groove on the beat grid (only inside music sections with groove > 0)
-      const g = ctx.groove(t, A.who);
+      let g = ctx.groove(t, A.who) * (A.style?.amp ?? 1), stepX = 0;
       if (g > 0) {
-        const bt = ctx.btAt ? ctx.btAt(t) : (t - ctx.beat0) / ctx.beat, bar = Math.floor((bt - ctx.phase) / 4), pat = Math.floor(h3(bar, seed, 7) * 4);
+        const bt = ctx.btAt ? ctx.btAt(t) : (t - ctx.beat0) / ctx.beat, bar = Math.floor((bt - ctx.phase) / 4);
+        // A.style (episode 3+): per-character pattern pool and amplitude; without it the original four patterns, unchanged
+        const pool = A.style?.patterns, pat = pool ? pool[Math.floor(h3(bar, seed, 7) * pool.length)] : Math.floor(h3(bar, seed, 7) * 4);
         const sw = Math.sin(Math.PI * bt), hb = Math.sin(Math.PI * 2 * bt);
         if (pat === 0) { add(P, 'pelvis', [0, 0, 4 * sw * g]); add(P, 'chest', [0, 0, -3 * sw * g]); add(P, 'head', [0, 0, 3 * sw * g]); }
         if (pat === 1) { add(P, 'chest', [0, 7 * sw * g, 0]); add(P, 'shL', [5 * sw * g, 0, 0]); add(P, 'shR', [-5 * sw * g, 0, 0]); add(P, 'head', [-3 * Math.max(0, hb) * g, 0, 0]); }
         if (pat === 2) { add(P, 'knL', [7 * Math.max(0, sw) * g]); add(P, 'knR', [7 * Math.max(0, -sw) * g]); add(P, 'pelvis', [0, 0, 3 * sw * g]); add(P, 'head', [0, 4 * sw * g, 0]); }
         if (pat === 3) { add(P, 'spine', [-3 * Math.max(0, hb) * g, 0, 0]); add(P, 'chest', [0, 0, 4 * sw * g]); add(P, 'neck', [0, 0, -3 * sw * g]); }
+        if (pat === 4 && speed < .05) {   // step-touch: the weight moves onto one foot each beat, the free foot taps beside it
+          const b = Math.floor(bt), side = b % 2 ? 1 : -1, u = bt - b, lift = Math.sin(Math.PI * clamp(u * 1.8)), shift = sstep(0, .35, u);
+          const fr = side > 0 ? 'L' : 'R', st = A.style?.step ?? .05;
+          stepX = side * st * g * (2 * shift - 1) * .5 + side * st * .5 * g;
+          add(P, 'hip' + fr, [-9 * lift * g, 0, 0]); add(P, 'kn' + fr, [16 * lift * g]); add(P, 'an' + fr, [6 * lift * g, 0, 0]);
+          add(P, 'pelvis', [0, 0, -side * 4 * g]); add(P, 'chest', [0, 0, side * 3 * g]); add(P, 'head', [5 * Math.max(0, Math.cos(Math.PI * 2 * u)) * g, 0, -side * 2 * g]);
+          add(P, 'sh' + fr, [6 * lift * g, 0, 0]);
+        }
+        if (pat === 5) {   // shoulder bounce + head bob on the beat, a small torso twist every two beats
+          const u = bt - Math.floor(bt), pop = Math.exp(-6 * u) * Math.cos(Math.PI * u * .5);
+          add(P, 'shL', [0, 0, -5 * pop * g]); add(P, 'shR', [0, 0, -5 * pop * g]); add(P, 'chest', [-2 * pop * g, 6 * Math.sin(Math.PI * bt / 2) * g, 0]);
+          add(P, 'head', [6 * pop * g, -3 * Math.sin(Math.PI * bt / 2) * g, 0]); add(P, 'knL', [6 * pop * g]); add(P, 'knR', [6 * pop * g]);
+        }
         P.tail = { ...(P.tail || REST.tail), wave: (P.tail?.wave || 0) + 9 * g, phase: (P.tail?.phase || 0) + Math.PI * bt };
       }
       // 4. breath and idle life
@@ -105,7 +121,7 @@ export function makeActor(C, A, ctx) {
         if (f.type === 'beckon') { const hk = 'hand' + f.side; P[hk] = { ...(P[hk] || {}), curl: .2 + .55 * Math.max(0, Math.sin(t * 7)) * e }; }
       });
       // holder transform
-      ctx.holders[A.who].position.set(w.x, 0, w.z); ctx.holders[A.who].rotation.y = ry * DEG;
+      ctx.holders[A.who].position.set(w.x + Math.cos(ry * DEG) * stepX, 0, w.z - Math.sin(ry * DEG) * stepX); ctx.holders[A.who].rotation.y = ry * DEG;
       // 6. gaze: head turns part of the way, eyes do the rest
       const tg = ctx.gazeTarget(A.gaze, t, A.who);
       let look = [0, 0];

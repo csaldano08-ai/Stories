@@ -11,7 +11,7 @@ const WALLS = ['#efe3cc', '#e6cfa8', '#dcdfd6', '#efd6c4', '#e8c896', '#d9a27a',
 const SHUT = [PAL.olive, PAL.blue, '#6f8a5e', '#4f6b82'];
 
 // faceted box: subdivided, inner vertices jittered so each face folds into a few planes
-function fbox(w, h, d, color, { seg = [2, 2, 1], jit = .04, seed = 1, cj = .03 } = {}) {
+export function fbox(w, h, d, color, { seg = [2, 2, 1], jit = .04, seed = 1, cj = .03 } = {}) {
   let g = new THREE.BoxGeometry(w, h, d, seg[0], seg[1], seg[2]); g.deleteAttribute('normal'); g.deleteAttribute('uv');
   g = mergeVertices(g, 1e-4);
   const p = g.attributes.position;
@@ -28,7 +28,7 @@ function fbox(w, h, d, color, { seg = [2, 2, 1], jit = .04, seed = 1, cj = .03 }
 const M = (g, x = 0, y = 0, z = 0, cast = true) => { const m = mesh(g); m.position.set(x, y, z); m.castShadow = cast; return m; };
 
 // a facade window on the +z face: frame, glass, open shutters, optional balcony with geraniums
-function windowUnit(seed, { w = .72, h = 1.25, balcony = false, shutter = PAL.olive }) {
+export function windowUnit(seed, { w = .72, h = 1.25, balcony = false, shutter = PAL.olive }) {
   const g = new THREE.Group();
   g.add(M(fbox(w + .18, h + .2, .06, '#f2e6cf', { seg: [1, 1, 1], seed }), 0, 0, .01));
   g.add(M(fbox(w, h, .05, '#4c5b69', { seg: [1, 2, 1], seed: seed + 1, cj: .06 }), 0, 0, .04));

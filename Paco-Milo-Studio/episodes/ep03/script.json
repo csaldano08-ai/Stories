@@ -1,0 +1,204 @@
+{
+ "lines": [
+  {
+   "id": "i1",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Qué te vas a poner?",
+   "win": [
+    2.1,
+    3.6
+   ]
+  },
+  {
+   "id": "i2",
+   "who": "milo",
+   "lang": "es",
+   "text": "¡Quiero vestir a la italiana!",
+   "win": [
+    3.75,
+    5.45
+   ]
+  },
+  {
+   "id": "i3",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Me enseñas algunas palabras?",
+   "win": [
+    5.35,
+    7.1
+   ]
+  },
+  {
+   "id": "i4",
+   "who": "milo",
+   "lang": "es",
+   "text": "¡Claro, escucha!",
+   "win": [
+    7.0,
+    8.45
+   ]
+  },
+  {
+   "id": "q1",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Cómo se dice camiseta?",
+   "win": [
+    9.0,
+    23.2
+   ]
+  },
+  {
+   "id": "a1",
+   "who": "milo",
+   "lang": "it",
+   "text": "Maglietta, maglietta, una bella maglietta.",
+   "win": [
+    9.0,
+    23.2
+   ]
+  },
+  {
+   "id": "q2",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y cómo se dice pantalones?",
+   "win": [
+    9.0,
+    23.2
+   ]
+  },
+  {
+   "id": "a2",
+   "who": "milo",
+   "lang": "it",
+   "text": "Pantaloni, pantaloni, ¡sin complicaciones!",
+   "win": [
+    9.0,
+    23.2
+   ]
+  },
+  {
+   "id": "q3",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y si necesito unos zapatos?",
+   "win": [
+    9.0,
+    23.2
+   ]
+  },
+  {
+   "id": "a3",
+   "who": "milo",
+   "lang": "it",
+   "text": "Scarpe, scarpe, scarpe nuove.",
+   "win": [
+    9.0,
+    23.2
+   ]
+  },
+  {
+   "id": "q4",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y cómo se dice chaqueta?",
+   "win": [
+    23.1,
+    29.3
+   ]
+  },
+  {
+   "id": "a4",
+   "who": "milo",
+   "lang": "it",
+   "text": "Giacca, giacca, una bella giacca.",
+   "win": [
+    23.1,
+    29.3
+   ]
+  },
+  {
+   "id": "q5",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y si me pongo un sombrero?",
+   "win": [
+    23.1,
+    29.3
+   ]
+  },
+  {
+   "id": "a5",
+   "who": "milo",
+   "lang": "it",
+   "text": "Cappello, cappello, ¡qué elegante!",
+   "win": [
+    29.2,
+    45.9
+   ]
+  },
+  {
+   "id": "q6",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y cómo se dice gafas de sol?",
+   "win": [
+    29.2,
+    45.9
+   ]
+  },
+  {
+   "id": "a6",
+   "who": "milo",
+   "lang": "it",
+   "text": "Occhiali da sole, sotto il sole.",
+   "win": [
+    29.2,
+    45.9
+   ]
+  },
+  {
+   "id": "q7",
+   "who": "paco",
+   "lang": "es",
+   "text": "¡Ya tengo mi estilo italiano!",
+   "win": [
+    29.2,
+    45.9
+   ]
+  },
+  {
+   "id": "a7",
+   "who": "milo",
+   "lang": "it",
+   "text": "Sei elegante, sembri un italiano.",
+   "win": [
+    29.2,
+    45.9
+   ]
+  },
+  {
+   "id": "q8",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y cuánto cuesta todo esto?",
+   "win": [
+    29.2,
+    45.9
+   ]
+  },
+  {
+   "id": "a8",
+   "who": "milo",
+   "lang": "it",
+   "text": "¡Ah, ah! È meglio non saperlo.",
+   "win": [
+    29.2,
+    45.9
+   ]
+  }
+ ]
+}

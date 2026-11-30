@@ -17,7 +17,7 @@ const base = {
   },
   outfit: { top: 'sweater', collar: 'crew', sleeve: 'long', hem: -.05 },
   tail: { r0: .024, r1: .009, seg: 5, color: () => PAL.pinkGrey },
-  head: { kind: 'mouse', s: 1.06, snout: 1, ear: 1, seed: 31 },
+  head: { kind: 'mouse', s: .95, snout: 1, ear: 1, seed: 31 },   // was 1.06: reduced ~10 % at the director's request (ep03) so it sits in proportion with the cat's head in close-ups
   ankleCol: PAL.pinkGrey,
   neckCol: PAL.pacoLight,
 };

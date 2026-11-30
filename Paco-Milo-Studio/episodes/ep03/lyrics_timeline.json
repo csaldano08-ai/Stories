@@ -1,0 +1,1898 @@
+{
+ "source": "words verified with Whisper (es+it) on the vocal stem; timed by forced alignment (tools/forced_align.py)",
+ "cast": {
+  "paco": "grey mouse, yellow sweater — asks in Spanish",
+  "milo": "orange cat, green jacket — answers in Italian",
+  "note": "the ep03 brief swaps the two names; the series ids are kept, the visuals and roles are the brief's"
+ },
+ "duration": 62.592,
+ "vocals_end": 45.6,
+ "beat_drop": 9.195,
+ "music_end": null,
+ "lines": [
+  {
+   "id": "i1",
+   "t0": 2.404,
+   "t1": 3.195,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Qué",
+     "t0": 2.404,
+     "t1": 2.485,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.987
+    },
+    {
+     "w": "te",
+     "t0": 2.526,
+     "t1": 2.607,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.999
+    },
+    {
+     "w": "vas",
+     "t0": 2.647,
+     "t1": 2.789,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.999
+    },
+    {
+     "w": "a",
+     "t0": 2.83,
+     "t1": 2.85,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.992
+    },
+    {
+     "w": "poner?",
+     "t0": 2.911,
+     "t1": 3.195,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.999
+    }
+   ],
+   "uncertain": true,
+   "note": "speaker: embeddings inconclusive on short spoken lines; copione assignment used"
+  },
+  {
+   "id": "i2",
+   "t0": 4.013,
+   "t1": 5.065,
+   "kind": "line",
+   "lang": "es",
+   "who": "milo",
+   "words": [
+    {
+     "w": "¡Quiero",
+     "t0": 4.013,
+     "t1": 4.175,
+     "lang": "es",
+     "who": "milo",
+     "score": 0.95
+    },
+    {
+     "w": "vestir",
+     "t0": 4.195,
+     "t1": 4.458,
+     "lang": "es",
+     "who": "milo",
+     "score": 0.542
+    },
+    {
+     "w": "a",
+     "t0": 4.479,
+     "t1": 4.519,
+     "lang": "es",
+     "who": "milo",
+     "score": 0.839
+    },
+    {
+     "w": "la",
+     "t0": 4.539,
+     "t1": 4.6,
+     "lang": "es",
+     "who": "milo",
+     "score": 0.894
+    },
+    {
+     "w": "italiana!",
+     "t0": 4.64,
+     "t1": 5.065,
+     "lang": "es",
+     "who": "milo",
+     "score": 1.0
+    }
+   ],
+   "uncertain": true,
+   "note": "speaker: embeddings inconclusive on short spoken lines; copione assignment used"
+  },
+  {
+   "id": "i3",
+   "t0": 5.632,
+   "t1": 6.839,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Me",
+     "t0": 5.632,
+     "t1": 5.692,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.942
+    },
+    {
+     "w": "enseñas",
+     "t0": 5.732,
+     "t1": 6.014,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.969
+    },
+    {
+     "w": "algunas",
+     "t0": 6.034,
+     "t1": 6.336,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.98
+    },
+    {
+     "w": "palabras?",
+     "t0": 6.376,
+     "t1": 6.839,
+     "lang": "es",
+     "who": "paco",
+     "score": 1.0
+    }
+   ],
+   "uncertain": true,
+   "note": "speaker: embeddings inconclusive on short spoken lines; copione assignment used"
+  },
+  {
+   "id": "i4",
+   "t0": 7.282,
+   "t1": 8.047,
+   "kind": "line",
+   "lang": "es",
+   "who": "milo",
+   "words": [
+    {
+     "w": "¡Claro,",
+     "t0": 7.282,
+     "t1": 7.604,
+     "lang": "es",
+     "who": "milo",
+     "score": 0.319
+    },
+    {
+     "w": "escucha!",
+     "t0": 7.604,
+     "t1": 8.047,
+     "lang": "es",
+     "who": "milo",
+     "score": 0.336
+    }
+   ],
+   "uncertain": true,
+   "note": "both Whisper passes mis-hear this line (\"Gracias, mucho\" / \"Grazie, ucce\"); the copione says \"¡Claro, escucha!\"; alignment score 0.33"
+  },
+  {
+   "id": "q1",
+   "t0": 9.32,
+   "t1": 11.223,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Cómo",
+     "t0": 9.32,
+     "t1": 9.501,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.996
+    },
+    {
+     "w": "se",
+     "t0": 9.581,
+     "t1": 9.681,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.997
+    },
+    {
+     "w": "dice",
+     "t0": 9.741,
+     "t1": 10.102,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.994
+    },
+    {
+     "w": "camiseta?",
+     "t0": 10.482,
+     "t1": 11.223,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.989
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "t0": 11.283,
+   "t1": 13.526,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Maglietta,",
+     "t0": 11.283,
+     "t1": 11.784,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.827
+    },
+    {
+     "w": "maglietta,",
+     "t0": 11.864,
+     "t1": 12.325,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.796
+    },
+    {
+     "w": "una",
+     "t0": 12.405,
+     "t1": 12.525,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.997
+    },
+    {
+     "w": "bella",
+     "t0": 12.605,
+     "t1": 12.906,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.899
+    },
+    {
+     "w": "maglietta.",
+     "t0": 12.986,
+     "t1": 13.526,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.795
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Camiseta, camiseta, una bonita camiseta."
+   }
+  },
+  {
+   "id": "q2",
+   "t0": 13.606,
+   "t1": 15.709,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 13.606,
+     "t1": 13.627,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.964
+    },
+    {
+     "w": "cómo",
+     "t0": 13.907,
+     "t1": 14.087,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.998
+    },
+    {
+     "w": "se",
+     "t0": 14.167,
+     "t1": 14.247,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.999
+    },
+    {
+     "w": "dice",
+     "t0": 14.328,
+     "t1": 14.668,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.997
+    },
+    {
+     "w": "pantalones?",
+     "t0": 15.049,
+     "t1": 15.709,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.992
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "t0": 15.75,
+   "t1": 18.093,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Pantaloni,",
+     "t0": 15.75,
+     "t1": 16.25,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.986
+    },
+    {
+     "w": "pantaloni,",
+     "t0": 16.31,
+     "t1": 16.851,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.988
+    },
+    {
+     "w": "¡sin",
+     "t0": 17.151,
+     "t1": 17.292,
+     "lang": "es",
+     "who": "milo",
+     "score": 0.748
+    },
+    {
+     "w": "complicaciones!",
+     "t0": 17.332,
+     "t1": 18.093,
+     "lang": "es",
+     "who": "milo",
+     "score": 0.924
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Pantalones, pantalones, ¡sin complicaciones!"
+   }
+  },
+  {
+   "id": "q3",
+   "t0": 18.173,
+   "t1": 20.536,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 18.173,
+     "t1": 18.193,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.0
+    },
+    {
+     "w": "si",
+     "t0": 18.473,
+     "t1": 18.553,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.859
+    },
+    {
+     "w": "necesito",
+     "t0": 18.634,
+     "t1": 19.234,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.921
+    },
+    {
+     "w": "unos",
+     "t0": 19.655,
+     "t1": 19.815,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.622
+    },
+    {
+     "w": "zapatos?",
+     "t0": 19.855,
+     "t1": 20.536,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.604
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "t0": 20.717,
+   "t1": 22.719,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Scarpe,",
+     "t0": 20.717,
+     "t1": 21.157,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.384
+    },
+    {
+     "w": "scarpe,",
+     "t0": 21.297,
+     "t1": 21.718,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.25
+    },
+    {
+     "w": "scarpe",
+     "t0": 21.858,
+     "t1": 22.239,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.321
+    },
+    {
+     "w": "nuove.",
+     "t0": 22.379,
+     "t1": 22.719,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.12
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Zapatos, zapatos, zapatos nuevos."
+   }
+  },
+  {
+   "id": "q4",
+   "t0": 23.461,
+   "t1": 24.966,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 23.461,
+     "t1": 23.481,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.659
+    },
+    {
+     "w": "cómo",
+     "t0": 23.582,
+     "t1": 23.762,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.989
+    },
+    {
+     "w": "se",
+     "t0": 23.842,
+     "t1": 23.943,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.999
+    },
+    {
+     "w": "dice",
+     "t0": 24.023,
+     "t1": 24.324,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.989
+    },
+    {
+     "w": "chaqueta?",
+     "t0": 24.404,
+     "t1": 24.966,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.895
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "t0": 25.147,
+   "t1": 27.273,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Giacca,",
+     "t0": 25.147,
+     "t1": 25.568,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.416
+    },
+    {
+     "w": "giacca,",
+     "t0": 25.688,
+     "t1": 26.11,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.465
+    },
+    {
+     "w": "una",
+     "t0": 26.391,
+     "t1": 26.531,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.998
+    },
+    {
+     "w": "bella",
+     "t0": 26.591,
+     "t1": 26.812,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.872
+    },
+    {
+     "w": "giacca.",
+     "t0": 26.892,
+     "t1": 27.273,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.475
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Chaqueta, chaqueta, una bonita chaqueta."
+   }
+  },
+  {
+   "id": "q5",
+   "t0": 27.655,
+   "t1": 28.939,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 27.655,
+     "t1": 27.675,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.983
+    },
+    {
+     "w": "si",
+     "t0": 27.735,
+     "t1": 27.815,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.826
+    },
+    {
+     "w": "me",
+     "t0": 27.875,
+     "t1": 27.956,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.996
+    },
+    {
+     "w": "pongo",
+     "t0": 28.016,
+     "t1": 28.317,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.977
+    },
+    {
+     "w": "un",
+     "t0": 28.337,
+     "t1": 28.397,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.957
+    },
+    {
+     "w": "sombrero?",
+     "t0": 28.437,
+     "t1": 28.939,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.999
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "t0": 29.58,
+   "t1": 31.803,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Cappello,",
+     "t0": 29.58,
+     "t1": 30.081,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.549
+    },
+    {
+     "w": "cappello,",
+     "t0": 30.141,
+     "t1": 30.682,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.708
+    },
+    {
+     "w": "¡qué",
+     "t0": 31.042,
+     "t1": 31.142,
+     "lang": "es",
+     "who": "milo",
+     "score": 0.84
+    },
+    {
+     "w": "elegante!",
+     "t0": 31.222,
+     "t1": 31.803,
+     "lang": "es",
+     "who": "milo",
+     "score": 0.95
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Sombrero, sombrero, ¡qué elegante!"
+   }
+  },
+  {
+   "id": "q6",
+   "t0": 31.903,
+   "t1": 33.986,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 31.903,
+     "t1": 31.923,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.954
+    },
+    {
+     "w": "cómo",
+     "t0": 32.023,
+     "t1": 32.304,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.994
+    },
+    {
+     "w": "se",
+     "t0": 32.424,
+     "t1": 32.524,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.975
+    },
+    {
+     "w": "dice",
+     "t0": 32.604,
+     "t1": 32.965,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.678
+    },
+    {
+     "w": "gafas",
+     "t0": 33.165,
+     "t1": 33.545,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.955
+    },
+    {
+     "w": "de",
+     "t0": 33.585,
+     "t1": 33.645,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.974
+    },
+    {
+     "w": "sol?",
+     "t0": 33.725,
+     "t1": 33.986,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.923
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "t0": 34.186,
+   "t1": 36.389,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Occhiali",
+     "t0": 34.186,
+     "t1": 34.647,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.585
+    },
+    {
+     "w": "da",
+     "t0": 34.707,
+     "t1": 34.787,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.936
+    },
+    {
+     "w": "sole,",
+     "t0": 34.907,
+     "t1": 35.588,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.703
+    },
+    {
+     "w": "sotto",
+     "t0": 35.608,
+     "t1": 35.908,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.605
+    },
+    {
+     "w": "il",
+     "t0": 35.948,
+     "t1": 35.988,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.256
+    },
+    {
+     "w": "sole.",
+     "t0": 36.048,
+     "t1": 36.389,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.662
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Gafas de sol, bajo el sol."
+   }
+  },
+  {
+   "id": "q7",
+   "t0": 36.429,
+   "t1": 38.151,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¡Ya",
+     "t0": 36.429,
+     "t1": 36.509,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.382
+    },
+    {
+     "w": "tengo",
+     "t0": 36.609,
+     "t1": 36.909,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.903
+    },
+    {
+     "w": "mi",
+     "t0": 36.969,
+     "t1": 37.049,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.963
+    },
+    {
+     "w": "estilo",
+     "t0": 37.089,
+     "t1": 37.43,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.862
+    },
+    {
+     "w": "italiano!",
+     "t0": 37.49,
+     "t1": 38.151,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.991
+    }
+   ]
+  },
+  {
+   "id": "a7",
+   "t0": 38.852,
+   "t1": 40.974,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "Sei",
+     "t0": 38.852,
+     "t1": 39.132,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.664
+    },
+    {
+     "w": "elegante,",
+     "t0": 39.192,
+     "t1": 39.773,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.877
+    },
+    {
+     "w": "sembri",
+     "t0": 39.853,
+     "t1": 40.133,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.626
+    },
+    {
+     "w": "un",
+     "t0": 40.193,
+     "t1": 40.273,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.804
+    },
+    {
+     "w": "italiano.",
+     "t0": 40.373,
+     "t1": 40.974,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.951
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "Estás elegante, pareces un italiano."
+   }
+  },
+  {
+   "id": "q8",
+   "t0": 41.074,
+   "t1": 42.696,
+   "kind": "line",
+   "lang": "es",
+   "who": "paco",
+   "words": [
+    {
+     "w": "¿Y",
+     "t0": 41.074,
+     "t1": 41.094,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.89
+    },
+    {
+     "w": "cuánto",
+     "t0": 41.174,
+     "t1": 41.535,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.925
+    },
+    {
+     "w": "cuesta",
+     "t0": 41.595,
+     "t1": 41.955,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.835
+    },
+    {
+     "w": "todo",
+     "t0": 42.015,
+     "t1": 42.276,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.959
+    },
+    {
+     "w": "esto?",
+     "t0": 42.416,
+     "t1": 42.696,
+     "lang": "es",
+     "who": "paco",
+     "score": 0.941
+    }
+   ]
+  },
+  {
+   "id": "a8",
+   "t0": 43.177,
+   "t1": 45.6,
+   "kind": "line",
+   "lang": "it",
+   "who": "milo",
+   "words": [
+    {
+     "w": "¡Ah,",
+     "t0": 43.177,
+     "t1": 43.517,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.049
+    },
+    {
+     "w": "ah!",
+     "t0": 43.537,
+     "t1": 44.058,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.052
+    },
+    {
+     "w": "È",
+     "t0": 44.518,
+     "t1": 44.538,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.914
+    },
+    {
+     "w": "meglio",
+     "t0": 44.618,
+     "t1": 44.859,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.544
+    },
+    {
+     "w": "non",
+     "t0": 44.899,
+     "t1": 45.019,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.859
+    },
+    {
+     "w": "saperlo.",
+     "t0": 45.059,
+     "t1": 45.6,
+     "lang": "it",
+     "who": "milo",
+     "score": 0.947
+    }
+   ],
+   "tr": {
+    "lang": "es",
+    "text": "¡Ja, ja! Mejor no saberlo."
+   },
+   "uncertain": true,
+   "note": "\"¡Ah, ah!\" is a sung laugh (two bursts at 43.18 and 43.54 s); the rest \"È meglio non saperlo\" is clear"
+  }
+ ],
+ "sing": [
+  {
+   "who": "paco",
+   "t0": 2.404,
+   "t1": 2.485,
+   "kind": "word",
+   "text": "¿Qué",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 2.526,
+   "t1": 2.607,
+   "kind": "word",
+   "text": "te",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 2.647,
+   "t1": 2.789,
+   "kind": "word",
+   "text": "vas",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 2.83,
+   "t1": 2.85,
+   "kind": "word",
+   "text": "a",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 2.911,
+   "t1": 3.195,
+   "kind": "word",
+   "text": "poner?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 4.013,
+   "t1": 4.175,
+   "kind": "word",
+   "text": "¡Quiero",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 4.195,
+   "t1": 4.458,
+   "kind": "word",
+   "text": "vestir",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 4.479,
+   "t1": 4.519,
+   "kind": "word",
+   "text": "a",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 4.539,
+   "t1": 4.6,
+   "kind": "word",
+   "text": "la",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 4.64,
+   "t1": 5.065,
+   "kind": "word",
+   "text": "italiana!",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 5.632,
+   "t1": 5.692,
+   "kind": "word",
+   "text": "¿Me",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 5.732,
+   "t1": 6.014,
+   "kind": "word",
+   "text": "enseñas",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 6.034,
+   "t1": 6.336,
+   "kind": "word",
+   "text": "algunas",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 6.376,
+   "t1": 6.839,
+   "kind": "word",
+   "text": "palabras?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 7.282,
+   "t1": 7.604,
+   "kind": "word",
+   "text": "¡Claro,",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 7.604,
+   "t1": 8.047,
+   "kind": "word",
+   "text": "escucha!",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 9.32,
+   "t1": 9.501,
+   "kind": "word",
+   "text": "¿Cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 9.581,
+   "t1": 9.681,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 9.741,
+   "t1": 10.102,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 10.482,
+   "t1": 11.223,
+   "kind": "word",
+   "text": "camiseta?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 11.283,
+   "t1": 11.784,
+   "kind": "word",
+   "text": "Maglietta,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 11.864,
+   "t1": 12.325,
+   "kind": "word",
+   "text": "maglietta,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 12.405,
+   "t1": 12.525,
+   "kind": "word",
+   "text": "una",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 12.605,
+   "t1": 12.906,
+   "kind": "word",
+   "text": "bella",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 12.986,
+   "t1": 13.526,
+   "kind": "word",
+   "text": "maglietta.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 13.606,
+   "t1": 13.627,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 13.907,
+   "t1": 14.087,
+   "kind": "word",
+   "text": "cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 14.167,
+   "t1": 14.247,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 14.328,
+   "t1": 14.668,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 15.049,
+   "t1": 15.709,
+   "kind": "word",
+   "text": "pantalones?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 15.75,
+   "t1": 16.25,
+   "kind": "word",
+   "text": "Pantaloni,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 16.31,
+   "t1": 16.851,
+   "kind": "word",
+   "text": "pantaloni,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 17.151,
+   "t1": 17.292,
+   "kind": "word",
+   "text": "¡sin",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 17.332,
+   "t1": 18.093,
+   "kind": "word",
+   "text": "complicaciones!",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 18.173,
+   "t1": 18.193,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 18.473,
+   "t1": 18.553,
+   "kind": "word",
+   "text": "si",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 18.634,
+   "t1": 19.234,
+   "kind": "word",
+   "text": "necesito",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 19.655,
+   "t1": 19.815,
+   "kind": "word",
+   "text": "unos",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 19.855,
+   "t1": 20.536,
+   "kind": "word",
+   "text": "zapatos?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 20.717,
+   "t1": 21.157,
+   "kind": "word",
+   "text": "Scarpe,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 21.297,
+   "t1": 21.718,
+   "kind": "word",
+   "text": "scarpe,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 21.858,
+   "t1": 22.239,
+   "kind": "word",
+   "text": "scarpe",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 22.379,
+   "t1": 22.719,
+   "kind": "word",
+   "text": "nuove.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 23.461,
+   "t1": 23.481,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 23.582,
+   "t1": 23.762,
+   "kind": "word",
+   "text": "cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 23.842,
+   "t1": 23.943,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 24.023,
+   "t1": 24.324,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 24.404,
+   "t1": 24.966,
+   "kind": "word",
+   "text": "chaqueta?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 25.147,
+   "t1": 25.568,
+   "kind": "word",
+   "text": "Giacca,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 25.688,
+   "t1": 26.11,
+   "kind": "word",
+   "text": "giacca,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 26.391,
+   "t1": 26.531,
+   "kind": "word",
+   "text": "una",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 26.591,
+   "t1": 26.812,
+   "kind": "word",
+   "text": "bella",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 26.892,
+   "t1": 27.273,
+   "kind": "word",
+   "text": "giacca.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 27.655,
+   "t1": 27.675,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 27.735,
+   "t1": 27.815,
+   "kind": "word",
+   "text": "si",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 27.875,
+   "t1": 27.956,
+   "kind": "word",
+   "text": "me",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 28.016,
+   "t1": 28.317,
+   "kind": "word",
+   "text": "pongo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 28.337,
+   "t1": 28.397,
+   "kind": "word",
+   "text": "un",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 28.437,
+   "t1": 28.939,
+   "kind": "word",
+   "text": "sombrero?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 29.58,
+   "t1": 30.081,
+   "kind": "word",
+   "text": "Cappello,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 30.141,
+   "t1": 30.682,
+   "kind": "word",
+   "text": "cappello,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 31.042,
+   "t1": 31.142,
+   "kind": "word",
+   "text": "¡qué",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 31.222,
+   "t1": 31.803,
+   "kind": "word",
+   "text": "elegante!",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 31.903,
+   "t1": 31.923,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 32.023,
+   "t1": 32.304,
+   "kind": "word",
+   "text": "cómo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 32.424,
+   "t1": 32.524,
+   "kind": "word",
+   "text": "se",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 32.604,
+   "t1": 32.965,
+   "kind": "word",
+   "text": "dice",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 33.165,
+   "t1": 33.545,
+   "kind": "word",
+   "text": "gafas",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 33.585,
+   "t1": 33.645,
+   "kind": "word",
+   "text": "de",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 33.725,
+   "t1": 33.986,
+   "kind": "word",
+   "text": "sol?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 34.186,
+   "t1": 34.647,
+   "kind": "word",
+   "text": "Occhiali",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 34.707,
+   "t1": 34.787,
+   "kind": "word",
+   "text": "da",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 34.907,
+   "t1": 35.588,
+   "kind": "word",
+   "text": "sole,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 35.608,
+   "t1": 35.908,
+   "kind": "word",
+   "text": "sotto",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 35.948,
+   "t1": 35.988,
+   "kind": "word",
+   "text": "il",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 36.048,
+   "t1": 36.389,
+   "kind": "word",
+   "text": "sole.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 36.429,
+   "t1": 36.509,
+   "kind": "word",
+   "text": "¡Ya",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 36.609,
+   "t1": 36.909,
+   "kind": "word",
+   "text": "tengo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 36.969,
+   "t1": 37.049,
+   "kind": "word",
+   "text": "mi",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 37.089,
+   "t1": 37.43,
+   "kind": "word",
+   "text": "estilo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 37.49,
+   "t1": 38.151,
+   "kind": "word",
+   "text": "italiano!",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 38.852,
+   "t1": 39.132,
+   "kind": "word",
+   "text": "Sei",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 39.192,
+   "t1": 39.773,
+   "kind": "word",
+   "text": "elegante,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 39.853,
+   "t1": 40.133,
+   "kind": "word",
+   "text": "sembri",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 40.193,
+   "t1": 40.273,
+   "kind": "word",
+   "text": "un",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 40.373,
+   "t1": 40.974,
+   "kind": "word",
+   "text": "italiano.",
+   "lang": "it"
+  },
+  {
+   "who": "paco",
+   "t0": 41.074,
+   "t1": 41.094,
+   "kind": "word",
+   "text": "¿Y",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 41.174,
+   "t1": 41.535,
+   "kind": "word",
+   "text": "cuánto",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 41.595,
+   "t1": 41.955,
+   "kind": "word",
+   "text": "cuesta",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 42.015,
+   "t1": 42.276,
+   "kind": "word",
+   "text": "todo",
+   "lang": "es"
+  },
+  {
+   "who": "paco",
+   "t0": 42.416,
+   "t1": 42.696,
+   "kind": "word",
+   "text": "esto?",
+   "lang": "es"
+  },
+  {
+   "who": "milo",
+   "t0": 43.177,
+   "t1": 43.517,
+   "kind": "word",
+   "text": "¡Ah,",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 43.537,
+   "t1": 44.058,
+   "kind": "word",
+   "text": "ah!",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 44.518,
+   "t1": 44.538,
+   "kind": "word",
+   "text": "È",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 44.618,
+   "t1": 44.859,
+   "kind": "word",
+   "text": "meglio",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 44.899,
+   "t1": 45.019,
+   "kind": "word",
+   "text": "non",
+   "lang": "it"
+  },
+  {
+   "who": "milo",
+   "t0": 45.059,
+   "t1": 45.6,
+   "kind": "word",
+   "text": "saperlo.",
+   "lang": "it"
+  }
+ ],
+ "vocab": [
+  {
+   "es": "camiseta",
+   "it": "maglietta",
+   "obj": "maglietta",
+   "q": "q1",
+   "a": "a1",
+   "t_es": 10.482,
+   "t_it": 11.283,
+   "hits": [
+    11.283,
+    11.864,
+    12.986
+   ],
+   "t1": 13.526
+  },
+  {
+   "es": "pantalones",
+   "it": "pantaloni",
+   "obj": "pantaloni",
+   "q": "q2",
+   "a": "a2",
+   "t_es": 15.049,
+   "t_it": 15.75,
+   "hits": [
+    15.75,
+    16.31
+   ],
+   "t1": 18.093
+  },
+  {
+   "es": "zapatos",
+   "it": "scarpe",
+   "obj": "scarpe",
+   "q": "q3",
+   "a": "a3",
+   "t_es": 19.855,
+   "t_it": 20.717,
+   "hits": [
+    20.717,
+    21.297,
+    21.858
+   ],
+   "t1": 22.719
+  },
+  {
+   "es": "chaqueta",
+   "it": "giacca",
+   "obj": "giacca",
+   "q": "q4",
+   "a": "a4",
+   "t_es": 24.404,
+   "t_it": 25.147,
+   "hits": [
+    25.147,
+    25.688,
+    26.892
+   ],
+   "t1": 27.273
+  },
+  {
+   "es": "sombrero",
+   "it": "cappello",
+   "obj": "cappello",
+   "q": "q5",
+   "a": "a5",
+   "t_es": 28.437,
+   "t_it": 29.58,
+   "hits": [
+    29.58,
+    30.141
+   ],
+   "t1": 31.803
+  },
+  {
+   "es": "gafas de sol",
+   "it": "occhiali da sole",
+   "obj": "occhiali",
+   "q": "q6",
+   "a": "a6",
+   "t_es": 33.165,
+   "t_it": 34.186,
+   "hits": [
+    34.186
+   ],
+   "t1": 36.389
+  }
+ ]
+}
