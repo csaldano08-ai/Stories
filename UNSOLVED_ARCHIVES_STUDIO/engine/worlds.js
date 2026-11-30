@@ -10,6 +10,10 @@ import { makeCut } from './cutaway.js';
 const shadowify = o => o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
 
 // —————————————————————————— SEA ——————————————————————————
+function softDot() {   // a soft round sprite (vapour reads as wisps, not square points)
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.5, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 export function buildSea() {
   const scene = new THREE.Scene(); scene.fog = new THREE.Fog(PAL.fog, 70, 900); const sky = makeSky(); scene.add(sky);
   const hemi = new THREE.HemisphereLight('#c9d3d6', '#1d3036', 1.15), sun = new THREE.DirectionalLight('#fff0dc', 2.1); sun.position.set(-40, 38, -60); sun.castShadow = true;
@@ -33,7 +37,7 @@ export function buildSea() {
   P.barrels.mesh.material.clippingPlanes = [plane]; for (const pm of P.pumps) pm.g.traverse(o => { if (o.isMesh) o.material = o.material.clone(); });
   // vapour (hypothesis A): soft wisps rising off the barrels, inside the hold only
   const NV = 900, vg = new THREE.BufferGeometry(), vp = new Float32Array(NV * 3); vg.setAttribute('position', new THREE.BufferAttribute(vp, 3));
-  const vapour = new THREE.Points(vg, new THREE.PointsMaterial({ color: '#e8dcc0', size: .32, transparent: true, opacity: 0, depthWrite: false, sizeAttenuation: true, clippingPlanes: [plane] })); MC.root.add(vapour); vapour.frustumCulled = false;
+  const vapour = new THREE.Points(vg, new THREE.PointsMaterial({ color: '#e8dcc0', size: 1.4, map: softDot(), transparent: true, opacity: 0, depthWrite: false, sizeAttenuation: true, clippingPlanes: [plane] })); MC.root.add(vapour); vapour.frustumCulled = false;
   const st = { mcX: 0, mcHeading: 0, dgPos: new THREE.Vector3(200, 0, -60), dgHeading: .35, boatPos: null, boatHeading: 0, row: 0, cutZ: 50, vapour: 0, holdLight: 0, fog: [70, 900], wind: 1, waves: 1, yawl: null };
   function place(S, x, z, heading, t) { const f = floatPose(x, z, heading, SHIP_DIM.L, SHIP_DIM.B, t); S.root.position.set(x, f.y, z); S.root.rotation.set(0, 0, 0); S.root.rotateY(heading); S.root.rotateX(f.roll); S.root.rotateZ(f.pitch); }
   const _v = new THREE.Vector3();
@@ -55,7 +59,7 @@ export function buildSea() {
       shapes.forEach((s, i) => { s.root.position.set(-1.6 + i * .62, -.62 + (i === 3 ? .3 : 0), (i % 2 ? .25 : -.25)); s.root.rotation.y = Math.PI / 2; s.pelvis.position.y = s.B.hipY * .55; s.legs.forEach(l => { l.a.rotation.x = -1.4; l.b.rotation.x = 1.4; }); }); } else yawl.visible = false;
     plane.constant = st.cutZ; cut.update(); MC.P.water.visible = true;
     // vapour wisps: stateless, rising from the barrel tops, confined to the hold (clamped below the deck)
-    const vm = vapour.material; vm.opacity = .34 * st.vapour; if (st.vapour > 0) for (let i = 0; i < NV; i++) { const h1 = Math.sin(i * 12.9898) * 43758.5453 % 1, h2 = Math.sin(i * 78.233) * 12543.2 % 1, ph = ((t * .12 + Math.abs(h1)) % 1);
+    const vm = vapour.material; vm.opacity = .38 * st.vapour; if (st.vapour > 0) for (let i = 0; i < NV; i++) { const h1 = Math.sin(i * 12.9898) * 43758.5453 % 1, h2 = Math.sin(i * 78.233) * 12543.2 % 1, ph = ((t * .12 + Math.abs(h1)) % 1);
       const x = -11 + Math.abs(h2) * 22, z = (Math.abs(h1 * 7.1 % 1) - .5) * 5.2 * (1 - Math.abs(x) / 16), y = -1.2 + ph * 2.4; vp[i * 3] = x + Math.sin(t * .6 + i) * .3; vp[i * 3 + 1] = Math.min(y, SHIP_DIM.deck - .4); vp[i * 3 + 2] = z; } vg.attributes.position.needsUpdate = true;
     holdLight.intensity = st.holdLight * 7; MC.root.localToWorld(holdLight.position.set(0, .6, 0));
     scene.fog.near = st.fog[0]; scene.fog.far = st.fog[1]; ocean.uniforms.fogNear.value = st.fog[0]; ocean.uniforms.fogFar.value = st.fog[1];

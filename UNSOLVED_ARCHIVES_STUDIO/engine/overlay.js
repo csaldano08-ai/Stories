@@ -28,7 +28,8 @@ export function makeOverlay(cv, W, H) {
       if (u <= 0) return; v.copy(p).project(cam); if (v.z > 1) return; const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H;
       g.font = font(800, 34, 'Barlow Condensed'); const tw = g.measureText(text).width + 110 * k;   // keep the label inside the safe area: flip it to the other side if it would leave the frame
       if (side > 0 && x + tw > W - S.x0 * k) side = -1; else if (side < 0 && x - tw < S.x0 * k) side = 1;
-      const lx = x + side * 70 * k, ly = y - 60 * k;
+      if (x < 0 || x > W || y < 0 || y > H) return;   // anchor out of frame: no label pointing at nothing
+      const lx = x + side * 70 * k, ly = Math.max(y - 60 * k, (S.top + 200) * k);   // never above the badge + stamp block
       g.save(); g.globalAlpha = E(u); g.strokeStyle = color; g.lineWidth = 2 * k; g.beginPath(); g.moveTo(x, y); g.lineTo(lx, ly); g.lineTo(lx + side * 24 * k, ly); g.stroke();
       g.fillStyle = color; g.beginPath(); g.arc(x, y, 5 * k, 0, 7); g.fill();
       g.font = font(800, 34, 'Barlow Condensed'); g.textAlign = side > 0 ? 'left' : 'right'; g.lineWidth = 4 * k; g.strokeStyle = 'rgba(8,10,12,.7)'; g.strokeText(text, lx + side * 32 * k, ly + 11 * k); g.fillText(text, lx + side * 32 * k, ly + 11 * k);

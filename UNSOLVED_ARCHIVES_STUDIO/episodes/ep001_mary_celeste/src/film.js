@@ -123,7 +123,7 @@ export async function run(Q) {
     cam.position.set(c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(c[3], c[4], c[5]); cam.fov = fovFor(40, 30); deskState(t); FN.U.aperture.value = 0; });
   // S05 — the folder opens on two hypotheses; each photograph becomes its reconstruction
   shot(S5.a0, S5.b0 + .2, 'sea', (t) => { const st = SEA.st, u = (t - S5.a0) / (S5.b0 - S5.a0); st.mcX = 300 + t * .6; st.cutZ = 0; st.vapour = ez(u * 3); st.holdLight = 0; st.wind = .8; st.fog = [80, 900]; st.boatPos = null; const X = st.mcX;
-    const c = keys([[0, [2, .6, 13, 0, -.8, 0]], [1, [-3, 1.2, 15, -1, -.6, 0]]], u); cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(44, 34); });
+    const c = keys([[0, [3, 2.8, 10.5, -.5, -.3, 0]], [1, [-3.5, 3.2, 12, -1.5, -.1, 0]]], u); cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(44, 34); });
   shot(S5.b0, S6.s0 + .2, 'sea', (t) => { const st = SEA.st, u = (t - S5.b0) / (S6.s0 - S5.b0); st.mcX = 300 + t * .6; st.cutZ = .9; st.vapour = 0; st.holdLight = 0; st.wind = 1.2; st.fog = [70, 700]; const X = st.mcX;
     const c = keys([[0, [1.0, 6.2, 6.4, -3.6, .8, .2]], [1, [-6.5, 5.6, 7.2, -3.6, .6, .2]]], u); cam.position.set(X + c[0], c[1], c[2]); cam.up.set(0, 1, 0); cam.lookAt(X + c[3], c[4], c[5]); cam.fov = fovFor(40, 32); });
   // S06 — the yawl alone (hypothesis), the camera pulls away; fog; the ship fades into it; CASO IRRISOLTO
@@ -207,7 +207,7 @@ export async function run(Q) {
     if (s.world === 'sea' && t > S4.hold0) OV.pinLabel(cam, SEA.MC.root.localToWorld(V(-6, -1.6, 0)), '1.701 BARILI', 'carico documentato', win(t, T.L04a.t + .3, S4.desk0), 1, PAL.beige);
     if (s.world === 'sea' && t > S4.hold0 + (S4.desk0 - S4.hold0) * .5) OV.pinLabel(cam, SEA.MC.root.localToWorld(V(3, -2.1, 1.5)), '~1 m D\'ACQUA', 'testimonianza', win(t, T.L04a.t + 1.4, S4.desk0), -1);
     if (t > S5.a0 && t < S6.s0) { OV.badge('IPOTESI — NON CONFERMATA', 'hyp', win(t, S5.a0 + .5, S6.s0)); OV.stamp(t < S5.b0 ? 'IPOTESI A · VAPORI D\'ALCOL' : 'IPOTESI B · POMPE, MARE, CRONOMETRO', t < S5.b0 ? 'visualizzazione illustrativa, non un evento accertato' : 'la pompa fuori uso è una testimonianza; il resto è ipotesi', win(t, t < S5.b0 ? S5.a0 + .6 : S5.b0 + .4, t < S5.b0 ? S5.b0 : S6.s0)); }
-    if (s.world === 'sea' && t > S5.b0 && t < S6.s0) { OV.pinLabel(cam, SEA.MC.root.localToWorld(V(-3.6, 2.6, .9)), 'POMPA FUORI USO', 'testimonianza', win(t, T.L05b.t + 1.6, S6.s0), 1, PAL.beige); OV.pinLabel(cam, SEA.MC.root.localToWorld(V(-6.5, -1.3, .9)), 'ACQUA NELLA STIVA', 'testimonianza · ~1 m', win(t, T.L05c.t, S6.s0), -1); }
+    if (s.world === 'sea' && t > S5.b0 && t < S6.s0) { OV.pinLabel(cam, SEA.MC.root.localToWorld(V(-3.6, 2.6, .9)), 'POMPA FUORI USO', 'testimonianza', win(t, T.L05b.t + 1.6, S6.s0), 1, PAL.beige); OV.pinLabel(cam, SEA.MC.root.localToWorld(V(-4.6, -1.7, .9)), 'ACQUA NELLA STIVA', 'testimonianza · ~1 m', win(t, T.L05c.t, S6.s0), -1); }
     if (t > S6.s0) { OV.badge('IPOTESI — NON CONFERMATA · LA LANCIA NON FU MAI RITROVATA', 'hyp', win(t, S6.s0 + .4, T.L06b.e + .8)); }
     OV.endCard(win(t, END - 3.0, END + 5, .9, .1));
     OV.source(vert ? 'Fonti: Fay 1942; atti di Gibilterra 1872–73; Smithsonian 2007; RMG · mappe: Natural Earth' : 'Fonti: Fay 1942; atti di Gibilterra 1872–73; Smithsonian 2007; Royal Museums Greenwich · cartografia: Natural Earth (pubblico dominio)', win(t, END - 3.0, END + 5, .9, .1));
