@@ -64,7 +64,7 @@ const P = {
 
 // —— where things are (must match assets/environments/street.js ST) ——
 export const SPOT = {
-  milo: { start: [-3.55, -0.5], rack: [-4.3, -0.98], point: [-4.05, -0.62], shoes: [-1.82, -0.98], jacket: [-1.05, -0.45], via: [0.4, 0.45], mirror: [1.95, -0.72], glasses: [2.1, -1.5], show: [1.85, -0.72], final: [5.4, -0.72] },
+  milo: { start: [-3.55, -0.5], rack: [-4.3, -0.98], point: [-4.05, -0.62], shoes: [-1.82, -0.98], jacket: [-1.05, -0.45], via: [0.4, 0.45], mirror: [0.95, -1.3], glasses: [2.1, -1.5], show: [1.85, -0.72], final: [5.4, -0.72] },
   paco: { start: [-2.7, -0.3], trousers: [-3.0, -0.85], shoes: [-1.0, -0.7], jacket: [-0.35, -0.3], hats: [-0.34, -1.03], mirror: [0.52, -0.67], glasses: [1.02, -1.35], show: [1.0, -0.55], final: [4.55, -0.52] },
 };
 
@@ -77,7 +77,7 @@ export const ACTORS = {
       { t: 18.15, p: SPOT.milo.point }, { t: 20.2, p: SPOT.milo.shoes },
       { t: 23.3, p: SPOT.milo.shoes }, { t: 23.95, p: SPOT.milo.jacket },
       { t: 26.85, p: SPOT.milo.jacket }, { t: 28.1, p: SPOT.milo.via }, { t: 29.4, p: SPOT.milo.mirror },
-      { t: 31.95, p: SPOT.milo.mirror }, { t: 32.7, p: SPOT.milo.glasses },
+      { t: 31.8, p: SPOT.milo.mirror }, { t: 32.75, p: SPOT.milo.glasses },
       { t: 34.05, p: SPOT.milo.glasses }, { t: 34.75, p: SPOT.milo.show },
       { t: 48.0, p: SPOT.milo.show }, { t: 55.4, p: SPOT.milo.final }],
     // facing: { ry } absolute, { at } turn toward a point/character (resolved from the position at that time, shortest
@@ -88,7 +88,7 @@ export const ACTORS = {
       k(20.05, { ry: 75 }), k(20.35, { at: 'scarpe' }, .3), k(20.7, { at: 'scarpe' }), k(21.05, { ry: 18 }, .35),
       k(22.75, { ry: 18 }), k(23.05, { at: 'scarpe' }, .3), k(23.3, { at: 'scarpe' }), k(23.9, { ry: 30 }, .5),
       k(25.75, { ry: 30 }), k(26.75, { spin: 360 }, 1.0), k(27.1, { spin: 0 }),
-      k(29.2, { ry: 75 }), k(29.6, { ry: -28 }, .4), k(31.9, { ry: -28 }),
+      k(29.2, { ry: 160 }), k(29.6, { ry: -20 }, .4), k(31.75, { ry: -20 }),
       k(32.7, { ry: 200 }), k(33.0, { at: 'glassesA' }, .3), k(33.9, { at: 'glassesA' }), k(34.3, { ry: 18 }, .45),
       k(36.3, { ry: 18 }), k(36.6, { ry: 36 }, .4),
       k(47.9, { ry: 36 }), k(48.3, { ry: 90 }, .4), k(55.4, { ry: 90 }), k(56.0, { ry: 22 }, .6)],
@@ -146,7 +146,7 @@ export const ACTORS = {
     facing: [k(0, { ry: -40 }), k(9.3, { ry: -40 }), k(9.6, { ry: -25 }, .3), k(13.6, { ry: -25 }),
       k(14.55, { at: 'pantaloni', off: 60 }, .5), k(15.7, { at: 'pantaloni', off: 60 }), k(16.0, { at: 'pantaloni', off: 40 }, .3), k(17.9, { at: 'pantaloni', off: 40 }),
       k(20.0, { ry: 80 }), k(20.4, { at: 'milo' }, .4), k(23.3, { at: 'milo' }), k(23.7, { at: 'milo' }, .4), k(27.0, { at: 'milo' }),
-      k(28.2, { at: 'cappello' }, .35), k(28.45, { at: 'cappello' }), k(28.8, { ry: 20 }, .3), k(29.25, { ry: 20 }), k(29.95, { at: 'mirror' }, .45), k(31.7, { at: 'mirror' }),
+      k(28.2, { at: 'cappello' }, .35), k(28.45, { at: 'cappello' }), k(28.8, { ry: 10 }, .32), k(29.25, { ry: 10 }), k(29.95, { at: 'mirror' }, .45), k(31.7, { at: 'mirror' }),
       k(32.6, { at: 'glassesB' }, .3), k(33.7, { at: 'glassesB' }), k(34.3, { ry: -20 }, .5), k(36.3, { ry: -20 }), k(36.6, { ry: -8 }, .3),
       k(48.1, { ry: -8 }), k(48.5, { ry: 90 }, .4), k(55.3, { ry: 90 }), k(55.9, { ry: -25 }, .6)],
     poses: [

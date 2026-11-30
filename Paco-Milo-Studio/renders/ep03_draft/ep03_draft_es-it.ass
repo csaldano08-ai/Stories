@@ -1,0 +1,45 @@
+[Script Info]
+Title: Paco & Milo — Italiano Cantando · ep03_draft
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ES,Quicksand,66,&H004EC1F2,&H50E0EFF6,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,14,0,2,60,60,380,1
+Style: IT,Quicksand,66,&H006FC28D,&H50E0EFF6,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,14,0,2,60,60,380,1
+Style: TR_ES,Quicksand,42,&H004EC1F2,&H004EC1F2,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,10,0,2,60,60,312,1
+Style: TR_IT,Quicksand,42,&H006FC28D,&H006FC28D,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,10,0,2,60,60,312,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:02.05,0:00:03.71,ES,paco (uncertain),0,0,0,,{\k35}{\1c&H004EC1F2\kf12}¿Qué {\1c&H004EC1F2\kf12}te {\1c&H004EC1F2\kf18}vas {\1c&H004EC1F2\kf8}a {\1c&H004EC1F2\kf28}poner?
+Dialogue: 1,0:00:03.71,0:00:05.33,ES,milo (uncertain),0,0,0,,{\k30}{\1c&H004EC1F2\kf18}¡Quiero {\1c&H004EC1F2\kf28}vestir {\1c&H004EC1F2\kf6}a {\1c&H004EC1F2\kf10}la {\1c&H004EC1F2\kf43}italiana!
+Dialogue: 1,0:00:05.33,0:00:06.98,ES,paco (uncertain),0,0,0,,{\k30}{\1c&H004EC1F2\kf10}¿Me {\1c&H004EC1F2\kf30}enseñas {\1c&H004EC1F2\kf34}algunas {\1c&H004EC1F2\kf46}palabras?
+Dialogue: 1,0:00:06.98,0:00:09.02,ES,milo (uncertain),0,0,0,,{\k30}{\1c&H004EC1F2\kf32}¡Claro, {\1c&H004EC1F2\kf44}escucha!
+Dialogue: 1,0:00:09.02,0:00:10.98,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf26}¿Cómo {\1c&H004EC1F2\kf16}se {\1c&H004EC1F2\kf74}dice {\1c&H004EC1F2\kf74}camiseta?
+Dialogue: 1,0:00:10.98,0:00:13.31,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf58}Maglietta, {\1c&H006FC28D\kf54}maglietta, {\1c&H006FC28D\kf20}una {\1c&H006FC28D\kf38}bella {\1c&H006FC28D\kf54}maglietta.
+Dialogue: 0,0:00:10.98,0:00:13.31,TR_ES,,0,0,0,,Camiseta, camiseta, una bonita camiseta.
+Dialogue: 1,0:00:13.31,0:00:15.45,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf30}¿Y {\1c&H004EC1F2\kf26}cómo {\1c&H004EC1F2\kf16}se {\1c&H004EC1F2\kf72}dice {\1c&H004EC1F2\kf66}pantalones?
+Dialogue: 1,0:00:15.45,0:00:17.87,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf56}Pantaloni, {\1c&H006FC28D\kf84}pantaloni, {\1c&H004EC1F2\kf18}¡sin {\1c&H004EC1F2\kf76}complicaciones!
+Dialogue: 0,0:00:15.45,0:00:17.87,TR_ES,,0,0,0,,Pantalones, pantalones, ¡sin complicaciones!
+Dialogue: 1,0:00:17.87,0:00:20.42,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf30}¿Y {\1c&H004EC1F2\kf16}si {\1c&H004EC1F2\kf102}necesito {\1c&H004EC1F2\kf20}unos {\1c&H004EC1F2\kf68}zapatos?
+Dialogue: 1,0:00:20.42,0:00:23.16,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf58}Scarpe, {\1c&H006FC28D\kf56}scarpe, {\1c&H006FC28D\kf52}scarpe {\1c&H006FC28D\kf34}nuove.
+Dialogue: 0,0:00:20.42,0:00:23.16,TR_ES,,0,0,0,,Zapatos, zapatos, zapatos nuevos.
+Dialogue: 1,0:00:23.16,0:00:24.85,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf12}¿Y {\1c&H004EC1F2\kf26}cómo {\1c&H004EC1F2\kf18}se {\1c&H004EC1F2\kf38}dice {\1c&H004EC1F2\kf56}chaqueta?
+Dialogue: 1,0:00:24.85,0:00:27.36,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf54}Giacca, {\1c&H006FC28D\kf70}giacca, {\1c&H006FC28D\kf20}una {\1c&H006FC28D\kf30}bella {\1c&H006FC28D\kf38}giacca.
+Dialogue: 0,0:00:24.85,0:00:27.36,TR_ES,,0,0,0,,Chaqueta, chaqueta, una bonita chaqueta.
+Dialogue: 1,0:00:27.36,0:00:29.28,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf8}¿Y {\1c&H004EC1F2\kf14}si {\1c&H004EC1F2\kf14}me {\1c&H004EC1F2\kf32}pongo {\1c&H004EC1F2\kf10}un {\1c&H004EC1F2\kf50}sombrero?
+Dialogue: 1,0:00:29.28,0:00:31.60,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf56}Cappello, {\1c&H006FC28D\kf90}cappello, {\1c&H004EC1F2\kf18}¡qué {\1c&H004EC1F2\kf58}elegante!
+Dialogue: 0,0:00:29.28,0:00:31.60,TR_ES,,0,0,0,,Sombrero, sombrero, ¡qué elegante!
+Dialogue: 1,0:00:31.60,0:00:33.89,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf12}¿Y {\1c&H004EC1F2\kf40}cómo {\1c&H004EC1F2\kf18}se {\1c&H004EC1F2\kf56}dice {\1c&H004EC1F2\kf42}gafas {\1c&H004EC1F2\kf14}de {\1c&H004EC1F2\kf26}sol?
+Dialogue: 1,0:00:33.89,0:00:36.13,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf52}Occhiali {\1c&H006FC28D\kf20}da {\1c&H006FC28D\kf70}sole, {\1c&H006FC28D\kf34}sotto {\1c&H006FC28D\kf10}il {\1c&H006FC28D\kf34}sole.
+Dialogue: 0,0:00:33.89,0:00:36.13,TR_ES,,0,0,0,,Gafas de sol, bajo el sol.
+Dialogue: 1,0:00:36.13,0:00:38.55,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf18}¡Ya {\1c&H004EC1F2\kf36}tengo {\1c&H004EC1F2\kf12}mi {\1c&H004EC1F2\kf40}estilo {\1c&H004EC1F2\kf66}italiano!
+Dialogue: 1,0:00:38.55,0:00:40.77,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf34}Sei {\1c&H006FC28D\kf66}elegante, {\1c&H006FC28D\kf34}sembri {\1c&H006FC28D\kf18}un {\1c&H006FC28D\kf60}italiano.
+Dialogue: 0,0:00:38.55,0:00:40.77,TR_ES,,0,0,0,,Estás elegante, pareces un italiano.
+Dialogue: 1,0:00:40.77,0:00:42.88,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf10}¿Y {\1c&H004EC1F2\kf42}cuánto {\1c&H004EC1F2\kf42}cuesta {\1c&H004EC1F2\kf40}todo {\1c&H004EC1F2\kf28}esto?
+Dialogue: 1,0:00:42.88,0:00:46.20,IT,milo (uncertain),0,0,0,,{\k30}{\1c&H006FC28D\kf36}¡Ah, {\1c&H006FC28D\kf98}ah! {\1c&H006FC28D\kf10}È {\1c&H006FC28D\kf28}meglio {\1c&H006FC28D\kf16}non {\1c&H006FC28D\kf54}saperlo.
+Dialogue: 0,0:00:42.88,0:00:46.20,TR_ES,,0,0,0,,¡Ja, ja! Mejor no saberlo.

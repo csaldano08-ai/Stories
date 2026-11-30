@@ -152,7 +152,7 @@ function resolve(spec, t) {
 }
 const carry = makeCarry(resolve);
 for (const key of ['maglietta', 'scarpe', 'cappello', 'glassesA', 'glassesB', 'tag']) carry.add(OBJ[key], CARRY[key]);
-const objPos = name => OBJ[name] ? OBJ[name].getWorldPosition(V()) : (POINT[name] ? POINT[name]() : null);
+const objPos = name => name === 'jacket' ? CH.milo.J.chest.getWorldPosition(V()) : OBJ[name] ? OBJ[name].getWorldPosition(V()) : (POINT[name] ? POINT[name]() : null);
 
 // —— post ——
 const post = makePost(renderer, scene, camera, W, H, { ssaa: SSAA, ao: true, aoRadius: .22, aoScale: 1.5, aoThickness: .7 });
@@ -175,7 +175,7 @@ function cam(t) {
     case 'miloCU': { const c = Hm.clone().add(V(0, -.3, 0)); pos = orbit(c, dialogAz(Hm, Hp), 2, lerp(3.1, 2.95, sm)); look = c; fov = 30; focus = Hm; aper = 20; break; }
     case 'pacoCU2': { const c = Hp.clone().add(V(0, -.24, 0)); pos = orbit(c, dialogAz(Hp, Hm, 30), 0, lerp(2.75, 2.55, sm)); look = c; fov = 30; focus = Hp; aper = 24; break; }
     case 'miloPush': { const c = Hm.clone().add(V(0, -.32, 0)); pos = orbit(c, dialogAz(Hm, Hp, 32), 3, lerp(3.4, 2.8, e)); look = c; fov = 30; focus = Hm; aper = 20; break; }
-    case 'dropWide': { const k = ease(clamp((t - BEAT_DROP) / .55)); const c = mid.clone().add(V(-.25, -.5, 0)); pos = orbit(c, lerp(12, -4, sm), lerp(2, -7, k), lerp(1.9, 4.1, k)); look = c.clone().add(V(0, lerp(0, .1, k), 0)); fov = lerp(30, 42, k); aper = 8; break; }
+    case 'dropWide': { const k = ease(clamp((t - BEAT_DROP) / .6)); const c = Hm.clone().add(V(0, -.25, 0)).lerp(mid.clone().add(V(-.25, -.5, 0)), k); pos = orbit(c, lerp(14, -4, sm), lerp(3, -7, k), lerp(2.7, 4.2, k)); look = c.clone().add(V(0, lerp(0, .1, k), 0)); fov = lerp(30, 42, k); aper = lerp(18, 8, k); break; }
     case 'miloShirt': { const sp = OBJ.maglietta.getWorldPosition(V()).add(V(0, -.2, 0)); const c = Hm.clone().lerp(sp, .45); pos = orbit(c, lerp(16, 8, sm), -3, lerp(3.1, 2.9, sm)); look = c; fov = 34; focus = Hm; aper = 16; break; }
     case 'pacoRack': { const c = Hp.clone().add(V(-.15, -.32, 0)); pos = orbit(c, lerp(-62, -54, sm), 3, lerp(2.7, 2.55, sm)); look = c; fov = 36; focus = Hp; aper = 14; break; }
     case 'trousers': { const c = mid.clone().lerp(POINT.pantaloni(), .3).add(V(0, -.25, 0)); pos = orbit(c, lerp(-10, -2, sm), -4, 3.7); look = c; fov = 40; aper = 7; break; }
@@ -184,9 +184,9 @@ function cam(t) {
     case 'shoesInsert': { const sp = OBJ.scarpe.getWorldPosition(V()); const c = sp.clone().lerp(Hm, .5); pos = orbit(c, yawOf('milo') - 22 + lerp(-3, 3, sm), -2, lerp(1.95, 1.8, sm)); look = c; fov = 32; focus = sp; aper = 20; break; }
     case 'pacoJacket': { const c = Hp.clone().lerp(Hm, .4).add(V(0, -.42, 0)); pos = orbit(c, dialogAz(Hp, Hm, 40), 3, lerp(3.4, 3.2, sm)); look = c; fov = 38; focus = Hp; aper = 12; break; }
     case 'jacketLow': { const c = Hm.clone().add(V(0, -.62, 0)); pos = orbit(c, 22, -7, lerp(3.4, 3.0, sm)); look = c.clone().add(V(0, .14, 0)); fov = 36; focus = Hm; aper = 12; break; }
-    case 'hatTrack': { const c = Hp.clone().add(V(0, -.38, 0)); pos = orbit(c, lerp(-40, -26, sm), 4, lerp(2.9, 2.7, sm)); look = c; fov = 36; focus = Hp; aper = 12; break; }
-    case 'mirror': { pos = V(lerp(1.15, 1.25, sm), 1.45, lerp(3.75, 3.6, sm)); look = V(1.08, 1.12, -.7); fov = 42; focus = Hp; aper = 7; break; }
-    case 'glassesTwo': { const c = mid.clone().add(V(-.1, -.35, 0)); pos = orbit(c, lerp(-14, 10, sm), 3, lerp(3.2, 2.9, sm)); look = c; fov = 40; aper = 8; break; }
+    case 'hatTrack': { const c = Hp.clone().add(V(0, -.38, 0)); pos = orbit(c, lerp(-30, -14, sm), 4, lerp(2.8, 2.6, sm)); look = c; fov = 36; focus = Hp; aper = 12; break; }
+    case 'mirror': { const n = set.mirrorN, tg = V(n.z, 0, -n.x); pos = Hp.clone().add(n.clone().multiplyScalar(lerp(1.75, 1.6, sm))).add(tg.multiplyScalar(-.2)).add(V(0, .62, 0)); look = V(.5, 1.28, -1.35); fov = 42; focus = POINT.mirror(); aper = 8; break; }   // high over the mouse's shoulder: his head low in frame, the mirror (live reflection) and the singing cat above it
+    case 'glassesTwo': { const c = mid.clone().add(V(-.1, -.35, 0)); pos = orbit(c, lerp(34, 24, sm), 3, lerp(3.2, 2.95, sm)); look = c; fov = 40; aper = 8; break; }
     case 'miloCool': { const c = Hm.clone().add(V(0, -.36, 0)); pos = orbit(c, yawOf('milo') + lerp(-14, 8, sm), -5, lerp(2.8, 2.6, sm)); look = c.clone().add(V(0, .05, 0)); fov = 32; focus = Hm; aper = 16; break; }
     case 'pacoHero': { const c = Hp.clone().add(V(0, -.45, 0)); pos = orbit(c, yawOf('paco') + 6, -11, lerp(2.9, 2.25, e)); look = c.clone().add(V(0, .12, 0)); fov = 34; focus = Hp; aper = 16; break; }
     case 'twoStyle': { const c = mid.clone().add(V(0, -.38, 0)); pos = orbit(c, lerp(-16, -6, sm), 2, lerp(3.3, 3.1, sm)); look = c; fov = 40; aper = 8; break; }
@@ -219,12 +219,12 @@ const SAFE = safeArea(W, H);
 const project = v => { const p = v.clone().project(camera); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, z: p.z }; };
 function faceRect(who, t, grow = 1) {   // the head on screen, a little generous
   const h = headPos(who, t), c = project(h), top = project(h.clone().add(V(0, .3, 0))), r = Math.max(30, Math.abs(c.y - top.y)) * grow;
-  return { x0: c.x - r * 1.2, x1: c.x + r * 1.2, y0: c.y - r * 1.3, y1: c.y + r * 1.05, weight: 6 };
+  return { x0: c.x - r * 1.2, x1: c.x + r * 1.2, y0: c.y - r * 1.3, y1: c.y + r * 1.05, weight: 20 };   // never on a face
 }
-const OBJ_C = { maglietta: [0, -.32, 0, .34], pantaloni: [0, -.36, 0, .36], scarpe: [0, -.06, 0, .2], cappello: [0, .05, 0, .16], tag: [0, -.05, 0, .1], glassesA: [0, 0, 0, .12], glassesB: [0, 0, 0, .1] };
-function objRect(name, rad = .2) { const oc = OBJ_C[name]; if (oc) rad = oc[3]; const p0 = objPos(name); const p = p0 && oc ? p0.add(V(oc[0], oc[1], oc[2])) : p0; if (!p) return null; const c = project(p), e = project(p.clone().add(V(0, rad, 0))); const r = Math.abs(c.y - e.y); return { x0: c.x - r, x1: c.x + r, y0: c.y - r, y1: c.y + r, weight: 2, c }; }
+const OBJ_C = { mirror: [0, .02, 0, .5], jacket: [0, -.12, 0, .34], maglietta: [0, -.32, 0, .34], pantaloni: [0, -.36, 0, .36], scarpe: [0, -.06, 0, .2], cappello: [0, .05, 0, .16], tag: [0, -.05, 0, .1], glassesA: [0, 0, 0, .12], glassesB: [0, 0, 0, .1] };
+function objRect(name, rad = .2) { const oc = OBJ_C[name]; if (oc) rad = oc[3]; const p0 = objPos(name); const p = p0 && oc ? p0.add(V(oc[0], oc[1], oc[2])) : p0; if (!p) return null; const c = project(p), e = project(p.clone().add(V(0, rad, 0))); const r = Math.abs(c.y - e.y); return { x0: c.x - r, x1: c.x + r, y0: c.y - r, y1: c.y + r, weight: 4, c }; }
 const VOC = Object.fromEntries(lyrics.vocab.map(v => [v.it, v]));
-const ITEM_OF = { maglietta: 'maglietta', pantaloni: 'pantaloni', scarpe: 'scarpe', cappello: 'cappello', 'occhiali da sole': 'glassesA', giacca: null };
+const ITEM_OF = { maglietta: 'maglietta', pantaloni: 'pantaloni', scarpe: 'scarpe', cappello: 'cappello', 'occhiali da sole': 'glassesA', giacca: 'jacket' };
 const COLOR_OF = { maglietta: WORD_COL.maglietta, pantaloni: WORD_COL.pantaloni, scarpe: WORD_COL.scarpe, giacca: WORD_COL.giacca, cappello: WORD_COL.cappello, 'occhiali da sole': WORD_COL.occhiali };
 const norm = w => w.toLowerCase().replace(/[¿?¡!,.]/g, '');
 const ELS = { lines: [], heroes: [], accents: [] };
@@ -236,7 +236,7 @@ function obstaclesOver(t0, t1, withObjects) {
   for (const ts of lifeSamples(t0, t1)) {
     poseAt(ts);
     out.push(faceRect('milo', ts), faceRect('paco', ts));
-    if (withObjects) for (const it of withObjects) { const r = objRect(it); if (r && OBJ[it]?.visible && r.c.z < 1 && r.c.x > -50 && r.c.x < W + 50 && r.c.y > -50 && r.c.y < H + 50) out.push(r); }
+    if (withObjects) for (const it of withObjects) { const r = objRect(it); if (r && (it === 'jacket' || it === 'mirror' || OBJ[it]?.visible) && r.c.z < 1 && r.c.x > -50 && r.c.x < W + 50 && r.c.y > -50 && r.c.y < H + 50) out.push(r); }
   }
   return out;
 }
@@ -257,20 +257,25 @@ function buildTypography() {
     const hero = { text: v.it.toUpperCase(), color: COLOR_OF[v.it], t0: v.t_it, t1: Math.min(ans.t1 + .35, cutAfter(ans.t1 - .05) - .04), hits: v.hits.slice(1), style: spec.style, from: spec.from, tilt: spec.tilt, src: v.es, srcT: v.t_it, size: spec.size ? spec.size * SC : undefined };
     if (spec.syll) { const w0 = ans.words.find(w => norm(w.w).startsWith(norm(v.it).split(' ')[0])); hero.syll = [{ text: spec.syll[0], t: w0.t0 }, { text: spec.syll[1], t: w0.t0 + (w0.t1 - w0.t0) * .5 }]; }
     const item = ITEM_OF[v.it];
-    const m = kin.measureHero(hero);
+    const baseSize = hero.size ?? kin.L.hero;
     const hl = { ...ans, words: lineWords(ans, TYPO.lines[ans.id] || {}), tr: null }, hlay = kin.layoutLine(hl, W * .8);
     heroLine[ans.id] = { line: hl, lay: hlay };
-    const gap = 34 * SC + Math.abs(Math.sin((hero.tilt ?? 0) * DEG)) * m.w / 2 + .07 * m.px, size = { w: Math.max(m.w * 1.07, hlay.w) + 30 * SC, h: m.h + gap + hlay.h };
-    const obs = obstaclesOver(hero.t0, hero.t1, item ? [item] : []);
+    const obs = obstaclesOver(hero.t0, hero.t1, item ? [item, ...(item === 'cappello' ? ['mirror'] : [])] : []);
     poseAt(hero.t0 + .05);
-    let cands;
-    const or = item ? objRect(item) : null;
-    const band = { x0: 0, x1: W, y0: H * .62, y1: H * .8, weight: 5 };   // the lower band is kept for the sung lines
-    obs.push(band);
-    if (or) { obs.push(or); cands = [{ x: or.c.x, y: or.y0 - size.h / 2 - 20 * SC }, { x: W / 2, y: or.y0 - size.h / 2 - 20 * SC }, { x: W * .3, y: H * .3 }, { x: W * .7, y: H * .3 }, { x: W / 2, y: H * .2 }, { x: W / 2, y: H * .5 }, { x: or.c.x, y: or.y1 + size.h / 2 + 20 * SC }]; }
-    else { const f = faceRect('milo', hero.t0); cands = [{ x: W / 2, y: f.y0 - size.h / 2 - 30 * SC }, { x: W / 2, y: H * .22 }, { x: W / 2, y: H * .5 }, { x: W / 2, y: f.y1 + size.h / 2 + 40 * SC }]; }
-    for (const yy of [.2, .28, .36, .46, .54]) for (const xx of [.5, .38, .62]) cands.push({ x: W * xx, y: H * yy });   // fallback grid
-    const pl = kin.placeBlock(size, cands, obs, SAFE);
+    let m, pl, gap;
+    for (const k of [1, .82, .68, .56]) {   // shrink the hero until the block fits without touching a face
+      hero.size = baseSize * k; m = kin.measureHero(hero);
+      gap = 34 * SC + Math.abs(Math.sin((hero.tilt ?? 0) * DEG)) * m.w / 2 + .07 * m.px;
+      const size = { w: Math.max(m.w * 1.07, hlay.w) + 30 * SC, h: m.h + gap + hlay.h };
+      const band = { x0: 0, x1: W, y0: H * .62, y1: H * .8, weight: 5 };
+      const or = item ? objRect(item) : null;
+      let cands;
+      if (or) cands = [{ x: or.c.x, y: or.y0 - size.h / 2 - 20 * SC }, { x: W / 2, y: or.y0 - size.h / 2 - 20 * SC }, { x: W * .3, y: H * .3 }, { x: W * .7, y: H * .3 }, { x: W / 2, y: H * .2 }, { x: W / 2, y: H * .5 }, { x: or.c.x, y: or.y1 + size.h / 2 + 20 * SC }];
+      else { const f = faceRect('milo', hero.t0); cands = [{ x: W / 2, y: f.y0 - size.h / 2 - 30 * SC }, { x: W / 2, y: H * .22 }, { x: W / 2, y: H * .5 }, { x: W / 2, y: f.y1 + size.h / 2 + 40 * SC }]; }
+      for (const yy of [.2, .28, .36, .46, .54, .66, .72]) for (const xx of [.5, .38, .62]) cands.push({ x: W * xx, y: H * yy });
+      pl = kin.placeBlock(size, cands, [...obs, band, ...(or ? [or] : [])], SAFE);
+      if (pl.covered < 20) break;
+    }
     const hpos = { x: pl.x, y: pl.rect.y0 + m.h / 2 };
     ELS.heroes.push({ hero, m, pos: hpos, rect: pl.rect, covered: pl.covered });
     heroLine[ans.id].pos = { x: pl.x, y: pl.rect.y0 + m.h + gap + hlay.h / 2 };
