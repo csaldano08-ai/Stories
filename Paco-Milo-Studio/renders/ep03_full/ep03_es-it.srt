@@ -1,0 +1,88 @@
+1
+00:00:02,054 --> 00:00:03,713
+¿Qué te vas a poner?
+
+2
+00:00:03,713 --> 00:00:05,332
+¡Quiero vestir a la italiana!
+
+3
+00:00:05,332 --> 00:00:06,982
+¿Me enseñas algunas palabras?
+
+4
+00:00:06,982 --> 00:00:09,020
+¡Claro, escucha!
+
+5
+00:00:09,020 --> 00:00:10,983
+¿Cómo se dice camiseta?
+
+6
+00:00:10,983 --> 00:00:13,306
+Maglietta, maglietta, una bella maglietta.
+Camiseta, camiseta, una bonita camiseta.
+
+7
+00:00:13,306 --> 00:00:15,450
+¿Y cómo se dice pantalones?
+
+8
+00:00:15,450 --> 00:00:17,873
+Pantaloni, pantaloni, ¡sin complicaciones!
+Pantalones, pantalones, ¡sin complicaciones!
+
+9
+00:00:17,873 --> 00:00:20,417
+¿Y si necesito unos zapatos?
+
+10
+00:00:20,417 --> 00:00:23,161
+Scarpe, scarpe, scarpe nuove.
+Zapatos, zapatos, zapatos nuevos.
+
+11
+00:00:23,161 --> 00:00:24,847
+¿Y cómo se dice chaqueta?
+
+12
+00:00:24,847 --> 00:00:27,355
+Giacca, giacca, una bella giacca.
+Chaqueta, chaqueta, una bonita chaqueta.
+
+13
+00:00:27,355 --> 00:00:29,280
+¿Y si me pongo un sombrero?
+
+14
+00:00:29,280 --> 00:00:31,603
+Cappello, cappello, ¡qué elegante!
+Sombrero, sombrero, ¡qué elegante!
+
+15
+00:00:31,603 --> 00:00:33,886
+¿Y cómo se dice gafas de sol?
+
+16
+00:00:33,886 --> 00:00:36,129
+Occhiali da sole, sotto il sole.
+Gafas de sol, bajo el sol.
+
+17
+00:00:36,129 --> 00:00:38,552
+¡Ya tengo mi estilo italiano!
+
+18
+00:00:38,552 --> 00:00:40,774
+Sei elegante, sembri un italiano.
+Estás elegante, pareces un italiano.
+
+19
+00:00:40,774 --> 00:00:42,877
+¿Y cuánto cuesta todo esto?
+
+20
+00:00:42,877 --> 00:00:46,200
+¡Ah, ah! È meglio non saperlo.
+¡Ja, ja! Mejor no saberlo.
+

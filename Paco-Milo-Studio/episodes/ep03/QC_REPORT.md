@@ -62,3 +62,14 @@ Lip-sync numerico ripetuto dopo le correzioni: **20/20**.
 - `tools/forced_align.py` — tempi parola per parola dal copione verificato
 - `tools/qa_lipsync.mjs` (`EP=epNN`) e `tools/probe.mjs` — controlli numerici e misure sui modelli
 - `tools/patch_render.sh` (`EP=ep02|ep03…`) — ri-render di soli intervalli
+
+## Export finale
+`renders/ep03_full/paco_milo_ep03.mp4` — 1080×1920, 30 fps, 1800 fotogrammi, **60,000 s**; H.264 CRF 14 (13,5 Mb/s) + AAC 48 kHz 320 kb/s.
+QA tecnico (`tools/qa_video.sh`): zero fotogrammi neri; loudness **−14,2 LUFS = master −14,2 LUFS** (picco −0,3 = −0,3 dBFS).
+Rivisto a 1 fotogramma/s: le correzioni della bozza sono tutte presenti.
+
+## Consegna
+- `renders/ep03_full/paco_milo_ep03.mp4` — video finale (non committato: i render MP4 sono git-ignored)
+- `episodes/ep03/lyrics_timeline.json` — timeline vocale verificata, parola per parola
+- `subtitles/ep03_es-it.srt` + `.ass` — sottotitoli per le piattaforme (le scritte animate sono già nel video)
+- progetto sorgente: `episodes/ep03/` + `assets/` + `engine/` + `tools/`

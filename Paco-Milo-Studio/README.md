@@ -18,7 +18,7 @@ Independent production folder for **Paco & Milo — Italiano Cantando**, in the 
 | Style saved to `~/lemo-my-styles/mediterranean-low-poly/` | ⏳ after approval (MY-STYLES.md §6) |
 | Full episode 01 | ⏳ after approval of the preview |
 | **Episode 02 — Aprende Italiano** (61.06 s): audio pipeline, lyric timeline (copione verified), market + gelateria set, 6 hand-held food props, rap staging on the measured beat grid, strict per-singer lip-sync (numeric QC per line) | ✅ final 1080×1920 delivered → `renders/ep02_full/paco_milo_ep02.mp4` (git-ignored) + `subtitles/ep02_es-it.{srt,ass}` + `episodes/ep02/QC_REPORT.md` |
-| **Episode 03 — La Ropa** (60.0 s): forced-aligned timeline, shopping street, clothes props with IK grabs + carry system, mirror with live reflection, new kinetic typography (`engine/kinetic.js`), mouse head −10 % | 🟡 final 1080×1920 rendering → `renders/ep03_full/` |
+| **Episode 03 — La Ropa** (60.0 s): forced-aligned timeline, shopping street, clothes props with IK grabs + carry system, mirror with live reflection, new kinetic typography (`engine/kinetic.js`), mouse head −10 % | ✅ final 1080×1920 → `renders/ep03_full/paco_milo_ep03.mp4` (git-ignored) + `subtitles/ep03_es-it.{srt,ass}` + `episodes/ep03/QC_REPORT.md` |
 
 ## Concept round 1
 
