@@ -8,3 +8,5 @@ episodes/*/voice/cast*/**
 !episodes/*/voice/cast*/report.md
 episodes/*/voice/*.log
 tools/.venv-geo/
+crime_trace/lab/out_*/
+crime_trace/out_*/
