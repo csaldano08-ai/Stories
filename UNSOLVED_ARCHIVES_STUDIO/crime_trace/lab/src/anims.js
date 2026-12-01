@@ -3,7 +3,7 @@
 // window.QA_CLIPS(): per clip IK error, clamps, planted-foot drift, foot below its ground.
 import * as THREE from 'three';
 import { makeStyle } from '../engine/styles.js';
-import { makePerformer } from '../engine/anim.js';
+import { makePerformer, heelLocal } from '../engine/anim.js';
 import { CLIPS, CLIP_LABELS } from '../engine/clips.js';
 
 export async function run(Q) {
@@ -14,7 +14,7 @@ export async function run(Q) {
     const P = makePerformer(ch, { dur: c.dur, ...c.script }); return { n, c, ch, P }; });
   const cam = new THREE.PerspectiveCamera(40, 1, .05, 100), ov = document.getElementById('ov'); ov.width = W; ov.height = H; const g = ov.getContext('2d');
   const at = (it, t) => { it.c.update && it.c.update(t); it.P.pose(t); };
-  const starts = []; let acc = 0; for (const it of items) { starts.push(acc); acc += Math.min(it.c.dur, 3); }
+  const starts = []; let acc = 0; for (const it of items) { starts.push(acc); acc += it.c.reel || Math.min(it.c.dur, 3); }
   window.DUR = mode === 'reel' ? acc : 0;
   window.render = T => {
     g.clearRect(0, 0, W, H);
@@ -30,8 +30,11 @@ export async function run(Q) {
   };
   window.QA_CLIPS = () => { const out = {}; const wp = (ch, n) => ch.rig.bones[n].getWorldPosition(new THREE.Vector3());
     for (const it of items) { const o = { frames: 0, ikMaxErr_m: 0, worst_t: 0, clampFrames: 0, plantedDriftMax_m: 0 }, ref = {};
-      for (let f = 0; f <= Math.round(it.c.dur * 30); f++) { const t = f / 30; it.c.update && it.c.update(t); const q = it.P.pose(t); o.frames++; if (q.err > o.ikMaxErr_m) o.worst_t = t; o.ikMaxErr_m = Math.max(o.ikMaxErr_m, q.err); o.clampFrames += q.clamps ? 1 : 0;
-        if (!it.c.script.feetOverride) for (const [k, s] of [['L', 'Left'], ['R', 'Right']]) { const p = wp(it.ch, `${s}ToeBase`); if (q.feet[k].swing < 0) { if (!ref[k]) ref[k] = p.clone(); else o.plantedDriftMax_m = Math.max(o.plantedDriftMax_m, p.distanceTo(ref[k])); } else ref[k] = null; } }
-      for (const k in o) o[k] = +(+o[k]).toFixed(4); out[it.n] = o; } return out; };
+      for (let f = 0; f <= Math.round(it.c.dur * 30); f++) { const t = f / 30; it.c.update && it.c.update(t); const q = it.P.pose(t); o.frames++; if (q.err > o.ikMaxErr_m) { o.worst_t = t; o.worstLimb = q.errBy; } o.ikMaxErr_m = Math.max(o.ikMaxErr_m, q.err); o.clampFrames += q.clamps ? 1 : 0;
+        if (!it.c.script.feetOverride) for (const [k, s] of [['L', 'Left'], ['R', 'Right']]) { const ft = q.feet[k];   // contact-aware: heel while rolling onto the sole, metatarsals otherwise
+          if (ft.swing < 0) { const heel = ft.contact === 'heel', p = heel ? it.ch.rig.bones[`${s}Foot`].localToWorld(heelLocal(it.ch.rig)) : wp(it.ch, `${s}ToeBase`), kind = heel ? 'heel' : 'ball';
+            if (!ref[k] || ref[k].kind !== kind) ref[k] = { kind, p: p.clone() }; else o.plantedDriftMax_m = Math.max(o.plantedDriftMax_m, p.distanceTo(ref[k].p)); } else ref[k] = null; } }
+      for (const k in o) if (typeof o[k] === 'number') o[k] = +o[k].toFixed(4); out[it.n] = o; } return out; };
+  window.ITEMS = items;   // debugging hook (QA scripts)
   window.render(0); window.READY = true;
 }

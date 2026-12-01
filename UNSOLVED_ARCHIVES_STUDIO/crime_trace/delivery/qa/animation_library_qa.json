@@ -2,99 +2,113 @@
  "walk": {
   "frames": 121,
   "ikMaxErr_m": 0,
-  "worst_t": 2.3,
+  "worst_t": 2.4,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "RightLeg"
  },
  "run": {
   "frames": 97,
   "ikMaxErr_m": 0,
-  "worst_t": 2.3,
+  "worst_t": 1.7333,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "LeftLeg"
  },
  "sit": {
   "frames": 85,
   "ikMaxErr_m": 0,
-  "worst_t": 1.5333,
+  "worst_t": 1.6667,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "RightLeg"
  },
  "standup": {
   "frames": 85,
   "ikMaxErr_m": 0,
-  "worst_t": 1.2667,
+  "worst_t": 1.4667,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "LeftArm"
  },
  "stairs": {
-  "frames": 133,
+  "frames": 235,
   "ikMaxErr_m": 0,
-  "worst_t": 2.4333,
+  "worst_t": 5.5667,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "LeftLeg"
  },
  "door": {
   "frames": 109,
   "ikMaxErr_m": 0,
-  "worst_t": 1.0333,
+  "worst_t": 1.3667,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "LeftArm"
  },
  "pickup": {
   "frames": 103,
   "ikMaxErr_m": 0,
-  "worst_t": 2.8333,
+  "worst_t": 2.1667,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "LeftArm"
  },
  "drive": {
   "frames": 121,
   "ikMaxErr_m": 0,
   "worst_t": 0.9333,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "LeftArm"
  },
  "read": {
   "frames": 91,
   "ikMaxErr_m": 0,
-  "worst_t": 2.2667,
+  "worst_t": 2.1667,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "LeftArm"
  },
  "converse": {
   "frames": 121,
   "ikMaxErr_m": 0,
   "worst_t": 0.9,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "RightArm"
  },
  "point": {
   "frames": 91,
   "ikMaxErr_m": 0,
-  "worst_t": 2.6,
+  "worst_t": 0.9,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "LeftArm"
  },
  "lookaround": {
   "frames": 133,
   "ikMaxErr_m": 0,
-  "worst_t": 2.4,
+  "worst_t": 1.6,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "LeftLeg"
  },
  "row": {
   "frames": 121,
   "ikMaxErr_m": 0,
   "worst_t": 0.3333,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "LeftArm"
  },
  "balance": {
   "frames": 121,
   "ikMaxErr_m": 0,
   "worst_t": 2.8667,
   "clampFrames": 0,
-  "plantedDriftMax_m": 0
+  "plantedDriftMax_m": 0,
+  "worstLimb": "RightArm"
  }
 }

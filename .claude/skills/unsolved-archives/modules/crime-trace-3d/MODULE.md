@@ -33,6 +33,8 @@ next to the evidence red, halftone density over long runtimes.
 | `tools/export_glb.mjs`, `tools/export_cast.mjs`, `tools/check_glb.py` | posed scene GLB, per-style cast GLB (mesh + skeleton + atlas), re-import check in Blender |
 | `tools/blender_bench.py` | Blender 5.3 (bpy) Cycles CPU / Eevee / Workbench, ONE ENGINE PER PROCESS (Eevee can SIGABRT without GPU) |
 | `tools/make_reports.py` | REPORT_TEMPI.md + PROIEZIONE_COSTI.md generated from the measurement files only |
+| `lab/src/gait.js`, `tools/gait_metrics.mjs`, `tools/render_gait.sh`, `tools/gait_report.py` | GAIT LAB: the same 8.4 m walk with the current engine or the frozen `engine/anim_v1.js`; film strip + chronophotograph, video with joint curves, per-frame gait metrics, before/after report |
+| `tools/check_comments.py` | finds code swallowed by a `//` comment in the middle of a one-line statement list — run before every commit |
 
 ## Commands (cloud container; same on a local machine with Node + Chromium)
 ```sh
@@ -81,3 +83,16 @@ a non-headless or GPU-enabled Chromium). Not measured here: the container has no
   vs three.js E 0.53 s. Eevee aborts the process without libEGL; with Mesa it runs on software GL.
 - Approved Mary Celeste pipeline: 1.84 s/frame (2 workers, 1080×1920) — it, not the characters, dominates the cost of
   a long-form episode; 5 machine-hours do not cover 8–15 min at 1080p30 here (`delivery/PROIEZIONE_COSTI.md`).
+
+## Gait v2 (walk rig rework, measured in the gait lab — `crime_trace/delivery/gait/REPORT_CAMMINATA.md`)
+- Foot roll: heel-off hinged on the metatarsal joint (toes stay flat, foot-to-ground ≈ 47° at toe-off — that is the
+  FOOT angle, not the ~20° ankle plantar-flexion), swing with the heel ≈ 20 cm up early then the foot ≈ 2 cm over the
+  floor, heel strike toes-up ≈ 18°, roll onto the sole in 0.11 s about the heel. QA checks the point actually in
+  contact (heel while rolling down, metatarsals otherwise).
+- Pelvis height = what both legs reach (with pelvic list and rotation), lower parabolic envelope on a FIXED 1/120 s grid
+  (memoised, stateless), Gaussian σ 35 ms soft-min'd with the envelope, linear interpolation (Catmull-Rom overshot).
+  Near full extension 1 mm of pelvis ≈ 1–2° of knee: tune heights in millimetres.
+- Footsteps land 0.26·speed ahead of the pelvis path (0.32 put the foot 44 cm ahead → 10 cm dips, crouched walk).
+- Arms, pelvis rotation, thorax counter-rotation and pelvic list come from a continuous gait phase (heel strikes at
+  0 and π) with amplitude ∝ step length — driving them from the swinging foot made 60 m/s² wrist spikes.
+- Stairs need their own footsteps (one tread per step, foot fully on the tread); jog ≈ 165 steps/min with 0.1 s flight.

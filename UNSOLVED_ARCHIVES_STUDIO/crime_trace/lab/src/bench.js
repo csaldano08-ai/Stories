@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { makeStyle, gouraud } from '../engine/styles.js';
 import { buildSet, PLAN } from '../engine/env.js';
 import { envMaterials } from '../engine/envmats.js';
-import { makePerformer, makeTrajectory, planSteps, fwdOf, leftOf } from '../engine/anim.js';
+import { makePerformer, makeTrajectory, planSteps, fwdOf, leftOf, heelLocal } from '../engine/anim.js';
 import { makePipeline } from '../engine/post.js';
 import { makePuppet } from '../engine/puppet.js';
 
@@ -51,9 +51,9 @@ export async function run(Q) {
     look: t => (t > 3.4 && t < 5.4) ? gripW() : (t > 8.6) ? folderPose(t).p : traj(Math.min(t + 1, DUR)).p.clone().add(V(0, 1.55, 0)).addScaledVector(fwdOf(traj(t).yaw), 2),
     lookW: t => (t > 3.4 && t < 5.4) || t > 8.6 ? .9 : .6,
     hands: {
-      L: (t, c) => { if (t > 3.8 && t < 5.9) return { p: gripW().add(V(0, .015, -.01)), w: ss(3.9, 4.55, t) * (1 - ss(5.12, 5.42, t)), pole: c.sh.clone().addScaledVector(c.lf, .5).add(V(0, -.3, -.3)), fingers: V(0, -.35, 1).normalize(), thumb: V(-.4, .6, 0).normalize(), grip: .85 };
+      L: (t, c) => { if (t > 3.8 && t < 5.9) return { p: gripW().add(V(0, .015, -.01)), w: ss(3.9, 4.55, t) * (1 - ss(5.0, 5.3, t)), pole: c.sh.clone().addScaledVector(c.lf, .5).add(V(0, -.3, -.3)), fingers: V(0, -.35, 1).normalize(), thumb: V(-.4, .6, 0).normalize(), grip: .85 };
         if (t > 10.7) { const fp = folderPose(t); return { p: edge(fp, 1), w: ss(10.75, 11.25, t), pole: c.sh.clone().addScaledVector(c.lf, .4).add(V(0, -.4, -.2)), fingers: V(-1, 0, 0).applyQuaternion(fp.q), thumb: V(0, 1, 0).applyQuaternion(fp.q), grip: .7 }; } return null; },
-      R: (t, c) => { if (t < 9.2) return null; const fp = folderPose(t); return { p: edge(fp, -1), w: ss(9.3, 10.25, t), pole: c.sh.clone().addScaledVector(c.lf, -.45).add(V(0, -.35, -.25)), fingers: V(1, 0, .2).applyQuaternion(fp.q).normalize(), thumb: V(0, 1, 0).applyQuaternion(fp.q), grip: lerp(.35, .78, ss(10.2, 10.4, t)) }; },
+      R: (t, c) => { if (t < 9.2) return null; const fp = folderPose(t); return { p: edge(fp, -1), w: ss(9.5, 10.3, t),   /* v2 gait: upright stance → shoulders higher; reach later, with the lean */ pole: c.sh.clone().addScaledVector(c.lf, -.45).add(V(0, -.35, -.25)), fingers: V(1, 0, .2).applyQuaternion(fp.q).normalize(), thumb: V(0, 1, 0).applyQuaternion(fp.q), grip: lerp(.35, .78, ss(10.2, 10.4, t)) }; },
     },
   };
   const P = makePerformer(ch, script);
@@ -104,11 +104,12 @@ export async function run(Q) {
       grip: { door_m: 0, folderRight_m: 0, folderLeft_m: 0 }, doorClearanceMin_m: 9, cameraWallMarginMin_m: 9, cameraPropMin_m: 9, cameraPropNearest: '', cameraBodyMin_m: 9, boneLengthErrMax_m: 0 }; const ref = {};
     const propBoxes = parts.furniture.map(f => [f.userData.plan ? f.userData.plan.kind : 'prop', new THREE.Box3().setFromObject(f)]);   // static furniture
     const restLen = {}; for (const [a, b2] of [['LeftArm', 'LeftForeArm'], ['LeftForeArm', 'LeftHand'], ['LeftUpLeg', 'LeftLeg'], ['LeftLeg', 'LeftFoot'], ['RightArm', 'RightForeArm'], ['RightUpLeg', 'RightLeg']]) restLen[a + '>' + b2] = Jr[a].distanceTo(Jr[b2]);
-    for (let f = 0; f <= Math.round(DUR * 30); f++) { const t = f / 30, tp = Math.min(t, T_FREEZE); setDoor(tp); const q = P.pose(tp); out.frames++; out.ikMaxErr_m = Math.max(out.ikMaxErr_m, q.err); out.ikClampFrames += q.clamps ? 1 : 0; if (q.err > .01) (out.ikBad = out.ikBad || []).push([+t.toFixed(2), +q.err.toFixed(3), +wp('LeftHand').distanceTo(gripW()).toFixed(3)]);
-      for (const [f2, s2] of [['L', 'Left'], ['R', 'Right']]) { const toe = wp(`${s2}ToeBase`); if (q.feet[f2].swing < 0) { if (!ref[f2]) ref[f2] = toe.clone(); else out.plantedFootDriftMax_m = Math.max(out.plantedFootDriftMax_m, toe.distanceTo(ref[f2])); } else ref[f2] = null;
-        out.toePenetrationMax_m = Math.max(out.toePenetrationMax_m, Jr[`${s2}Toe_End`].y - wp(`${s2}Toe_End`).y, q.feet[f2].swing < 0 ? Jr[`${s2}Foot`].y - .002 - wp(`${s2}Foot`).y : 0); }
+    for (let f = 0; f <= Math.round(DUR * 30); f++) { const t = f / 30, tp = Math.min(t, T_FREEZE); setDoor(tp); const q = P.pose(tp); out.frames++; out.ikMaxErr_m = Math.max(out.ikMaxErr_m, q.err); out.ikClampFrames += q.clamps ? 1 : 0; if (q.err > .01) (out.ikBad = out.ikBad || []).push([+t.toFixed(2), +q.err.toFixed(3), q.errBy]);
+      for (const [f2, s2] of [['L', 'Left'], ['R', 'Right']]) { const ft = q.feet[f2], heelW = B[`${s2}Foot`].localToWorld(heelLocal(ch.rig));   // contact-aware: heel while rolling onto the sole, metatarsals otherwise
+        if (ft.swing < 0) { const kind = ft.contact === 'heel' ? 'heel' : 'ball', p = kind === 'heel' ? heelW : wp(`${s2}ToeBase`); if (!ref[f2] || ref[f2].kind !== kind) ref[f2] = { kind, p: p.clone() }; else out.plantedFootDriftMax_m = Math.max(out.plantedFootDriftMax_m, p.distanceTo(ref[f2].p)); } else ref[f2] = null;
+        out.toePenetrationMax_m = Math.max(out.toePenetrationMax_m, Jr[`${s2}Toe_End`].y - wp(`${s2}Toe_End`).y, -heelW.y - .002, ft.swing < 0 && !ft.pitch ? Jr[`${s2}Foot`].y - .002 - wp(`${s2}Foot`).y : 0); }
       for (const k in restLen) { const [a, b2] = k.split('>'); out.boneLengthErrMax_m = Math.max(out.boneLengthErrMax_m, Math.abs(wp(a).distanceTo(wp(b2)) - restLen[k])); }
-      if (tp > 4.6 && tp < 5.1) out.grip.door_m = Math.max(out.grip.door_m, wp('LeftHand').distanceTo(gripW().add(V(0, .015, -.01))));
+      if (tp > 4.6 && tp < 5.0) out.grip.door_m = Math.max(out.grip.door_m, wp('LeftHand').distanceTo(gripW().add(V(0, .015, -.01))));
       if (tp > 10.3) { const fp = folderPose(tp); out.grip.folderRight_m = Math.max(out.grip.folderRight_m, wp('RightHand').distanceTo(edge(fp, -1))); if (tp > 11.3) out.grip.folderLeft_m = Math.max(out.grip.folderLeft_m, wp('LeftHand').distanceTo(edge(fp, 1))); }
       // door leaf vs body (segment in plan, minus body radii)
       const hg = V(PLAN.door.hinge[0], 0, PLAN.door.hinge[1]), fe = hg.clone().add(V(Math.cos(doorAng(tp)), 0, Math.sin(doorAng(tp))).multiplyScalar(PLAN.door.w));

@@ -22,7 +22,20 @@ export const CLIPS = {
   standup: O => { const c = CLIPS.sit(O), f = c.script, rev = t => 2.8 - t; return { ...c, key: 1.2, script: { ...f, pelvisOverride: t => f.pelvisOverride(rev(t)), layers: { lean: t => f.layers.lean(rev(t)), pelvisPitch: t => f.layers.pelvisPitch(rev(t)) }, hands: { L: (t, c2) => f.hands.L(rev(t), c2), R: (t, c2) => f.hands.R(rev(t), c2) } } }; },
   stairs: O => { const g = (x, z) => { const s = Math.floor((z - O.z - 1) / .28) + 1; return THREE.MathUtils.clamp(s, 0, 7) * .17 * (Math.abs(x - O.x) < .7 ? 1 : 0); }, props = new THREE.Group();
     for (let i = 1; i <= 7; i++) { const st = box(1.3, .17 * i, .28, '#5d4b3d'); st.position.set(O.x, .17 * i / 2, O.z + 1 + (i - .5) * .28); props.add(st); } const top = box(1.3, 1.19, 1.6, '#5d4b3d'); top.position.set(O.x, .595, O.z + 1 + 7 * .28 + .8); props.add(top);
-    return { dur: 4.4, key: 2.4, props, script: { ground: g, traj: makeTrajectory(P2(O, 0, 0), 0, [{ t0: .2, t1: 4.2, pts: [P2(O, 0, 3.7)] }]) }, cam: t => [V(O.x + 3.2, 1.6 + t * .2, O.z + .8 + t * .55), V(O.x, .9 + t * .25, O.z + .8 + t * .55)] }; },
+    // footsteps planned explicitly: two level steps, then ONE tread per step (nobody climbs two at a time at walking
+    // speed, which the level planner did), each foot fully on its tread (heel inside, toe short of the next riser),
+    // stair cadence ≈ 0.64 s; then the landing, feet together. The pelvis path follows the feet (smoothed).
+    const W0 = .08, z1 = O.z + 1, tz = i => z1 + (i - .5) * .28 - .07, plan = [['L', O.z + .45, 0], ['R', O.z + .8, 0]];
+    for (let i = 1; i <= 7; i++) plan.push([i % 2 ? 'L' : 'R', tz(i), .17 * i]); plan.push(['R', z1 + 7 * .28 + .16, 1.19], ['L', z1 + 7 * .28 + .16, 1.19]);
+    const plant = { L: { p: V(O.x + W0, 0, O.z), yaw: 0 }, R: { p: V(O.x - W0, 0, O.z), yaw: 0 } }, steps = []; let tt = .3;
+    for (const [f, z, y] of plan) { const lvl = y === plant[f].p.y && y === 0, sw = lvl ? .4 : .44, to = { p: V(O.x + (f === 'L' ? W0 : -W0), y, z), yaw: 0 };
+      steps.push({ foot: f, t0: tt, t1: tt + sw, from: { p: plant[f].p.clone(), yaw: 0 }, to }); plant[f] = to; tt += sw + (lvl ? .14 : .2); }
+    const feetMid = t => { const pos = f => { let p = null; for (const st of steps) { if (st.foot !== f) continue; if (t < st.t0) return p || st.from.p.clone(); if (t <= st.t1) return st.from.p.clone().lerp(st.to.p, ss(st.t0, st.t1, t)); p = st.to.p.clone(); } return p; };
+      return pos('L').add(pos('R')).multiplyScalar(.5); };
+    const trajS = t => { let m = V(), n = 0; for (let k = -12; k <= 12; k++) { const w = Math.exp(-.5 * (k / 6) ** 2); m.addScaledVector(feetMid(t + k * .025), w); n += w; } m.multiplyScalar(1 / n); m.y = 0; return m; };
+    const traj = t => { const p = trajS(t), p2 = trajS(t + .02), sp = p2.distanceTo(p) / .02; return { p, yaw: 0, moving: sp > .02, speed: sp }; };
+    const dur = Math.ceil((tt + .6) * 10) / 10;
+    return { dur, key: 3.0, reel: Math.min(dur, 6), props, script: { ground: g, steps, traj }, cam: t => { const z = trajS(t).z; return [V(O.x + 3.2, 1.3 + .17 * Math.max(0, (z - z1) / .28), z + .3), V(O.x, .9 + .17 * Math.max(0, (z - z1) / .28), z + .1)]; } }; },
   door: O => { const props = new THREE.Group(), M = () => new THREE.MeshStandardMaterial({ color: '#4c4038', roughness: .9 }), d = makeDoor(k => k === 'brass' ? new THREE.MeshStandardMaterial({ color: '#8c7b52', roughness: .5 }) : M()); d.position.x += O.x; d.position.z += O.z - 7 + 1.2; props.add(d);
     const fr = box(.12, 2.2, .12, '#2e393d'); fr.position.set(O.x + .51, 1.1, O.z + 1.2); props.add(fr); const fl = fr.clone(); fl.position.x = O.x - .51; props.add(fl);
     const lever = d.userData.handle.userData.corridor, ang = t => .3 * ss(1.6, 2.0, t) + 1.3 * ss(1.95, 2.9, t), grip = () => { const p = V(-.06, 0, 0); lever.localToWorld(p); return p; };
@@ -35,7 +48,7 @@ export const CLIPS = {
     const base = V(O.x - .04, .68, O.z + .45); obj.position.copy(base);   // overhangs the cabinet front by 2 cm, within reach
     const objPos = t => { const u = ss(1.9, 2.9, t); return base.clone().lerp(V(O.x - .02, 1.05, O.z + .34), u); };
     return { dur: 3.4, key: 1.8, props, update: t => obj.position.copy(objPos(t)),
-      script: { traj: makeTrajectory(P2(O, 0, 0), 0, []), layers: { crouch: t => .2 * ss(.4, 1.6, t) * (1 - ss(2.0, 2.9, t)), lean: t => .76 * ss(.4, 1.6, t) * (1 - ss(2.0, 2.9, t)) }, look: t => objPos(t), lookW: () => .8,
+      script: { traj: makeTrajectory(P2(O, 0, 0), 0, []), layers: { crouch: t => .23 * ss(.4, 1.6, t) * (1 - ss(2.0, 2.9, t)), lean: t => .76 * ss(.4, 1.6, t) * (1 - ss(2.0, 2.9, t)) }, look: t => objPos(t), lookW: () => .8,
         hands: { R: (t, c) => ({ p: objPos(t).add(V(-.15, 0, 0)), w: ss(.9, 1.6, t), pole: c.sh.clone().addScaledVector(c.lf, -.4).add(V(0, -.3, -.3)), fingers: V(1, -.2, .2).normalize(), thumb: V(0, 1, 0), grip: lerp(.3, .8, ss(1.6, 1.85, t)) }),
           L: (t, c) => ({ p: objPos(t).add(V(.15, 0, 0)), w: ss(1.0, 1.7, t), pole: c.sh.clone().addScaledVector(c.lf, .4).add(V(0, -.3, -.3)), fingers: V(-1, -.2, .2).normalize(), thumb: V(0, 1, 0), grip: lerp(.3, .8, ss(1.6, 1.85, t)) }) } },
       cam: side(O, 1.9, 1.15, 1.6, 0, .6, .3) }; },

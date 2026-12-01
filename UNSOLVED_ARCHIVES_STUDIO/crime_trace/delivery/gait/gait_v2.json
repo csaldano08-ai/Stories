@@ -1,0 +1,48 @@
+{
+ "engine": "v2",
+ "window_s": [
+  1.8,
+  5.9
+ ],
+ "cadence_steps_min": 117.1,
+ "stepLength_m": 0.704,
+ "kneeSwingPeak_deg": 64.2,
+ "kneeLoadingPeak_deg": 19,
+ "kneeStanceMin_deg": 11.2,
+ "hipRange_deg": 54.503,
+ "armSwingRange_deg": 35.14,
+ "pelvisVertical_cm": 4.8,
+ "pelvisLateral_cm": 3.4,
+ "pelvisRotation_deg": 7.097,
+ "pelvisObliquity_deg": 4.574,
+ "footPitchToeOff_deg": -47,
+ "footPitchHeelStrike_deg": 18.3,
+ "toeClearanceMin_cm": 1.98,
+ "pelvisAccMax_ms2_walk": [
+  7.08,
+  1.87,
+  [
+   -0.1,
+   7.1,
+   0
+  ]
+ ],
+ "pelvisAccMax_ms2_all": [
+  7.08,
+  1.87,
+  [
+   -0.1,
+   7.1,
+   0
+  ]
+ ],
+ "wristAccMax_ms2_walk": [
+  8.31,
+  3.37,
+  [
+   0.3,
+   5.5,
+   6.2
+  ]
+ ]
+}
