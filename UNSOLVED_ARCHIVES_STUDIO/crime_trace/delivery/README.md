@@ -1,4 +1,6 @@
-# CRIME TRACE 3D V3 — style benchmark (stop for the choice)
+# CRIME TRACE 3D V3 — style benchmark
+
+> **Decision (1 Dec 2026): final style C · CRIME GRAPHIC NOVEL.** See `DECISIONE.md` (what changes, open points). Transition demos in C: `clips/*_C.mp4`.
 
 This covers only the 3D parts: characters, sets, reconstructions and signature transitions.
 
@@ -10,7 +12,7 @@ This covers only the 3D parts: characters, sets, reconstructions and signature t
 
 1. `clips/COMPARAZIONE_5_STILI.mp4` — the same 15-second scene in the five styles, side by side.
 2. `concept/CONFRONTO_5_STILI.jpg` and `sheets/SCHEDA_A…E.jpg` — character sheets taken from the real model (front, 3/4, profile, back, wireframe).
-3. `clips/DEMO_EVIDENCE_TRANSITION.mp4` and `clips/DEMO_ARCHIVE_RECONSTRUCTION.mp4` — the two new transitions. TRACE FREEZE is at the end of every clip.
+3. `clips/DEMO_EVIDENCE_TRANSITION_C.mp4` and `clips/DEMO_ARCHIVE_RECONSTRUCTION_C.mp4` (also `_E`, the benchmark version) — the two new transitions. TRACE FREEZE is at the end of every clip.
 4. `RACCOMANDAZIONE.md` — which style I recommend and why, plus the three answers I need from you.
 
 ## Contents
@@ -19,7 +21,7 @@ This covers only the 3D parts: characters, sets, reconstructions and signature t
 |---|---|
 | `clips/CLIP_A…E.mp4` | Benchmark scene, 15 s, 720×1280, identical in every style. A man walks along the corridor, opens the door, crosses the office, picks up the folder, then TRACE FREEZE. |
 | `clips/COMPARAZIONE_5_STILI.mp4` | The five clips side by side, in sync |
-| `clips/DEMO_*.mp4` | EVIDENCE TRANSITION (8 s), ARCHIVE RECONSTRUCTION (9 s), animation library reel (14 clips, 41 s) |
+| `clips/DEMO_*_C.mp4`, `_E.mp4` | EVIDENCE TRANSITION (8 s), ARCHIVE RECONSTRUCTION (9 s), animation library reel (14 clips, 41 s), in style C (final) and E (benchmark) |
 | `concept/` | Comparison board and one concept board per style (real frames) |
 | `sheets/` | 5 character sheets: man and woman, shared skeleton, tris / bones / materials stated |
 | `animation/` | Animation library sheet (14 clips) and the profile view used for QA |

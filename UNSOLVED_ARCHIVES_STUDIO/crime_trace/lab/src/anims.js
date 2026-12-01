@@ -7,7 +7,7 @@ import { makePerformer } from '../engine/anim.js';
 import { CLIPS, CLIP_LABELS } from '../engine/clips.js';
 
 export async function run(Q) {
-  const W = innerWidth, H = innerHeight, mode = Q.get('mode') || 'sheet', S = await makeStyle(Q.get('style') || 'E', { W, H }), r = S.renderer;
+  const W = innerWidth, H = innerHeight, mode = Q.get('mode') || 'sheet', S = await makeStyle(Q.get('style') || 'C', { W, H }), r = S.renderer;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#252d31'); scene.add(new THREE.HemisphereLight('#c9d3d6', '#2b3136', .9)); const key = new THREE.DirectionalLight('#fff1de', 2.2); key.position.set(4, 8, 6); scene.add(key);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 60), new THREE.MeshStandardMaterial({ color: '#3a4448', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.set(100, 0, 0); scene.add(ground);
   const names = Object.keys(CLIPS), items = names.map((n, i) => { const O = new THREE.Vector3(i * 8, 0, 0), c = CLIPS[n](O), ch = S.character('detective', 0); scene.add(ch.rig.root); if (c.props) scene.add(c.props);

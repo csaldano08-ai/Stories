@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { makeStyle } from '../engine/styles.js';
 
 export async function run(Q) {
-  const style = Q.get('style') || 'E', W = innerWidth, H = innerHeight;
+  const style = Q.get('style') || 'C', W = innerWidth, H = innerHeight;
   const S = await makeStyle(style, { W, H, sheet: true });
   const cast = (Q.get('cast') || 'detective,clerk').split(',');
   const views = [['FRONTE', 0], ['3/4', -.75], ['PROFILO', -Math.PI / 2], ['RETRO', Math.PI]];

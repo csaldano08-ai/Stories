@@ -1,4 +1,4 @@
-// archive.js — ARCHIVE RECONSTRUCTION demo (style E). An archive floor plan (drawn from the same PLAN data that builds
+// archive.js — ARCHIVE RECONSTRUCTION demo (any style: ?style=A..E, default C = final art direction). An archive floor plan (drawn from the same PLAN data that builds
 // the set, so every line is where the 3D element will stand) lies on the desk; the plan becomes the floor of the set,
 // walls rise from their plan lines, furniture rises from its footprints, the paper gives way to the floors, the camera
 // cranes from the top view to a 3/4 view, and the reconstruction comes alive (the man walks in).
@@ -40,7 +40,7 @@ function drawPlan() {
 }
 
 export async function run(Q) {
-  const W = innerWidth, H = innerHeight, S = await makeStyle('E', { W, H }), r = S.renderer;
+  const W = innerWidth, H = innerHeight, S = await makeStyle(Q.get('style') || 'C', { W, H }), r = S.renderer;   // C = final art direction (chosen 2026-12-01)
   const { scene, set, parts } = buildWorld(S, { ceiling: false });
   const ch = S.character('detective', 0); scene.add(ch.rig.root);
   const P = makePerformer(ch, { dur: DUR, traj: makeTrajectory([0, 1.6], 0, [{ t0: 6.4, t1: 9.6, pts: [[.05, 5.2]] }]) });
@@ -64,8 +64,8 @@ export async function run(Q) {
     const k = ss(1.2, 6.2, t), tgt = V(0, 0, 6.2).lerp(V(.25, .5, 6.3), k), pos = V(0, 21, 6.25).lerp(V(-1.7, 8.0, -2.4), k);
     cam.position.copy(pos); cam.up.set(0, 0, 1).lerp(V(0, 1, 0), ss(0, .4, k)).normalize(); cam.lookAt(tgt); cam.updateProjectionMatrix();
     r.render(scene, cam);
-    g.clearRect(0, 0, W, H); g.font = `600 ${22 * K}px "IBM Plex Mono"`; g.fillStyle = 'rgba(233,228,216,.85)'; g.fillText(`ARCHIVE RECONSTRUCTION · ${t.toFixed(2)} s`, 40 * K, 70 * K);
-    const a = ss(2.0, 2.6, t) * (1 - ss(7.6, 8.2, t)); if (a > 0) { g.globalAlpha = a; g.fillStyle = '#c23b2e'; g.fillRect(40 * K, 98 * K, 8 * K, 44 * K); g.font = `800 ${46 * K}px "Barlow Condensed"`; g.fillStyle = '#f1ede4'; g.fillText('DALLA PIANTA ALLA RICOSTRUZIONE', 60 * K, 138 * K); g.globalAlpha = 1; }
+    g.clearRect(0, 0, W, H); g.font = `600 ${22 * K}px "IBM Plex Mono"`; { const tw = g.measureText(`ARCHIVE RECONSTRUCTION · ${t.toFixed(2)} s`).width; g.fillStyle = 'rgba(16,20,22,.6)'; g.fillRect(32 * K, 46 * K, tw + 16 * K, 34 * K); } g.fillStyle = 'rgba(233,228,216,.9)'; g.fillText(`ARCHIVE RECONSTRUCTION · ${t.toFixed(2)} s`, 40 * K, 70 * K);
+    const a = ss(2.0, 2.6, t) * (1 - ss(7.6, 8.2, t)); if (a > 0) { g.globalAlpha = a; g.font = `800 ${46 * K}px "Barlow Condensed"`; g.fillStyle = 'rgba(16,20,22,.72)'; g.fillRect(32 * K, 90 * K, g.measureText('DALLA PIANTA ALLA RICOSTRUZIONE').width + 52 * K, 60 * K); g.fillStyle = '#c23b2e'; g.fillRect(40 * K, 98 * K, 8 * K, 44 * K); g.fillStyle = '#f1ede4'; g.fillText('DALLA PIANTA ALLA RICOSTRUZIONE', 60 * K, 138 * K); g.globalAlpha = 1; }
   };
   window.DUR = DUR; window.render(0); window.READY = true;
 }

@@ -1,3 +1,5 @@
+> **The user's decision (1 Dec 2026): C · CRIME GRAPHIC NOVEL** — see `DECISIONE.md`. This page remains the pre-decision recommendation.
+
 # RECOMMENDATION — final art direction (the decision is yours)
 
 **Recommended: E · CRIME TRACE 3D**, with one variant to decide: smooth faces (the B approach) for real people whose likeness is unknown.

@@ -1,4 +1,4 @@
-// evidence.js — EVIDENCE TRANSITION demo (style E). The camera approaches an object of the reconstruction (the
+// evidence.js — EVIDENCE TRANSITION demo (any style: ?style=A..E, default C = final art direction). The camera approaches an object of the reconstruction (the
 // folder on the desk); the world loses colour and light while the object stays; then the object leaves the scene
 // and lands, as the same 3D mesh, on the investigation desk of the dossier (Unsolved Archives dossier kit, reused
 // read-only). Three render targets: reconstruction (object hidden), dossier (object hidden), hero object alone with
@@ -14,7 +14,7 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const DUR = 8;
 
 export async function run(Q) {
-  const W = innerWidth, H = innerHeight, S = await makeStyle('E', { W, H }), r = S.renderer;
+  const W = innerWidth, H = innerHeight, S = await makeStyle(Q.get('style') || 'C', { W, H }), r = S.renderer;   // C = final art direction (chosen 2026-12-01)
   const { scene, parts } = buildWorld(S); const folder = parts.evidence;
   const ch = S.character('detective', 0); scene.add(ch.rig.root);
   const P = makePerformer(ch, { dur: DUR, traj: makeTrajectory([.72, 9.28], 0, []), look: () => folder.position.clone(), lookW: () => .9, layers: { lean: () => .18 } });
@@ -56,8 +56,8 @@ export async function run(Q) {
     folder.visible = false; r.setRenderTarget(rtA); r.render(scene, camA); r.setRenderTarget(rtB); r.render(dos, camB);
     r.setRenderTarget(rtO); r.setClearColor('#000', 0); r.clear(); r.render(hero, heroCam); r.setClearColor('#000', 1); folder.visible = true;
     r.setRenderTarget(null); Object.assign(comp.material.uniforms.iso, { value: iso }); comp.material.uniforms.k.value = k; comp.material.uniforms.fr.value = fr++; r.render(compScene, compCam);
-    g.clearRect(0, 0, W, H); g.font = `600 ${22 * K}px "IBM Plex Mono"`; g.fillStyle = 'rgba(233,228,216,.85)'; g.fillText(`EVIDENCE TRANSITION · ${t.toFixed(2)} s`, 40 * K, 70 * K);
-    if (iso > 0) { g.globalAlpha = iso * (1 - k * .0); g.fillStyle = '#c23b2e'; g.fillRect(40 * K, 98 * K, 8 * K, 44 * K); g.font = `800 ${46 * K}px "Barlow Condensed"`; g.fillStyle = '#f1ede4'; g.fillText(k > .5 ? 'NEL FASCICOLO' : 'OGGETTO ISOLATO', 60 * K, 138 * K); g.globalAlpha = 1; }
+    g.clearRect(0, 0, W, H); g.font = `600 ${22 * K}px "IBM Plex Mono"`; { const tw = g.measureText(`EVIDENCE TRANSITION · ${t.toFixed(2)} s`).width; g.fillStyle = 'rgba(16,20,22,.6)'; g.fillRect(32 * K, 46 * K, tw + 16 * K, 34 * K); } g.fillStyle = 'rgba(233,228,216,.9)'; g.fillText(`EVIDENCE TRANSITION · ${t.toFixed(2)} s`, 40 * K, 70 * K);
+    if (iso > 0) { g.globalAlpha = iso * (1 - k * .0); g.font = `800 ${46 * K}px "Barlow Condensed"`; g.fillStyle = 'rgba(16,20,22,.72)'; g.fillRect(32 * K, 90 * K, g.measureText(k > .5 ? 'NEL FASCICOLO' : 'OGGETTO ISOLATO').width + 52 * K, 60 * K); g.fillStyle = '#c23b2e'; g.fillRect(40 * K, 98 * K, 8 * K, 44 * K); g.fillStyle = '#f1ede4'; g.fillText(k > .5 ? 'NEL FASCICOLO' : 'OGGETTO ISOLATO', 60 * K, 138 * K); g.globalAlpha = 1; }
   };
   window.DUR = DUR; window.render(0); window.READY = true;
 }

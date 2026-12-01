@@ -5,6 +5,12 @@ It does not replace the directing pipeline (shots, editing, dossier, maps, narra
 SKILL.md); it provides better reconstructions to put inside it. Code: `UNSOLVED_ARCHIVES_STUDIO/crime_trace/`.
 The Mary Celeste engine (`UNSOLVED_ARCHIVES_STUDIO/engine/`) is only READ (dossier kit), never modified.
 
+## Final art direction
+**C · CRIME GRAPHIC NOVEL** (user's choice after the benchmark, 1 Dec 2026; `crime_trace/delivery/DECISIONE.md`).
+Views default to C; `?style=A..E` still selects any pipeline. Measured: 1.00 s/frame at 1920×1080 on 4 vCPU (no GPU).
+Open before the first episode: faces of real people (ink-minimal vs smooth), the detective's oxblood tie reads red
+next to the evidence red, halftone density over long runtimes.
+
 ## Files
 | File | What |
 |---|---|
@@ -19,7 +25,7 @@ The Mary Celeste engine (`UNSOLVED_ARCHIVES_STUDIO/engine/`) is only READ (dossi
 | `engine/puppet.js` | style D: 2.5D cut-out driven by the same skeleton (joints projected along camera rays onto a puppet plane) |
 | `engine/post.js` | composer + FINAL grade: TRACE FREEZE (desaturation outside an evidence MASK, evidence red + halo), vignette, grain, A dither |
 | `lab/src/bench.js` | the 15 s benchmark scene + `QA_SCAN()` + `EXPORT_GLB(t)` |
-| `lab/src/evidence.js`, `lab/src/archive.js` | EVIDENCE TRANSITION and ARCHIVE RECONSTRUCTION demos |
+| `lab/src/evidence.js`, `lab/src/archive.js` | EVIDENCE TRANSITION and ARCHIVE RECONSTRUCTION demos (`?style=`, default C; labels on dark plates so they read on light styles) |
 | `lab/src/sheet.js`, `detail.js`, `anims.js` | character sheets, close-ups, animation library sheet/reel + `QA_CLIPS()` |
 | `tools/qa_bench.mjs`, `tools/qa_clips.mjs` | animation QA of the benchmark scene / of the 14 library clips (IK error, clamps, foot drift, grips, clearances) |
 | `tools/bench_frames.mjs` | renderer benchmark: per-frame time to a 1-px readback, set-up, RAM, heap; records the REAL WebGL renderer string |

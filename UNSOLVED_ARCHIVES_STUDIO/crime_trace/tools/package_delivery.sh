@@ -9,9 +9,11 @@ enc() { # in out bitrate
   $FF -v error -y -i "$1" -c:v libx264 -preset slow -b:v $3 -pass 1 -passlogfile "$P/p" -an -f mp4 /dev/null
   $FF -v error -y -i "$1" -c:v libx264 -preset slow -b:v $3 -pass 2 -passlogfile "$P/p" -pix_fmt yuv420p -movflags +faststart -an "$2"; }
 for s in A B C D E; do enc "$O/clip_$s.mp4" "$D/clips/CLIP_$s.mp4" 4M; done
-enc "$O/demo_evidence.mp4" "$D/clips/DEMO_EVIDENCE_TRANSITION.mp4" 4M
-enc "$O/demo_archive.mp4" "$D/clips/DEMO_ARCHIVE_RECONSTRUCTION.mp4" 4M
-enc "$O/demo_anim_reel.mp4" "$D/clips/DEMO_LIBRERIA_ANIMAZIONI.mp4" 3M
+for st in C E; do   # C = final art direction; E = the version shown in the benchmark
+  [ -f "$O/demo_evidence_$st.mp4" ] && enc "$O/demo_evidence_$st.mp4" "$D/clips/DEMO_EVIDENCE_TRANSITION_$st.mp4" 4M
+  [ -f "$O/demo_archive_$st.mp4" ] && enc "$O/demo_archive_$st.mp4" "$D/clips/DEMO_ARCHIVE_RECONSTRUCTION_$st.mp4" 4M
+  [ -f "$O/demo_anim_reel_$st.mp4" ] && enc "$O/demo_anim_reel_$st.mp4" "$D/clips/DEMO_LIBRERIA_ANIMAZIONI_$st.mp4" 3M
+done
 # side by side, in sync: 5 × 432×768 with the style letter and name under each
 F=""; i=0; for s in A B C D E; do
   n=$(case $s in A) echo "A RETRO CRIME 3D";; B) echo "B SILENT FIGURES";; C) echo "C GRAPHIC NOVEL";; D) echo "D ANIMATED ARCHIVES";; E) echo "E CRIME TRACE 3D";; esac)

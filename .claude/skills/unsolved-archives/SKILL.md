@@ -49,8 +49,9 @@ Better 3D reconstructions to put INSIDE this pipeline (it does not replace shots
 or sound): shared 33-bone skeleton with IK, skinned characters with modular clothing and one atlas, a 14-clip
 animation library with per-frame QA, an environment kit built from one floor plan, five style pipelines and the
 transitions TRACE FREEZE, EVIDENCE TRANSITION, ARCHIVE RECONSTRUCTION. Read `modules/crime-trace-3d/MODULE.md`;
-code in `UNSOLVED_ARCHIVES_STUDIO/crime_trace/`, benchmark and reports in `crime_trace/delivery/`. The final art
-direction is chosen by the user from that benchmark — do not pick a style for an episode before that choice.
+code in `UNSOLVED_ARCHIVES_STUDIO/crime_trace/`, benchmark and reports in `crime_trace/delivery/`. **Final art
+direction (user's choice, 1 Dec 2026): style C · CRIME GRAPHIC NOVEL** (`crime_trace/delivery/DECISIONE.md`, with
+the open points: faces of real people, tie colour vs red-for-evidence). Use C for episodes unless the user says otherwise.
 
 ## Episode pipeline (one shot, persistent checkpoints)
 

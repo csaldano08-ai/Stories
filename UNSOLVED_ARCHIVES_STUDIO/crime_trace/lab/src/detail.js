@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { makeStyle } from '../engine/styles.js';
 
 export async function run(Q) {
-  const style = Q.get('style') || 'E', W = innerWidth, H = innerHeight, S = await makeStyle(style, { W, H, sheet: true });
+  const style = Q.get('style') || 'C', W = innerWidth, H = innerHeight, S = await makeStyle(style, { W, H, sheet: true });
   const ch = S.character(Q.get('outfit') || 'detective', 0); S.studio.add(ch.rig.root);
   const J = ch.rig.J, cam = new THREE.PerspectiveCamera(24, 1, .05, 50);
   const shots = [['TESTA', J.Head.clone().add(new THREE.Vector3(0, .06, 0)), new THREE.Vector3(0, .02, 1), .55], ['TESTA 3/4', J.Head.clone().add(new THREE.Vector3(0, .06, 0)), new THREE.Vector3(.75, .05, .75), .55],
