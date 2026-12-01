@@ -1,0 +1,128 @@
+{
+ "approved_pipeline_s_per_frame": 1.843,
+ "approved_pipeline_chunks": 11,
+ "approved_pipeline_frames": 3079,
+ "clips": {
+  "A@720x1280": {
+   "wall_s": 28.2,
+   "frames": 450,
+   "bytes": 34249996,
+   "s_per_frame": 0.06266666666666666
+  },
+  "B@720x1280": {
+   "wall_s": 450.4,
+   "frames": 450,
+   "bytes": 65303935,
+   "s_per_frame": 1.000888888888889
+  },
+  "C@720x1280": {
+   "wall_s": 205.9,
+   "frames": 450,
+   "bytes": 16124207,
+   "s_per_frame": 0.45755555555555555
+  },
+  "D@720x1280": {
+   "wall_s": 128.6,
+   "frames": 450,
+   "bytes": 86333845,
+   "s_per_frame": 0.28577777777777774
+  },
+  "E@720x1280": {
+   "wall_s": 230.8,
+   "frames": 450,
+   "bytes": 85957251,
+   "s_per_frame": 0.512888888888889
+  },
+  "demo_evidence@720x1280": {
+   "wall_s": 126.8,
+   "frames": 240,
+   "bytes": 35023933,
+   "s_per_frame": 0.5283333333333333
+  },
+  "demo_archive@720x1280": {
+   "wall_s": 49.3,
+   "frames": 270,
+   "bytes": 3422980,
+   "s_per_frame": 0.18259259259259258
+  },
+  "demo_anim_reel@720x1280": {
+   "wall_s": 182.1,
+   "frames": 1248,
+   "bytes": 9278388,
+   "s_per_frame": 0.14591346153846155
+  },
+  "A@1920x1080": {
+   "wall_s": 56.5,
+   "frames": 450,
+   "bytes": 60490106,
+   "s_per_frame": 0.12555555555555556
+  },
+  "D@1920x1080": {
+   "wall_s": 277.8,
+   "frames": 450,
+   "bytes": 185456510,
+   "s_per_frame": 0.6173333333333334
+  },
+  "E@1920x1080": {
+   "wall_s": 496.4,
+   "frames": 450,
+   "bytes": 182948387,
+   "s_per_frame": 1.1031111111111112
+  },
+  "C@1920x1080": {
+   "wall_s": 450.5,
+   "frames": 450,
+   "bytes": 27310661,
+   "s_per_frame": 1.001111111111111
+  },
+  "B@1920x1080": {
+   "wall_s": 1033.5,
+   "frames": 450,
+   "bytes": 132549520,
+   "s_per_frame": 2.296666666666667
+  }
+ },
+ "blender": {
+  "file": "bench_t10_E.glb",
+  "size": "720x1280",
+  "cpu": 4,
+  "runs": {
+   "CYCLES": {
+    "engine": "CYCLES",
+    "blender": "5.3.0",
+    "import_s": 1.0,
+    "objects": 423,
+    "triangles": 17912,
+    "engine_id": "CYCLES",
+    "ok": true,
+    "render_s": 29.64,
+    "peak_rss_MB": 825.4,
+    "process_wall_s": 31.63
+   },
+   "EEVEE": {
+    "engine": "EEVEE",
+    "blender": "5.3.0",
+    "import_s": 0.55,
+    "objects": 423,
+    "triangles": 17912,
+    "engine_id": "BLENDER_EEVEE",
+    "ok": true,
+    "render_s": 28.32,
+    "peak_rss_MB": 1413.6,
+    "process_wall_s": 29.55
+   },
+   "WORKBENCH": {
+    "engine": "WORKBENCH",
+    "blender": "5.3.0",
+    "import_s": 0.55,
+    "objects": 423,
+    "triangles": 17912,
+    "engine_id": "BLENDER_WORKBENCH",
+    "ok": true,
+    "render_s": 3.03,
+    "peak_rss_MB": 596.3,
+    "process_wall_s": 4.28
+   }
+  }
+ }
+}

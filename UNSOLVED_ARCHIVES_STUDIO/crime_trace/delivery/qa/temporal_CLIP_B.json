@@ -1,0 +1,23 @@
+{
+ "frames": 450,
+ "fps": 30.0,
+ "mad_median": 3.879,
+ "mad_p99": 11.102,
+ "pops_unplanned": [],
+ "pops_at_planned_cuts": [
+  {
+   "t": 5.467,
+   "mad": 26.98,
+   "neighbour_median": 2.57,
+   "planned_cut": true
+  },
+  {
+   "t": 12.4,
+   "mad": 36.85,
+   "neighbour_median": 0.63,
+   "planned_cut": true
+  }
+ ],
+ "brightness_reversals_gt_1.5": 0,
+ "flicker_share": 0.0
+}

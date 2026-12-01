@@ -73,7 +73,7 @@ export async function run(Q) {
       const p = track[0].lerp(side[0], k), l = track[1].lerp(side[1], k); p.x = THREE.MathUtils.clamp(p.x, -.72, .72); p.z = Math.max(p.z, .3); return [p, l]; }
     if (t < T_CUT2) { const r = traj(t), head = r.p.clone().add(V(0, 1.35, 0)), k = ss(8.9, 10.0, t);
       const p = V(-1.9, 1.55, 10.9).lerp(V(-.95, 1.45, 10.35), k), l = V(0, 1.3, 7.3).lerp(head, ss(5.9, 7.2, t)).lerp(V(.66, 1.0, 9.55), k * .7); return [p, l]; }
-    const u = ss(T_CUT2, DUR, t), a = THREE.MathUtils.degToRad(lerp(146, 228, u)), rad = lerp(1.96, 2.05, u);
+    const u = ss(T_CUT2, DUR, t), a = THREE.MathUtils.degToRad(lerp(146, 214, u)), rad = lerp(1.96, 2.05, u);   // ends at 214°: at 228° the lens passed 16 cm from the open door leaf (dark bar in the last frames)
     return [V(C.x + Math.cos(a) * rad, lerp(1.45, 2.05, u), C.z + Math.sin(a) * rad), C.clone().add(V(0, -.15 * u, 0))];
   }
   // ——— pipeline + overlay ———
@@ -84,10 +84,10 @@ export async function run(Q) {
   const draw = (t) => {
     const f0 = performance.now(), tp = Math.min(t, T_FREEZE);   // TRACE FREEZE: the performance stops, the camera does not
     setDoor(tp); const q = P.pose(tp); const fp = tp > T_GRAB ? folderPose(tp) : { p: deskP, q: deskQ }; folder.position.copy(fp.p); folder.quaternion.copy(fp.q); folder.updateMatrixWorld(true);
-    if (puppet) puppet.update(cam, tp);
     const fz = ss(T_FREEZE, T_FREEZE + .8, t);
     trace.visible = fz > 0; prints.forEach((m, i) => { m.material.opacity = ss(T_FREEZE + .2 + i * .06, T_FREEZE + .45 + i * .06, t); }); dashes.forEach((m, i) => { m.material.opacity = .9 * ss(T_FREEZE + .1 + i * .02, T_FREEZE + .3 + i * .02, t); });
     const [cp, cl] = camAt(t); cam.position.copy(cp); cam.lookAt(cl); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    if (puppet) puppet.update(cam, tp);   // AFTER the camera of THIS frame: with the previous frame's camera, D showed the wrong card view for one frame at every cut
     PL.render({ freeze: fz * .92 });
     // overlay: minimal benchmark label, TRACE FREEZE signature, evidence pin
     g.clearRect(0, 0, W, H); g.font = `600 ${22 * k}px "IBM Plex Mono"`; g.fillStyle = id === 'C' || id === 'D' ? 'rgba(20,24,27,.85)' : 'rgba(233,228,216,.85)'; g.fillText(`${S.name}  ·  ${t.toFixed(2)} s`, 40 * k, 70 * k);
@@ -101,7 +101,8 @@ export async function run(Q) {
   window.EV = [{ t: 0, s: 'start' }, { t: T_CUT1, s: 'cut' }, { t: T_FREEZE, s: 'freeze' }];
   // ——— QA scan over the performance (pose only, no rendering): IK, foot lock, floor, grips, door clearance, camera ———
   window.QA_SCAN = () => { const B = ch.rig.bones, Jr = ch.rig.J, wp = n => B[n].getWorldPosition(V()), out = { frames: 0, ikMaxErr_m: 0, ikClampFrames: 0, plantedFootDriftMax_m: 0, toePenetrationMax_m: 0,
-      grip: { door_m: 0, folderRight_m: 0, folderLeft_m: 0 }, doorClearanceMin_m: 9, cameraWallMarginMin_m: 9, cameraBodyMin_m: 9, boneLengthErrMax_m: 0 }; const ref = {};
+      grip: { door_m: 0, folderRight_m: 0, folderLeft_m: 0 }, doorClearanceMin_m: 9, cameraWallMarginMin_m: 9, cameraPropMin_m: 9, cameraPropNearest: '', cameraBodyMin_m: 9, boneLengthErrMax_m: 0 }; const ref = {};
+    const propBoxes = parts.furniture.map(f => [f.userData.plan ? f.userData.plan.kind : 'prop', new THREE.Box3().setFromObject(f)]);   // static furniture
     const restLen = {}; for (const [a, b2] of [['LeftArm', 'LeftForeArm'], ['LeftForeArm', 'LeftHand'], ['LeftUpLeg', 'LeftLeg'], ['LeftLeg', 'LeftFoot'], ['RightArm', 'RightForeArm'], ['RightUpLeg', 'RightLeg']]) restLen[a + '>' + b2] = Jr[a].distanceTo(Jr[b2]);
     for (let f = 0; f <= Math.round(DUR * 30); f++) { const t = f / 30, tp = Math.min(t, T_FREEZE); setDoor(tp); const q = P.pose(tp); out.frames++; out.ikMaxErr_m = Math.max(out.ikMaxErr_m, q.err); out.ikClampFrames += q.clamps ? 1 : 0; if (q.err > .01) (out.ikBad = out.ikBad || []).push([+t.toFixed(2), +q.err.toFixed(3), +wp('LeftHand').distanceTo(gripW()).toFixed(3)]);
       for (const [f2, s2] of [['L', 'Left'], ['R', 'Right']]) { const toe = wp(`${s2}ToeBase`); if (q.feet[f2].swing < 0) { if (!ref[f2]) ref[f2] = toe.clone(); else out.plantedFootDriftMax_m = Math.max(out.plantedFootDriftMax_m, toe.distanceTo(ref[f2])); } else ref[f2] = null;
@@ -114,7 +115,10 @@ export async function run(Q) {
       if (doorAng(tp) > .05) for (const [n, rr] of [['Spine2', .2], ['Hips', .17], ['LeftArm', .06], ['RightArm', .06], ['LeftLeg', .06], ['RightLeg', .06], ['RightHand', .05], ['LeftFoot', .06], ['RightFoot', .06]]) {
         const p2 = wp(n); p2.y = 0; const d = fe.clone().sub(hg), u = THREE.MathUtils.clamp(p2.clone().sub(hg).dot(d) / d.lengthSq(), 0, 1), c = hg.clone().addScaledVector(d, u); if (n === 'LeftHand') continue; out.doorClearanceMin_m = Math.min(out.doorClearanceMin_m, p2.distanceTo(c) - rr); }
       const [cp] = camAt(t); const m = cp.z < 7 ? Math.min(.9 - Math.abs(cp.x), cp.z - 0) : Math.min(2.6 - Math.abs(cp.x), cp.z - 7.06, 11.6 - cp.z); out.cameraWallMarginMin_m = Math.min(out.cameraWallMarginMin_m, m);
-      for (const n of ['Head', 'Spine2', 'Hips', 'LeftHand', 'RightHand']) out.cameraBodyMin_m = Math.min(out.cameraBodyMin_m, cp.distanceTo(wp(n))); }
+      for (const n of ['Head', 'Spine2', 'Hips', 'LeftHand', 'RightHand']) out.cameraBodyMin_m = Math.min(out.cameraBodyMin_m, cp.distanceTo(wp(n)));
+      // camera vs props: furniture boxes and the (moving) door leaf as a plan segment up to its height
+      for (const [kind, bx] of propBoxes) { const dd = bx.distanceToPoint(cp); if (dd < out.cameraPropMin_m) { out.cameraPropMin_m = dd; out.cameraPropNearest = `${kind} @ ${t.toFixed(2)} s`; } }
+      if (cp.y < 2.15) { const cq = cp.clone(); cq.y = 0; const d = fe.clone().sub(hg), u = THREE.MathUtils.clamp(cq.clone().sub(hg).dot(d) / d.lengthSq(), 0, 1), dd = cq.distanceTo(hg.clone().addScaledVector(d, u)) - .025; if (dd < out.cameraPropMin_m) { out.cameraPropMin_m = dd; out.cameraPropNearest = `door leaf @ ${t.toFixed(2)} s`; } } }
     for (const k in out) if (typeof out[k] === 'number') out[k] = +out[k].toFixed(4); for (const k in out.grip) out.grip[k] = +out.grip[k].toFixed(4); out.steps = P.steps.length; return out; };
   // ——— export of the posed scene at time t (set, character, camera, lights) for the Blender benchmark ———
   window.EXPORT_GLB = async (t) => { draw(t); const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'); const c2 = cam.clone(); c2.name = 'BenchCamera'; scene.add(c2);

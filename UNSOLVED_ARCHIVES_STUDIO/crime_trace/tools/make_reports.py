@@ -51,10 +51,12 @@ A("Frame pesanti: 6,6 s (porta aperta, due ambienti in vista), 10,0 s (presa all
 A("| Stile | Formato | Set-up pagina | ms/frame medio | Tri scena | Mesh (draw call) | Tri personaggio | RAM browser | Heap JS |")
 A("|---|---|---|---|---|---|---|---|---|")
 for r in bench["runs"]:
-    A(f"| {r['style']} {NAMES[r['style']]} | {r['size']} | {r['openMs']} ms | **{fm(r['msMeanHeavy'])}** | {r['sceneTris']} | {r['sceneMeshes']} | {r['charTris']} | {r['browserRssMB']} MB | {fm(r['jsHeapMB'])} MB |")
+    A(f"| {r['style']} {NAMES[r['style']]} | {r['size']} | {r['openMs']} ms | **{fm(r['msMeanHeavy'])}** | {r['sceneTris']} | {r['sceneMeshes']} | {'30 (15 carte)' if r['style'] == 'D' else r['charTris']} | {r['browserRssMB']} MB | {fm(r['jsHeapMB'])} MB |")
 A("\nVRAM: **non misurabile** (SwiftShader rende su CPU: la \"memoria video\" è RAM del processo GPU di Chromium, inclusa nella colonna RAM).\n")
 A("## 2. Render completi della clip da 15 s (450 frame, 30 fps, 2 worker, encoder identico)\n")
-A("Tempo wall-clock dall'avvio all'MP4 scritto: comprende apertura pagine, set-up, render, encode.\n")
+A("Tempo wall-clock dall'avvio all'MP4 scritto: comprende apertura pagine, set-up, render, encode. I render 1920×1080 servono solo alla misura "
+  "(formato dei documentari lunghi; inquadrature pensate per 9:16) e sono stati fatti prima di due correzioni che non cambiano il carico: fine dell'orbita "
+  "TRACE FREEZE a 214° invece di 228° e ordine di aggiornamento delle carte di D. Le clip consegnate (720×1280) contengono le correzioni.\n")
 A("| Stile | Formato | Tempo totale | s/frame (wall) | File (CRF 12) |")
 A("|---|---|---|---|---|")
 for k, v in sorted(clip.items(), key=lambda kv: (kv[0][1], kv[0][0])):

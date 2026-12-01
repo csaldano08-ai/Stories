@@ -11,6 +11,8 @@
  },
  "doorClearanceMin_m": 0.0932,
  "cameraWallMarginMin_m": 0.18,
+ "cameraPropMin_m": 0.36,
+ "cameraPropNearest": "shelf @ 5.47 s",
  "cameraBodyMin_m": 1.3849,
  "boneLengthErrMax_m": 0,
  "steps": 19

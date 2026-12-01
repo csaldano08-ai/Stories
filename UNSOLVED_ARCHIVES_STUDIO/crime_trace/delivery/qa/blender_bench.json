@@ -1,0 +1,43 @@
+{
+ "file": "bench_t10_E.glb",
+ "size": "720x1280",
+ "cpu": 4,
+ "runs": {
+  "CYCLES": {
+   "engine": "CYCLES",
+   "blender": "5.3.0",
+   "import_s": 1.0,
+   "objects": 423,
+   "triangles": 17912,
+   "engine_id": "CYCLES",
+   "ok": true,
+   "render_s": 29.64,
+   "peak_rss_MB": 825.4,
+   "process_wall_s": 31.63
+  },
+  "EEVEE": {
+   "engine": "EEVEE",
+   "blender": "5.3.0",
+   "import_s": 0.55,
+   "objects": 423,
+   "triangles": 17912,
+   "engine_id": "BLENDER_EEVEE",
+   "ok": true,
+   "render_s": 28.32,
+   "peak_rss_MB": 1413.6,
+   "process_wall_s": 29.55
+  },
+  "WORKBENCH": {
+   "engine": "WORKBENCH",
+   "blender": "5.3.0",
+   "import_s": 0.55,
+   "objects": 423,
+   "triangles": 17912,
+   "engine_id": "BLENDER_WORKBENCH",
+   "ok": true,
+   "render_s": 3.03,
+   "peak_rss_MB": 596.3,
+   "process_wall_s": 4.28
+  }
+ }
+}

@@ -19,9 +19,15 @@ Source: `qa/animation_qa.json` (`window.QA_SCAN()`, 451 frames at 30 fps; the mo
 | Grip: both hands on the folder | **0 mm** / **0 mm** | < 5 mm |
 | Body clearance from the door leaf while passing | min **9.3 cm** | > 0 |
 | Camera margin from walls | min **18 cm** | > 0 |
+| Camera distance from furniture and door (boxes + leaf, check added in this pass) | min **36 cm** (shelf, 5.47 s) | > 0, nothing in front of the lens |
 | Camera distance from body | min **1.38 m** | > 0 |
 | Bone-length variation (no stretched limbs) | **0** | 0 |
 | Steps planned (corridor → desk) | 19 | — |
+
+Two defects found in this last pass by the temporal check (`qa_temporal.py`, unexplained pops), both fixed. The clips in `clips/` contain the fixes:
+
+- **Camera inside the door leaf**: at the end of the TRACE FREEZE orbit (14.8–15 s) the lens passed 16 cm from the open door leaf, which entered the frame as a dark bar in all 5 styles. The QA only measured walls. Fix: the orbit ends at 214° instead of 228°, and the QA now measures the camera against furniture and the door (min 36 cm). Re-rendered frames 372–449 of the 5 clips; the cut is invisible because the earlier frames are identical.
+- **Style D, wrong view for one frame at the cuts**: D's cards were oriented using the PREVIOUS frame's camera. At the cuts (5.45 s, 12.4 s), and at the first frame of any segment rendered separately, the figure showed the wrong view (e.g. profile instead of 3/4). Fix: the cards update after the current frame's camera. Clip D re-rendered in full.
 
 ## 2. Animation library (14 clips, one engine) — MISURATO
 
