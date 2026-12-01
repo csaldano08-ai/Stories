@@ -34,7 +34,7 @@ Tempo wall-clock dall'avvio all'MP4 scritto: comprende apertura pagine, set-up, 
 | E CRIME TRACE 3D | 1920x1080 | 496,4 s | **1,103** | 182,9 MB |
 | A RETRO CRIME 3D | 720x1280 | 28,2 s | **0,063** | 34,2 MB |
 | B SILENT FIGURES | 720x1280 | 450,4 s | **1,001** | 65,3 MB |
-| C CRIME GRAPHIC NOVEL | 720x1280 | 205,9 s | **0,458** | 16,1 MB |
+| C CRIME GRAPHIC NOVEL | 720x1280 | 221,7 s | **0,493** | 15,8 MB |
 | D ANIMATED CRIME ARCHIVES | 720x1280 | 128,6 s | **0,286** | 86,3 MB |
 | E CRIME TRACE 3D | 720x1280 | 230,8 s | **0,513** | 86,0 MB |
 
@@ -45,9 +45,9 @@ Demo transizioni e reel animazioni (stile E):
 | evidence_E | 720x1280 | 240 | 126,8 s | 0,528 |
 | archive_E | 720x1280 | 270 | 49,3 s | 0,183 |
 | anim_reel_E | 720x1280 | 1248 | 182,1 s | 0,146 |
-| evidence_C | 720x1280 | 240 | 118,4 s | 0,493 |
-| archive_C | 720x1280 | 270 | 44,5 s | 0,165 |
-| anim_reel_C | 720x1280 | 1248 | 174,8 s | 0,140 |
+| evidence_C | 720x1280 | 240 | 123,0 s | 0,512 |
+| archive_C | 720x1280 | 270 | 45,0 s | 0,167 |
+| anim_reel_C | 720x1280 | 1338 | 198,1 s | 0,148 |
 
 ## 3. Blender 5.3 (modulo bpy) sulla stessa scena (esportata in GLB al secondo 10, 720×1280)
 
@@ -79,11 +79,12 @@ cd ~/lemo-opuscar && LIB=$PWD LEMO_ANGLE=d3d11 node <repo>/UNSOLVED_ARCHIVES_STU
 | CLIP_A | 450 | 5,13 | 14,71 | 0 | 0 (0,00 %) |
 | CLIP_B | 450 | 3,88 | 11,10 | 0 | 0 (0,00 %) |
 | CLIP_C | 450 | 5,27 | 13,96 | 0 | 0 (0,00 %) |
+| CLIP_C_v2 | 450 | 4,83 | 13,97 | 0 | 0 (0,00 %) |
 | CLIP_D | 450 | 5,00 | 13,62 | 0 | 0 (0,00 %) |
 | CLIP_E | 450 | 3,85 | 8,55 | 0 | 0 (0,00 %) |
-| DEMO_anim_reel_C | 1248 | 0,61 | 5,98 | 0 | 0 (0,00 %) |
+| DEMO_anim_reel_C | 1248 | 0,89 | 5,04 | 0 | 0 (0,00 %) |
 | DEMO_anim_reel_E | 1248 | 0,53 | 5,45 | 0 | 0 (0,00 %) |
-| DEMO_archive_C | 270 | 1,03 | 11,29 | 0 | 0 (0,00 %) |
+| DEMO_archive_C | 270 | 1,04 | 11,29 | 0 | 0 (0,00 %) |
 | DEMO_archive_E | 270 | 0,85 | 9,04 | 0 | 0 (0,00 %) |
-| DEMO_evidence_C | 240 | 1,65 | 10,16 | 0 | 0 (0,00 %) |
+| DEMO_evidence_C | 240 | 1,73 | 10,05 | 0 | 0 (0,00 %) |
 | DEMO_evidence_E | 240 | 1,61 | 8,89 | 0 | 0 (0,00 %) |

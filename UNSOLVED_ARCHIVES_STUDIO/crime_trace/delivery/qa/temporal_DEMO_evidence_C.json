@@ -1,8 +1,8 @@
 {
  "frames": 240,
  "fps": 30.0,
- "mad_median": 1.648,
- "mad_p99": 10.159,
+ "mad_median": 1.725,
+ "mad_p99": 10.055,
  "pops_unplanned": [],
  "pops_at_planned_cuts": [],
  "brightness_reversals_gt_1.5": 0,

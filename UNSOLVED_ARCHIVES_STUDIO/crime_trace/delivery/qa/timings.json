@@ -16,10 +16,10 @@
    "s_per_frame": 1.000888888888889
   },
   "C@720x1280": {
-   "wall_s": 205.9,
+   "wall_s": 221.7,
    "frames": 450,
-   "bytes": 16124207,
-   "s_per_frame": 0.45755555555555555
+   "bytes": 15786210,
+   "s_per_frame": 0.49266666666666664
   },
   "D@720x1280": {
    "wall_s": 128.6,
@@ -82,22 +82,46 @@
    "s_per_frame": 2.296666666666667
   },
   "demo_evidence_C@720x1280": {
-   "wall_s": 118.4,
+   "wall_s": 123.0,
    "frames": 240,
-   "bytes": 35516847,
-   "s_per_frame": 0.49333333333333335
+   "bytes": 35417186,
+   "s_per_frame": 0.5125
   },
   "demo_archive_C@720x1280": {
-   "wall_s": 44.5,
+   "wall_s": 45.0,
    "frames": 270,
-   "bytes": 4259002,
-   "s_per_frame": 0.1648148148148148
+   "bytes": 4261076,
+   "s_per_frame": 0.16666666666666666
   },
   "demo_anim_reel_C@720x1280": {
-   "wall_s": 174.8,
-   "frames": 1248,
-   "bytes": 9668548,
-   "s_per_frame": 0.14006410256410257
+   "wall_s": 198.1,
+   "frames": 1338,
+   "bytes": 10580635,
+   "s_per_frame": 0.14805680119581466
+  },
+  "gait_v1@960x960": {
+   "wall_s": 17.8,
+   "frames": 228,
+   "bytes": 1552407,
+   "s_per_frame": 0.0780701754385965
+  },
+  "gait_v2@960x960": {
+   "wall_s": 17.1,
+   "frames": 228,
+   "bytes": 1520573,
+   "s_per_frame": 0.07500000000000001
+  },
+  "gaitfeet_v1@960x540": {
+   "wall_s": 13.8,
+   "frames": 228,
+   "bytes": 1220789,
+   "s_per_frame": 0.060526315789473685
+  },
+  "gaitfeet_v2@960x540": {
+   "wall_s": 13.5,
+   "frames": 228,
+   "bytes": 1249143,
+   "s_per_frame": 0.05921052631578947
   }
  },
  "blender": {

@@ -1,6 +1,7 @@
 # CRIME TRACE 3D V3 — style benchmark
 
 > **Decision (1 Dec 2026): final style C · CRIME GRAPHIC NOVEL.** See `DECISIONE.md` (what changes, open points). Transition demos in C: `clips/*_C.mp4`.
+> **Walk reworked (gait v2):** `gait/` — before/after videos, gait metrics, `REPORT_CAMMINATA.md`. The C demos and `gait/SCENA_BENCHMARK_C_camminata_v2.mp4` use the new walk; `clips/CLIP_A…E` and the comparison stay as benchmark history (walk v1).
 
 This covers only the 3D parts: characters, sets, reconstructions and signature transitions.
 
@@ -26,6 +27,7 @@ This covers only the 3D parts: characters, sets, reconstructions and signature t
 | `sheets/` | 5 character sheets: man and woman, shared skeleton, tris / bones / materials stated |
 | `animation/` | Animation library sheet (14 clips) and the profile view used for QA |
 | `models/` | One GLB per style with the cast (skinned mesh + 33-bone skeleton + 2048² atlas); GLB of the benchmark scene |
+| `gait/` | Walk before/after: whole body with joint curves, feet close-up, film strip + chronophotograph, metrics v1/v2, report, C benchmark scene with the new walk |
 | `qa/` | Raw measurements (JSON/TSV): animation QA, library QA, renderer benchmark, Blender, flicker, imported models |
 | `REPORT_QUALITA.md` | Measured quality vs visual review, defects found and fixed, remaining limits |
 | `REPORT_TEMPI.md` | Real benchmarks: three.js on CPU, full clips at 720p and 1080p, Blender 5.3 (Cycles / Eevee / Workbench), Mary Celeste pipeline |
