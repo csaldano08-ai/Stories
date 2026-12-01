@@ -42,9 +42,12 @@ Demo transizioni e reel animazioni (stile E):
 
 | Demo | Formato | Frame | Tempo totale | s/frame |
 |---|---|---|---|---|
-| evidence | 720x1280 | 240 | 126,8 s | 0,528 |
-| archive | 720x1280 | 270 | 49,3 s | 0,183 |
-| anim_reel | 720x1280 | 1248 | 182,1 s | 0,146 |
+| evidence_E | 720x1280 | 240 | 126,8 s | 0,528 |
+| archive_E | 720x1280 | 270 | 49,3 s | 0,183 |
+| anim_reel_E | 720x1280 | 1248 | 182,1 s | 0,146 |
+| evidence_C | 720x1280 | 240 | 118,4 s | 0,493 |
+| archive_C | 720x1280 | 270 | 44,5 s | 0,165 |
+| anim_reel_C | 720x1280 | 1248 | 174,8 s | 0,140 |
 
 ## 3. Blender 5.3 (modulo bpy) sulla stessa scena (esportata in GLB al secondo 10, 720×1280)
 
@@ -78,5 +81,9 @@ cd ~/lemo-opuscar && LIB=$PWD LEMO_ANGLE=d3d11 node <repo>/UNSOLVED_ARCHIVES_STU
 | CLIP_C | 450 | 5,27 | 13,96 | 0 | 0 (0,00 %) |
 | CLIP_D | 450 | 5,00 | 13,62 | 0 | 0 (0,00 %) |
 | CLIP_E | 450 | 3,85 | 8,55 | 0 | 0 (0,00 %) |
-| DEMO_ARCHIVE | 270 | 0,85 | 9,04 | 0 | 0 (0,00 %) |
-| DEMO_EVIDENCE | 240 | 1,61 | 8,89 | 0 | 0 (0,00 %) |
+| DEMO_anim_reel_C | 1248 | 0,61 | 5,98 | 0 | 0 (0,00 %) |
+| DEMO_anim_reel_E | 1248 | 0,53 | 5,45 | 0 | 0 (0,00 %) |
+| DEMO_archive_C | 270 | 1,03 | 11,29 | 0 | 0 (0,00 %) |
+| DEMO_archive_E | 270 | 0,85 | 9,04 | 0 | 0 (0,00 %) |
+| DEMO_evidence_C | 240 | 1,65 | 10,16 | 0 | 0 (0,00 %) |
+| DEMO_evidence_E | 240 | 1,61 | 8,89 | 0 | 0 (0,00 %) |

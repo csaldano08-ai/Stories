@@ -33,19 +33,19 @@
    "bytes": 85957251,
    "s_per_frame": 0.512888888888889
   },
-  "demo_evidence@720x1280": {
+  "demo_evidence_E@720x1280": {
    "wall_s": 126.8,
    "frames": 240,
    "bytes": 35023933,
    "s_per_frame": 0.5283333333333333
   },
-  "demo_archive@720x1280": {
+  "demo_archive_E@720x1280": {
    "wall_s": 49.3,
    "frames": 270,
    "bytes": 3422980,
    "s_per_frame": 0.18259259259259258
   },
-  "demo_anim_reel@720x1280": {
+  "demo_anim_reel_E@720x1280": {
    "wall_s": 182.1,
    "frames": 1248,
    "bytes": 9278388,
@@ -80,6 +80,24 @@
    "frames": 450,
    "bytes": 132549520,
    "s_per_frame": 2.296666666666667
+  },
+  "demo_evidence_C@720x1280": {
+   "wall_s": 118.4,
+   "frames": 240,
+   "bytes": 35516847,
+   "s_per_frame": 0.49333333333333335
+  },
+  "demo_archive_C@720x1280": {
+   "wall_s": 44.5,
+   "frames": 270,
+   "bytes": 4259002,
+   "s_per_frame": 0.1648148148148148
+  },
+  "demo_anim_reel_C@720x1280": {
+   "wall_s": 174.8,
+   "frames": 1248,
+   "bytes": 9668548,
+   "s_per_frame": 0.14006410256410257
   }
  },
  "blender": {

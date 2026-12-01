@@ -1,0 +1,71 @@
+{
+ "frames": 1248,
+ "fps": 30.0,
+ "mad_median": 0.526,
+ "mad_p99": 5.45,
+ "pops_unplanned": [],
+ "pops_at_planned_cuts": [
+  {
+   "t": 6.0,
+   "mad": 12.22,
+   "neighbour_median": 0.36,
+   "planned_cut": true
+  },
+  {
+   "t": 11.633,
+   "mad": 12.78,
+   "neighbour_median": 0.5,
+   "planned_cut": true
+  },
+  {
+   "t": 14.633,
+   "mad": 30.91,
+   "neighbour_median": 0.99,
+   "planned_cut": true
+  },
+  {
+   "t": 17.6,
+   "mad": 18.43,
+   "neighbour_median": 0.24,
+   "planned_cut": true
+  },
+  {
+   "t": 20.6,
+   "mad": 15.26,
+   "neighbour_median": 0.31,
+   "planned_cut": true
+  },
+  {
+   "t": 23.6,
+   "mad": 16.1,
+   "neighbour_median": 0.14,
+   "planned_cut": true
+  },
+  {
+   "t": 26.6,
+   "mad": 13.92,
+   "neighbour_median": 0.05,
+   "planned_cut": true
+  },
+  {
+   "t": 32.6,
+   "mad": 9.51,
+   "neighbour_median": 0.22,
+   "planned_cut": true
+  },
+  {
+   "t": 35.6,
+   "mad": 14.02,
+   "neighbour_median": 1.64,
+   "planned_cut": true
+  },
+  {
+   "t": 38.6,
+   "mad": 18.65,
+   "neighbour_median": 1.1,
+   "planned_cut": true
+  }
+ ],
+ "brightness_reversals_gt_1.5": 0,
+ "flicker_share": 0.0
+}
