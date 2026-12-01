@@ -43,6 +43,15 @@ cd $LIB && node core/render/still.mjs <abs episode dir> 12 40.5 --size 540x960 -
 | `overlay.js` | all type at output resolution: subtitles (no box, outline, `*word*` highlight), badges, pin labels, stamps, in-scene title, end card, source line; safe areas `SAFE.v` / `SAFE.h` |
 | `worlds.js` | persistent worlds: `buildSea` (ships, boats, section plane with stencil caps, vapour, fog), `buildPort`, `buildDeskScene` |
 
+## Module: CRIME TRACE 3D (characters, sets, signature transitions)
+
+Better 3D reconstructions to put INSIDE this pipeline (it does not replace shots, editing, dossier, maps, narration
+or sound): shared 33-bone skeleton with IK, skinned characters with modular clothing and one atlas, a 14-clip
+animation library with per-frame QA, an environment kit built from one floor plan, five style pipelines and the
+transitions TRACE FREEZE, EVIDENCE TRANSITION, ARCHIVE RECONSTRUCTION. Read `modules/crime-trace-3d/MODULE.md`;
+code in `UNSOLVED_ARCHIVES_STUDIO/crime_trace/`, benchmark and reports in `crime_trace/delivery/`. The final art
+direction is chosen by the user from that benchmark — do not pick a style for an episode before that choice.
+
 ## Episode pipeline (one shot, persistent checkpoints)
 
 1. Fact register → 2. script with spoken text (numbers as words) and subtitle text in `voice/lines.json` →

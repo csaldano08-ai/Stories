@@ -1,0 +1,17 @@
+{
+ "frames": 451,
+ "ikMaxErr_m": 0.0051,
+ "ikClampFrames": 4,
+ "plantedFootDriftMax_m": 0,
+ "toePenetrationMax_m": 0,
+ "grip": {
+  "door_m": 0,
+  "folderRight_m": 0,
+  "folderLeft_m": 0
+ },
+ "doorClearanceMin_m": 0.0932,
+ "cameraWallMarginMin_m": 0.18,
+ "cameraBodyMin_m": 1.3849,
+ "boneLengthErrMax_m": 0,
+ "steps": 19
+}

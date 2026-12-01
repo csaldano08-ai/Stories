@@ -118,7 +118,7 @@ export async function makeStyle(id, { W, H, sheet = false } = {}) {
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 20); S.cam = cam;
   // characters
   S.character = (outfit, slot) => { const ch = buildCharacter({ outfit, slot, lod: info.lod, details: info.details });
-    if (id === 'D') { ch.puppet = makePuppet(ch, null); ch.label = { detective: 'DETECTIVE (uomo, 1.78 m)', clerk: 'IMPIEGATA (donna, 1.66 m)' }[outfit]; ch.bones = ch.rig.list.length; ch.materials = '10 carte disegnate'; ch.tris = '~40'; ch.setYaw = y => { ch.rig.root.rotation.y = y; ch.rig.root.updateMatrixWorld(true); }; return ch; }
+    if (id === 'D') { ch.puppet = makePuppet(ch, null); ch.label = { detective: 'DETECTIVE (uomo, 1.78 m)', clerk: 'IMPIEGATA (donna, 1.66 m)' }[outfit]; ch.bones = ch.rig.list.length; ch.stat = `15 carte articolate (30 tri) · 9 disegni × 3 viste · ${ch.rig.list.length} ossa condivise`; ch.setYaw = y => { ch.rig.root.rotation.y = y; ch.rig.root.updateMatrixWorld(true); }; return ch; }
     smoothNormals(ch.geo); skin(ch, charMat);
     if (outline) { const og = ch.geo.clone(); const om = new THREE.SkinnedMesh(og, outline); om.bind(ch.rig.skeleton); om.frustumCulled = false; ch.mesh.add(om); ch.outlineMesh = om; }
     if (id === 'A') { const blob = new THREE.Mesh(new THREE.CircleGeometry(.32, 16), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .35, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.y = .003; ch.rig.root.add(blob); }

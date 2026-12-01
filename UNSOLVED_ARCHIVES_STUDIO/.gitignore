@@ -10,3 +10,4 @@ episodes/*/voice/*.log
 tools/.venv-geo/
 crime_trace/lab/out_*/
 crime_trace/out_*/
+crime_trace/out/

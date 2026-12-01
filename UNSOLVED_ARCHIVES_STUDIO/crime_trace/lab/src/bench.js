@@ -35,11 +35,11 @@ export async function run(Q) {
   scene.add(puppet ? puppet.root : ch.rig.root); if (puppet) scene.add(ch.rig.root);
   // door: lever press, push with the hand, free swing
   const door = parts.door, lever = door.userData.handle.userData.corridor, leverOff = door.userData.handle.userData.office;
-  const doorAng = t => .45 * ss(4.95, 5.45, t) + (1.62 - .45) * ss(5.42, 6.35, t), leverAng = t => -.5 * ss(4.62, 4.9, t) * (1 - ss(5.05, 5.3, t));
+  const doorAng = t => .3 * ss(4.95, 5.32, t) + (1.62 - .3) * ss(5.28, 6.3, t), leverAng = t => -.5 * ss(4.62, 4.9, t) * (1 - ss(5.05, 5.3, t));
   const setDoor = t => { door.rotation.y = -doorAng(t); lever.rotation.z = leverAng(t); leverOff.rotation.z = -leverAng(t); door.updateMatrixWorld(true); };
   const gripW = () => { const p = V(-.06, 0, 0); lever.localToWorld(p); return p; };
   // root motion: corridor → stop at the door → through the doorway → stop in front of the desk
-  const traj = makeTrajectory([0, 1.6], 0, [{ t0: .3, t1: 4.4, pts: [[.05, 6.58]] }, { t0: 5.0, t1: 8.95, pts: [[.04, 7.0], [.08, 7.45], [.45, 8.45], [.72, 9.2]], yawEnd: 0 }]);
+  const traj = makeTrajectory([0, 1.6], 0, [{ t0: .3, t1: 4.4, pts: [[.05, 6.58]] }, { t0: 4.95, t1: 8.95, pts: [[.04, 7.0], [.08, 7.45], [.45, 8.45], [.72, 9.28]], yawEnd: 0 }]);
   // the folder (evidence): on the desk, then lifted to the reading position in front of the chest
   const folder = parts.evidence, deskP = folder.position.clone(), deskQ = folder.quaternion.clone(), T_GRAB = 10.35, T_READ = 11.35;
   const readPose = () => { const r = traj(T_READ), f = fwdOf(r.yaw); const p = r.p.clone().addScaledVector(f, .34).add(V(0, 1.16, 0)); const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-1.0, r.yaw, 0, 'YXZ')); return { p, q }; };
@@ -47,11 +47,11 @@ export async function run(Q) {
   const folderPose = t => { const u = ss(T_GRAB + .08, T_READ, t); const p = deskP.clone().lerp(RP.p, u); p.y += Math.sin(Math.PI * u) * .12 + (t > T_READ ? Math.sin((t - T_READ) * 2.1) * .006 : 0); return { p, q: deskQ.clone().slerp(RP.q, ss(.15, 1, u)) }; };
   const edge = (fp, side) => V(side * (.12 - .015), .012, .02).applyQuaternion(fp.q).add(fp.p);   // folder edge midpoints (−x = his right)
   const script = { dur: DUR, traj,
-    layers: { lean: t => .5 * ss(9.25, 10.15, t) * (1 - ss(10.5, 11.3, t)) + .12 * ss(10.9, 11.5, t), crouch: t => .07 * ss(9.3, 10.1, t) * (1 - ss(10.5, 11.2, t)), headPitch: t => 0 },
+    layers: { lean: t => .62 * ss(9.25, 10.15, t) * (1 - ss(10.5, 11.3, t)) + .12 * ss(10.9, 11.5, t), crouch: t => .1 * ss(9.3, 10.1, t) * (1 - ss(10.5, 11.2, t)), headPitch: t => 0 },
     look: t => (t > 3.4 && t < 5.4) ? gripW() : (t > 8.6) ? folderPose(t).p : traj(Math.min(t + 1, DUR)).p.clone().add(V(0, 1.55, 0)).addScaledVector(fwdOf(traj(t).yaw), 2),
     lookW: t => (t > 3.4 && t < 5.4) || t > 8.6 ? .9 : .6,
     hands: {
-      L: (t, c) => { if (t > 3.8 && t < 5.9) return { p: gripW().add(V(0, .015, -.01)), w: ss(3.9, 4.55, t) * (1 - ss(5.38, 5.75, t)), pole: c.sh.clone().addScaledVector(c.lf, .5).add(V(0, -.3, -.3)), fingers: V(0, -.35, 1).normalize(), thumb: V(-.4, .6, 0).normalize(), grip: .85 };
+      L: (t, c) => { if (t > 3.8 && t < 5.9) return { p: gripW().add(V(0, .015, -.01)), w: ss(3.9, 4.55, t) * (1 - ss(5.12, 5.42, t)), pole: c.sh.clone().addScaledVector(c.lf, .5).add(V(0, -.3, -.3)), fingers: V(0, -.35, 1).normalize(), thumb: V(-.4, .6, 0).normalize(), grip: .85 };
         if (t > 10.7) { const fp = folderPose(t); return { p: edge(fp, 1), w: ss(10.75, 11.25, t), pole: c.sh.clone().addScaledVector(c.lf, .4).add(V(0, -.4, -.2)), fingers: V(-1, 0, 0).applyQuaternion(fp.q), thumb: V(0, 1, 0).applyQuaternion(fp.q), grip: .7 }; } return null; },
       R: (t, c) => { if (t < 9.2) return null; const fp = folderPose(t); return { p: edge(fp, -1), w: ss(9.3, 10.25, t), pole: c.sh.clone().addScaledVector(c.lf, -.45).add(V(0, -.35, -.25)), fingers: V(1, 0, .2).applyQuaternion(fp.q).normalize(), thumb: V(0, 1, 0).applyQuaternion(fp.q), grip: lerp(.35, .78, ss(10.2, 10.4, t)) }; },
     },
@@ -70,7 +70,7 @@ export async function run(Q) {
   const C = V(.72, 1.12, 9.3);
   function camAt(t) {
     if (t < T_CUT1) { const r = traj(t), track = [V(r.p.x - .5, 1.62, r.p.z - 2.3), V(r.p.x, 1.25, r.p.z + 1.3)], side = [V(.72, 1.62, 5.05), V(.16, 1.12, 6.92)], k = ss(3.6, 4.6, t);
-      const p = track[0].lerp(side[0], k), l = track[1].lerp(side[1], k); p.x = THREE.MathUtils.clamp(p.x, -.72, .72); return [p, l]; }
+      const p = track[0].lerp(side[0], k), l = track[1].lerp(side[1], k); p.x = THREE.MathUtils.clamp(p.x, -.72, .72); p.z = Math.max(p.z, .3); return [p, l]; }
     if (t < T_CUT2) { const r = traj(t), head = r.p.clone().add(V(0, 1.35, 0)), k = ss(8.9, 10.0, t);
       const p = V(-1.9, 1.55, 10.9).lerp(V(-.95, 1.45, 10.35), k), l = V(0, 1.3, 7.3).lerp(head, ss(5.9, 7.2, t)).lerp(V(.66, 1.0, 9.55), k * .7); return [p, l]; }
     const u = ss(T_CUT2, DUR, t), a = THREE.MathUtils.degToRad(lerp(146, 228, u)), rad = lerp(1.96, 2.05, u);
@@ -99,6 +99,27 @@ export async function run(Q) {
   };
   window.render = draw; window.DUR = DUR; window.QA = () => ({ ik: P.qa, steps: P.steps.length });
   window.EV = [{ t: 0, s: 'start' }, { t: T_CUT1, s: 'cut' }, { t: T_FREEZE, s: 'freeze' }];
-  draw(0); BENCH.setupMs = +(performance.now() - t0).toFixed(0); S.renderer.info.autoReset = true; BENCH.tris = S.renderer.info.render.triangles; BENCH.calls = S.renderer.info.render.calls;
+  // ——— QA scan over the performance (pose only, no rendering): IK, foot lock, floor, grips, door clearance, camera ———
+  window.QA_SCAN = () => { const B = ch.rig.bones, Jr = ch.rig.J, wp = n => B[n].getWorldPosition(V()), out = { frames: 0, ikMaxErr_m: 0, ikClampFrames: 0, plantedFootDriftMax_m: 0, toePenetrationMax_m: 0,
+      grip: { door_m: 0, folderRight_m: 0, folderLeft_m: 0 }, doorClearanceMin_m: 9, cameraWallMarginMin_m: 9, cameraBodyMin_m: 9, boneLengthErrMax_m: 0 }; const ref = {};
+    const restLen = {}; for (const [a, b2] of [['LeftArm', 'LeftForeArm'], ['LeftForeArm', 'LeftHand'], ['LeftUpLeg', 'LeftLeg'], ['LeftLeg', 'LeftFoot'], ['RightArm', 'RightForeArm'], ['RightUpLeg', 'RightLeg']]) restLen[a + '>' + b2] = Jr[a].distanceTo(Jr[b2]);
+    for (let f = 0; f <= Math.round(DUR * 30); f++) { const t = f / 30, tp = Math.min(t, T_FREEZE); setDoor(tp); const q = P.pose(tp); out.frames++; out.ikMaxErr_m = Math.max(out.ikMaxErr_m, q.err); out.ikClampFrames += q.clamps ? 1 : 0; if (q.err > .01) (out.ikBad = out.ikBad || []).push([+t.toFixed(2), +q.err.toFixed(3), +wp('LeftHand').distanceTo(gripW()).toFixed(3)]);
+      for (const [f2, s2] of [['L', 'Left'], ['R', 'Right']]) { const toe = wp(`${s2}ToeBase`); if (q.feet[f2].swing < 0) { if (!ref[f2]) ref[f2] = toe.clone(); else out.plantedFootDriftMax_m = Math.max(out.plantedFootDriftMax_m, toe.distanceTo(ref[f2])); } else ref[f2] = null;
+        out.toePenetrationMax_m = Math.max(out.toePenetrationMax_m, Jr[`${s2}Toe_End`].y - wp(`${s2}Toe_End`).y, q.feet[f2].swing < 0 ? Jr[`${s2}Foot`].y - .002 - wp(`${s2}Foot`).y : 0); }
+      for (const k in restLen) { const [a, b2] = k.split('>'); out.boneLengthErrMax_m = Math.max(out.boneLengthErrMax_m, Math.abs(wp(a).distanceTo(wp(b2)) - restLen[k])); }
+      if (tp > 4.6 && tp < 5.1) out.grip.door_m = Math.max(out.grip.door_m, wp('LeftHand').distanceTo(gripW().add(V(0, .015, -.01))));
+      if (tp > 10.3) { const fp = folderPose(tp); out.grip.folderRight_m = Math.max(out.grip.folderRight_m, wp('RightHand').distanceTo(edge(fp, -1))); if (tp > 11.3) out.grip.folderLeft_m = Math.max(out.grip.folderLeft_m, wp('LeftHand').distanceTo(edge(fp, 1))); }
+      // door leaf vs body (segment in plan, minus body radii)
+      const hg = V(PLAN.door.hinge[0], 0, PLAN.door.hinge[1]), fe = hg.clone().add(V(Math.cos(doorAng(tp)), 0, Math.sin(doorAng(tp))).multiplyScalar(PLAN.door.w));
+      if (doorAng(tp) > .05) for (const [n, rr] of [['Spine2', .2], ['Hips', .17], ['LeftArm', .06], ['RightArm', .06], ['LeftLeg', .06], ['RightLeg', .06], ['RightHand', .05], ['LeftFoot', .06], ['RightFoot', .06]]) {
+        const p2 = wp(n); p2.y = 0; const d = fe.clone().sub(hg), u = THREE.MathUtils.clamp(p2.clone().sub(hg).dot(d) / d.lengthSq(), 0, 1), c = hg.clone().addScaledVector(d, u); if (n === 'LeftHand') continue; out.doorClearanceMin_m = Math.min(out.doorClearanceMin_m, p2.distanceTo(c) - rr); }
+      const [cp] = camAt(t); const m = cp.z < 7 ? Math.min(.9 - Math.abs(cp.x), cp.z - 0) : Math.min(2.6 - Math.abs(cp.x), cp.z - 7.06, 11.6 - cp.z); out.cameraWallMarginMin_m = Math.min(out.cameraWallMarginMin_m, m);
+      for (const n of ['Head', 'Spine2', 'Hips', 'LeftHand', 'RightHand']) out.cameraBodyMin_m = Math.min(out.cameraBodyMin_m, cp.distanceTo(wp(n))); }
+    for (const k in out) if (typeof out[k] === 'number') out[k] = +out[k].toFixed(4); for (const k in out.grip) out.grip[k] = +out.grip[k].toFixed(4); out.steps = P.steps.length; return out; };
+  // ——— export of the posed scene at time t (set, character, camera, lights) for the Blender benchmark ———
+  window.EXPORT_GLB = async (t) => { draw(t); const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'); const c2 = cam.clone(); c2.name = 'BenchCamera'; scene.add(c2);
+    trace.visible = false; const res = await new Promise((ok, ko) => new GLTFExporter().parse(scene, ok, ko, { binary: true, onlyVisible: true })); scene.remove(c2);
+    let s2 = '', u = new Uint8Array(res); for (let i = 0; i < u.length; i += 32768) s2 += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s2); };
+  draw(0); BENCH.setupMs = +(performance.now() - t0).toFixed(0); S.renderer.info.autoReset = true; let tri = 0, meshes = 0; scene.traverse(o => { if ((o.isMesh || o.isSkinnedMesh) && o.visible) { meshes++; const gq = o.geometry; tri += (gq.index ? gq.index.count : gq.attributes.position.count) / 3; } }); BENCH.tris = Math.round(tri); BENCH.calls = meshes; BENCH.charTris = ch.tris;
   window.READY = true;
 }

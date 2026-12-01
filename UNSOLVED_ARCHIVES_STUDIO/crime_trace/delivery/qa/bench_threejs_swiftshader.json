@@ -1,0 +1,176 @@
+{
+ "renderer": "three.js r170 · headless Chromium · SwiftShader (CPU, no GPU)",
+ "cpu": "4 vCPU",
+ "runs": [
+  {
+   "style": "A",
+   "size": "720x1280",
+   "openMs": 894,
+   "setupMs": 355,
+   "sceneTris": 8906,
+   "sceneMeshes": 432,
+   "ms": {
+    "10": 22.1,
+    "6.6": 23.4,
+    "13.8": 31.6
+   },
+   "msMeanHeavy": 25.7,
+   "browserRssMB": 639,
+   "charTris": 2464,
+   "jsHeapMB": 23.4
+  },
+  {
+   "style": "B",
+   "size": "720x1280",
+   "openMs": 3028,
+   "setupMs": 801,
+   "sceneTris": 15078,
+   "sceneMeshes": 431,
+   "ms": {
+    "10": 1080.5,
+    "6.6": 1017,
+    "13.8": 1173.5
+   },
+   "msMeanHeavy": 1090.3,
+   "browserRssMB": 843,
+   "charTris": 8652,
+   "jsHeapMB": 13.6
+  },
+  {
+   "style": "C",
+   "size": "720x1280",
+   "openMs": 1894,
+   "setupMs": 410,
+   "sceneTris": 17930,
+   "sceneMeshes": 432,
+   "ms": {
+    "10": 539.5,
+    "6.6": 501.8,
+    "13.8": 578.2
+   },
+   "msMeanHeavy": 539.8,
+   "browserRssMB": 775,
+   "charTris": 5752,
+   "jsHeapMB": 12.1
+  },
+  {
+   "style": "D",
+   "size": "720x1280",
+   "openMs": 1100,
+   "setupMs": 249,
+   "sceneTris": 6480,
+   "sceneMeshes": 446,
+   "ms": {
+    "10": 286.9,
+    "6.6": 277,
+    "13.8": 304.1
+   },
+   "msMeanHeavy": 289.3,
+   "browserRssMB": 678,
+   "charTris": "~40",
+   "jsHeapMB": 15.4
+  },
+  {
+   "style": "E",
+   "size": "720x1280",
+   "openMs": 1923,
+   "setupMs": 582,
+   "sceneTris": 17930,
+   "sceneMeshes": 432,
+   "ms": {
+    "10": 542.5,
+    "6.6": 464.3,
+    "13.8": 569.1
+   },
+   "msMeanHeavy": 525.3,
+   "browserRssMB": 818,
+   "charTris": 5752,
+   "jsHeapMB": 26.3
+  },
+  {
+   "style": "A",
+   "size": "1080x1920",
+   "openMs": 979,
+   "setupMs": 438,
+   "sceneTris": 8906,
+   "sceneMeshes": 432,
+   "ms": {
+    "10": 44.7,
+    "6.6": 44.1,
+    "13.8": 58.6
+   },
+   "msMeanHeavy": 49.1,
+   "browserRssMB": 735,
+   "charTris": 2464,
+   "jsHeapMB": 23.4
+  },
+  {
+   "style": "B",
+   "size": "1080x1920",
+   "openMs": 4141,
+   "setupMs": 741,
+   "sceneTris": 15078,
+   "sceneMeshes": 431,
+   "ms": {
+    "10": 2328.4,
+    "6.6": 2382.2,
+    "13.8": 2386.3
+   },
+   "msMeanHeavy": 2365.6,
+   "browserRssMB": 1120,
+   "charTris": 8652,
+   "jsHeapMB": 15.4
+  },
+  {
+   "style": "C",
+   "size": "1080x1920",
+   "openMs": 2553,
+   "setupMs": 485,
+   "sceneTris": 17930,
+   "sceneMeshes": 432,
+   "ms": {
+    "10": 1047.8,
+    "6.6": 920.4,
+    "13.8": 1032.2
+   },
+   "msMeanHeavy": 1000.1,
+   "browserRssMB": 1037,
+   "charTris": 5752,
+   "jsHeapMB": 10.7
+  },
+  {
+   "style": "D",
+   "size": "1080x1920",
+   "openMs": 1722,
+   "setupMs": 341,
+   "sceneTris": 6480,
+   "sceneMeshes": 446,
+   "ms": {
+    "10": 629.6,
+    "6.6": 629,
+    "13.8": 654.2
+   },
+   "msMeanHeavy": 637.6,
+   "browserRssMB": 928,
+   "charTris": "~40",
+   "jsHeapMB": 15.4
+  },
+  {
+   "style": "E",
+   "size": "1080x1920",
+   "openMs": 3058,
+   "setupMs": 739,
+   "sceneTris": 17930,
+   "sceneMeshes": 432,
+   "ms": {
+    "10": 1161.9,
+    "6.6": 1027.6,
+    "13.8": 1156.8
+   },
+   "msMeanHeavy": 1115.4,
+   "browserRssMB": 1035,
+   "charTris": 5752,
+   "jsHeapMB": 12.8
+  }
+ ]
+}

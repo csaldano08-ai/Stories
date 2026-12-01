@@ -1,0 +1,81 @@
+{
+    "CRIME_TRACE_A_cast.glb": {
+        "armatures": 2,
+        "bones_per_armature": [
+            33,
+            33
+        ],
+        "meshes": 6,
+        "skinned_meshes": 2,
+        "triangles": 5120,
+        "vertex_groups_max": 33,
+        "images": [
+            "Image_0 2048x2048"
+        ]
+    },
+    "CRIME_TRACE_B_cast.glb": {
+        "armatures": 2,
+        "bones_per_armature": [
+            33,
+            33
+        ],
+        "meshes": 4,
+        "skinned_meshes": 2,
+        "triangles": 17424,
+        "vertex_groups_max": 33,
+        "images": [
+            "Image_0 2048x2048"
+        ]
+    },
+    "CRIME_TRACE_C_cast.glb": {
+        "armatures": 2,
+        "bones_per_armature": [
+            33,
+            33
+        ],
+        "meshes": 4,
+        "skinned_meshes": 2,
+        "triangles": 11632,
+        "vertex_groups_max": 33,
+        "images": [
+            "Image_0 2048x2048"
+        ]
+    },
+    "CRIME_TRACE_D_cast.glb": {
+        "armatures": 0,
+        "bones_per_armature": [],
+        "meshes": 32,
+        "skinned_meshes": 0,
+        "triangles": 108,
+        "vertex_groups_max": 0,
+        "images": [
+            "Image_0 64x192",
+            "Image_1 64x192",
+            "Image_10 64x192",
+            "Image_11 64x64",
+            "Image_12 64x160",
+            "Image_13 64x160",
+            "Image_14 64x96",
+            "Image_15 64x64",
+            "Image_16 160x256",
+            "Image_17 128x192",
+            "Image_2 64x64",
+            "Image_3 64x160",
+            "Image_4 64x160",
+            "Image_5 64x96",
+            "Image_6 64x64",
+            "Image_7 160x256",
+            "Image_8 128x192",
+            "Image_9 64x192"
+        ]
+    },
+    "CRIME_TRACE_E_cast.glb": {
+        "armatures": 2,
+        "bones_per_armature": [
+            33,
+            33
+        ],
+        "meshes": 4,
+        "skinned_meshes": 2,
+        "triangles": 11632,
+        

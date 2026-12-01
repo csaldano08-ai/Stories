@@ -1,0 +1,100 @@
+{
+ "walk": {
+  "frames": 121,
+  "ikMaxErr_m": 0,
+  "worst_t": 2.3,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "run": {
+  "frames": 97,
+  "ikMaxErr_m": 0,
+  "worst_t": 2.3,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "sit": {
+  "frames": 85,
+  "ikMaxErr_m": 0,
+  "worst_t": 1.5333,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "standup": {
+  "frames": 85,
+  "ikMaxErr_m": 0,
+  "worst_t": 1.2667,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "stairs": {
+  "frames": 133,
+  "ikMaxErr_m": 0,
+  "worst_t": 2.4333,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "door": {
+  "frames": 109,
+  "ikMaxErr_m": 0,
+  "worst_t": 1.0333,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "pickup": {
+  "frames": 103,
+  "ikMaxErr_m": 0,
+  "worst_t": 2.8333,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "drive": {
+  "frames": 121,
+  "ikMaxErr_m": 0,
+  "worst_t": 0.9333,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "read": {
+  "frames": 91,
+  "ikMaxErr_m": 0,
+  "worst_t": 2.2667,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "converse": {
+  "frames": 121,
+  "ikMaxErr_m": 0,
+  "worst_t": 0.9,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "point": {
+  "frames": 91,
+  "ikMaxErr_m": 0,
+  "worst_t": 2.6,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "lookaround": {
+  "frames": 133,
+  "ikMaxErr_m": 0,
+  "worst_t": 2.4,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "row": {
+  "frames": 121,
+  "ikMaxErr_m": 0,
+  "worst_t": 0.3333,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ },
+ "balance": {
+  "frames": 121,
+  "ikMaxErr_m": 0,
+  "worst_t": 2.8667,
+  "clampFrames": 0,
+  "plantedDriftMax_m": 0
+ }
+}
