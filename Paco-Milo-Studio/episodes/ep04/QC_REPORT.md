@@ -66,6 +66,16 @@ rotazioni verso la camera con segno invertito (il topo cantava di spalle), micro
 riprese da dietro la scrivania troppo vicine o dentro il monitor, il gatto che passava dietro il topo andando alla chitarra,
 il telefono nascosto, la testa troppo reclinata in due pose, una camera dentro il muro, il gatto di spalle su «¡Escucha bien!».
 
+Seconda revisione, a render finale avviato (controllo dei primi fotogrammi a 1080×1920 + nuovo passaggio sulla bozza):
+- **«¡Sí! ¿Por dónde empezamos?»** (5,3–7,45 s): il topo, con la testa girata verso il gatto, si vedeva di profilo e il
+  microfono sembrava piantato nella gola → camera spostata a 40° dalla linea tra i due (era 62°): volto di tre quarti,
+  bocca visibile, microfono sotto il mento
+- **«Chitarra, chitarra, suona la chitarra»** (21,4–23,15 s): l'inquadratura dal basso sulla posa rock del topo nascondeva
+  il gatto, che stava cantando, dietro la sua testa → inquadratura su entrambi: il gatto canta con la chitarra accanto al topo
+- **«¿Y cómo se dice batería?»** (27,7–29,3 s): il topo cantava di spalle, guardando la drum machine mentre andava alla
+  batteria → si gira verso la camera mentre cammina, poi verso il gatto
+I blocchi del render già calcolati con le vecchie inquadrature sono stati rifatti.
+
 ## 9. Finale (brief §8 e §17)
 Dopo l'ultima battuta (45,5 s) la musica della traccia continua fino a 60,66 s: per non tagliare l'audio fornito, la versione
 principale segue la musica, con i due che ballano al centro dello studio e la camera che si alza mentre il brano sfuma.
