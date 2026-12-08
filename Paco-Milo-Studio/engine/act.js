@@ -97,8 +97,9 @@ function fluidPose(A, t) {
   for (const k of Object.keys(LAG)) { const v = at(LAG[k], ARMK.has(k))[k]; if (v !== undefined) P[k] = JSON.parse(JSON.stringify(v)); }
   // drag: the wrist trails the forearm, the fingers loosen with speed
   for (const S of ['L', 'R']) {
-    const e1 = (at(.09, true)['el' + S] ?? REST['el' + S])[0], e0 = (trackAtE(A.poses, t - .16, mixPose, easeBack)['el' + S] ?? REST['el' + S])[0];
-    const s1 = (at(.05, true)['sh' + S] ?? REST['sh' + S]), s0 = (trackAtE(A.poses, t - .12, mixPose, easeBack)['sh' + S] ?? REST['sh' + S]);
+    // the forearm's speed ~0.1 s ago drives the wrist now: the hand trails the arm instead of moving with it
+    const E = tt => (trackAtE(A.poses, tt, mixPose, easeBack)['el' + S] ?? REST['el' + S])[0], Sh = tt => (trackAtE(A.poses, tt, mixPose, easeBack)['sh' + S] ?? REST['sh' + S]);
+    const e1 = E(t - .17), e0 = E(t - .24), s1 = Sh(t - .13), s0 = Sh(t - .2);
     const vEl = (e1 - e0) / .07, vSh = ((s1[0] || 0) - (s0[0] || 0)) / .07;
     const wk = 'wr' + S, w = P[wk] ? [...P[wk]] : [...(REST[wk] || [0, 0, 0])];
     w[0] = (w[0] || 0) + clamp(-.07 * vEl - .04 * vSh, -18, 18); w[2] = (w[2] || 0) + clamp(.03 * vSh, -8, 8); P[wk] = w;
@@ -142,6 +143,25 @@ function fluidFace(F, t, seed) {
   return F;
 }
 
+// two-bone leg IK (hip XZY + knee), same method as the arm: brings the ankle to a target, close to the keyed pose
+const _lv = new THREE.Vector3();
+export function solveLeg(C, side, target) {
+  const hp = C.J['hip' + side], kn = C.J['kn' + side], an = C.J['an' + side];
+  const p0 = [hp.rotation.x, hp.rotation.y, hp.rotation.z, kn.rotation.x];
+  const apply = p => { hp.rotation.set(p[0], p[1], p[2], 'XZY'); kn.rotation.x = p[3]; hp.updateWorldMatrix(false, true); };
+  const cost = p => { apply(p); return an.getWorldPosition(_lv).distanceToSquared(target) + .0002 * ((p[0] - p0[0]) ** 2 + (p[1] - p0[1]) ** 2 + (p[2] - p0[2]) ** 2) + (p[3] < 0 ? p[3] ** 2 * 4 : 0) + (p[3] > 2.3 ? (p[3] - 2.3) ** 2 * 4 : 0); };
+  const p = [...p0]; let best = cost(p);
+  for (const st of [.08, .04, .02, .01, .005, .0025]) {
+    for (let it = 0; it < 5; it++) {
+      let moved = false;
+      for (const i of [0, 2, 3, 1]) for (const d of [st, -st]) { p[i] += d; const c = cost(p); if (c < best) { best = c; moved = true; } else p[i] -= d; }
+      if (!moved) break;
+    }
+  }
+  apply(p);
+  return Math.sqrt(best);
+}
+
 export function makeActor(C, A, ctx) {
   // A: { path, facing, poses, faces, gaze, fx, seed, stride, singer }
   const seed = A.seed ?? 1;
@@ -168,6 +188,17 @@ export function makeActor(C, A, ctx) {
         add(P, 'pelvis', [0, 6 * Math.sin(ph) * k, 0]); add(P, 'chest', [0, -8 * Math.sin(ph) * k, 0]); add(P, 'spine', [4 * k, 0, 0]);
         P.rootY = (P.rootY || 0) - .018 * Math.abs(Math.cos(ph)) * k;
         P.tail = { ...(P.tail || REST.tail), wave: 10 * k, phase: ph };
+      }
+      const Pbase = A.fluid && speed < .05 ? JSON.parse(JSON.stringify(P)) : null;   // the planted stance (keyed pose only), for foot locking
+      // 2b. fluid: turning in place is done with small steps (feet lift and replant) instead of sliding round the root
+      if (A.fluid && speed < .05) {
+        const fy = tt => trackAt(A.facing, tt, (a, b, u) => ({ ry: lerp(a.ry, b.ry, u) })).ry;
+        const rate = Math.abs(fy(t + .04) - fy(t - .04)) / .08, k = clamp((rate - 25) / 120);
+        if (k > 0) {
+          const ph = t * Math.PI * 2 * 3.2;
+          for (const [S, o] of [['L', 0], ['R', Math.PI]]) { const up = Math.max(0, Math.sin(ph + o)); add(P, 'hip' + S, [-10 * up * k, 0, 0]); add(P, 'kn' + S, [22 * up * k]); add(P, 'an' + S, [8 * up * k, 0, 0]); }
+          add(P, 'pelvis', [0, 0, 2.5 * Math.sin(ph) * k]);
+        }
       }
       // 3. groove on the beat grid (only inside music sections with groove > 0)
       let g = ctx.groove(t, A.who) * (A.style?.amp ?? 1), stepX = 0;
@@ -223,7 +254,17 @@ export function makeActor(C, A, ctx) {
         add(P, 'head', [hpch, hy, 0]); add(P, 'neck', [hpch * .3, hy * .25, 0]);
         look = [clamp((yaw - hy * 1.25) / 28, -1, 1), clamp((pitch + hpch) / 24, -1, 1)];
       }
+      let refs = null;
+      if (Pbase) {   // where the feet are planted in the keyed stance (before groove, weight shifts, drift)
+        C.pose(Pbase); groundFeet(C);
+        refs = ['L', 'R'].map(S => C.J['an' + S].getWorldPosition(new THREE.Vector3()));
+      }
       C.pose(P); groundFeet(C);
+      if (refs) {   // foot locking: a foot on the ground goes back to its planted point; the leg bends to absorb the body's sway
+        const an = ['L', 'R'].map(S => C.J['an' + S].getWorldPosition(new THREE.Vector3())), low = Math.min(an[0].y, an[1].y);
+        ['L', 'R'].forEach((S, i) => { if (an[i].y < low + .012) solveLeg(C, S, new THREE.Vector3(refs[i].x, an[i].y, refs[i].z)); });
+        groundFeet(C);
+      }
       // 7. arm IK (episode 3+): the hand's grip point lands exactly on a target (a hanger on the rack, shoes on a table,
       //    a hat on its stand, a lapel); blended in and out so the arm moves there through the keyed pose
       for (const k of A.ik || []) {
