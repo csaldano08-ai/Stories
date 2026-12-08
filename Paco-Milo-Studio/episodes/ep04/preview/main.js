@@ -1,0 +1,23 @@
+// set check for ep04: ?app=episodes/ep04/preview&cx=&cy=&cz=&lx=&ly=&lz=&fov=&acc=
+import * as THREE from 'three';
+import { makePost } from '/core/three/post.js';
+import { buildStudio } from '../../../assets/environments/studio.js';
+import { buildMilo } from '../../../assets/characters/models/milo.js';
+import { buildPaco } from '../../../assets/characters/models/paco.js';
+import { lightRig } from '../../../assets/lighting/studio.js';
+const QS = new URLSearchParams(location.search), q = (k, d) => +(QS.get(k) ?? d);
+const W = innerWidth, H = innerHeight;
+await document.fonts.load('800 60px "Barlow Condensed"');
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true }); renderer.setSize(W, H);
+renderer.toneMapping = THREE.NeutralToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.getElementById('stage').appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#2b2f3c'); const camera = new THREE.PerspectiveCamera(q('fov', 40), W / H, .05, 200);
+const S = buildStudio(scene);
+const L = lightRig(scene, 'golden', { extent: 5, target: [0, 0, -1], shadowMap: 2048, shadowSoft: 3 });
+L.key.position.set(-2.5, 4.2, 3.5); L.key.intensity = q('key', 2.0); L.hemi.intensity = q('hemi', .55); L.key.target.position.set(0, .5, -1.2);
+for (const l of Object.values(S.accent)) l.intensity = q('acc', 6);
+const m = buildMilo('A'), p = buildPaco('A'); m.root.position.set(q('mx', -.85), 0, q('mz', -1.25)); m.root.rotation.y = .5; p.root.position.set(q('px', .75), 0, q('pz', -.35)); p.root.rotation.y = -.6; scene.add(m.root, p.root);
+const post = makePost(renderer, scene, camera, W, H, { ao: true, aoRadius: .2 });
+camera.position.set(q('cx', 0), q('cy', 1.4), q('cz', 3.2)); camera.lookAt(q('lx', 0), q('ly', 1.1), q('lz', -1)); camera.updateMatrixWorld();
+post.dof.aper = 2; post.dof.focus = 4;
+window.DUR = 1; window.render = () => post.composer.render(); window.render(0); window.READY = true;

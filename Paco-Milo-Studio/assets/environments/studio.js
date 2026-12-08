@@ -60,8 +60,12 @@ export function buildStudio(scene) {
   chair.add(M(tube({ rings: [{ y: 0, rx: .025, rz: .025 }, { y: .44, rx: .025, rz: .025 }], seg: 5, color: METALC, seed: 92 }), 0, 0, 0));
   for (let k = 0; k < 5; k++) { const l = M(tube({ rings: [{ y: 0, rx: .015, rz: .015 }, { y: .26, rx: .015, rz: .015 }], seg: 4, color: METALC, seed: 93 }), 0, .04, 0); l.rotation.set(0, k * 1.2566, 0); l.rotateZ(88 * DEG); chair.add(l); }
   // mic corner (front right), guitar on its stand (back right), records on the right wall
-  const mic = micStand(1.32); mic.group.position.set(.98, 0, -.78); mic.group.rotation.y = -150 * DEG; G.add(mic.group);
-  const gStand = guitarStand(); gStand.position.set(1.85, 0, -1.95); gStand.rotation.y = -25 * DEG; G.add(gStand);
+  const mic = micStand(1.16); G.add(mic.group);   // placed by placeMic(): the capsule in front of the singer's mouth
+  // a small round side table by the mic corner: the headphones wait on it
+  const side = new THREE.Group(); side.position.set(1.12, 0, -.98); G.add(side);
+  side.add(M(tube({ rings: [{ y: 0, rx: .16, rz: .16 }, { y: .02, rx: .16, rz: .16 }, { y: .03, rx: .025, rz: .025 }, { y: .58, rx: .025, rz: .025 }], seg: 7, color: '#2a2d36', seed: 110 })));
+  side.add(M(tube({ rings: [{ y: .58, rx: .22, rz: .22 }, { y: .62, rx: .22, rz: .22 }], seg: 9, color: '#7E5C38', seed: 111, cj: .04 })));
+  const gStand = guitarStand(); gStand.position.set(1.5, 0, -1.68); gStand.rotation.y = -20 * DEG; G.add(gStand);
   const shelf = vinylShelf(); shelf.position.set(2.28, 0, -.45); shelf.rotation.y = -90 * DEG; G.add(shelf);
   // a plant for warmth
   const pot = M(tube({ rings: [{ y: 0, rx: .14, rz: .14 }, { y: .34, rx: .18, rz: .18 }], seg: 8, color: PAL.terracotta, seed: 100 }), -2.1, 0, -2.2); G.add(pot);
@@ -69,15 +73,15 @@ export function buildStudio(scene) {
 
   // —— hero items (moved by the carry system) ——
   const heroes = {
-    mic: handMic(), phone: phone(), headphones: headphones({ w: .262, h: .27, tilt: 26 }), guitar: guitar(),
+    mic: handMic(), phone: phone(), headphones: headphones({ w: .285, h: .25, tilt: 26 }), guitar: guitar(),
   };
   for (const k in heroes) G.add(heroes[k]);
   const Mx = (p, e = [0, 0, 0]) => new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(e[0] * DEG, e[1] * DEG, e[2] * DEG)), new THREE.Vector3(1, 1, 1));
   // rest poses: the hand mic lies on the desk (front left), headphones hang on the mic stand hook, the guitar on its stand
   const rest = {
-    mic: Mx([-1.38, .85, -1.72], [0, 0, 90]),
-    headphones: Mx([.86, 1.02, -.86], [0, -150, 0]),
-    guitar: Mx([1.85, .62, -1.96], [-12, -25, 0]),
+    mic: Mx([.3, .835, -1.5], [0, -20, 90]),
+    headphones: Mx([1.12, .64, -.98], [-90, 0, 30]),
+    guitar: Mx([1.5, .62, -1.7], [-12, -20, 0]),
     phone: null,   // in the mouse's pocket: hidden until he takes it out
   };
   // light accents (purple / blue / orange), animated by the episode (drop, beat)
@@ -95,6 +99,13 @@ export function buildStudio(scene) {
       deskMic: () => new THREE.Vector3().setFromMatrixPosition(rest.mic),
       guitar: () => new THREE.Vector3().setFromMatrixPosition(rest.guitar),
       screen: () => pc.localToWorld(new THREE.Vector3(0, .34, .02)),
+    },
+    // put the mic capsule at `head` (world), the boom pointing horizontally towards `toward` (world)
+    placeMic(head, toward) {
+      const ry = Math.atan2(toward.x - head.x, toward.z - head.z);
+      mic.group.rotation.set(0, ry, 0); mic.group.position.set(0, 0, 0); mic.group.updateMatrixWorld(true);
+      const off = mic.head.getWorldPosition(new THREE.Vector3());
+      mic.group.position.set(head.x - off.x, head.y - off.y, head.z - off.z); mic.group.updateMatrixWorld(true);
     },
     // pressed keys/pads: [{ kind: 'key'|'pad', i, t0, t1 }] -> the key sinks, the pad lights
     press(list, t) {

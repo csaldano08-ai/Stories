@@ -43,6 +43,17 @@ for k, L in enumerate(A['lines']):
     if L['id'] in TR: o['tr'] = {'lang': 'es', 'text': TR[L['id']]}
     if L['id'] in UNC: o['uncertain'] = True; o['note'] = UNC[L['id']]
     lines.append(o)
+# words the aligner squeezes below 70 ms (sung elisions such as "parola-è") get 80 ms, borrowed from their neighbours,
+# so the mouth can still shape them; the neighbours keep at least 30 ms
+for l in lines:
+    ws = l['words']
+    for i, w in enumerate(ws):
+        if w['t1'] - w['t0'] >= .07: continue
+        c = (w['t0'] + w['t1']) / 2; a, b = c - .04, c + .04
+        if i > 0: a = max(a, ws[i - 1]['t0'] + .03); ws[i - 1]['t1'] = min(ws[i - 1]['t1'], a)
+        if i + 1 < len(ws): b = min(b, ws[i + 1]['t1'] - .03); ws[i + 1]['t0'] = max(ws[i + 1]['t0'], b)
+        w['t0'], w['t1'] = round(a, 3), round(b, 3)
+    l['t0'], l['t1'] = ws[0]['t0'], ws[-1]['t1']
 byid = {l['id']: l for l in lines}
 norm = lambda w: w.lower().strip('¿?¡!,.')
 VOC = [('q1', 'micrófono', 'a1', 'microfono'), ('q2', 'auriculares', 'a2', 'cuffie'), ('q3', 'guitarra', 'a3', 'chitarra'), ('q4', 'teclado', 'a4', 'tastiera'),

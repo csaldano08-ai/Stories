@@ -121,9 +121,19 @@ export function makeKinetic({ g, W, H, SC }) {
       case 'rot': rot += (1 - backOut(u, 1.6)) * -16; sc = .8 + .2 * easeOut(u); break;
       case 'wipe': clipU = easeOut(u); x += (1 - easeOut(u)) * -24 * SC; break;
       case 'syll': break;
+      case 'beat': sc = .2 + .8 * backOut(u, 2.6); break;
+    }
+    // swap (comic word change): the hero flips over to another word, gets struck through, flips back
+    const sw = hero.swap;
+    let flip = 1, showSwap = false;
+    if (sw && t > sw.t0 - .1 && t < sw.t1 + .1) {
+      if (t < sw.t0) flip = 1 - clamp((t - (sw.t0 - .1)) / .1);
+      else if (t < sw.t1) { showSwap = true; flip = Math.min(clamp((t - sw.t0) / .1), 1 - clamp((t - (sw.t1 - .1)) / .1)); }
+      else flip = clamp((t - sw.t1) / .1);
     }
     // repetitions: a single pulse each
     let pulse = 0; for (const h of hero.hits || []) if (t >= h && t < h + .3) pulse = Math.max(pulse, Math.exp(-9 * (t - h)));
+    for (const h of hero.beats || []) if (t >= h && t < h + .25) pulse = Math.max(pulse, .6 * Math.exp(-11 * (t - h)));   // RITMO: one soft pulse per beat
     sc *= 1 + .07 * pulse; y -= outU * 14 * SC;
     g.save(); g.globalAlpha = a * alphaOut; g.textBaseline = 'alphabetic'; setShadow(true);
     if (hero.src) {   // the Spanish source word, small, above
@@ -132,7 +142,12 @@ export function makeKinetic({ g, W, H, SC }) {
       g.fillText(hero.src, pos.x, pos.y - m.h / 2 + L.heroSrc * .9);
       g.globalAlpha = a * alphaOut;
     }
-    g.translate(x, y); g.rotate(rot * Math.PI / 180); g.scale(sc, sc);
+    g.translate(x, y); g.rotate(rot * Math.PI / 180); g.scale(sc, sc * Math.max(.001, flip));
+    if (showSwap) {   // the other word, in the Spanish colour, struck through once it has been read
+      g.font = font('hero', m.px * .86, 900); g.textAlign = 'center'; g.fillStyle = sw.color ?? KPAL.blue; g.fillText(sw.text, 0, 0);
+      if (sw.strike) { const tw = g.measureText(sw.text).width, su = easeOut(clamp((t - sw.t0 - .28) / .14)); if (su > 0) { setShadow(false); g.strokeStyle = sw.strikeColor ?? '#FF6B6B'; g.lineCap = 'round'; g.lineWidth = 12 * SC; g.beginPath(); g.moveTo(-tw / 2 - 8 * SC, -m.px * .3); g.lineTo(-tw / 2 - 8 * SC + (tw + 16 * SC) * su, -m.px * .3 - 14 * SC * su); g.stroke(); } }
+      g.restore(); return;
+    }
     g.font = font('hero', m.px, 900); g.textAlign = 'center'; g.fillStyle = hero.color;
     if (hero.style === 'syll' && hero.syll) {   // syllables appear on their own sung times
       let xx = -m.w / 2; g.textAlign = 'left';

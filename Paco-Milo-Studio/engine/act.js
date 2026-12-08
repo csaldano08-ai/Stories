@@ -229,7 +229,7 @@ export function makeActor(C, A, ctx) {
       for (const k of A.ik || []) {
         const wgt = sstep(k.t0, k.t0 + (k.in ?? .3), t) * (1 - sstep(k.t1 - (k.out ?? .3), k.t1, t));
         if (wgt <= 0) continue;
-        const tg = ctx.ikTarget(k.target, t, A.who); if (tg) solveArm(C, k.side, ctx.grip(A.who, k.side), tg, wgt);
+        const tg = ctx.ikTarget(k.target, t, A.who); if (tg) solveArm(C, k.side, ctx.grip(A.who, k.side, k.tip), tg, wgt);   // k.tip: aim the fingertip (keys, pads) instead of the grip
       }
       // face
       let F = trackAt(A.faces.map(k => ({ ...k, v: normFace(k.v) })), t, mixFace);
