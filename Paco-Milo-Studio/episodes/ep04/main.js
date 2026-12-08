@@ -195,7 +195,7 @@ function cam(t) {
   switch (name) {
     case 'enter': { const c = Hp.clone().lerp(V(.8, 1.0, -.6), .5).add(V(0, -.25, 0)); pos = V(lerp(-.45, -.25, sm), 1.32, lerp(2.0, 1.85, sm)); look = c; fov = 44; focus = Hp; aper = 9; break; }   // the mouse walks in towards camera-left, the cat at the desk in depth
     case 'miloCU': { const c = Hm.clone().add(V(0, -.3, 0)); pos = orbit(c, dialogAz(Hm, Hp), 2, lerp(2.9, 2.75, sm)); look = c; fov = 30; focus = Hm; aper = 20; break; }
-    case 'pacoCU': { const c = Hp.clone().add(V(0, -.26, 0)); pos = orbit(c, dialogAz(Hp, Hm, 62), 1, lerp(2.7, 2.55, sm)); look = c; fov = 30; focus = Hp; aper = 22; break; }
+    case 'pacoCU': { const c = Hp.clone().add(V(0, -.26, 0)); pos = orbit(c, dialogAz(Hp, Hm, 40), 1, lerp(2.7, 2.55, sm)); look = c; fov = 30; focus = Hp; aper = 22; break; }   // 40° off the line to the cat (was 62°: his head turned to the cat showed in profile with the mic at the throat)
     case 'miloPad': { const pd = padPos(9), c = pd.clone().lerp(Hm, .5); pos = V(lerp(.98, .85, e), lerp(1.78, 1.7, e), -2.45); look = c; fov = 46; focus = Hm; aper = 12; break; }   // diagonal from behind the desk: his face and the finger coming down
     case 'dropWide': { const k = ease(clamp((t - BEAT_DROP) / .75)); const c = mid.clone().add(V(-.05, lerp(-.3, -.48, k), 0)); pos = orbit(c, lerp(-4, 6, sm), lerp(2, -6, k), lerp(2.2, 3.9, k)); look = c.clone().add(V(0, lerp(0, .06, k), 0)); fov = lerp(36, 42, k); aper = lerp(14, 8, k); break; }   // on the hit: pull back to both
     case 'miloMic': { const mp = OBJ.mic.getWorldPosition(V()), c = Hm.clone().lerp(mp, .35).add(V(0, -.12, 0)); pos = orbit(c, dialogAz(Hm, Hp, 30), 2, lerp(2.5, 2.35, sm)); look = c; fov = 32; focus = Hm; aper = 18; break; }
