@@ -1,0 +1,3 @@
+ssaa=1 72s for 30 frames
+ssaa=1.5 156s for 30 frames
+ssaa=2 279s for 30 frames
