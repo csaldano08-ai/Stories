@@ -19,7 +19,7 @@ renders/**/*.mp4
 renders/*/stills/
 renders/*/lipsync/
 renders/*/out/
-renders/*/render.log
+renders/*/render*.log
 renders/*/patch.log
 audio/ep02/master/
 audio/ep02/analysis/*.wav
