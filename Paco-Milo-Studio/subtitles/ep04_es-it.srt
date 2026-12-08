@@ -1,0 +1,88 @@
+1
+00:00:00,112 --> 00:00:02,733
+¿Me enseñas a rapear en italiano?
+
+2
+00:00:02,733 --> 00:00:05,222
+¡Claro! ¿Estás preparado?
+
+3
+00:00:05,222 --> 00:00:07,463
+¡Sí! ¿Por dónde empezamos?
+
+4
+00:00:07,463 --> 00:00:09,502
+¡Escucha bien!
+
+5
+00:00:09,502 --> 00:00:11,330
+¿Cómo se dice micrófono?
+
+6
+00:00:11,330 --> 00:00:13,881
+Microfono, no es un teléfono.
+Micrófono, no es un teléfono.
+
+7
+00:00:13,881 --> 00:00:15,534
+¿Y cómo se dice auriculares?
+
+8
+00:00:15,534 --> 00:00:18,422
+Cuffie, cuffie, per ascoltare.
+Auriculares, auriculares, para escuchar.
+
+9
+00:00:18,422 --> 00:00:19,938
+¿Y cómo se dice guitarra?
+
+10
+00:00:19,938 --> 00:00:22,962
+Chitarra, chitarra, suona la chitarra.
+Guitarra, guitarra, toca la guitarra.
+
+11
+00:00:22,962 --> 00:00:24,479
+¿Y cómo se dice teclado?
+
+12
+00:00:24,479 --> 00:00:27,471
+Tastiera, tastiera, ¡ya estás preparado!
+Teclado, teclado, ¡ya estás preparado!
+
+13
+00:00:27,471 --> 00:00:29,004
+¿Y cómo se dice batería?
+
+14
+00:00:29,004 --> 00:00:32,001
+Batteria, batteria, piena di energia.
+Batería, batería, llena de energía.
+
+15
+00:00:32,001 --> 00:00:33,694
+¿Y cómo se dice ritmo?
+
+16
+00:00:33,694 --> 00:00:36,522
+Ritmo, ritmo, segui il ritmo.
+Ritmo, ritmo, sigue el ritmo.
+
+17
+00:00:36,522 --> 00:00:38,219
+¿Y cómo se dice rima?
+
+18
+00:00:38,219 --> 00:00:41,002
+Rima, rima, la parola è la stessa.
+Rima, rima, la palabra es la misma.
+
+19
+00:00:41,002 --> 00:00:42,789
+¡Ya soy un rapero italiano!
+
+20
+00:00:42,789 --> 00:00:46,133
+¡Ah, ah! Piano, piano.
+¡Ja, ja! Despacio, despacio.
+

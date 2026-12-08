@@ -1,0 +1,45 @@
+[Script Info]
+Title: Paco & Milo — Italiano Cantando · ep04
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ES,Quicksand,66,&H004EC1F2,&H50E0EFF6,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,14,0,2,60,60,380,1
+Style: IT,Quicksand,66,&H006FC28D,&H50E0EFF6,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,14,0,2,60,60,380,1
+Style: TR_ES,Quicksand,42,&H004EC1F2,&H004EC1F2,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,10,0,2,60,60,312,1
+Style: TR_IT,Quicksand,42,&H006FC28D,&H006FC28D,&H24634C35,&H24634C35,-1,0,0,0,100,100,0,0,3,10,0,2,60,60,312,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.11,0:00:02.73,ES,paco,0,0,0,,{\k35}{\1c&H004EC1F2\kf10}¿Me {\1c&H004EC1F2\kf35}enseñas {\1c&H004EC1F2\kf11}a {\1c&H004EC1F2\kf38}rapear {\1c&H004EC1F2\kf12}en {\1c&H004EC1F2\kf60}italiano?
+Dialogue: 1,0:00:02.73,0:00:05.22,ES,milo,0,0,0,,{\k31}{\1c&H004EC1F2\kf91}¡Claro! {\1c&H004EC1F2\kf36}¿Estás {\1c&H004EC1F2\kf59}preparado?
+Dialogue: 1,0:00:05.22,0:00:07.46,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf68}¡Sí! {\1c&H004EC1F2\kf14}¿Por {\1c&H004EC1F2\kf22}dónde {\1c&H004EC1F2\kf52}empezamos?
+Dialogue: 1,0:00:07.46,0:00:09.50,ES,milo,0,0,0,,{\k30}{\1c&H004EC1F2\kf36}¡Escucha {\1c&H004EC1F2\kf28}bien!
+Dialogue: 1,0:00:09.50,0:00:11.33,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf26}¿Cómo {\1c&H004EC1F2\kf14}se {\1c&H004EC1F2\kf28}dice {\1c&H004EC1F2\kf78}micrófono?
+Dialogue: 1,0:00:11.33,0:00:13.88,IT,milo (uncertain),0,0,0,,{\k30}{\1c&H006FC28D\kf98}Microfono, {\1c&H004EC1F2\kf11}no {\1c&H004EC1F2\kf12}es {\1c&H004EC1F2\kf11}un {\1c&H004EC1F2\kf54}teléfono.
+Dialogue: 0,0:00:11.33,0:00:13.88,TR_ES,,0,0,0,,Micrófono, no es un teléfono.
+Dialogue: 1,0:00:13.88,0:00:15.53,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf13}¿Y {\1c&H004EC1F2\kf26}cómo {\1c&H004EC1F2\kf14}se {\1c&H004EC1F2\kf24}dice {\1c&H004EC1F2\kf81}auriculares?
+Dialogue: 1,0:00:15.53,0:00:18.42,IT,milo (uncertain),0,0,0,,{\k30}{\1c&H006FC28D\kf58}Cuffie, {\1c&H006FC28D\kf60}cuffie, {\1c&H006FC28D\kf20}per {\1c&H006FC28D\kf71}ascoltare.
+Dialogue: 0,0:00:15.53,0:00:18.42,TR_ES,,0,0,0,,Auriculares, auriculares, para escuchar.
+Dialogue: 1,0:00:18.42,0:00:19.94,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf11}¿Y {\1c&H004EC1F2\kf26}cómo {\1c&H004EC1F2\kf16}se {\1c&H004EC1F2\kf30}dice {\1c&H004EC1F2\kf62}guitarra?
+Dialogue: 1,0:00:19.94,0:00:22.96,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf58}Chitarra, {\1c&H006FC28D\kf66}chitarra, {\1c&H006FC28D\kf31}suona {\1c&H006FC28D\kf15}la {\1c&H006FC28D\kf52}chitarra.
+Dialogue: 0,0:00:19.94,0:00:22.96,TR_ES,,0,0,0,,Guitarra, guitarra, toca la guitarra.
+Dialogue: 1,0:00:22.96,0:00:24.48,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf11}¿Y {\1c&H004EC1F2\kf24}cómo {\1c&H004EC1F2\kf16}se {\1c&H004EC1F2\kf30}dice {\1c&H004EC1F2\kf64}teclado?
+Dialogue: 1,0:00:24.48,0:00:27.47,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf54}Tastiera, {\1c&H006FC28D\kf58}tastiera, {\1c&H004EC1F2\kf12}¡ya {\1c&H004EC1F2\kf34}estás {\1c&H004EC1F2\kf60}preparado!
+Dialogue: 0,0:00:24.48,0:00:27.47,TR_ES,,0,0,0,,Teclado, teclado, ¡ya estás preparado!
+Dialogue: 1,0:00:27.47,0:00:29.00,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf13}¿Y {\1c&H004EC1F2\kf26}cómo {\1c&H004EC1F2\kf16}se {\1c&H004EC1F2\kf28}dice {\1c&H004EC1F2\kf64}batería?
+Dialogue: 1,0:00:29.00,0:00:32.00,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf56}Batteria, {\1c&H006FC28D\kf58}batteria, {\1c&H006FC28D\kf27}piena {\1c&H006FC28D\kf13}di {\1c&H006FC28D\kf69}energia.
+Dialogue: 0,0:00:29.00,0:00:32.00,TR_ES,,0,0,0,,Batería, batería, llena de energía.
+Dialogue: 1,0:00:32.00,0:00:33.69,ES,paco (uncertain),0,0,0,,{\k30}{\1c&H004EC1F2\kf11}¿Y {\1c&H004EC1F2\kf28}cómo {\1c&H004EC1F2\kf14}se {\1c&H004EC1F2\kf58}dice {\1c&H004EC1F2\kf52}ritmo?
+Dialogue: 1,0:00:33.69,0:00:36.52,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf58}Ritmo, {\1c&H006FC28D\kf50}ritmo, {\1c&H006FC28D\kf50}segui {\1c&H006FC28D\kf16}il {\1c&H006FC28D\kf49}ritmo.
+Dialogue: 0,0:00:33.69,0:00:36.52,TR_ES,,0,0,0,,Ritmo, ritmo, sigue el ritmo.
+Dialogue: 1,0:00:36.52,0:00:38.22,ES,paco,0,0,0,,{\k30}{\1c&H004EC1F2\kf13}¿Y {\1c&H004EC1F2\kf26}cómo {\1c&H004EC1F2\kf16}se {\1c&H004EC1F2\kf56}dice {\1c&H004EC1F2\kf36}rima?
+Dialogue: 1,0:00:38.22,0:00:41.00,IT,milo,0,0,0,,{\k30}{\1c&H006FC28D\kf58}Rima, {\1c&H006FC28D\kf27}rima, {\1c&H006FC28D\kf13}la {\1c&H006FC28D\kf33}parola {\1c&H006FC28D\kf9}è {\1c&H006FC28D\kf18}la {\1c&H006FC28D\kf66}stessa.
+Dialogue: 0,0:00:38.22,0:00:41.00,TR_ES,,0,0,0,,Rima, rima, la palabra es la misma.
+Dialogue: 1,0:00:41.00,0:00:42.79,ES,paco (uncertain),0,0,0,,{\k30}{\1c&H004EC1F2\kf18}¡Ya {\1c&H004EC1F2\kf18}soy {\1c&H004EC1F2\kf12}un {\1c&H004EC1F2\kf38}rapero {\1c&H004EC1F2\kf73}italiano!
+Dialogue: 1,0:00:42.79,0:00:46.13,IT,milo (uncertain),0,0,0,,{\k30}{\1c&H006FC28D\kf58}¡Ah, {\1c&H006FC28D\kf48}ah! {\1c&H006FC28D\kf56}Piano, {\1c&H006FC28D\kf82}piano.
+Dialogue: 0,0:00:42.79,0:00:46.13,TR_ES,,0,0,0,,¡Ja, ja! Despacio, despacio.
