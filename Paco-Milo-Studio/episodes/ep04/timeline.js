@@ -85,7 +85,7 @@ export const ACTORS = {
       { t: 28.1, p: SPOT.milo.keys }, { t: 28.95, p: SPOT.milo.drum },
       { t: 31.7, p: SPOT.milo.drum }, { t: 32.75, p: SPOT.milo.center },
       { t: 60.7, p: SPOT.milo.center }],
-    facing: [k(0, { at: 'paco', off: -45 }), k(7.75, { at: 'paco', off: -45 }), k(8.1, { at: 'pad' }, .3), k(8.6, { at: 'pad' }), k(8.95, { at: 'paco', off: -45 }, .35),
+    facing: [k(0, { at: 'paco', off: -45 }), k(7.4, { at: 'paco', off: -45 }), k(7.72, { at: 'pad' }, .3), k(8.6, { at: 'pad' }), k(8.95, { at: 'paco', off: -45 }, .35),
       k(10.3, { at: 'paco', off: -45 }), k(10.65, { at: 'mic' }, .3), k(11.05, { at: 'mic' }), k(11.45, { at: 'paco', off: -40 }, .4),
       k(13.55, { at: 'paco', off: -40 }), k(13.85, { at: 'mic' }, .3), k(14.25, { at: 'mic' }), k(14.65, { at: 'paco', off: -40 }, .4),
       k(19.45, { at: 'guitar' }, .35), k(20.0, { at: 'guitar' }), k(20.45, { at: 'paco', off: 45 }, .4), k(22.45, { at: 'paco', off: 45 }), k(22.75, { at: 'guitar' }, .3), k(23.15, { at: 'guitar' }),
