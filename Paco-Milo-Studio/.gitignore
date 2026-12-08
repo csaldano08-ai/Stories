@@ -35,3 +35,5 @@ renders/ep04_compare/*.log
 renders/ep04_compare/*.lock
 renders/ep04_aa/*.log
 renders/ep04_aa/*.lock
+renders/**/.*_segs-*/
+renders/**/*.lock
