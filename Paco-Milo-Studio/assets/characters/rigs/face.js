@@ -152,10 +152,10 @@ function applyFace(F, f0) {
   const N = 7, up = [], lo = [];
   for (let i = 0; i <= N; i++) {
     const u = 1 - 2 * i / N, x = u * hw, k = 1 - u * u;
-    up.push([x, cy * (1 - k) + (M.top ?? .003) * k - (M.notch ?? 0) * Math.exp(-u * u / .06) * (1 - clamp(open * 2))]);
+    up.push([x, (cy + (m.smirk || 0) * u * M.w * .24) * (1 - k) + (M.top ?? .003) * k - (M.notch ?? 0) * Math.exp(-u * u / .06) * (1 - clamp(open * 2))]);
   }
   const pw = 2 - m.round * .9;
-  for (let i = 1; i < N; i++) { const u = -1 + 2 * i / N, x = u * hw, k = 1 - Math.pow(Math.abs(u), pw); lo.push([x, cy * (1 - k) + yb * k]); }
+  for (let i = 1; i < N; i++) { const u = -1 + 2 * i / N, x = u * hw, k = 1 - Math.pow(Math.abs(u), pw); lo.push([x, (cy + (m.smirk || 0) * u * M.w * .24) * (1 - k) + yb * k]); }   // smirk: one corner up (asymmetric smile), 0 = symmetric
   const pts = [...up, ...lo];
   const zf = (x) => -M.curve * x * x;
   F.mouth.fill.set(pts, 0, zf);

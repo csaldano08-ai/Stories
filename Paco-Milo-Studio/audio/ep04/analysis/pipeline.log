@@ -1,0 +1,76 @@
+decoded /home/user/Stories/Paco-Milo-Studio/audio/ep04/analysis/master_48k.wav
+2026-12-08 16:07:33.999 - INFO - cli - Separator version 0.48.0 beginning with input path(s): /home/user/Stories/Paco-Milo-Studio/audio/ep04/analysis/master_48k.wav
+2026-12-08 16:07:57.655 - INFO - separator - Separator version 0.48.0 instantiating with output_dir: /home/user/Stories/Paco-Milo-Studio/audio/ep04/analysis/stems, output_format: FLAC
+2026-12-08 16:07:57.655 - INFO - separator - Using model directory from model_file_dir parameter: /home/user/Stories/Paco-Milo-Studio/tools/models
+2026-12-08 16:07:57.656 - INFO - separator - Operating System: Linux #1 SMP PREEMPT_DYNAMIC @0
+2026-12-08 16:07:57.656 - INFO - separator - System: Linux Node: vm Release: 6.18.44-fc-v1362 Machine: x86_64 Proc: x86_64
+2026-12-08 16:07:57.656 - INFO - separator - Python Version: 3.12.3
+2026-12-08 16:07:57.656 - INFO - separator - PyTorch Version: 2.5.1+cpu
+2026-12-08 16:07:57.708 - INFO - separator - FFmpeg installed: ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+2026-12-08 16:07:57.710 - INFO - separator - ONNX Runtime CPU package installed with version: 1.32.0
+2026-12-08 16:07:57.711 - INFO - separator - No hardware acceleration could be configured, running in CPU mode
+2026-12-08 16:07:57.711 - INFO - separator - Loading model UVR-MDX-NET-Voc_FT.onnx...
+2026-12-08 16:08:00.991 - INFO - separator - Hash of model file /home/user/Stories/Paco-Milo-Studio/tools/models/UVR-MDX-NET-Voc_FT.onnx is 77d07b2667ddf05b9e3175941b4454a0
+2026-12-08 16:08:06.237 - INFO - separator - Load model duration: 00:00:08
+2026-12-08 16:08:06.237 - INFO - separator - Processing file: /home/user/Stories/Paco-Milo-Studio/audio/ep04/analysis/master_48k.wav
+2026-12-08 16:08:06.237 - INFO - separator - Starting separation process for audio_file_path: /home/user/Stories/Paco-Milo-Studio/audio/ep04/analysis/master_48k.wav
+2026-12-08 16:08:06.240 - INFO - common_separator - Input audio subtype: PCM_24
+2026-12-08 16:08:06.240 - INFO - common_separator - Detected input bit depth: 24-bit
+  0%|          | 0/15 [00:00<?, ?it/s]  7%|▋         | 1/15 [00:04<01:08,  4.89s/it] 13%|█▎        | 2/15 [00:09<01:01,  4.75s/it] 20%|██        | 3/15 [00:14<00:55,  4.65s/it] 27%|██▋       | 4/15 [00:18<00:49,  4.51s/it] 33%|███▎      | 5/15 [00:22<00:43,  4.36s/it] 40%|████      | 6/15 [00:26<00:38,  4.31s/it] 47%|████▋     | 7/15 [00:30<00:33,  4.23s/it] 53%|█████▎    | 8/15 [00:35<00:30,  4.29s/it] 60%|██████    | 9/15 [00:39<00:25,  4.24s/it] 67%|██████▋   | 10/15 [00:43<00:21,  4.22s/it] 73%|███████▎  | 11/15 [00:47<00:16,  4.25s/it] 80%|████████  | 12/15 [00:51<00:12,  4.21s/it] 87%|████████▋ | 13/15 [00:55<00:08,  4.15s/it] 93%|█████████▎| 14/15 [00:59<00:04,  4.08s/it]100%|██████████| 15/15 [01:03<00:00,  4.02s/it]100%|██████████| 15/15 [01:03<00:00,  4.25s/it]
+  0%|          | 0/11 [00:00<?, ?it/s]  9%|▉         | 1/11 [00:00<00:02,  3.84it/s] 18%|█▊        | 2/11 [00:00<00:02,  3.66it/s] 27%|██▋       | 3/11 [00:00<00:02,  3.55it/s] 36%|███▋      | 4/11 [00:01<00:01,  3.58it/s] 45%|████▌     | 5/11 [00:01<00:01,  3.45it/s] 55%|█████▍    | 6/11 [00:01<00:01,  3.52it/s] 64%|██████▎   | 7/11 [00:01<00:01,  3.63it/s] 73%|███████▎  | 8/11 [00:02<00:00,  3.96it/s] 82%|████████▏ | 9/11 [00:02<00:00,  4.59it/s] 91%|█████████ | 10/11 [00:02<00:00,  4.30it/s]100%|██████████| 11/11 [00:02<00:00,  4.13it/s]100%|██████████| 11/11 [00:02<00:00,  3.90it/s]
+2026-12-08 16:09:19.624 - INFO - mdx_separator - Saving Instrumental stem to master_48k_(Instrumental)_UVR-MDX-NET-Voc_FT.flac...
+2026-12-08 16:09:19.625 - INFO - common_separator - Audio duration is 0.02 hours (62.21 seconds).
+2026-12-08 16:09:19.625 - INFO - common_separator - Using pydub for writing.
+2026-12-08 16:09:19.629 - INFO - common_separator - Writing output with 24-bit depth
+2026-12-08 16:09:20.111 - INFO - mdx_separator - Saving Vocals stem to master_48k_(Vocals)_UVR-MDX-NET-Voc_FT.flac...
+2026-12-08 16:09:20.111 - INFO - common_separator - Audio duration is 0.02 hours (62.21 seconds).
+2026-12-08 16:09:20.111 - INFO - common_separator - Using pydub for writing.
+2026-12-08 16:09:20.118 - INFO - common_separator - Writing output with 24-bit depth
+2026-12-08 16:09:20.639 - INFO - common_separator - Clearing input audio file paths, sources and stems...
+2026-12-08 16:09:20.639 - INFO - separator - Separation duration: 00:01:14
+2026-12-08 16:09:20.639 - INFO - cli - Separation complete! Output file(s): master_48k_(Instrumental)_UVR-MDX-NET-Voc_FT.flac master_48k_(Vocals)_UVR-MDX-NET-Voc_FT.flac
+stem separated in 109s
+vocal_env.json written, 1868 frames
+voiced spans: [[0.47, 2.13], [3.1, 3.37], [3.9, 4.93], [6.23, 7.03], [7.77, 8.4], [9.8, 13.5], [14.2, 17.97], [18.7, 22.5], [23.23, 27.0], [27.77, 31.53], [32.3, 36.27], [36.8, 40.77], [41.3, 45.53]]
+== es ==
+    0.22-  1.76 lp -0.08 ns 0.24 | ¿Me@0.22(0.94) enseñas@0.46(0.99) a@0.86(1.00) rapear@0.96(1.00) en@1.34(1.00) italiano?@1.40(0.99)
+    2.85-  3.37 lp -0.40 ns 0.03 | ¡Claro!@2.85(0.86)
+    3.65-  4.79 lp -0.19 ns 0.15 | ¿Estás@3.65(0.85) preparado?@4.19(1.00)
+    5.98-  6.92 lp -0.25 ns 0.13 | ¿Por@5.98(0.92) dónde@6.28(0.98) empezamos?@6.42(1.00)
+    7.52-  8.20 lp -0.17 ns 0.12 | ¿Escucha@7.52(0.93) bien?@8.02(1.00)
+    9.55- 11.07 lp -0.19 ns 0.08 | ¿Cómo@9.55(0.95) se@9.95(1.00) dice@10.07(1.00) micrófono?@10.31(1.00)
+   11.75- 13.35 lp -0.19 ns 0.08 | Micrófono@11.75(0.95) no@12.23(0.40) es@12.59(1.00) un@12.75(1.00) teléfono.@12.83(1.00)
+   13.95- 15.47 lp -0.25 ns 0.08 | ¿Y@13.95(0.87) cómo@14.25(0.96) se@14.43(1.00) dice@14.57(1.00) auriculares?@14.83(0.99)
+   15.71- 17.77 lp -0.25 ns 0.08 | Cufi,@15.71(0.77) Cufi,@16.21(0.87) me@16.79(0.69) la@17.03(0.27) escoltaré.@17.15(0.91)
+   18.45- 22.35 lp -0.09 ns 0.30 | Y@18.45(0.78) como@18.73(0.99) se@18.91(1.00) dice@19.11(1.00) guitarra,@19.37(0.99) chitarra,@20.11(1.00) chitarra,@20.75(1.00) suena@21.31(0.97) la@21.71(1.00) chitarra.@21.81(1.00)
+   22.98- 24.60 lp -0.16 ns 0.04 | ¿Y@22.98(0.82) cómo@23.30(0.97) se@23.48(1.00) dice@23.62(1.00) teclado?@23.90(0.99)
+   24.70- 25.64 lp -0.16 ns 0.04 | Tastiera,@24.70(0.93) tastiera.@25.18(0.98)
+   25.74- 26.86 lp -0.16 ns 0.04 | ¡Ya@25.74(0.86) estás@25.94(1.00) preparado!@26.08(1.00)
+   27.52- 30.96 lp -0.17 ns 0.05 | Y@27.52(0.46) como@27.80(0.95) se@28.00(1.00) dice@28.18(1.00) batería,@28.44(0.99) batería,@29.12(0.99) batería,@29.76(1.00) piena@30.34(0.94) de@30.68(1.00) energía.@30.68(1.00)
+   32.05- 33.75 lp -0.19 ns 0.09 | ¿Y@32.05(0.81) cómo@32.37(0.96) se@32.53(1.00) dice@32.71(1.00) el@33.05(0.60) ritmo?@33.27(1.00)
+   33.79- 36.03 lp -0.19 ns 0.09 | Ritmo,@33.79(0.99) ritmo,@34.31(1.00) seguí@34.89(0.63) el@35.41(1.00) ritmo.@35.59(1.00)
+   36.55- 40.37 lp -0.13 ns 0.07 | Y@36.55(0.48) como@36.85(0.98) se@37.05(1.00) dice@37.23(1.00) rima,@37.55(0.93) rima,@38.21(1.00) rima@38.77(1.00) la@39.25(0.92) parola@39.37(0.97) elastesa.@39.77(0.94)
+   41.05- 42.45 lp -0.26 ns 0.10 | Ya@41.05(0.40) soy@41.37(0.99) un@41.53(1.00) rapero@41.67(0.99) italiano.@42.07(0.99)
+   42.79- 44.91 lp -0.26 ns 0.10 | ¡Ah!@42.79(0.64) ¡Ah!@43.27(0.98) ¡Piano!@43.97(0.94) ¡Piano!@44.45(1.00)
+== it ==
+    0.22-  1.74 lp -0.20 ns 0.24 | Mi@0.22(0.61) insegni@0.48(0.96) a@0.78(0.95) rappare@0.92(0.73) in@1.20(0.91) italiano?@1.42(0.99)
+    2.85-  3.27 lp -0.76 ns 0.03 | Claro!@2.85(0.27)
+    3.65-  4.79 lp -0.40 ns 0.15 | Stai@3.65(0.54) preparato?@4.19(0.88)
+    5.98-  6.88 lp -0.60 ns 0.13 | Per@5.98(0.16) dove@6.22(0.40) abbiamo@6.36(0.43) iniziato?@6.54(0.97)
+    7.52-  8.18 lp -0.55 ns 0.12 | Scusa@7.52(0.63) bene?@8.06(0.78)
+    9.55- 11.13 lp -0.30 ns 0.08 | Come@9.55(0.67) si@9.89(0.99) dice@10.09(0.97) microfono?@10.35(0.98)
+   11.83- 13.37 lp -0.30 ns 0.08 | Microfono,@11.83(0.82) non@12.31(1.00) è@12.59(0.97) un@12.71(1.00) telefono.@12.83(1.00)
+   13.95- 15.39 lp -0.26 ns 0.08 | E@13.95(0.51) come@14.19(0.98) si@14.39(0.99) dice@14.59(0.99) auricolare?@14.83(0.78)
+   15.71- 17.77 lp -0.26 ns 0.08 | Cuffi,@15.71(0.81) cuffi,@16.19(0.95) me@16.79(0.60) l@17.03(0.59) 'ascoltare.@17.13(1.00)
+   18.45- 22.35 lp -0.13 ns 0.30 | E@18.45(0.79) come@18.71(1.00) si@18.91(0.99) dice@19.11(1.00) chitarra,@19.37(0.90) chitarra,@20.09(0.97) chitarra,@20.71(1.00) suona@21.31(0.99) la@21.71(1.00) chitarra!@21.81(1.00)
+   22.98- 24.64 lp -0.28 ns 0.04 | E@22.98(0.42) come@23.24(0.99) si@23.44(0.96) dice@23.64(0.99) teclato?@23.92(0.64)
+   24.66- 26.84 lp -0.28 ns 0.04 | Tastiera,@24.66(0.93) tastiera,@25.18(0.99) già@25.72(0.60) stai@25.90(0.66) preparato!@26.22(0.95)
+   27.52- 29.10 lp -0.23 ns 0.05 | E@27.52(0.47) come@27.80(1.00) si@27.98(0.99) dice@28.18(0.99) batteria?@28.46(0.97)
+   29.22- 30.96 lp -0.23 ns 0.05 | Batteria,@29.22(0.92) batteria,@29.76(0.98) piena@30.34(1.00) di@30.68(1.00) energia.@30.70(1.00)
+   32.05- 33.75 lp -0.19 ns 0.09 | E@32.05(0.61) come@32.27(0.99) si@32.51(0.99) dice@32.71(1.00) il@33.09(0.73) ritmo?@33.25(1.00)
+   33.83- 36.05 lp -0.19 ns 0.09 | Ritmo,@33.83(0.98) ritmo,@34.31(1.00) segui@34.89(0.84) il@35.43(1.00) ritmo.@35.59(1.00)
+   36.55- 40.37 lp -0.23 ns 0.07 | E@36.55(0.39) come@36.83(0.99) si@37.03(0.99) dice@37.23(0.99) rima,@37.61(0.88) rima,@38.21(0.99) rima@38.77(1.00) la@39.25(0.90) parola@39.37(1.00) elastesa.@39.79(0.86)
+   41.05- 44.77 lp -0.48 ns 0.10 | Io@41.05(0.50) sono@41.35(0.99) un@41.53(0.99) rapero@41.71(0.66) italiano,@42.07(0.98) piano,@42.75(0.85) piano!@44.45(1.00)
+beats: 107.7 BPM, 104 beats, phase 0, music low-end from 9.10s
+pipeline done
+EXIT 0

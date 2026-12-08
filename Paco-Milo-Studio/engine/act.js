@@ -18,7 +18,7 @@ export function trackAt(keys, t, mix) {
   return mix(keys[i].v, n.v, ease((t - s) / d));
 }
 // faces are normalised to explicit per-side values before mixing
-const F0 = { look: [0, 0], lid: { up: .12, lo: .05, slant: 0 }, brow: { up: 0, ang: 0 }, mouth: { open: 0, wide: 0, round: 0, smile: .15, teeth: 0, tongue: 0 }, ears: { perk: 0, droop: 0 } };
+const F0 = { look: [0, 0], lid: { up: .12, lo: .05, slant: 0 }, brow: { up: 0, ang: 0 }, mouth: { open: 0, wide: 0, round: 0, smile: .15, teeth: 0, tongue: 0, smirk: 0 }, ears: { perk: 0, droop: 0 } };
 export function normFace(f = {}) {
   const lid = { ...F0.lid, ...f.lid }, brow = { ...F0.brow, ...f.brow }, ears = { ...F0.ears, ...f.ears };
   return {
@@ -74,6 +74,74 @@ export function solveArm(C, side, grip, target, w = 1) {
   return Math.sqrt(best);
 }
 
+// —— FLUID LAYER (episode 4+, A.fluid = true) ————————————————————————————————————————————————————————————————
+// Overlapping action: the keyed pose is read with a per-joint delay (hips lead, then chest, head, shoulders, elbows,
+// wrists, fingers), so a change of pose rolls through the body instead of every joint moving at once.
+// Anticipation + follow-through: arm transitions use a back-in-out curve (a small counter-move before, a small
+// overshoot after, then settle). Wrist and finger drag from the forearm's speed. Idle life: weight shifts with planted
+// feet, slow per-joint drift, breathing into the shoulders, coordinated pelvis/chest rotation, ear twitches, saccades.
+const LAG = { pelvis: 0, spine: .02, chest: .04, neck: .07, head: .09, shL: .05, shR: .05, elL: .09, elR: .09, wrL: .14, wrR: .14, handL: .17, handR: .17 };
+const ARMK = new Set(['shL', 'shR', 'elL', 'elR', 'wrL', 'wrR', 'handL', 'handR']);
+const easeBack = u => { const c = .9 * 1.525; u = clamp(u); return u < .5 ? (Math.pow(2 * u, 2) * ((c + 1) * 2 * u - c)) / 2 : (Math.pow(2 * u - 2, 2) * ((c + 1) * (u * 2 - 2) + c) + 2) / 2; };
+function trackAtE(keys, t, mix, ez) {
+  let i = 0; while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
+  if (i === keys.length - 1) return keys[i].v;
+  const n = keys[i + 1], d = n.d ?? .5, s = n.t - d;
+  if (t <= s) return keys[i].v;
+  return mix(keys[i].v, n.v, ez((t - s) / d));
+}
+const sn = (t, f, ph) => Math.sin(t * f + ph) * .6 + Math.sin(t * f * 2.17 + ph * 1.7) * .3 + Math.sin(t * f * 3.9 + ph * .3) * .1;   // smooth noise
+function fluidPose(A, t) {
+  const cache = new Map(), at = (lag, arm) => { const key = lag + (arm ? 'a' : 'b'); if (!cache.has(key)) cache.set(key, trackAtE(A.poses, t - lag, mixPose, arm ? easeBack : ease)); return cache.get(key); };
+  const base = at(0, false), P = JSON.parse(JSON.stringify(base));
+  for (const k of Object.keys(LAG)) { const v = at(LAG[k], ARMK.has(k))[k]; if (v !== undefined) P[k] = JSON.parse(JSON.stringify(v)); }
+  // drag: the wrist trails the forearm, the fingers loosen with speed
+  for (const S of ['L', 'R']) {
+    const e1 = (at(.09, true)['el' + S] ?? REST['el' + S])[0], e0 = (trackAtE(A.poses, t - .16, mixPose, easeBack)['el' + S] ?? REST['el' + S])[0];
+    const s1 = (at(.05, true)['sh' + S] ?? REST['sh' + S]), s0 = (trackAtE(A.poses, t - .12, mixPose, easeBack)['sh' + S] ?? REST['sh' + S]);
+    const vEl = (e1 - e0) / .07, vSh = ((s1[0] || 0) - (s0[0] || 0)) / .07;
+    const wk = 'wr' + S, w = P[wk] ? [...P[wk]] : [...(REST[wk] || [0, 0, 0])];
+    w[0] = (w[0] || 0) + clamp(-.07 * vEl - .04 * vSh, -18, 18); w[2] = (w[2] || 0) + clamp(.03 * vSh, -8, 8); P[wk] = w;
+    const hk = 'hand' + S, sp = Math.min(1, (Math.abs(vEl) + Math.abs(vSh)) / 260);
+    if (sp > .02) P[hk] = { ...(P[hk] || {}), spread: ((P[hk] || {}).spread ?? .2) + .15 * sp };
+  }
+  return P;
+}
+function fluidLife(P, t, seed, idle, A) {
+  const g = (k, d) => add(P, k, d);
+  // weight shift: the load moves to one leg every few seconds (seeded schedule), the free knee softens; feet stay planted
+  const per = 2.6 + h3(seed, 4, 1) * 1.6, n = Math.floor(t / per), u = (t - n * per) / per;
+  const sideA = h3(seed, n, 2) > .5 ? 1 : -1, sideB = h3(seed, n + 1, 2) > .5 ? 1 : -1;
+  const w = lerp(sideA, sideB, ease(clamp((u - .7) / .3))) * idle;
+  g('pelvis', [0, 0, 3.2 * w]); g('chest', [0, 0, -2.2 * w]); g('neck', [0, 0, -.8 * w]); g('head', [0, 0, -1 * w]);
+  g(w > 0 ? 'knR' : 'knL', [7 * Math.abs(w)]); g(w > 0 ? 'hipR' : 'hipL', [-2.5 * Math.abs(w), 0, 0]);
+  // slow drift on every joint during holds (amplitudes in degrees), different phase per joint and axis
+  const DR = { spine: 1, chest: 1.2, neck: 1.2, head: 1.8, shL: 2.2, shR: 2.2, elL: 3, elR: 3, wrL: 3.5, wrR: 3.5 };
+  for (const [k, amp] of Object.entries(DR)) {
+    const ph = h3(seed, k.length, k.charCodeAt(0)) * 6.28, f = .55 + h3(seed, k.charCodeAt(1), 3) * .35;
+    if (k.startsWith('el')) g(k, [amp * sn(t, f, ph)]);
+    else g(k, [amp * sn(t, f, ph), amp * .7 * sn(t, f * .8, ph + 1.3), amp * .5 * sn(t, f * 1.1, ph + 2.6)]);
+  }
+  // breathing reaches the shoulders; torso twist pulls the pelvis a little (coordinated rotation)
+  const br = Math.sin(t * 1.75 + seed);
+  g('shL', [0, 0, -.7 * br]); g('shR', [0, 0, -.7 * br]);
+  const cy = (P.chest?.[1] || 0); g('pelvis', [0, .28 * cy, 0]); g('spine', [0, .15 * cy, 0]);
+  // a raised arm lifts that side of the chest (shoulder mobility without a clavicle joint)
+  const rl = clamp(-((P.shL?.[0] || 0) + 40) / 80, 0, 1), rr = clamp(-((P.shR?.[0] || 0) + 40) / 80, 0, 1);
+  g('chest', [0, 0, 3 * (rr - rl)]); g('neck', [0, 0, -1.5 * (rr - rl)]);
+}
+function fluidFace(F, t, seed) {
+  // saccades: the eyes hop to a new point every 0.7-2 s and hold (no constant swimming)
+  const n = Math.floor(t / 1.1 + h3(seed, 9, 9)), u = t / 1.1 + h3(seed, 9, 9) - n, k = ease(clamp(u * 8));
+  const sx = lerp(h3(seed, n, 5) - .5, h3(seed, n + 1, 5) - .5, k) * .16, sy = lerp(h3(seed, n, 6) - .5, h3(seed, n + 1, 6) - .5, k) * .1;
+  F.look = [clamp(F.look[0] + sx, -1, 1), clamp(F.look[1] + sy, -1, 1)];
+  // brows breathe independently; ears twitch now and then (one at a time)
+  F.brow.upL += .05 * sn(t, .7, seed); F.brow.upR += .05 * sn(t, .63, seed + 2);
+  const tw = Math.floor(t / 2.3 + seed), tu = t / 2.3 + seed - tw, twitch = h3(seed, tw, 11) > .55 ? Math.sin(Math.PI * clamp(tu * 6)) : 0;
+  if (h3(seed, tw, 12) > .5) F.ears.perkL += .35 * twitch; else F.ears.perkR += .35 * twitch;
+  return F;
+}
+
 export function makeActor(C, A, ctx) {
   // A: { path, facing, poses, faces, gaze, fx, seed, stride, singer }
   const seed = A.seed ?? 1;
@@ -82,7 +150,7 @@ export function makeActor(C, A, ctx) {
     C, A,
     update(t) {
       // 1. keyed pose
-      const P = JSON.parse(JSON.stringify(trackAt(A.poses, t, mixPose)));
+      const P = A.fluid ? fluidPose(A, t) : JSON.parse(JSON.stringify(trackAt(A.poses, t, mixPose)));
       // 2. walk
       const w = pathAt(A.path, t), stride = A.stride ?? .9, speed = clamp(w.v / 1.0);
       const fac = trackAt(A.facing, t, (a, b, u) => ({ ry: lerp(a.ry, b.ry, u) })).ry;
@@ -115,7 +183,7 @@ export function makeActor(C, A, ctx) {
         if (pat === 4 && speed < .05) {   // step-touch: the weight moves onto one foot each beat, the free foot taps beside it
           const b = Math.floor(bt), side = b % 2 ? 1 : -1, u = bt - b, lift = Math.sin(Math.PI * clamp(u * 1.8)), shift = sstep(0, .35, u);
           const fr = side > 0 ? 'L' : 'R', st = A.style?.step ?? .05;
-          stepX = side * st * g * (2 * shift - 1) * .5 + side * st * .5 * g;
+          stepX = A.fluid ? 0 : side * st * g * (2 * shift - 1) * .5 + side * st * .5 * g;   // fluid: weight transfer only, feet stay locked
           add(P, 'hip' + fr, [-9 * lift * g, 0, 0]); add(P, 'kn' + fr, [16 * lift * g]); add(P, 'an' + fr, [6 * lift * g, 0, 0]);
           add(P, 'pelvis', [0, 0, -side * 4 * g]); add(P, 'chest', [0, 0, side * 3 * g]); add(P, 'head', [5 * Math.max(0, Math.cos(Math.PI * 2 * u)) * g, 0, -side * 2 * g]);
           add(P, 'sh' + fr, [6 * lift * g, 0, 0]);
@@ -128,6 +196,7 @@ export function makeActor(C, A, ctx) {
         P.tail = { ...(P.tail || REST.tail), wave: (P.tail?.wave || 0) + 9 * g, phase: (P.tail?.phase || 0) + Math.PI * bt };
       }
       // 4. breath and idle life
+      if (A.fluid && speed < .05) fluidLife(P, t, seed, 1 - .6 * clamp(g), A);
       add(P, 'chest', [1.3 * Math.sin(t * 1.75 + seed), 0, 0]);
       add(P, 'head', [.8 * Math.sin(t * .9 + seed * 2), 1.2 * Math.sin(t * .53 + seed), 0]);
       if (!(g > 0) && speed < .01) P.tail = { ...(P.tail || REST.tail), wave: (P.tail?.wave || 0) + 4, phase: (P.tail?.phase || 0) + t * 1.3 };
@@ -170,6 +239,7 @@ export function makeActor(C, A, ctx) {
       const blink = bl === undefined ? 0 : Math.sin(((t - bl) / .16) * Math.PI);
       const M = ctx.mouth(A.who, t);
       if (M) Object.assign(F.mouth, M);
+      if (A.fluid) fluidFace(F, t, seed);
       C.setFace({ ...F, blink });
     },
   };

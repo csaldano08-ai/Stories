@@ -1,0 +1,204 @@
+{
+ "lines": [
+  {
+   "id": "i1",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Me enseñas a rapear en italiano?",
+   "win": [
+    0.2,
+    2.5
+   ]
+  },
+  {
+   "id": "i2",
+   "who": "milo",
+   "lang": "es",
+   "text": "¡Claro! ¿Estás preparado?",
+   "win": [
+    2.7,
+    5.3
+   ]
+  },
+  {
+   "id": "i3",
+   "who": "paco",
+   "lang": "es",
+   "text": "¡Sí! ¿Por dónde empezamos?",
+   "win": [
+    5.0,
+    7.35
+   ]
+  },
+  {
+   "id": "i4",
+   "who": "milo",
+   "lang": "es",
+   "text": "¡Escucha bien!",
+   "win": [
+    7.4,
+    8.75
+   ]
+  },
+  {
+   "id": "q1",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Cómo se dice micrófono?",
+   "win": [
+    9.4,
+    13.9
+   ]
+  },
+  {
+   "id": "a1",
+   "who": "milo",
+   "lang": "it",
+   "text": "Microfono, no es un teléfono.",
+   "win": [
+    9.4,
+    13.9
+   ]
+  },
+  {
+   "id": "q2",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y cómo se dice auriculares?",
+   "win": [
+    13.85,
+    18.3
+   ]
+  },
+  {
+   "id": "a2",
+   "who": "milo",
+   "lang": "it",
+   "text": "Cuffie, cuffie, per ascoltare.",
+   "win": [
+    13.85,
+    18.3
+   ]
+  },
+  {
+   "id": "q3",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y cómo se dice guitarra?",
+   "win": [
+    18.35,
+    22.85
+   ]
+  },
+  {
+   "id": "a3",
+   "who": "milo",
+   "lang": "it",
+   "text": "Chitarra, chitarra, suona la chitarra.",
+   "win": [
+    18.35,
+    22.85
+   ]
+  },
+  {
+   "id": "q4",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y cómo se dice teclado?",
+   "win": [
+    22.85,
+    27.35
+   ]
+  },
+  {
+   "id": "a4",
+   "who": "milo",
+   "lang": "it",
+   "text": "Tastiera, tastiera, ¡ya estás preparado!",
+   "win": [
+    22.85,
+    27.35
+   ]
+  },
+  {
+   "id": "q5",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y cómo se dice batería?",
+   "win": [
+    27.4,
+    31.85
+   ]
+  },
+  {
+   "id": "a5",
+   "who": "milo",
+   "lang": "it",
+   "text": "Batteria, batteria, piena di energia.",
+   "win": [
+    27.4,
+    31.85
+   ]
+  },
+  {
+   "id": "q6",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y cómo se dice el ritmo?",
+   "win": [
+    31.95,
+    36.5
+   ]
+  },
+  {
+   "id": "a6",
+   "who": "milo",
+   "lang": "it",
+   "text": "Ritmo, ritmo, segui il ritmo.",
+   "win": [
+    31.95,
+    36.5
+   ]
+  },
+  {
+   "id": "q7",
+   "who": "paco",
+   "lang": "es",
+   "text": "¿Y cómo se dice rima?",
+   "win": [
+    36.45,
+    40.95
+   ]
+  },
+  {
+   "id": "a7",
+   "who": "milo",
+   "lang": "it",
+   "text": "Rima, rima, la parola è la stessa.",
+   "win": [
+    36.45,
+    40.95
+   ]
+  },
+  {
+   "id": "q8",
+   "who": "paco",
+   "lang": "es",
+   "text": "¡Ya soy un rapero italiano!",
+   "win": [
+    40.9,
+    45.9
+   ]
+  },
+  {
+   "id": "a8",
+   "who": "milo",
+   "lang": "it",
+   "text": "¡Ah, ah! Piano, piano.",
+   "win": [
+    40.9,
+    45.9
+   ]
+  }
+ ]
+}

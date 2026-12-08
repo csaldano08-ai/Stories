@@ -28,3 +28,6 @@ tools/models/
 audio/ep03/master/
 audio/ep03/analysis/*.wav
 audio/ep03/analysis/stems/
+audio/ep04/master/
+audio/ep04/analysis/*.wav
+audio/ep04/analysis/stems/
