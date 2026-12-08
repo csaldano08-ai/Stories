@@ -82,6 +82,22 @@ principale segue la musica, con i due che ballano al centro dello studio e la ca
 Consegnata anche una **versione corta** (`*_corto.mp4`, 47,62 s) che chiude sul primo battere dopo l'ultima battuta, con
 la colonna sonora semplicemente interrotta lì (nessuna dissolvenza, nessun rimissaggio).
 
+## 10. Export finale (brief §18)
+Render a 2160×3840 ridotto a 1080×1920 (supersampling 2×), in 10 blocchi da 183 fotogrammi uniti senza ricodifica.
+
+| | versione principale | versione corta |
+|---|---|---|
+| File | `paco_milo_ep04.mp4` | `paco_milo_ep04_corto.mp4` |
+| Video | H.264 1080×1920, 30 fps, 13,6 Mb/s, **1821 fotogrammi** | H.264 1080×1920, 30 fps, 13,1 Mb/s |
+| Durata | 60,698 s | 47,620 s |
+| Audio | AAC 48 kHz 311 kb/s: −16,5 LUFS, picco −1,1 dBFS (master −16,4 / −1,1) | −16,5 LUFS, picco −1,4 dBFS (master sullo stesso tratto −16,4 / −1,3) |
+| Fotogrammi neri | nessuno | nessuno |
+
+Giunzioni tra i blocchi: la variazione tra fotogrammi è nella norma su 7 giunzioni su 9; le due più alte (6,1 s e 48,8 s)
+sono gesti rapidi delle mani. Verifica: lo stesso fotogramma ricalcolato da zero coincide con quello del video
+(differenza media 0,2 su 255, rumore di compressione), quindi il render non dipende dal punto di partenza del blocco.
+Controllo visivo a 1080×1920 delle tre inquadrature corrette (5,3–7,45 s, 21,4–23,15 s, 27,7–29,3 s): ok.
+
 ## Consegna
 - `renders/ep04_full/paco_milo_ep04.mp4` (60,7 s) e `paco_milo_ep04_corto.mp4` (47,62 s) — non committati (render git-ignored)
 - `episodes/ep04/lyrics_timeline.json` — timeline vocale
