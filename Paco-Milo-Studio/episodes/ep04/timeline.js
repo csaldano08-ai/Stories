@@ -140,7 +140,7 @@ export const ACTORS = {
     facing: [k(0, { ry: -80 }), k(1.4, { at: 'milo', off: 55 }, .4), k(14.2, { at: 'milo', off: 55 }),
       k(14.5, { at: 'hp' }, .3), k(15.0, { at: 'hp' }), k(15.35, { at: 'milo', off: 50 }, .35), k(18.6, { at: 'milo', off: 50 }), k(18.9, { ry: 8 }, .3), k(20.1, { ry: 8 }), k(20.4, { at: 'milo', off: -50 }, .3),
       k(21.3, { at: 'milo', off: -50 }), k(21.55, { ry: -5 }, .3), k(22.9, { ry: -5 }),
-      k(24.55, { at: 'keys', off: 35 }, .35), k(27.5, { at: 'keys', off: 35 }), k(28.4, { at: 'milo', off: 45 }, .35), k(31.8, { at: 'milo', off: 45 }),
+      k(24.55, { at: 'keys', off: 35 }, .35), k(26.95, { at: 'keys', off: 35 }), k(27.55, { ry: 40 }, .55), k(27.95, { ry: 40 }), k(28.4, { at: 'milo', off: 45 }, .45), k(31.8, { at: 'milo', off: 45 }),
       k(32.85, { at: 'milo', off: 45 }, .4), k(46.4, { at: 'milo', off: 45 }), k(47.0, { at: 'milo', off: 62 }, .5), k(60.7, { at: 'milo', off: 62 })],
     poses: [
       k(0, P.pacoEnter), k(1.6, P.pacoEnter), k(1.9, P.pacoAsk, .3), k(2.3, P.pacoAsk), k(2.7, S, .4), k(5.3, S), k(5.5, P.pacoFist, .18), k(5.85, P.pacoFist), k(6.15, P.pacoShrug, .3), k(7.1, P.pacoShrug), k(7.45, LIPOSE(), .4),
@@ -169,7 +169,7 @@ export const ACTORS = {
       k(43.15, { ...E.surprised, mouth: { open: .1, round: .6, smile: -.2 } }, .15), k(44.1, E.worried, .35), k(45.6, E.worried), k(46.2, HAP, .4), k(60.7, HAP)],
     gaze: [k(0, 'milo'), k(9.7, 'milo'), k(9.85, 'mic', .2), k(11.0, 'mic'), k(11.2, 'milo', .3), k(12.6, 'milo'), k(12.8, 'phone', .2), k(13.85, 'phone'), k(14.0, 'milo', .2),
       k(14.3, 'hp', .25), k(15.0, 'hp'), k(15.2, 'cam', .25), k(15.9, 'milo', .3), k(18.7, 'milo'), k(18.9, 'guitar', .25), k(20.0, 'guitar'), k(20.3, 'milo', .3), k(21.45, 'cam', .25), k(22.85, 'cam'), k(23.0, 'milo', .2),
-      k(23.3, 'keys', .3), k(27.5, 'keys'), k(27.65, 'drum', .25), k(28.5, 'milo', .3), k(29.6, 'drum', .3), k(31.7, 'drum'), k(31.9, 'milo', .3),
+      k(23.3, 'keys', .3), k(27.0, 'keys'), k(27.4, 'cam', .35), k(28.2, 'cam'), k(28.5, 'milo', .3), k(29.6, 'drum', .3), k(31.7, 'drum'), k(31.9, 'milo', .3),
       k(34.0, 'milo'), k(34.2, 'cam', .3), k(34.9, 'milo', .25), k(41.1, 'milo'), k(41.3, 'cam', .2), k(42.95, 'cam'), k(43.1, 'milo', .15), k(60.7, 'milo')],
     fx: [{ t0: 2.4, t1: 3.2, type: 'nod' }, { t0: 16.0, t1: 18.4, type: 'nod' }, { t0: 25.6, t1: 26.6, type: 'nod' }, { t0: 46.2, t1: 46.9, type: 'laugh' }],
   },
